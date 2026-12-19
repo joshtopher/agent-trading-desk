@@ -1,6 +1,8 @@
-"""Plan paper orders from the approved strategies. Sends nothing.
+"""Plan paper orders from the approved strategies, and optionally send them.
 
-uv run python plan_orders.py --synthetic     # made-up account and bars, no network
+uv run python plan_orders.py --synthetic          # made-up account and bars, no network
+uv run python plan_orders.py                      # reads your Alpaca paper account, sends nothing
+uv run python plan_orders.py --submit             # sends the plan to the paper account
 """
 
 from __future__ import annotations
@@ -25,23 +27,36 @@ def main(argv=None) -> int:
     parser.add_argument("--synthetic", action="store_true", help="made-up account and bars")
     parser.add_argument("--approved", default="trading/strategies/approved")
     parser.add_argument(
-        "--equity",
-        type=float,
-        default=100_000.0,
-        help="account value to plan with (until part 2 reads it from Alpaca)",
+        "--equity", type=float, default=100_000.0, help="account value for --synthetic"
     )
+    parser.add_argument("--submit", action="store_true", help="send the orders (paper account)")
+    parser.add_argument("--yes", action="store_true", help="skip the confirmation prompt")
     args = parser.parse_args(argv)
+    if args.submit and args.synthetic:
+        parser.error("--submit can't be used with --synthetic")
 
-    bars = synthetic_universe() if args.synthetic else load_bars(DEFAULT_SYMBOLS)
+    client = None
+    if args.synthetic:
+        bars = synthetic_universe()
+        equity, last_equity, positions = args.equity, args.equity, {}
+    else:
+        from trading.broker.alpaca_paper import paper_client, read_account
+
+        bars = load_bars(DEFAULT_SYMBOLS, refresh=True)
+        client = paper_client()
+        account = read_account(client)
+        equity, last_equity, positions = account.equity, account.last_equity, account.positions
+        print(f"Paper account: equity ${equity:,.2f}, {len(positions)} open positions")
+
     symbols = sorted(bars)
     limits = RiskLimits()
     signals, notes = latest_signals(Path(args.approved), bars)
     weights = target_weights(signals, symbols, limits)
     prices = {s: float(df["close"].iloc[-1]) for s, df in bars.items()}
     plan = plan_orders(
-        equity=args.equity,
-        last_equity=args.equity,
-        positions={},
+        equity=equity,
+        last_equity=last_equity,
+        positions=positions,
         prices=prices,
         weights=weights,
         limits=limits,
@@ -59,7 +74,24 @@ def main(argv=None) -> int:
         print("No orders needed.")
     PLAN_FILE.parent.mkdir(parents=True, exist_ok=True)
     PLAN_FILE.write_text(json.dumps(plan.as_dict(), indent=2), encoding="utf-8")
-    print(f"\nPlan written to {PLAN_FILE}. Nothing was sent.")
+    print(f"\nPlan written to {PLAN_FILE}.")
+
+    if not args.submit or not plan.orders:
+        print("Nothing was sent.")
+        return 0
+    if not args.yes:
+        answer = input(f"Send these {len(plan.orders)} orders to your Alpaca PAPER account? [y/N] ")
+        if answer.strip().lower() not in {"y", "yes"}:
+            print("Nothing was sent.")
+            return 0
+    from trading.broker.alpaca_paper import submit
+
+    results = submit(plan, client)
+    ok = sum(r["ok"] for r in results)
+    print(f"Sent {ok} of {len(results)} orders. Alpaca's answers are in runs/orders.jsonl.")
+    for r in results:
+        if not r["ok"]:
+            print(f"  {r['side']} {r['qty']} {r['symbol']} failed: {r['error']}")
     return 0
 
 

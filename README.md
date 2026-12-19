@@ -68,10 +68,11 @@ Files are the hand-offs: candidates land in `trading/strategies/candidates/`, ap
 move to `trading/strategies/approved/`, and every round appends to `runs/rounds.jsonl`
 (rejections also go to `runs/rejections.jsonl`).
 
-## Paper trading (in progress)
+## Paper trading
 
-`plan_orders.py` turns the approved strategies' latest signals into a list of paper orders and
-writes it to `runs/order_plan.json`. It sends nothing yet. Hard limits, in plain code:
+`plan_orders.py` reads the Alpaca **paper** account, turns the approved strategies' latest
+signals into orders and writes them to `runs/order_plan.json`. It sends them only with `--submit`
+and a yes at the prompt, and the client is hard-wired to paper trading. Hard limits, in plain code:
 
 - At most 10% of the account in any one symbol, long only, whole shares.
 - Down 3% since the last close: no new buys, sells only.
