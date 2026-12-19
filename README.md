@@ -16,7 +16,26 @@ Two steps are plain code, so the AI never grades its own work alone.
 ## Results
 
 <!-- results:start -->
-No rounds yet.
+10 rounds, 3 approved, estimated model spend $2.64.
+
+| Strategy | Held-out return | Sharpe | Max drawdown | Trades |
+| --- | --- | --- | --- | --- |
+| Buy-and-hold (baseline) | 4.5% | 0.56 | 15.8% | 0 |
+| rsi2_pullback_uptrend | 2.8% | 1.15 | 3.7% | 109 |
+| down_streak_reversal | 1.0% | 0.73 | 1.2% | 94 |
+| ten_day_low_calm_uptrend | 1.5% | 0.67 | 2.4% | 102 |
+
+**Recent rejections**
+
+| Strategy | Caught at | Reason |
+| --- | --- | --- |
+| trend_vol_target | bar | no_edge |
+| turn_of_month_trend | review | no_edge |
+| ibs_reversal_uptrend | bar | no_edge |
+| donchian_breakout_chandelier | bar | no_edge |
+| volume_capitulation_reversal | bar | no_edge |
+| gap_down_uptrend_reversal | bar | no_edge |
+| vol_scaled_weekly_drop_reversal | review | no_edge |
 <!-- results:end -->
 
 ## How it works
