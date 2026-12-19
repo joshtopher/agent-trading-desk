@@ -9,25 +9,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          path: agent-trading-desk
-      - uses: actions/checkout@v4
-        with:
-          repository: joshtopher/agent-toolkit
-          path: agent-toolkit
       - uses: astral-sh/setup-uv@v6
       - name: Install
-        working-directory: agent-trading-desk
         run: uv sync --python 3.12
       - name: Lint
-        working-directory: agent-trading-desk
         run: |
           uv run ruff check .
           uv run ruff format --check .
           uv run lint-imports
       - name: Test
-        working-directory: agent-trading-desk
         run: uv run pytest
       - name: Pipeline dry run
-        working-directory: agent-trading-desk
         run: uv run python run_round.py --dry-run --synthetic --rounds 3 --root "$RUNNER_TEMP/dry"

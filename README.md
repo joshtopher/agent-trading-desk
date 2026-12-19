@@ -47,7 +47,7 @@ Two steps are plain code, so the AI never grades its own work alone.
 | Lookahead test | Scrambles future bars; any change to a past signal fails the strategy | `trading/engine/evaluate.py` |
 | Backtest | Equal weight, long only, 1 bp fee + 5 bp slippage, last ~6 months held out | `trading/engine/backtest.py` |
 | Bar | Beat buy-and-hold's held-out Sharpe, drawdown under 20%, 20+ trades | `trading/engine/gate.py` |
-| Reviewer | Claude with fixed reason codes: lookahead, overfitting, unsafe, no edge, messy | [`jf-reviewbot`](https://github.com/joshtopher/agent-toolkit/tree/main/packages/reviewbot) |
+| Reviewer | Claude with fixed reason codes: lookahead, overfitting, unsafe, no edge, messy | [`reviewbot`](https://github.com/joshtopher/reviewbot) |
 
 Agents run as headless Claude Code calls (`claude -p`) through
 [`jf-agentcall`](https://github.com/joshtopher/agent-toolkit/tree/main/packages/agentcall),
@@ -60,9 +60,10 @@ move to `trading/strategies/approved/`, and every round appends to `runs/rounds.
 
 ## Run it
 
-Clone this repo and [agent-toolkit](https://github.com/joshtopher/agent-toolkit) side by side,
-in the same folder. You need [uv](https://docs.astral.sh/uv/), a signed-in Claude Code, and a
-free Alpaca paper account.
+You need [uv](https://docs.astral.sh/uv/), a signed-in Claude Code, and a free Alpaca paper
+account. The shared libraries install from
+[agent-toolkit](https://github.com/joshtopher/agent-toolkit) and
+[reviewbot](https://github.com/joshtopher/reviewbot), pinned to commits in `pyproject.toml`.
 
 ```bash
 cp .env.example .env            # paste your Alpaca PAPER keys into .env

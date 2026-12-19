@@ -38,9 +38,9 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "alpaca-py", specifier = ">=0.30" },
-    { name = "jf-agentcall", editable = "../agent-toolkit/packages/agentcall" },
-    { name = "jf-reviewbot", editable = "../agent-toolkit/packages/reviewbot" },
-    { name = "jf-sandbox", editable = "../agent-toolkit/packages/sandbox" },
+    { name = "jf-agentcall", git = "https://github.com/joshtopher/agent-toolkit?subdirectory=packages%2Fagentcall&rev=4ec8cc237572c4e3f063d6335e9ea9b2244e4ebd" },
+    { name = "jf-reviewbot", git = "https://github.com/joshtopher/reviewbot?rev=0c6825a48fcfe199718a71840b01fb9eae17e441" },
+    { name = "jf-sandbox", git = "https://github.com/joshtopher/agent-toolkit?subdirectory=packages%2Fsandbox&rev=4ec8cc237572c4e3f063d6335e9ea9b2244e4ebd" },
     { name = "numpy", specifier = ">=1.26" },
     { name = "pandas", specifier = ">=2.2" },
     { name = "python-dotenv", specifier = ">=1.0" },
@@ -388,23 +388,20 @@ wheels = [
 [[package]]
 name = "jf-agentcall"
 version = "0.1.0"
-source = { editable = "../agent-toolkit/packages/agentcall" }
+source = { git = "https://github.com/joshtopher/agent-toolkit?subdirectory=packages%2Fagentcall&rev=4ec8cc237572c4e3f063d6335e9ea9b2244e4ebd#4ec8cc237572c4e3f063d6335e9ea9b2244e4ebd" }
 
 [[package]]
 name = "jf-reviewbot"
 version = "0.1.0"
-source = { editable = "../agent-toolkit/packages/reviewbot" }
+source = { git = "https://github.com/joshtopher/reviewbot?rev=0c6825a48fcfe199718a71840b01fb9eae17e441#0c6825a48fcfe199718a71840b01fb9eae17e441" }
 dependencies = [
     { name = "jf-agentcall" },
 ]
 
-[package.metadata]
-requires-dist = [{ name = "jf-agentcall", editable = "../agent-toolkit/packages/agentcall" }]
-
 [[package]]
 name = "jf-sandbox"
 version = "0.1.0"
-source = { editable = "../agent-toolkit/packages/sandbox" }
+source = { git = "https://github.com/joshtopher/agent-toolkit?subdirectory=packages%2Fsandbox&rev=4ec8cc237572c4e3f063d6335e9ea9b2244e4ebd#4ec8cc237572c4e3f063d6335e9ea9b2244e4ebd" }
 
 [[package]]
 name = "markdown-it-py"
