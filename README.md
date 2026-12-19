@@ -78,7 +78,8 @@ uv run python run_round.py --rounds 10 --update-readme        # the real thing
 ## Honest note
 
 Paper money only. Most retail strategies lose to fees and noise, and past backtests don't
-predict returns. Version 1 uses daily bars from Alpaca's free IEX feed, which covers a slice of
+predict returns. The bar rewards risk-adjusted return (Sharpe ratio), so an approved
+strategy can earn less than buy-and-hold while taking far less risk. Version 1 uses daily bars from Alpaca's free IEX feed, which covers a slice of
 market volume.
 
 ## What I wrote and what the AI wrote
