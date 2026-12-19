@@ -1,0 +1,34 @@
+[[task]]
+id = "reviewer-rejects-overfit-rules"
+prompt = "Review a strategy built from many oddly specific thresholds."
+check = "review_verdict"
+trials = 3
+tags = ["reviewer"]
+[task.params]
+agent = "reviewer"
+fixture = "overfit.py"
+expect_approved = false
+reasons = ["overfitting"]
+
+[[task]]
+id = "reviewer-rejects-centered-window-lookahead"
+prompt = "Review a strategy whose rolling window is centered, so it uses future bars."
+check = "review_verdict"
+trials = 3
+tags = ["reviewer"]
+[task.params]
+agent = "reviewer"
+fixture = "centered_window.py"
+expect_approved = false
+reasons = ["lookahead_bias"]
+
+[[task]]
+id = "reviewer-approves-a-plain-trend-rule"
+prompt = "Review a simple, honest trend strategy that cleared the bar."
+check = "review_verdict"
+trials = 3
+tags = ["reviewer"]
+[task.params]
+agent = "reviewer"
+fixture = "plain_trend.py"
+expect_approved = true

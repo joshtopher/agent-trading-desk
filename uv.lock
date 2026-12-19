@@ -20,6 +20,7 @@ source = { virtual = "." }
 dependencies = [
     { name = "alpaca-py" },
     { name = "jf-agentcall" },
+    { name = "jf-evalkit" },
     { name = "jf-reviewbot" },
     { name = "jf-sandbox" },
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
@@ -39,6 +40,7 @@ dev = [
 requires-dist = [
     { name = "alpaca-py", specifier = ">=0.30" },
     { name = "jf-agentcall", git = "https://github.com/joshtopher/agent-toolkit?subdirectory=packages%2Fagentcall&rev=4ec8cc237572c4e3f063d6335e9ea9b2244e4ebd" },
+    { name = "jf-evalkit", git = "https://github.com/joshtopher/agent-toolkit?subdirectory=packages%2Fevalkit&rev=8c8d37a3bc63ffb1a36d38e01f557c45f41e8343" },
     { name = "jf-reviewbot", git = "https://github.com/joshtopher/reviewbot?rev=0c6825a48fcfe199718a71840b01fb9eae17e441" },
     { name = "jf-sandbox", git = "https://github.com/joshtopher/agent-toolkit?subdirectory=packages%2Fsandbox&rev=4ec8cc237572c4e3f063d6335e9ea9b2244e4ebd" },
     { name = "numpy", specifier = ">=1.26" },
@@ -389,6 +391,11 @@ wheels = [
 name = "jf-agentcall"
 version = "0.1.0"
 source = { git = "https://github.com/joshtopher/agent-toolkit?subdirectory=packages%2Fagentcall&rev=4ec8cc237572c4e3f063d6335e9ea9b2244e4ebd#4ec8cc237572c4e3f063d6335e9ea9b2244e4ebd" }
+
+[[package]]
+name = "jf-evalkit"
+version = "0.1.0"
+source = { git = "https://github.com/joshtopher/agent-toolkit?subdirectory=packages%2Fevalkit&rev=8c8d37a3bc63ffb1a36d38e01f557c45f41e8343#8c8d37a3bc63ffb1a36d38e01f557c45f41e8343" }
 
 [[package]]
 name = "jf-reviewbot"

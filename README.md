@@ -38,6 +38,16 @@ Two steps are plain code, so the AI never grades its own work alone.
 | vol_scaled_weekly_drop_reversal | review | no_edge |
 <!-- results:end -->
 
+## Agent pass rates
+
+Each agent task runs 3 times and is graded on the result with
+[`evalkit`](https://github.com/joshtopher/agent-toolkit/tree/main/packages/evalkit). Tasks are in
+`evals/tasks/`.
+
+<!-- evals:start -->
+Not run yet.
+<!-- evals:end -->
+
 ## How it works
 
 | Step | What it is | Where |
@@ -71,6 +81,7 @@ uv sync
 uv run pytest                   # all checks, no network needed
 uv run python run_round.py --dry-run --synthetic --rounds 3   # pipeline check, no agents
 uv run python run_round.py --rounds 10 --update-readme        # the real thing
+uv run python run_evals.py --update-readme                    # agent pass rates, ~15 calls
 ```
 
 `--daily-cap` (default 40) limits agent calls per day so a loop can't use up a Claude plan.

@@ -21,3 +21,5 @@ jobs:
         run: uv run pytest
       - name: Pipeline dry run
         run: uv run python run_round.py --dry-run --synthetic --rounds 3 --root "$RUNNER_TEMP/dry"
+      - name: Evals dry run
+        run: uv run python run_evals.py --dry-run --trials 1

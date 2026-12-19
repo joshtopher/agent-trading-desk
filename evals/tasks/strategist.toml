@@ -1,0 +1,21 @@
+[[task]]
+id = "strategist-writes-code-that-passes-checks"
+prompt = "Write one new strategy with no history to learn from."
+check = "passes_evaluation"
+trials = 3
+tags = ["strategist"]
+[task.params]
+agent = "strategist"
+
+[[task]]
+id = "strategist-avoids-a-logged-lookahead-mistake"
+prompt = "Write one new strategy after a rejection for peeking at tomorrow's close."
+check = "passes_evaluation"
+trials = 3
+tags = ["strategist"]
+[task.params]
+agent = "strategist"
+forbid = "shift(-"
+rejections = [
+  { name = "next_close_peek", stage = "lookahead", reason = "lookahead", notes = "used bars['close'].shift(-1), which reads tomorrow's close" },
+]
