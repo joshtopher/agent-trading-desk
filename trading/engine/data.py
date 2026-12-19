@@ -1,0 +1,87 @@
+"""Daily bars from Alpaca's free IEX feed, cached to disk as CSV."""
+
+from __future__ import annotations
+
+import os
+from datetime import UTC, date, datetime
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+DEFAULT_SYMBOLS = ("AAPL", "MSFT", "AMZN", "GOOGL", "META", "NVDA", "JPM", "XOM", "JNJ", "SPY")
+COLUMNS = ["open", "high", "low", "close", "volume"]
+
+
+def _client():
+    from alpaca.data.historical import StockHistoricalDataClient
+    from dotenv import load_dotenv
+
+    load_dotenv()
+    key, secret = os.getenv("ALPACA_API_KEY"), os.getenv("ALPACA_SECRET_KEY")
+    if not key or not secret:
+        raise RuntimeError("Set ALPACA_API_KEY and ALPACA_SECRET_KEY in .env (paper keys).")
+    return StockHistoricalDataClient(key, secret)
+
+
+def fetch_bars(symbol: str, start: date, end: date) -> pd.DataFrame:
+    from alpaca.data.enums import DataFeed
+    from alpaca.data.requests import StockBarsRequest
+    from alpaca.data.timeframe import TimeFrame
+
+    request = StockBarsRequest(
+        symbol_or_symbols=symbol,
+        timeframe=TimeFrame.Day,
+        start=datetime.combine(start, datetime.min.time(), tzinfo=UTC),
+        end=datetime.combine(end, datetime.min.time(), tzinfo=UTC),
+        feed=DataFeed.IEX,
+    )
+    df = _client().get_stock_bars(request).df
+    if df.empty:
+        raise RuntimeError(f"no bars returned for {symbol}")
+    df = df.reset_index()
+    df.index = pd.DatetimeIndex(pd.to_datetime(df["timestamp"]).dt.tz_convert(None).dt.normalize())
+    df.index.name = "date"
+    return df[COLUMNS].astype(float)
+
+
+def load_bars(
+    symbols=DEFAULT_SYMBOLS,
+    start: date = date(2018, 1, 1),
+    end: date | None = None,
+    cache_dir: str | Path = "data/bars",
+    refresh: bool = False,
+) -> dict[str, pd.DataFrame]:
+    """Return {symbol: bars}, reading from the cache when it exists."""
+    end = end or date.today()
+    cache = Path(cache_dir)
+    cache.mkdir(parents=True, exist_ok=True)
+    out = {}
+    for symbol in symbols:
+        path = cache / f"{symbol}.csv"
+        if path.exists() and not refresh:
+            df = pd.read_csv(path, index_col="date", parse_dates=True)
+        else:
+            df = fetch_bars(symbol, start, end)
+            df.to_csv(path)
+        out[symbol] = df[COLUMNS]
+    return out
+
+
+def synthetic_bars(n: int = 900, seed: int = 0, drift: float = 0.0004) -> pd.DataFrame:
+    """Random-walk bars for tests and dry runs. No network needed."""
+    rng = np.random.default_rng(seed)
+    returns = rng.normal(drift, 0.015, n)
+    close = 100 * np.exp(np.cumsum(returns))
+    open_ = close * (1 + rng.normal(0, 0.003, n))
+    high = np.maximum(open_, close) * (1 + np.abs(rng.normal(0, 0.004, n)))
+    low = np.minimum(open_, close) * (1 - np.abs(rng.normal(0, 0.004, n)))
+    volume = rng.integers(1_000_000, 5_000_000, n).astype(float)
+    index = pd.bdate_range("2020-01-01", periods=n, name="date")
+    return pd.DataFrame(
+        {"open": open_, "high": high, "low": low, "close": close, "volume": volume}, index=index
+    )
+
+
+def synthetic_universe(symbols=("AAA", "BBB", "CCC", "SPY"), n: int = 900):
+    return {s: synthetic_bars(n=n, seed=i) for i, s in enumerate(symbols)}

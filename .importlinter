@@ -1,0 +1,24 @@
+[importlinter]
+root_packages =
+    trading
+
+[importlinter:contract:pure-strategies]
+name = Strategies stay pure: no engine, agent or broker code
+type = forbidden
+source_modules =
+    trading.strategies
+forbidden_modules =
+    trading.engine
+    trading.strategist
+    trading.reviewer
+    trading.pipeline
+
+[importlinter:contract:engine-no-agents]
+name = The engine never calls an AI agent
+type = forbidden
+source_modules =
+    trading.engine
+forbidden_modules =
+    trading.strategist
+    trading.reviewer
+    trading.pipeline

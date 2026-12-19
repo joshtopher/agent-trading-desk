@@ -1,0 +1,66 @@
+# agent-trading-desk
+
+A team of AI agents invents, tests and reviews trading strategies, on paper money only.
+The point is the engineering: AI writes the code, and nothing it writes is trusted until it
+passes a sandbox, a lookahead test, a backtest bar on data it never saw, and a reviewer.
+
+```
+strategist (Claude)  ->  sandbox + contract + lookahead test  ->  backtest on held-out data
+        ^                                                              |
+        |                                                         bar: beat buy-and-hold
+        +------ every rejection, with its reason, goes back ----  reviewer (Claude)
+```
+
+Two steps are plain code, so the AI never grades its own work alone.
+
+## Results
+
+<!-- results:start -->
+No rounds yet.
+<!-- results:end -->
+
+## How it works
+
+| Step | What it is | Where |
+| --- | --- | --- |
+| Strategist | Claude writes one strategy file per round to a fixed interface | `trading/strategist/` |
+| Sandbox | Import allowlist, banned calls, separate process, timeout, no network | [`jf-sandbox`](https://github.com/joshtopher/agent-toolkit/tree/main/packages/sandbox) |
+| Lookahead test | Scrambles future bars; any change to a past signal fails the strategy | `trading/engine/evaluate.py` |
+| Backtest | Equal weight, long only, 1 bp fee + 5 bp slippage, last ~6 months held out | `trading/engine/backtest.py` |
+| Bar | Beat buy-and-hold's held-out Sharpe, drawdown under 20%, 20+ trades | `trading/engine/gate.py` |
+| Reviewer | Claude with fixed reason codes: lookahead, overfitting, unsafe, no edge, messy | [`jf-reviewbot`](https://github.com/joshtopher/agent-toolkit/tree/main/packages/reviewbot) |
+
+Agents run as headless Claude Code calls (`claude -p`) through
+[`jf-agentcall`](https://github.com/joshtopher/agent-toolkit/tree/main/packages/agentcall),
+with schema-checked JSON, no tools, a cost log and a daily cap. The strategist only ever sees
+training-period results, never the held-out numbers.
+
+Files are the hand-offs: candidates land in `trading/strategies/candidates/`, approved ones
+move to `trading/strategies/approved/`, and every round appends to `runs/rounds.jsonl`
+(rejections also go to `runs/rejections.jsonl`).
+
+## Run it
+
+Clone this repo and [agent-toolkit](https://github.com/joshtopher/agent-toolkit) side by side,
+in the same folder. You need [uv](https://docs.astral.sh/uv/), a signed-in Claude Code, and a
+free Alpaca paper account.
+
+```bash
+cp .env.example .env            # paste your Alpaca PAPER keys into .env
+uv sync
+uv run pytest                   # all checks, no network needed
+uv run python run_round.py --dry-run --synthetic --rounds 3   # pipeline check, no agents
+uv run python run_round.py --rounds 10 --update-readme        # the real thing
+```
+
+`--daily-cap` (default 40) limits agent calls per day so a loop can't use up a Claude plan.
+
+## Honest note
+
+Paper money only. Most retail strategies lose to fees and noise, and past backtests don't
+predict returns. Version 1 uses daily bars from Alpaca's free IEX feed, which covers a slice of
+market volume.
+
+## What I wrote and what the AI wrote
+
+I built the harness, tests, sandbox and guardrails. The agents write the strategies.

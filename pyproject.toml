@@ -1,0 +1,42 @@
+[project]
+name = "agent-trading-desk"
+version = "0.1.0"
+description = "AI agents invent, backtest and review trading strategies on paper money."
+requires-python = ">=3.11"
+dependencies = [
+  "pandas>=2.2",
+  "numpy>=1.26",
+  "alpaca-py>=0.30",
+  "python-dotenv>=1.0",
+  "jf-agentcall",
+  "jf-sandbox",
+  "jf-reviewbot",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+# The toolkit repo sits next to this one: ../agent-toolkit
+jf-agentcall = { path = "../agent-toolkit/packages/agentcall", editable = true }
+jf-sandbox = { path = "../agent-toolkit/packages/sandbox", editable = true }
+jf-reviewbot = { path = "../agent-toolkit/packages/reviewbot", editable = true }
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6", "import-linter>=2.1"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["trading/strategies/candidates", "trading/strategies/approved"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.isort]
+known-third-party = ["agentcall", "sandbox", "reviewbot"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+pythonpath = ["."]

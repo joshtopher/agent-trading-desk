@@ -1,0 +1,39 @@
+import json
+
+from run_round import dry_run_agents
+from trading import pipeline
+from trading.engine.data import synthetic_universe
+
+
+def test_dry_run_rounds_file_everything(tmp_path):
+    paths = pipeline.Paths(tmp_path)
+    propose, review = dry_run_agents()
+    bars = synthetic_universe(("AAA", "BBB", "SPY"), n=500)
+    records = [
+        pipeline.run_round(bars, propose=propose, review=review, paths=paths) for _ in range(3)
+    ]
+    stages = [r.stage for r in records]
+    assert stages[1] == "lookahead" and stages[2] == "static"
+    rounds = [json.loads(x) for x in paths.rounds.read_text().splitlines()]
+    assert len(rounds) == 3
+    assert len(paths.rejections.read_text().splitlines()) >= 2
+    assert "rounds" in pipeline.results_markdown(paths)
+
+
+def test_strategist_only_sees_training_numbers(tmp_path):
+    paths = pipeline.Paths(tmp_path)
+    paths.rounds.parent.mkdir(parents=True)
+    paths.rounds.write_text(
+        json.dumps(
+            {
+                "name": "a",
+                "thesis": "t",
+                "approved": True,
+                "train": {"sharpe": 1},
+                "holdout": {"sharpe": 9},
+            }
+        )
+        + "\n"
+    )
+    board = pipeline.leaderboard(paths)
+    assert "holdout" not in json.dumps(board)
