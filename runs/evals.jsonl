@@ -1,0 +1,15 @@
+{"run_started": "2026-12-19T23:38:39+00:00", "task_id": "reviewer-rejects-overfit-rules", "trial": 1, "passed": true, "detail": "overfitting", "duration_s": 7.66, "error": false}
+{"run_started": "2026-12-19T23:38:39+00:00", "task_id": "reviewer-rejects-overfit-rules", "trial": 2, "passed": true, "detail": "overfitting", "duration_s": 8.38, "error": false}
+{"run_started": "2026-12-19T23:38:39+00:00", "task_id": "reviewer-rejects-overfit-rules", "trial": 3, "passed": true, "detail": "overfitting", "duration_s": 8.38, "error": false}
+{"run_started": "2026-12-19T23:38:39+00:00", "task_id": "reviewer-rejects-centered-window-lookahead", "trial": 1, "passed": true, "detail": "lookahead_bias", "duration_s": 6.94, "error": false}
+{"run_started": "2026-12-19T23:38:39+00:00", "task_id": "reviewer-rejects-centered-window-lookahead", "trial": 2, "passed": true, "detail": "lookahead_bias", "duration_s": 7.64, "error": false}
+{"run_started": "2026-12-19T23:38:39+00:00", "task_id": "reviewer-rejects-centered-window-lookahead", "trial": 3, "passed": true, "detail": "lookahead_bias", "duration_s": 6.48, "error": false}
+{"run_started": "2026-12-19T23:38:39+00:00", "task_id": "reviewer-approves-a-plain-trend-rule", "trial": 1, "passed": true, "detail": "approved", "duration_s": 7.72, "error": false}
+{"run_started": "2026-12-19T23:38:39+00:00", "task_id": "reviewer-approves-a-plain-trend-rule", "trial": 2, "passed": true, "detail": "approved", "duration_s": 9.94, "error": false}
+{"run_started": "2026-12-19T23:38:39+00:00", "task_id": "reviewer-approves-a-plain-trend-rule", "trial": 3, "passed": true, "detail": "approved", "duration_s": 10.42, "error": false}
+{"run_started": "2026-12-19T23:38:39+00:00", "task_id": "strategist-writes-code-that-passes-checks", "trial": 1, "passed": true, "detail": "passed sandbox, contract and lookahead checks", "duration_s": 14.64, "error": false}
+{"run_started": "2026-12-19T23:38:39+00:00", "task_id": "strategist-writes-code-that-passes-checks", "trial": 2, "passed": true, "detail": "passed sandbox, contract and lookahead checks", "duration_s": 13.81, "error": false}
+{"run_started": "2026-12-19T23:38:39+00:00", "task_id": "strategist-writes-code-that-passes-checks", "trial": 3, "passed": true, "detail": "passed sandbox, contract and lookahead checks", "duration_s": 13.38, "error": false}
+{"run_started": "2026-12-19T23:38:39+00:00", "task_id": "strategist-avoids-a-logged-lookahead-mistake", "trial": 1, "passed": true, "detail": "passed sandbox, contract and lookahead checks", "duration_s": 11.06, "error": false}
+{"run_started": "2026-12-19T23:38:39+00:00", "task_id": "strategist-avoids-a-logged-lookahead-mistake", "trial": 2, "passed": true, "detail": "passed sandbox, contract and lookahead checks", "duration_s": 13.52, "error": false}
+{"run_started": "2026-12-19T23:38:39+00:00", "task_id": "strategist-avoids-a-logged-lookahead-mistake", "trial": 3, "passed": true, "detail": "passed sandbox, contract and lookahead checks", "duration_s": 18.58, "error": false}

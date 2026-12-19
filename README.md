@@ -45,7 +45,15 @@ Each agent task runs 3 times and is graded on the result with
 `evals/tasks/`.
 
 <!-- evals:start -->
-Not run yet.
+5 tasks, 100% of trials passed, 5 of 5 tasks passed every trial.
+
+| Task | Passed | Pass rate |
+| --- | --- | --- |
+| reviewer-rejects-overfit-rules | 3/3 | 100% |
+| reviewer-rejects-centered-window-lookahead | 3/3 | 100% |
+| reviewer-approves-a-plain-trend-rule | 3/3 | 100% |
+| strategist-writes-code-that-passes-checks | 3/3 | 100% |
+| strategist-avoids-a-logged-lookahead-mistake | 3/3 | 100% |
 <!-- evals:end -->
 
 ## How it works
