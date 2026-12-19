@@ -23,3 +23,5 @@ jobs:
         run: uv run python run_round.py --dry-run --synthetic --rounds 3 --root "$RUNNER_TEMP/dry"
       - name: Evals dry run
         run: uv run python run_evals.py --dry-run --trials 1
+      - name: Order plan dry run
+        run: uv run python plan_orders.py --synthetic --approved trading/strategies/baselines

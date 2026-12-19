@@ -12,12 +12,23 @@ forbidden_modules =
     trading.strategist
     trading.reviewer
     trading.pipeline
+    trading.broker
 
 [importlinter:contract:engine-no-agents]
 name = The engine never calls an AI agent
 type = forbidden
 source_modules =
     trading.engine
+forbidden_modules =
+    trading.strategist
+    trading.reviewer
+    trading.pipeline
+
+[importlinter:contract:broker-no-agents]
+name = The order planner never calls an AI agent
+type = forbidden
+source_modules =
+    trading.broker
 forbidden_modules =
     trading.strategist
     trading.reviewer
