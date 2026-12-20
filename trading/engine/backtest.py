@@ -28,18 +28,18 @@ def split_index(index: pd.DatetimeIndex, holdout_days: int = HOLDOUT_DAYS):
     return index[:-holdout_days], index[-holdout_days:]
 
 
-def run_backtest(
+def daily_returns(
     positions: dict[str, pd.Series],
     bars: dict[str, pd.DataFrame],
     *,
-    period: pd.DatetimeIndex | None = None,
     fee_bps: float = 1.0,
     slippage_bps: float = 5.0,
-) -> BacktestResult:
-    """Signal on day t earns the close-to-close return from t to t+1.
+) -> tuple[pd.Series, pd.DataFrame]:
+    """Return (daily strategy returns, positions table) over the whole history.
 
-    Each symbol gets an equal share of capital; the cost of every change in position is
-    (fee + slippage) basis points of the traded amount.
+    Signal on day t earns the close-to-close return from t to t+1. Each symbol gets an equal
+    share of capital; the cost of every change in position is (fee + slippage) basis points
+    of the traded amount.
     """
     symbols = sorted(positions)
     closes = pd.DataFrame({s: bars[s]["close"] for s in symbols})
@@ -48,6 +48,19 @@ def run_backtest(
     weight = 1.0 / len(symbols)
     cost = pos.diff().abs().fillna(pos.abs()) * (fee_bps + slippage_bps) / 10_000
     daily = ((pos * next_return) - cost).sum(axis=1) * weight
+    return daily, pos
+
+
+def run_backtest(
+    positions: dict[str, pd.Series],
+    bars: dict[str, pd.DataFrame],
+    *,
+    period: pd.DatetimeIndex | None = None,
+    fee_bps: float = 1.0,
+    slippage_bps: float = 5.0,
+) -> BacktestResult:
+    """Backtest the positions, optionally over one period only. See daily_returns."""
+    daily, pos = daily_returns(positions, bars, fee_bps=fee_bps, slippage_bps=slippage_bps)
     if period is not None:
         daily = daily.loc[period]
         pos = pos.loc[period]

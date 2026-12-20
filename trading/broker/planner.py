@@ -37,20 +37,30 @@ class OrderPlan:
 
 
 def target_weights(
-    signals: dict[str, dict[str, float]], symbols: list[str], limits: RiskLimits
+    signals: dict[str, dict[str, float]],
+    symbols: list[str],
+    limits: RiskLimits,
+    strategy_weights: dict[str, float] | None = None,
 ) -> dict[str, float]:
-    """Average the approved strategies' latest signals, give each symbol an equal share,
-    and cap every symbol at the position limit.
+    """Blend the strategies' latest signals into one target weight per symbol.
 
     signals: {strategy: {symbol: latest position 0..1}}
+    strategy_weights: {strategy: share of the money}, from the allocator. Without it every
+    strategy gets an equal share. Each symbol gets an equal slice of a strategy's share, and
+    every symbol is capped at the position limit.
     """
     if not signals or not symbols:
         return {s: 0.0 for s in symbols}
+    if strategy_weights is None:
+        strategy_weights = {name: 1.0 / len(signals) for name in signals}
     share = 1.0 / len(symbols)
     weights = {}
     for sym in symbols:
-        values = [max(0.0, min(1.0, s.get(sym, 0.0))) for s in signals.values()]
-        weights[sym] = min(sum(values) / len(values) * share, limits.max_position_pct)
+        total = sum(
+            strategy_weights.get(name, 0.0) * max(0.0, min(1.0, sig.get(sym, 0.0)))
+            for name, sig in signals.items()
+        )
+        weights[sym] = min(total * share, limits.max_position_pct)
     return weights
 
 

@@ -23,5 +23,11 @@ jobs:
         run: uv run python run_round.py --dry-run --synthetic --rounds 3 --root "$RUNNER_TEMP/dry"
       - name: Evals dry run
         run: uv run python run_evals.py --dry-run --trials 1
+      - name: Live loop dry run
+        run: |
+          T="$RUNNER_TEMP/live"
+          mkdir -p "$T/trading/strategies"
+          cp -r trading/strategies/approved "$T/trading/strategies/"
+          uv run python live_loop.py --synthetic --dry-run --ai-rounds 2 --root "$T"
       - name: Order plan dry run
         run: uv run python plan_orders.py --synthetic --approved trading/strategies/baselines

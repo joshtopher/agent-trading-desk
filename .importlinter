@@ -33,3 +33,12 @@ forbidden_modules =
     trading.strategist
     trading.reviewer
     trading.pipeline
+
+[importlinter:contract:live-no-agents]
+name = The recheck and allocator never call an AI agent
+type = forbidden
+source_modules =
+    trading.live
+forbidden_modules =
+    trading.strategist
+    trading.reviewer

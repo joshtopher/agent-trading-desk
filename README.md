@@ -87,6 +87,34 @@ and a yes at the prompt, and the client is hard-wired to paper trading. Hard lim
 - Kill switch: create `runs/KILL_SWITCH` (or set `TRADING_KILL_SWITCH=1`) and no orders are planned.
 - Orders under $50 are skipped, so small drifts don't pay fees for nothing.
 
+## Live loop (version 3)
+
+Every weekday after the US close, a scheduled GitHub Actions job (`.github/workflows/live.yml`)
+runs `live_loop.py`:
+
+1. **New strategies:** a few AI rounds, under the same daily cap.
+2. **Recheck:** every approved strategy is tested again on the newest held-out window. A safety
+   failure retires it at once; missing the bar three runs in a row retires it to
+   `trading/strategies/retired/`.
+3. **Weights:** the allocator in `trading/live/allocator.py` gives more money to strategies with
+   a better Sharpe over the last ~3 months and less to ones that move together, with no strategy
+   above 40%. The rest stays in cash.
+4. **Orders:** `plan_orders.py` plans paper orders to those weights under the limits above.
+
+Steps 2 to 4 are plain code with no AI in them. Each run commits the roster, weights and logs
+back to `runs/`, and updates the table below.
+
+Setup: three repository secrets, `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`, so the
+AI rounds count against a Claude subscription instead of API billing), `ALPACA_API_KEY` and
+`ALPACA_SECRET_KEY` (paper keys). Without them the job skips what it can't do and says why.
+Scheduled runs plan orders but **send them only once the repository variable `LIVE_ORDERS` is
+`on`**; a manual run sends them only if you tick "send orders". Setting the variable
+`TRADING_KILL_SWITCH` to `1` stops all orders.
+
+<!-- live:start -->
+No live runs yet.
+<!-- live:end -->
+
 ## Run it
 
 You need [uv](https://docs.astral.sh/uv/), a signed-in Claude Code, and a free Alpaca paper
@@ -101,6 +129,7 @@ uv run pytest                   # all checks, no network needed
 uv run python run_round.py --dry-run --synthetic --rounds 3   # pipeline check, no agents
 uv run python run_round.py --rounds 10 --update-readme        # the real thing
 uv run python run_evals.py --update-readme                    # agent pass rates, ~15 calls
+uv run python live_loop.py --synthetic --dry-run              # the daily loop, no network
 ```
 
 `--daily-cap` (default 40) limits agent calls per day so a loop can't use up a Claude plan.

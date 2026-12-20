@@ -3,6 +3,7 @@
 uv run python plan_orders.py --synthetic          # made-up account and bars, no network
 uv run python plan_orders.py                      # reads your Alpaca paper account, sends nothing
 uv run python plan_orders.py --submit             # sends the plan to the paper account
+uv run python plan_orders.py --allocation runs/allocation.json   # use the allocator's weights
 """
 
 from __future__ import annotations
@@ -10,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from datetime import UTC, datetime
 from pathlib import Path
 
 from trading.broker.planner import plan_orders, target_weights
@@ -18,6 +20,7 @@ from trading.broker.signals import latest_signals
 from trading.engine.data import DEFAULT_SYMBOLS, load_bars, synthetic_universe
 
 PLAN_FILE = Path("runs/order_plan.json")
+EQUITY_LOG = Path("runs/equity.jsonl")
 
 
 def main(argv=None) -> int:
@@ -31,6 +34,12 @@ def main(argv=None) -> int:
     )
     parser.add_argument("--submit", action="store_true", help="send the orders (paper account)")
     parser.add_argument("--yes", action="store_true", help="skip the confirmation prompt")
+    parser.add_argument(
+        "--allocation", default=None, help="JSON file with the allocator's strategy weights"
+    )
+    parser.add_argument(
+        "--log-equity", action="store_true", help="append the paper account value to runs/"
+    )
     args = parser.parse_args(argv)
     if args.submit and args.synthetic:
         parser.error("--submit can't be used with --synthetic")
@@ -47,11 +56,24 @@ def main(argv=None) -> int:
         account = read_account(client)
         equity, last_equity, positions = account.equity, account.last_equity, account.positions
         print(f"Paper account: equity ${equity:,.2f}, {len(positions)} open positions")
+        if args.log_equity:
+            EQUITY_LOG.parent.mkdir(parents=True, exist_ok=True)
+            with EQUITY_LOG.open("a", encoding="utf-8") as f:
+                entry = {
+                    "ts": datetime.now(UTC).isoformat(timespec="seconds"),
+                    "equity": round(equity, 2),
+                    "positions": len(positions),
+                }
+                f.write(json.dumps(entry) + "\n")
 
     symbols = sorted(bars)
     limits = RiskLimits()
     signals, notes = latest_signals(Path(args.approved), bars)
-    weights = target_weights(signals, symbols, limits)
+    strategy_weights = None
+    if args.allocation:
+        strategy_weights = json.loads(Path(args.allocation).read_text(encoding="utf-8"))["weights"]
+        print(f"Strategy weights: {strategy_weights or 'none (all cash)'}")
+    weights = target_weights(signals, symbols, limits, strategy_weights)
     prices = {s: float(df["close"].iloc[-1]) for s, df in bars.items()}
     plan = plan_orders(
         equity=equity,

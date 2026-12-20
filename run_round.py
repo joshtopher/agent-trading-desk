@@ -60,12 +60,46 @@ def dry_run_agents():
     return propose, review
 
 
-def update_readme(markdown: str) -> None:
+def make_agents(dry_run: bool, daily_cap: int, model: str | None):
+    """Return (propose, review): the real agents, or stand-ins that make no Claude calls."""
+    if dry_run:
+        return dry_run_agents()
+    from trading.reviewer import review_candidate
+    from trading.strategist.agent import propose as real_propose
+
+    def propose(lb, rej, syms):
+        return real_propose(lb, rej, syms, daily_cap=daily_cap, model=model)
+
+    def review(code, report):
+        return review_candidate(code, report, daily_cap=daily_cap, model=model)
+
+    return propose, review
+
+
+def run_rounds(bars, rounds: int, *, propose, review, paths: pipeline.Paths) -> list:
+    """Run up to `rounds` rounds, stopping early if the daily cap is reached."""
+    records = []
+    for i in range(1, rounds + 1):
+        try:
+            record = pipeline.run_round(bars, propose=propose, review=review, paths=paths)
+        except DailyCapExceeded as exc:
+            print(f"Stopping: {exc}")
+            break
+        except AgentCallError as exc:
+            print(f"Round {i}: agent call failed, skipping. {exc}")
+            continue
+        verdict = "APPROVED" if record.approved else f"rejected at {record.stage}: {record.reason}"
+        print(f"Round {i}: {record.name} -> {verdict}")
+        records.append(record)
+    return records
+
+
+def update_readme(markdown: str, start: str = START, end: str = END) -> None:
     if not README.exists():
         return
     text = README.read_text(encoding="utf-8")
-    if START in text and END in text:
-        new = re.sub(f"{START}.*?{END}", f"{START}\n{markdown}\n{END}", text, flags=re.S)
+    if start in text and end in text:
+        new = re.sub(f"{start}.*?{end}", lambda _: f"{start}\n{markdown}\n{end}", text, flags=re.S)
         README.write_text(new, encoding="utf-8")
 
 
@@ -97,29 +131,8 @@ def main(argv=None) -> int:
         bars = load_bars(args.symbols.split(","), refresh=args.refresh_data)
 
     paths = pipeline.Paths(Path(args.root))
-    if args.dry_run:
-        propose, review = dry_run_agents()
-    else:
-        from trading.reviewer import review_candidate
-        from trading.strategist.agent import propose as real_propose
-
-        def propose(lb, rej, syms):
-            return real_propose(lb, rej, syms, daily_cap=args.daily_cap, model=args.model)
-
-        def review(code, report):
-            return review_candidate(code, report, daily_cap=args.daily_cap, model=args.model)
-
-    for i in range(1, args.rounds + 1):
-        try:
-            record = pipeline.run_round(bars, propose=propose, review=review, paths=paths)
-        except DailyCapExceeded as exc:
-            print(f"Stopping: {exc}")
-            break
-        except AgentCallError as exc:
-            print(f"Round {i}: agent call failed, skipping. {exc}")
-            continue
-        verdict = "APPROVED" if record.approved else f"rejected at {record.stage}: {record.reason}"
-        print(f"Round {i}: {record.name} -> {verdict}")
+    propose, review = make_agents(args.dry_run, args.daily_cap, args.model)
+    run_rounds(bars, args.rounds, propose=propose, review=review, paths=paths)
 
     table = pipeline.results_markdown(paths)
     print("\n" + table)

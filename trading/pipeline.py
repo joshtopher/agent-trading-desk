@@ -29,6 +29,26 @@ class Paths:
         return self.root / "trading/strategies/approved"
 
     @property
+    def retired(self) -> Path:
+        return self.root / "trading/strategies/retired"
+
+    @property
+    def roster(self) -> Path:
+        return self.root / "runs/roster.json"
+
+    @property
+    def roster_log(self) -> Path:
+        return self.root / "runs/roster.jsonl"
+
+    @property
+    def allocation(self) -> Path:
+        return self.root / "runs/allocation.json"
+
+    @property
+    def allocation_log(self) -> Path:
+        return self.root / "runs/allocations.jsonl"
+
+    @property
     def rounds(self) -> Path:
         return self.root / "runs/rounds.jsonl"
 
@@ -65,7 +85,8 @@ def _append(path: Path, record: dict) -> None:
 
 
 def leaderboard(paths: Paths) -> list[dict]:
-    approved = [r for r in _read_jsonl(paths.rounds) if r["approved"]]
+    live = {p.stem for p in paths.approved.glob("*.py")}
+    approved = [r for r in _read_jsonl(paths.rounds) if r["approved"] and r["name"] in live]
     approved.sort(key=lambda r: r["train"].get("sharpe", 0), reverse=True)
     # Only training-period numbers go back to the strategist.
     return [{"name": r["name"], "thesis": r["thesis"], "train": r["train"]} for r in approved]
@@ -79,7 +100,8 @@ def recent_rejections(paths: Paths) -> list[dict]:
 
 
 def _unique_name(name: str, paths: Paths) -> str:
-    taken = {p.stem for p in [*paths.candidates.glob("*.py"), *paths.approved.glob("*.py")]}
+    folders = (paths.candidates, paths.approved, paths.retired)
+    taken = {p.stem for folder in folders for p in folder.glob("*.py")}
     candidate, i = name, 2
     while candidate in taken:
         candidate, i = f"{name}_{i}", i + 1
@@ -183,10 +205,12 @@ def results_markdown(paths: Paths) -> str:
             f"| Buy-and-hold (baseline) | {base['total_return']:.1%} | {base['sharpe']:.2f} | "
             f"{base['max_drawdown']:.1%} | {base['trades']} |"
         )
+    retired = {p.stem for p in paths.retired.glob("*.py")}
     for r in approved:
         h = r["holdout"]
+        label = f"{r['name']} (retired)" if r["name"] in retired else r["name"]
         lines.append(
-            f"| {r['name']} | {h['total_return']:.1%} | {h['sharpe']:.2f} | "
+            f"| {label} | {h['total_return']:.1%} | {h['sharpe']:.2f} | "
             f"{h['max_drawdown']:.1%} | {h['trades']} |"
         )
     rejected = [r for r in rounds if not r["approved"]][-10:]

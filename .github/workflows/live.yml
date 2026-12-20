@@ -1,0 +1,67 @@
+name: live loop
+
+# Version 3: every weekday after the US close, invent a few strategies, recheck the roster,
+# reweight it and plan paper orders. Orders are only sent when you turn them on (see below).
+
+on:
+  schedule:
+    - cron: "30 21 * * 1-5" # 21:30 UTC: 4:30 PM New York in winter, 5:30 PM in summer
+  workflow_dispatch:
+    inputs:
+      ai_rounds:
+        description: "New AI rounds to run"
+        default: "3"
+      send_orders:
+        description: "Send the planned orders to the Alpaca PAPER account"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live-loop
+  cancel-in-progress: false
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      TRADING_KILL_SWITCH: ${{ vars.TRADING_KILL_SWITCH }}
+      # Scheduled runs send orders only once the repo variable LIVE_ORDERS is "on".
+      # A manual run sends them only if you tick "send_orders".
+      SEND_ORDERS: >-
+        ${{ (github.event_name == 'schedule' && vars.LIVE_ORDERS == 'on')
+            || (github.event_name == 'workflow_dispatch' && inputs.send_orders) }}
+      AI_ROUNDS: ${{ inputs.ai_rounds || '3' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-node@v4
+        if: env.CLAUDE_CODE_OAUTH_TOKEN != ''
+        with:
+          node-version: 22
+      - name: Install Claude Code
+        if: env.CLAUDE_CODE_OAUTH_TOKEN != ''
+        run: npm install -g @anthropic-ai/claude-code
+      - name: Install
+        run: uv sync --python 3.12
+      - name: Live loop
+        run: |
+          FLAGS="--ai-rounds $AI_ROUNDS --update-readme"
+          if [ "$SEND_ORDERS" = "true" ]; then FLAGS="$FLAGS --submit"; fi
+          echo "Sending orders: $SEND_ORDERS"
+          uv run python live_loop.py $FLAGS
+      - name: Save results to the repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md runs trading/strategies
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          git commit -m "Live loop: $(date -u +%Y-%m-%d)"
+          git pull --rebase
+          git push
