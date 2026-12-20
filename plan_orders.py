@@ -86,6 +86,10 @@ def main(argv=None) -> int:
     plan.notes = notes + plan.notes
 
     print(f"Approved strategies used: {', '.join(signals) or 'none'}")
+    for name, sig in signals.items():
+        held = sorted(sym for sym, v in sig.items() if v > 0)
+        share = "" if strategy_weights is None else f" ({strategy_weights.get(name, 0.0):.0%})"
+        print(f"  {name}{share} wants to hold today: {', '.join(held) or 'nothing'}")
     if plan.blocked:
         print(f"No orders: {plan.blocked}")
     for note in plan.notes:
