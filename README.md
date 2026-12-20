@@ -108,14 +108,16 @@ runs `live_loop.py`:
    `trading/strategies/benched/`, still rechecked daily, and the best benched one comes back
    when a slot opens. Once the roster has been full, a strategy that joins it is on probation
    for 14 days at a fixed 3%; the first 8 start at full weight.
-4. **Weights:** the allocator in `trading/live/allocator.py` gives more money to strategies with
-   a better Sharpe over the last ~3 months and less to ones that move together. Every strategy
-   that passed today's recheck gets at least 10%, and none gets more than 40%. The rest stays
-   in cash.
+4. **Sleeves:** each live strategy owns a slice of the money that grows or shrinks with its own
+   results only (`trading/live/sleeves.py`), so winners compound and a loser only loses its
+   own money. A new strategy starts with 1/8 of the money (3% while on probation); no sleeve
+   may pass 40% of the account, and the excess goes to a cash reserve. The reserve keeps only
+   what's spoken for (empty slots and probation top-ups); the rest is shared among sleeves
+   under the cap. A benched or retired strategy's sleeve is closed into the reserve.
 5. **Order plan:** `plan_orders.py` plans paper orders to those weights under the limits
    above and commits them to `runs/order_plan.json`. The loop never sends orders.
 
-Steps 2 to 5 are plain code with no AI in them. Each run commits the roster, weights and logs
+Steps 2 to 5 are plain code with no AI in them. Each run commits the roster, sleeves and logs
 back to `runs/`, and updates the table below.
 
 Setup: three repository secrets, `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`, so the

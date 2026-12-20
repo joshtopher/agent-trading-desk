@@ -1,10 +1,7 @@
 from datetime import UTC, datetime, timedelta
 
-import numpy as np
-import pandas as pd
 import pytest
 
-from trading.live.allocator import allocate
 from trading.live.recheck import Check, load_state
 from trading.live.roster import GRANDFATHERED, update_roster
 from trading.pipeline import Paths
@@ -79,23 +76,3 @@ def test_best_passing_benched_strategy_fills_an_open_slot(paths):
     assert roster.live == ["a", "good"] and roster.bench == ["better_but_failing"]
     assert (paths.approved / "good.py").exists()
     assert "good" not in roster.probation  # the roster was never full yet
-
-
-def _returns(seed, mean, n=100):
-    return pd.Series(np.random.default_rng(seed).normal(mean, 0.01, n))
-
-
-def test_probation_gets_exactly_the_small_weight():
-    rets = {"win": _returns(1, 0.003), "steady": _returns(2, 0.0), "trial": _returns(3, 0.01)}
-    a = allocate(rets, max_weight=0.4, min_weight=0.1, probation={"trial"})
-    assert a.weights["trial"] == pytest.approx(0.03)
-    assert a.weights["win"] == pytest.approx(0.4)
-    assert a.weights["steady"] >= 0.1
-    assert a.details["trial"]["probation"] is True
-
-
-def test_full_roster_leaves_room_for_the_allocator():
-    rets = {f"s{i}": _returns(i, 0.001 * i) for i in range(8)}
-    a = allocate(rets, max_weight=0.4, min_weight=0.1)
-    assert all(w >= 0.1 - 1e-9 for w in a.weights.values())
-    assert sum(a.weights.values()) == pytest.approx(1.0)

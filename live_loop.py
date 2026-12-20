@@ -10,7 +10,8 @@ Steps, in order:
 1. New AI rounds (a few a day, under the daily cap).
 2. Recheck every live and benched strategy on the newest data; retire the ones that keep
    failing, and keep at most --roster-cap strategies live (the weakest go to the bench).
-3. Allocate the money across the live strategies; new ones start on probation.
+3. Update each strategy's money sleeve: it grows or shrinks with its own results, up to 40%
+   of the account (see trading/live/sleeves.py).
 4. Plan orders to those weights under the risk limits and kill switch (sends nothing).
 """
 
@@ -29,12 +30,22 @@ import run_round
 from trading import pipeline
 from trading.engine.backtest import daily_returns
 from trading.engine.data import DEFAULT_SYMBOLS, load_bars, synthetic_universe
-from trading.live.allocator import allocate
+from trading.live import sleeves
+from trading.live.history import build_history
 from trading.live.recheck import load_state, recheck
 from trading.live.roster import ROSTER_CAP, Roster, update_roster
 
 LIVE_START, LIVE_END = "<!-- live:start -->", "<!-- live:end -->"
 IN_ACTIONS = os.getenv("GITHUB_ACTIONS") == "true"
+
+
+def account_equity(synthetic: bool) -> float:
+    """The paper account's value, or a made-up $100,000 for synthetic runs."""
+    if synthetic:
+        return 100_000.0
+    from trading.broker.alpaca_paper import paper_client, read_account
+
+    return read_account(paper_client()).equity
 
 
 def warn(message: str) -> None:
@@ -58,7 +69,7 @@ def claude_ready() -> tuple[bool, str]:
     return True, ""
 
 
-def live_markdown(checks, allocation, roster: Roster, paths: pipeline.Paths, now: datetime) -> str:
+def live_markdown(ledger, roster: Roster, checks, paths: pipeline.Paths, now: datetime) -> str:
     state = load_state(paths)
     lines = [f"Last run: {now:%Y-%m-%d %H:%M} UTC."]
     equity_log = paths.root / plan_orders.EQUITY_LOG
@@ -67,31 +78,29 @@ def live_markdown(checks, allocation, roster: Roster, paths: pipeline.Paths, now
         if rows:
             first, last = rows[0]["equity"], rows[-1]["equity"]
             change = last / first - 1 if first else 0.0
-            lines.append(
-                f"Paper account: ${last:,.2f} ({change:+.1%} since the first live day, "
-                f"{len(rows)} days logged)."
-            )
+            lines.append(f"Paper account: ${last:,.2f} ({change:+.1%} since the first live run).")
     lines += [
         "",
-        f"Roster: {len(roster.live)} live, {len(roster.bench)} on the bench.",
+        f"Roster: {len(roster.live)} live, {len(roster.bench)} on the bench. "
+        "Gain is the sleeve's own return since it opened.",
         "",
-        "| Strategy | Status | Weight | Recent Sharpe | Held-out Sharpe today | Misses in a row |",
+        "| Strategy | Status | Sleeve | Share | Gain | Held-out Sharpe today |",
         "| --- | --- | --- | --- | --- | --- |",
     ]
-    live = [c for c in checks if not c.retired and c.status == "live"]
-    for c in sorted(live, key=lambda c: -allocation.weights.get(c.name, 0.0)):
-        detail = allocation.details.get(c.name, {})
-        sharpe = c.holdout.get("sharpe")
-        status = (
-            f"probation until {roster.probation[c.name]}" if c.name in roster.probation else "live"
-        )
+    shares = ledger.shares()
+    by_name = {c.name: c for c in checks}
+    for name, s in sorted(ledger.sleeves.items(), key=lambda kv: -kv[1]["dollars"]):
+        c = by_name.get(name)
+        sharpe = c.holdout.get("sharpe") if c and c.holdout else None
+        status = f"probation until {roster.probation[name]}" if name in roster.probation else "live"
+        gain = s["dollars"] / s["invested"] - 1 if s["invested"] else 0.0
         lines.append(
-            f"| {c.name} | {status} | {allocation.weights.get(c.name, 0.0):.0%} | "
-            f"{detail.get('recent_sharpe', 0.0):.2f} | "
-            f"{'' if sharpe is None else f'{sharpe:.2f}'} | {c.strikes} |"
+            f"| {name} | {status} | ${s['dollars']:,.0f} | {shares[name]:.0%} | {gain:+.1%} | "
+            f"{'' if sharpe is None else f'{sharpe:.2f}'} |"
         )
-    lines.append(f"| Cash | | {allocation.cash:.0%} | | | |")
-    if not live:
+    cash = ledger.reserve / ledger.total if ledger.total else 1.0
+    lines.append(f"| Reserve (cash) | | ${ledger.reserve:,.0f} | {cash:.0%} | | |")
+    if not ledger.sleeves:
         lines += ["", "No live strategies right now, so the account stays in cash."]
     bench = [c for c in checks if not c.retired and c.status == "bench"]
     if bench:
@@ -167,19 +176,37 @@ def main(argv=None) -> int:
     for name, ends in roster.probation.items():
         print(f"{name}: on probation until {ends}")
 
-    # 3. Weights
-    print("\n== 3. Weights ==")
-    live = [c for c in checks if not c.retired and c.status == "live"]
-    returns = {c.name: daily_returns(c.positions, bars)[0] for c in live if c.positions}
-    allocation = allocate(
-        returns,
-        min_for={c.name for c in live if c.passed},
-        probation=set(roster.probation),
+    # 3. Sleeves
+    print("\n== 3. Sleeves ==")
+    index = next(iter(bars.values())).index
+    equity = account_equity(args.synthetic)
+    returns = {c.name: daily_returns(c.positions, bars)[0] for c in checks if c.positions}
+    ledger = sleeves.load(paths.sleeves, equity)
+    sleeves.mark_to_market(ledger, returns, index[-1])
+    sleeves.rescale(ledger, equity)
+    events = sleeves.reconcile(
+        ledger,
+        roster.live,
+        roster.probation,
+        cap=args.roster_cap,
+        today=now.date().isoformat(),
+        applied_through=index[-2].strftime("%Y-%m-%d"),
     )
-    for name, w in sorted(allocation.weights.items(), key=lambda kv: -kv[1]):
-        print(f"{name}: {w:.0%}")
-    print(f"cash: {allocation.cash:.0%}")
-    record = {"ts": now.isoformat(timespec="seconds"), **allocation.as_dict()}
+    ledger.updated = now.isoformat(timespec="seconds")
+    sleeves.save(ledger, paths.sleeves)
+    for event in events:
+        print(event)
+    shares = ledger.shares()
+    for name, s in sorted(ledger.sleeves.items(), key=lambda kv: -kv[1]["dollars"]):
+        print(f"{name}: ${s['dollars']:,.0f} ({shares[name]:.0%})")
+    cash_share = ledger.reserve / ledger.total if ledger.total else 1.0
+    print(f"reserve (cash): ${ledger.reserve:,.0f} ({cash_share:.0%})")
+    record = {
+        "ts": now.isoformat(timespec="seconds"),
+        "weights": {k: round(v, 4) for k, v in shares.items()},
+        "cash": round(cash_share, 4),
+        "events": events,
+    }
     paths.allocation.parent.mkdir(parents=True, exist_ok=True)
     paths.allocation.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     with paths.allocation_log.open("a", encoding="utf-8") as f:
@@ -194,10 +221,14 @@ def main(argv=None) -> int:
         order_args.append("--log-equity")
     plan_orders.main(order_args)
 
+    # Dashboard data
+    data = build_history(bars, checks, roster, ledger, paths, roster_cap=args.roster_cap, now=now)
+    print(f"\nDashboard data: {len(data['strategies'])} strategies written to site/data/")
+
     if args.update_readme:
         run_round.update_readme(pipeline.results_markdown(paths))
         run_round.update_readme(
-            live_markdown(checks, allocation, roster, paths, now), LIVE_START, LIVE_END
+            live_markdown(ledger, roster, checks, paths, now), LIVE_START, LIVE_END
         )
     return 0
 

@@ -1,8 +1,6 @@
 import json
 import shutil
 
-import numpy as np
-import pandas as pd
 import pytest
 
 import live_loop
@@ -11,7 +9,6 @@ from trading.broker.risk import RiskLimits
 from trading.engine.data import synthetic_universe
 from trading.engine.gate import GateResult
 from trading.live import recheck as recheck_mod
-from trading.live.allocator import allocate, cap_weights
 from trading.pipeline import Paths
 
 BASELINES = "trading/strategies/baselines"
@@ -19,82 +16,6 @@ PEEKER = (
     "import pandas as pd\n\ndef generate_signals(bars):\n"
     "    return (bars['close'].shift(-1) > bars['close']).astype(float)\n"
 )
-
-
-def _returns(seed, mean, n=100):
-    rng = np.random.default_rng(seed)
-    return pd.Series(rng.normal(mean, 0.01, n))
-
-
-# Allocator
-
-
-def test_cap_weights_caps_and_redistributes():
-    w = cap_weights({"a": 8, "b": 1, "c": 1}, cap=0.5)
-    assert w["a"] == pytest.approx(0.5)
-    assert w["b"] == pytest.approx(0.25) and w["c"] == pytest.approx(0.25)
-
-
-def test_cap_weights_leaves_cash_when_everyone_is_capped():
-    w = cap_weights({"a": 1, "b": 1}, cap=0.4)
-    assert sum(w.values()) == pytest.approx(0.8)
-
-
-def test_recent_winner_gets_more():
-    a = allocate(
-        {"win": _returns(1, 0.002), "meh": _returns(2, 0.0002)}, max_weight=1.0, min_weight=0
-    )
-    assert a.weights["win"] > a.weights["meh"]
-    assert sum(a.weights.values()) == pytest.approx(1.0)
-
-
-def test_losers_get_nothing_unless_everyone_loses():
-    a = allocate(
-        {"win": _returns(1, 0.002), "lose": _returns(2, -0.003)}, max_weight=1.0, min_weight=0
-    )
-    assert a.weights["lose"] == 0.0
-    b = allocate({"x": _returns(1, -0.002), "y": _returns(2, -0.003)}, max_weight=1.0)
-    assert b.weights["x"] == pytest.approx(0.5)
-
-
-def test_copies_count_less_than_an_independent_strategy():
-    base = _returns(1, 0.001)
-    other = _returns(5, 0.001)
-    same_sharpe = other / other.std() * base.std()
-    same_sharpe = same_sharpe - same_sharpe.mean() + base.mean()
-    a = allocate({"a": base, "a_copy": base * 1.0, "b": same_sharpe}, max_weight=1.0, min_weight=0)
-    assert a.weights["b"] > a.weights["a"]
-
-
-def test_passing_strategies_keep_a_minimum():
-    rets = {
-        "win": _returns(1, 0.002),
-        "lose1": _returns(2, -0.003),
-        "lose2": _returns(3, -0.003),
-        "lose3": _returns(4, -0.003),
-    }
-    a = allocate(rets, max_weight=0.4, min_weight=0.1)
-    assert a.weights["win"] == pytest.approx(0.4)
-    for k in ("lose1", "lose2", "lose3"):
-        assert a.weights[k] == pytest.approx(0.1)
-    assert a.cash == pytest.approx(0.3)
-
-
-def test_minimum_only_for_strategies_that_passed():
-    rets = {"win": _returns(1, 0.002), "missed": _returns(2, -0.003)}
-    a = allocate(rets, max_weight=1.0, min_weight=0.1, min_for={"win"})
-    assert a.weights["missed"] == 0.0 and a.weights["win"] == pytest.approx(1.0)
-
-
-def test_too_many_strategies_share_evenly():
-    rets = {f"s{i}": _returns(i, -0.003) for i in range(20)}
-    a = allocate(rets, max_weight=0.4, min_weight=0.1)
-    assert all(w == pytest.approx(0.05) for w in a.weights.values())
-
-
-def test_no_strategies_means_all_cash():
-    a = allocate({})
-    assert a.weights == {} and a.cash == 1.0
 
 
 def test_planner_uses_strategy_weights():
@@ -164,7 +85,14 @@ def test_live_loop_dry_run(tmp_path, monkeypatch):
     assert "peeker" not in allocation["weights"]
     assert sum(allocation["weights"].values()) + allocation["cash"] == pytest.approx(1.0)
     assert (tmp_path / "runs/order_plan.json").exists()
-    assert "Cash" in readme.read_text() and "peeker" in readme.read_text()
+    assert "Reserve" in readme.read_text()
+    site = json.loads((tmp_path / "site/data/strategies.json").read_text())
+    by_name = {row["name"]: row for row in site["strategies"]}
+    assert by_name["ma_cross"]["status"] in {"live", "bench"}
+    assert by_name["ma_cross"]["sleeve_usd"] > 0
+    assert (
+        tmp_path / "site/data/curves/ma_cross.live.json"
+    ).exists() and "peeker" in readme.read_text()
 
 
 def test_live_loop_skips_without_alpaca_keys(tmp_path, monkeypatch):

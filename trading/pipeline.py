@@ -46,6 +46,10 @@ class Paths:
         return self.root / "runs/roster.jsonl"
 
     @property
+    def sleeves(self) -> Path:
+        return self.root / "runs/sleeves.json"
+
+    @property
     def allocation(self) -> Path:
         return self.root / "runs/allocation.json"
 
@@ -148,6 +152,22 @@ def baseline_holdout(bars: dict[str, pd.DataFrame]) -> BacktestResult:
     return run_backtest(positions, bars, period=holdout)
 
 
+def _save_backtest_curve(name, positions, bars, paths: Paths) -> None:
+    """Keep the held-out equity curve for the dashboard."""
+    from trading.engine.backtest import daily_returns
+
+    daily, _ = daily_returns(positions, bars)
+    _, holdout = split_index(daily.index)
+    equity = (1 + daily.loc[holdout]).cumprod()
+    path = paths.root / "runs/curves" / f"{name}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    data = {
+        "dates": [d.strftime("%Y-%m-%d") for d in equity.index],
+        "equity": [round(float(v), 5) for v in equity],
+    }
+    path.write_text(json.dumps(data), encoding="utf-8")
+
+
 def known_fingerprints(
     bars: dict[str, pd.DataFrame], paths: Paths, *, exclude: str = ""
 ) -> dict[str, duplicates.Fingerprint]:
@@ -218,6 +238,7 @@ def run_round(
 
     index = next(iter(bars.values())).index
     train_idx, holdout_idx = split_index(index)
+    _save_backtest_curve(name, evaluation.positions, bars, paths)
     fp = duplicates.fingerprint(evaluation.positions, train_idx)
     match = duplicates.find_duplicate(fp, known_fingerprints(bars, paths, exclude=name))
     duplicates.save(fp, paths.fingerprints / f"{name}.npz")

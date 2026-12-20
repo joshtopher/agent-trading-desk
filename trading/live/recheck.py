@@ -107,7 +107,6 @@ def recheck(
 
         if check.strikes >= strikes_to_retire:
             check.retired = True
-            check.positions = {}
             paths.retired.mkdir(parents=True, exist_ok=True)
             path.rename(paths.retired / path.name)
             state["retired"][name] = {

@@ -63,7 +63,7 @@ def target_weights(
     """Blend the strategies' latest signals into one target weight per symbol.
 
     signals: {strategy: {symbol: latest position 0..1}}
-    strategy_weights: {strategy: share of the money}, from the allocator. Without it every
+    strategy_weights: {strategy: share of the money}, from the sleeves. Without it every
     strategy gets an equal share. Each symbol gets an equal slice of a strategy's share, and
     every symbol is capped at the position limit.
     """
