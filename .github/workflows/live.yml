@@ -12,6 +12,13 @@ on:
       ai_rounds:
         description: "New AI rounds to run"
         default: "3"
+      daily_cap:
+        description: "Most Claude calls allowed today (scheduled runs use 40)"
+        default: "40"
+      stop_when_full:
+        description: "Stop the AI rounds once the roster is full"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -23,7 +30,7 @@ concurrency:
 jobs:
   live:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 180
     env:
       ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
       ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
@@ -31,6 +38,8 @@ jobs:
       TRADING_KILL_SWITCH: ${{ vars.TRADING_KILL_SWITCH }}
       AI_ROUNDS: ${{ inputs.ai_rounds || '3' }}
       ROSTER_CAP: ${{ vars.ROSTER_CAP || '8' }}
+      DAILY_CAP: ${{ inputs.daily_cap || '40' }}
+      STOP_WHEN_FULL: ${{ inputs.stop_when_full && '--stop-when-full' || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
@@ -45,7 +54,8 @@ jobs:
         run: uv sync --python 3.12
       - name: Live loop
         run: |
-          uv run python live_loop.py --ai-rounds "$AI_ROUNDS" --roster-cap "$ROSTER_CAP" --update-readme
+          uv run python live_loop.py --ai-rounds "$AI_ROUNDS" --roster-cap "$ROSTER_CAP" \
+            --daily-cap "$DAILY_CAP" $STOP_WHEN_FULL --update-readme
       - name: Save results to the repo
         run: |
           git config user.name "github-actions[bot]"

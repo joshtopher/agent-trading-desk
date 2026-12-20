@@ -129,6 +129,9 @@ def main(argv=None) -> int:
     parser.add_argument(
         "--roster-cap", type=int, default=ROSTER_CAP, help="most strategies live at once"
     )
+    parser.add_argument(
+        "--stop-when-full", action="store_true", help="stop AI rounds once the roster is full"
+    )
     parser.add_argument("--update-readme", action="store_true")
     parser.add_argument("--root", default=".", help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
@@ -155,7 +158,13 @@ def main(argv=None) -> int:
         if ready:
             propose, review, fix = run_round.make_agents(args.dry_run, args.daily_cap, args.model)
             run_round.run_rounds(
-                bars, args.ai_rounds, propose=propose, review=review, paths=paths, fix=fix
+                bars,
+                args.ai_rounds,
+                propose=propose,
+                review=review,
+                paths=paths,
+                fix=fix,
+                stop_at_live=args.roster_cap if args.stop_when_full else None,
             )
         else:
             warn(f"Skipping AI rounds: {why}. The recheck, weights and orders still run.")

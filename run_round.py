@@ -89,10 +89,16 @@ def make_agents(dry_run: bool, daily_cap: int, model: str | None):
     return propose, review, fix
 
 
-def run_rounds(bars, rounds: int, *, propose, review, paths: pipeline.Paths, fix=None) -> list:
-    """Run up to `rounds` rounds, stopping early if the daily cap is reached."""
+def run_rounds(
+    bars, rounds: int, *, propose, review, paths: pipeline.Paths, fix=None, stop_at_live=None
+) -> list:
+    """Run up to `rounds` rounds, stopping early if the daily cap is reached, or once
+    `stop_at_live` strategies are approved and live."""
     records = []
     for i in range(1, rounds + 1):
+        if stop_at_live and len(list(paths.approved.glob("*.py"))) >= stop_at_live:
+            print(f"Stopping: {stop_at_live} strategies are live, the roster is full.")
+            break
         try:
             record = pipeline.run_round(bars, propose=propose, review=review, paths=paths, fix=fix)
         except DailyCapExceeded as exc:
