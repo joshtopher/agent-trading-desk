@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T05:11:15+00:00",
+ "updated": "2026-12-20T05:15:57+00:00",
  "roster_cap": 8,
  "reserve_usd": 0.0,
  "account": [
@@ -33,7 +33,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "rsi2_pullback_uptrend",
@@ -62,7 +63,8 @@
    "curves": [
     "live",
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "turn_of_month_trend",
@@ -88,7 +90,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "ibs_reversal_uptrend",
@@ -114,7 +117,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "donchian_breakout_chandelier",
@@ -140,7 +144,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "down_streak_reversal",
@@ -169,7 +174,8 @@
    "curves": [
     "live",
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "ten_day_low_calm_uptrend",
@@ -198,7 +204,8 @@
    "curves": [
     "live",
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "volume_capitulation_reversal",
@@ -224,7 +231,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "gap_down_uptrend_reversal",
@@ -250,7 +258,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "vol_scaled_weekly_drop_reversal",
@@ -276,7 +285,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "vol_compression_trend_hold",
@@ -302,7 +312,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "atr_pullback_to_mean",
@@ -328,7 +339,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "trend_hysteresis_vol_tier",
@@ -354,7 +366,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "turn_of_month_uptrend",
@@ -383,7 +396,8 @@
    "curves": [
     "live",
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "near_high_momentum_hold",
@@ -409,7 +423,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "ibs_close_low_uptrend_bounce",
@@ -435,7 +450,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "nr7_uptrend_squeeze_hold",
@@ -461,7 +477,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "weak_monday_midweek_rebound",
@@ -487,7 +504,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "panic_spike_first_up_day",
@@ -513,7 +531,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "quiet_volume_pullback",
@@ -539,7 +558,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "rising_50d_support_retest",
@@ -565,7 +585,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "bollinger_lower_band_uptrend_snapback",
@@ -594,7 +615,8 @@
    "curves": [
     "live",
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "failed_breakdown_spring",
@@ -620,7 +642,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "stochastic_washout_uptrend",
@@ -646,7 +669,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "gap_up_volume_drift",
@@ -672,7 +696,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "stress_exit_trend_hold",
@@ -696,7 +721,8 @@
      "status": "rejected"
     }
    ],
-   "curves": []
+   "curves": [],
+   "source": null
   },
   {
    "name": "deep_pullback_rising_trend",
@@ -722,7 +748,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "graded_zscore_dip_sizing",
@@ -748,7 +775,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "halloween_season_uptrend",
@@ -774,7 +802,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "wide_range_down_bar_rebound",
@@ -800,7 +829,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "lower_highs_lows_exhaustion",
@@ -824,7 +854,8 @@
      "status": "rejected"
     }
    ],
-   "curves": []
+   "curves": [],
+   "source": null
   },
   {
    "name": "xs_momentum_market_regime",
@@ -850,7 +881,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "calm_bull_market_regime_hold",
@@ -876,7 +908,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "relative_strength_line_uptrend",
@@ -902,7 +935,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "obv_accumulation_uptrend_hold",
@@ -928,7 +962,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "monthly_tsmom_vol_tier",
@@ -954,7 +989,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "market_vol_peak_rolloff",
@@ -980,7 +1016,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "opex_week_uptrend",
@@ -1006,7 +1043,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "shock_exit_trend_hold",
@@ -1032,7 +1070,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "market_selloff_uptrend_rebound",
@@ -1058,7 +1097,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "leader_laggard_rank_rebound",
@@ -1084,7 +1124,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "idiosyncratic_lag_snapback",
@@ -1110,7 +1151,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "pullback_reclaim_breakout",
@@ -1136,7 +1178,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "shock_day_low_uptrend_bounce",
@@ -1165,7 +1208,8 @@
    "curves": [
     "live",
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "intraday_selloff_uptrend_rebound",
@@ -1191,7 +1235,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "relative_ratio_low_leader_rebound",
@@ -1217,7 +1262,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "leader_rsi14_oversold_hold",
@@ -1243,7 +1289,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "monthly_loser_uptrend_reversal",
@@ -1269,7 +1316,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "momentum_stock_seven_day_low",
@@ -1295,7 +1343,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "prior_low_break_uptrend_snapback",
@@ -1321,7 +1370,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "market_ten_day_low_rebound",
@@ -1350,7 +1400,8 @@
    "curves": [
     "live",
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "fifteen_day_low_uptrend_bounce",
@@ -1376,7 +1427,8 @@
    ],
    "curves": [
     "backtest"
-   ]
+   ],
+   "source": null
   },
   {
    "name": "market_bollinger_stretch_rebound",
@@ -1404,6 +1456,412 @@
    ],
    "curves": [
     "live",
+    "backtest"
+   ],
+   "source": null
+  },
+  {
+   "name": "wiki_attention_spike_dip_rebound",
+   "description": "In uptrends (close > 200d SMA), a Wikipedia page-view spike (>1.5x 60d median) while price sits below its 10d mean marks panic attention at a dip, which tends to fade.\nBuy it; exit on close above the 5d SMA or after 6 days.",
+   "family": "alternative_data",
+   "tested": "2026-12-20",
+   "backtest_gain_pct": 0.0044,
+   "backtest_sharpe": 0.4,
+   "source": "wiki",
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "no_edge",
+   "notes": "no_edge: held-out Sharpe 0.40 is not above buy-and-hold's 0.56",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "weight": 0.0,
+   "gain_pct": 0.0044,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "fed_odds_dovish_trend_hold",
+   "description": "Stocks in uptrends (close > 200d SMA) do best when Fed odds are not turning hawkish. Stay long unless hike odds exceed 15% or cut odds fall 15+ points in 10 days (hawkish repricing); step aside then.",
+   "family": "alternative_data",
+   "tested": "2026-12-20",
+   "backtest_gain_pct": -0.0227,
+   "backtest_sharpe": -1.21,
+   "source": "poly",
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "no_edge",
+   "notes": "no_edge: held-out Sharpe -1.21 is not above buy-and-hold's 0.56",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "weight": 0.0,
+   "gain_pct": -0.0227,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "congress_sell_filtered_dip_buy",
+   "description": "In uptrends (close > 200d SMA), a close 2%+ below the 20d mean is a dip that tends to bounce, unless House members' 30d sales exceed their purchases (informed distribution).\nBuy the dip when congress net selling is absent; exit above the 5d SMA or after 8 days.",
+   "family": "alternative_data",
+   "tested": "2026-12-20",
+   "backtest_gain_pct": 0.0044,
+   "backtest_sharpe": 0.32,
+   "source": "congress",
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "no_edge",
+   "notes": "no_edge: held-out Sharpe 0.32 is not above buy-and-hold's 0.56",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "weight": 0.0,
+   "gain_pct": 0.0044,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "wiki_attention_confirmed_breakout",
+   "description": "In uptrends (close > 200d SMA), a 20-day-high close backed by rising Wikipedia attention (5d avg views > 1.2x 60d median) shows new investor interest feeding a breakout.\nHold up to 10 days; exit early if close falls below the 10d SMA.",
+   "family": "alternative_data",
+   "tested": "2026-12-20",
+   "backtest_gain_pct": -0.0172,
+   "backtest_sharpe": -1.98,
+   "source": "wiki",
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "no_edge",
+   "notes": "no_edge: held-out Sharpe -1.98 is not above buy-and-hold's 0.56; too_few_trades: 14 trades, needs 20",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "weight": 0.0,
+   "gain_pct": -0.0172,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "fed_odds_calm_bollinger_dip",
+   "description": "In uptrends (close > 200d SMA), a close 1.8+ std below its 20d mean tends to snap back, unless Fed hike odds rose over the past 5 days (hawkish shock makes dips persist).\nBuy when odds are stable or dovish; exit at the 20d mean or after 6 days.",
+   "family": "alternative_data",
+   "tested": "2026-12-20",
+   "backtest_gain_pct": null,
+   "backtest_sharpe": null,
+   "source": "poly",
+   "status": "rejected",
+   "stage": "duplicate",
+   "reason": "duplicate",
+   "notes": "trades like bollinger_lower_band_uptrend_snapback: positions differ by 0.020 on average, correlation 0.80",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "weight": 0.0,
+   "gain_pct": null,
+   "gain_source": null,
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "congress_buy_cluster_trend_hold",
+   "description": "When new House purchase filings arrive for a stock in an uptrend (above 200d SMA) and buys outnumber sells, informed interest tends to precede drift.\nHold 30 trading days, exit early if close drops under the 100d SMA.",
+   "family": "trend_following",
+   "tested": "2026-12-20",
+   "backtest_gain_pct": -0.0366,
+   "backtest_sharpe": -1.81,
+   "source": "congress",
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "no_edge",
+   "notes": "no_edge: held-out Sharpe -1.81 is not above buy-and-hold's 0.56",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "weight": 0.0,
+   "gain_pct": -0.0366,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "quiet_attention_flush_rebound",
+   "description": "In uptrends, a sharp 3-day drop (>1.5 sigma) with no rise in Wikipedia attention is a technical flush, not news, and tends to rebound.\nBuy it; exit when close regains its 5d mean or after 6 days.",
+   "family": "volatility",
+   "tested": "2026-12-20",
+   "backtest_gain_pct": 0.0236,
+   "backtest_sharpe": 2.39,
+   "source": "wiki",
+   "status": "rejected",
+   "stage": "review",
+   "reason": "no_edge",
+   "notes": "No lookahead: all windows are trailing and the parameters are few. But training returned only 5.85% over about 6 years across 210 trades (about 3 bps per trade), which costs would likely erase. Held-out returned 2.36% against 4.54% for buy-and-hold, and the high Sharpe comes from mostly sitting in cash. Show the rebound effect survives costs at a meaningful return, for example by ablating the attention filter or testing more instruments.",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "weight": 0.0,
+   "gain_pct": 0.0236,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "fed_calm_five_day_low_rebound",
+   "description": "In uptrends (close > 200d SMA), a 5-day-low close is a pullback that bounces, but only when Fed hike odds are low and cut odds are not surging (no policy or growth scare).\nExit on close above the 5d SMA or after 6 days.",
+   "family": "market_regime",
+   "tested": "2026-12-20",
+   "backtest_gain_pct": -0.008,
+   "backtest_sharpe": -0.6,
+   "source": "poly",
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "no_edge",
+   "notes": "no_edge: held-out Sharpe -0.60 is not above buy-and-hold's 0.56; too_few_trades: 18 trades, needs 20",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "weight": 0.0,
+   "gain_pct": -0.008,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "congress_buy_filing_dip_entry",
+   "description": "In uptrends (close > 200d SMA), a new House purchase filing in the last 3 days while price sits below its 10d mean and congress sells are not higher than buys marks a dip with informed interest behind it.\nBuy it; exit on close above the 5d SMA or after 8 days.",
+   "family": "alternative_data",
+   "tested": "2026-12-20",
+   "backtest_gain_pct": 0.0027,
+   "backtest_sharpe": 0.37,
+   "source": "congress",
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "no_edge",
+   "notes": "no_edge: held-out Sharpe 0.37 is not above buy-and-hold's 0.56; too_few_trades: 18 trades, needs 20",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "weight": 0.0,
+   "gain_pct": 0.0027,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "attention_stress_trend_hold",
+   "description": "Stay long in uptrends (close > 200d SMA) to keep the equity drift, but step aside when Wikipedia views surge (>1.8x 90d median) while price is under its 20d mean. Re-enter once attention calms and price regains the 20d mean.",
+   "family": "volume",
+   "tested": "2026-12-20",
+   "backtest_gain_pct": 0.0157,
+   "backtest_sharpe": 0.34,
+   "source": "wiki",
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "no_edge",
+   "notes": "no_edge: held-out Sharpe 0.34 is not above buy-and-hold's 0.56",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "weight": 0.0,
+   "gain_pct": 0.0157,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "fed_odds_shock_regime_hold",
+   "description": "Stay long when the stock and SPY are both above their 200d SMAs, to keep the equity drift. Step aside when Polymarket Fed odds shift sharply (hike odds up 10+ pts or cut odds up 25+ pts in 10 days), because policy shocks mark stress regimes.",
+   "family": "market_regime",
+   "tested": "2026-12-20",
+   "backtest_gain_pct": -0.016,
+   "backtest_sharpe": -1.15,
+   "source": "poly",
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "no_edge",
+   "notes": "no_edge: held-out Sharpe -1.15 is not above buy-and-hold's 0.56",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "weight": 0.0,
+   "gain_pct": -0.016,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "congress_calm_seven_day_low_bounce",
+   "description": "In uptrends (close > 200d SMA), a 7-day-low close is a pullback that tends to bounce, unless House members' 30d sales of the stock exceed purchases (insider-ish caution).\nExit on close above 5d SMA or after 7 days.",
+   "family": "dip_buying",
+   "tested": "2026-12-20",
+   "backtest_gain_pct": 0.0253,
+   "backtest_sharpe": 1.14,
+   "source": "congress",
+   "status": "rejected",
+   "stage": "review",
+   "reason": "no_edge",
+   "notes": "I found no lookahead: the rolling windows are all trailing. The edge is weak, though. Training return is 11% over about 6 years at Sharpe 0.39, and held-out return (2.5%) is below buy-and-hold (4.5%). The better held-out Sharpe mostly comes from being out of the market, and 126 days is too short to count as evidence. The congress filter (`sells <= buys + 1`) has no clear rationale. Show that the signal adds return beyond reduced exposure, for example against a random-exposure baseline or a longer out-of-sample test.",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "weight": 0.0,
+   "gain_pct": 0.0253,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "dry_volume_attention_dip",
+   "description": "In uptrends (close > 200d SMA), a 10d z-score below -1.5 on drying trading volume and non-elevated Wikipedia views means a quiet, newsless dip with sellers fading.\nBuy it; exit on close above the 5d SMA or after 6 days.",
+   "family": "volume",
+   "tested": "2026-12-20",
+   "backtest_gain_pct": 0.0205,
+   "backtest_sharpe": 2.12,
+   "source": "wiki",
+   "status": "rejected",
+   "stage": "review",
+   "reason": "no_edge",
+   "notes": "Training Sharpe is 0.03 (0.18% return over 1483 days), so there is no real edge. The held-out Sharpe of 2.1 comes from only 27 trades over 126 days, and the strategy still returned less than buy-and-hold (2.05% vs 4.54%). The rule also stacks many arbitrary parameters (200/10/5/3/50/60 windows, -1.5 z, 0.9 ratio, 6-day cap), so the held-out result is probably noise. Simplify the rule and show a positive edge on the training period.",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "weight": 0.0,
+   "gain_pct": 0.0205,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "market_five_day_low_fed_calm_rebound",
+   "description": "When SPY, above its 200d SMA, closes at a 5-day low, the market pullback tends to bounce, unless Polymarket Fed hike odds are jumping (policy shock). Buy stocks above their 200d SMA; exit when SPY closes above its 3d SMA or after 5 days.",
+   "family": "market_regime",
+   "tested": "2026-12-20",
+   "backtest_gain_pct": -0.0052,
+   "backtest_sharpe": -0.47,
+   "source": "poly",
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "no_edge",
+   "notes": "no_edge: held-out Sharpe -0.47 is not above buy-and-hold's 0.56",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "weight": 0.0,
+   "gain_pct": -0.0052,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "leader_eight_day_low_congress_veto",
+   "description": "Long-term leaders (126d rank >= 0.5, above 200d SMA) closing at an 8-day low are resting, not broken; buy and exit above the 5d SMA or after 7 days.\nSkip when House members' 30d sales of the stock are heavy (>=3 and above purchases).",
+   "family": "relative_strength",
+   "tested": "2026-12-20",
+   "backtest_gain_pct": 0.0327,
+   "backtest_sharpe": 1.68,
+   "source": "congress",
+   "status": "rejected",
+   "stage": "review",
+   "reason": "no_edge",
+   "notes": "Training return is only 4.45% over ~1,483 days (Sharpe 0.19) across 718 trades, which costs would likely erase. Held-out return (3.27%) is below buy-and-hold (4.54%), and its higher Sharpe mostly reflects low exposure over a short 126-day window. The rule stack also uses many tuned constants (200, 126, 0.5, 8, 5, 7, 3, 30). Show a stable edge over buy-and-hold in training with fewer knobs. No lookahead found.",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "weight": 0.0,
+   "gain_pct": 0.0327,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
     "backtest"
    ]
   }

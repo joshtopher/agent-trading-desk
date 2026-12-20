@@ -31,7 +31,7 @@ strategist (Claude) writes a strategy
 Strategies that passed, against buy and hold, on the unseen months.
 
 <!-- results:start -->
-53 rounds, 8 approved, estimated model spend $4.52.
+68 rounds, 8 approved, estimated model spend $5.37.
 
 | Strategy | Held-out return | Sharpe | Max drawdown | Trades |
 | --- | --- | --- | --- | --- |
@@ -49,16 +49,16 @@ Strategies that passed, against buy and hold, on the unseen months.
 
 | Strategy | Caught at | Reason |
 | --- | --- | --- |
-| leader_laggard_rank_rebound | bar | no_edge |
-| idiosyncratic_lag_snapback | review | no_edge |
-| pullback_reclaim_breakout | bar | no_edge |
-| intraday_selloff_uptrend_rebound | bar | no_edge |
-| relative_ratio_low_leader_rebound | review | no_edge |
-| leader_rsi14_oversold_hold | bar | no_edge |
-| monthly_loser_uptrend_reversal | review | no_edge |
-| momentum_stock_seven_day_low | bar | no_edge |
-| prior_low_break_uptrend_snapback | bar | no_edge |
-| fifteen_day_low_uptrend_bounce | review | no_edge |
+| congress_buy_cluster_trend_hold | bar | no_edge |
+| quiet_attention_flush_rebound | review | no_edge |
+| fed_calm_five_day_low_rebound | bar | no_edge |
+| congress_buy_filing_dip_entry | bar | no_edge |
+| attention_stress_trend_hold | bar | no_edge |
+| fed_odds_shock_regime_hold | bar | no_edge |
+| congress_calm_seven_day_low_bounce | review | no_edge |
+| dry_volume_attention_dip | review | no_edge |
+| market_five_day_low_fed_calm_rebound | bar | no_edge |
+| leader_eight_day_low_congress_veto | review | no_edge |
 <!-- results:end -->
 
 ## Agent tests
@@ -130,7 +130,7 @@ Setup: three repo secrets. `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`,
 subscription), and `ALPACA_API_KEY` and `ALPACA_SECRET_KEY` (paper account keys).
 
 <!-- live:start -->
-Last run: 2026-12-20 05:11 UTC.
+Last run: 2026-12-20 05:15 UTC.
 Paper account: $100,000.00 (+0.0% since the first live run).
 
 Roster: 8 live, 0 on the bench. Gain is the sleeve's own return since it opened.
