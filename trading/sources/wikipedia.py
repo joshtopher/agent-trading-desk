@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import time
+import urllib.error
 import urllib.request
 from datetime import date, timedelta
 
@@ -121,10 +123,21 @@ ARTICLES = {
 }
 
 
-def _get(url: str) -> dict:
+PAUSE_S = 1.0  # between articles, so Wikimedia doesn't turn us away
+RETRY_WAITS_S = (5, 15, 45)  # waits after "too many requests"
+
+
+def _get(url: str, sleep=time.sleep) -> dict:
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(request, timeout=30) as response:
-        return json.loads(response.read().decode("utf-8"))
+    for wait in (*RETRY_WAITS_S, None):
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                return json.loads(response.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            if exc.code != 429 or wait is None:
+                raise
+            sleep(wait)
+    raise RuntimeError("unreachable")
 
 
 def parse(symbol: str, payload: dict) -> pd.DataFrame:
@@ -144,7 +157,7 @@ def parse(symbol: str, payload: dict) -> pd.DataFrame:
 
 
 class WikipediaViews(Collector):
-    def __init__(self, get=_get):
+    def __init__(self, get=_get, pause=PAUSE_S, sleep=time.sleep):
         super().__init__(
             name="wiki",
             description="daily English Wikipedia page views of the company's article",
@@ -152,14 +165,20 @@ class WikipediaViews(Collector):
             fields={"views": "page views on the previous day (attention, not sentiment)"},
         )
         self._get = get
+        self._pause = pause
+        self._sleep = sleep
 
     def fetch(self, start: date, end: date, symbols: list[str]) -> pd.DataFrame:
         start = max(start, FIRST_DAY)
         frames, self.errors = [], []
+        first = True
         for symbol in symbols:
             article = ARTICLES.get(symbol)
             if not article:
                 continue
+            if not first:
+                self._sleep(self._pause)
+            first = False
             url = API.format(
                 article=article, start=start.strftime("%Y%m%d"), end=end.strftime("%Y%m%d")
             )

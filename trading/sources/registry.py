@@ -28,6 +28,7 @@ def collect_approved(
         except Exception as exc:  # keep yesterday's file if a source is down
             lines.append(f"{name}: download failed, kept the saved data ({str(exc)[:120]})")
             continue
+        rows = base.merge(base.load_raw(name, root), rows)
         base.save(name, rows, root)
         lines.append(f"{name}: {len(rows)} rows saved")
         lines += [f"{name}: note: {err}" for err in getattr(collector, "errors", [])]

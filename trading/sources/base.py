@@ -42,6 +42,27 @@ def save(name: str, rows: pd.DataFrame, root: Path = Path(".")) -> Path:
     return path
 
 
+def load_raw(name: str, root: Path = Path(".")) -> pd.DataFrame:
+    """One source's saved rows as they are on disk (empty if none yet)."""
+    path = root / SIGNALS_DIR / f"{name}.csv"
+    if not path.exists():
+        return pd.DataFrame(columns=COLUMNS)
+    return pd.read_csv(path, parse_dates=["date"])
+
+
+def merge(old: pd.DataFrame, new: pd.DataFrame) -> pd.DataFrame:
+    """Saved rows plus a fresh download. Fresh values win; rows the download missed stay,
+    so a symbol that failed today keeps its history."""
+    if old.empty:
+        return new[COLUMNS]
+    if new.empty:
+        return old[COLUMNS]
+    both = pd.concat([old[COLUMNS], new[COLUMNS]], ignore_index=True)
+    both["date"] = pd.to_datetime(both["date"])
+    both["symbol"] = both["symbol"].astype(str)
+    return both.drop_duplicates(["date", "symbol", "field"], keep="last")
+
+
 def load(names: list[str], root: Path = Path(".")) -> pd.DataFrame:
     """All saved rows for these sources, with the field renamed sig_<source>_<field>."""
     frames = []

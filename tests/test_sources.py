@@ -118,3 +118,60 @@ def test_one_missing_article_does_not_lose_the_others():
         pd.Timestamp("2020-01-01").date(), pd.Timestamp("2020-01-05").date(), ["NVDA", "AAPL"]
     )
     assert set(rows["symbol"]) == {"AAPL"} and "NVDA" in c.errors[0]
+
+
+def test_saved_rows_stay_when_a_symbol_fails_today():
+    old = pd.DataFrame(
+        {
+            "date": pd.to_datetime(["2020-01-02", "2020-01-02"]),
+            "symbol": ["AAPL", "NVDA"],
+            "field": ["views", "views"],
+            "value": [1.0, 2.0],
+        }
+    )
+    new = pd.DataFrame(
+        {
+            "date": pd.to_datetime(["2020-01-02", "2020-01-03"]),
+            "symbol": ["NVDA", "NVDA"],
+            "field": ["views", "views"],
+            "value": [5.0, 6.0],
+        }
+    )
+    merged = base.merge(old, new).sort_values(["symbol", "date"])
+    assert list(merged["symbol"]) == ["AAPL", "NVDA", "NVDA"]
+    assert list(merged["value"]) == [1.0, 5.0, 6.0]
+
+
+def test_wikipedia_pauses_between_articles_and_retries_when_told_to_wait(monkeypatch):
+    import urllib.error
+
+    from trading.sources import wikipedia
+
+    waits = []
+    rows = WikipediaViews(get=lambda url: PAYLOAD, sleep=waits.append).fetch(
+        pd.Timestamp("2020-01-01").date(), pd.Timestamp("2020-01-05").date(), ["NVDA", "AAPL"]
+    )
+    assert waits == [wikipedia.PAUSE_S] and set(rows["symbol"]) == {"NVDA", "AAPL"}
+
+    calls = []
+
+    class Response:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def read(self):
+            return b'{"items": []}'
+
+    def fake_open(request, timeout):
+        calls.append(1)
+        if len(calls) < 3:
+            raise urllib.error.HTTPError("u", 429, "Too Many Requests", {}, None)
+        return Response()
+
+    monkeypatch.setattr(wikipedia.urllib.request, "urlopen", fake_open)
+    slept = []
+    assert wikipedia._get("https://x", sleep=slept.append) == {"items": []}
+    assert slept == [5, 15]
