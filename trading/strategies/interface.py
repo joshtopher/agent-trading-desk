@@ -4,11 +4,14 @@ A strategy is one Python file that defines:
 
     def generate_signals(bars: pandas.DataFrame) -> pandas.Series
 
-`bars` holds daily bars for ONE symbol, indexed by date (oldest first), with columns
-open, high, low, close, volume. Return a Series on the same index with the target position
-for the NEXT day, between 0.0 (flat) and 1.0 (fully long). The backtester applies the
-signal from day t to the return from t to t+1, so a signal may use bars up to and including
-day t, never later ones. No shorting in version 1.
+`bars` holds daily bars for ONE symbol, indexed by date (oldest first), with columns open,
+high, low, close, volume, plus market context that uses no future data: mkt_close (SPY's
+close, the market) and xs_rank_21, xs_rank_63, xs_rank_126 (this stock's past return over
+that many days ranked against the other stocks that day, 0 = worst, 1 = best; NaN early on,
+0.5 for SPY itself). Return a Series on the same index with the target position for the NEXT
+day, between 0.0 (flat) and 1.0 (fully long). The backtester applies the signal from day t
+to the return from t to t+1, so a signal may use bars up to and including day t, never later
+ones. No shorting in version 1.
 
 Allowed imports: numpy, pandas, math. No file, network or process access.
 """

@@ -10,14 +10,36 @@ from agentcall import call_agent
 
 from trading.strategies import interface
 
+FAMILIES = {
+    "dip_buying": "buy pullbacks or oversold days, usually in an uptrend (mean reversion)",
+    "trend_following": "stay long while a trend holds, e.g. moving averages or slope",
+    "breakout": "new highs, channel or range breaks, volatility squeezes resolving",
+    "time_series_momentum": "the stock's own return over weeks or months predicts more",
+    "cross_sectional_momentum": "hold stocks that rank high against the others (xs_rank_*)",
+    "relative_strength": "the stock's strength or weakness against the market (mkt_close)",
+    "market_regime": "trade only when the market itself (mkt_close) is in a good state",
+    "volatility": "volatility targeting, compression or expansion, calm versus stressed periods",
+    "calendar": "seasonality: day of week, turn of month, month of year, holidays",
+    "volume": "volume or liquidity signals, accumulation and distribution",
+    "other": "anything that fits none of the above",
+}
+
+FIX_SCHEMA = {
+    "type": "object",
+    "properties": {"code": {"type": "string", "maxLength": 6000}},
+    "required": ["code"],
+    "additionalProperties": False,
+}
+
 SCHEMA = {
     "type": "object",
     "properties": {
         "name": {"type": "string", "pattern": "^[a-z][a-z0-9_]{2,40}$"},
+        "family": {"type": "string", "enum": list(FAMILIES)},
         "thesis": {"type": "string", "maxLength": 300},
         "code": {"type": "string", "maxLength": 6000},
     },
-    "required": ["name", "thesis", "code"],
+    "required": ["name", "family", "thesis", "code"],
     "additionalProperties": False,
 }
 
@@ -35,6 +57,7 @@ class Proposal:
     thesis: str
     code: str
     cost_usd: float | None = None
+    family: str = ""
 
 
 def build_prompt(
@@ -42,9 +65,16 @@ def build_prompt(
     rejections: list[dict],
     symbols: list[str],
     history: list[str] | None = None,
+    family_counts: dict[str, int] | None = None,
+    blocked_families: list[str] | None = None,
 ) -> str:
     contract = inspect.getdoc(interface)
     tried = "\n".join(history) if history else "none yet"
+    counts = family_counts or {}
+    families = "\n".join(
+        f"- {name}: {desc} (tried {counts.get(name, 0)} times)" for name, desc in FAMILIES.items()
+    )
+    blocked = ", ".join(blocked_families or []) or "none"
     return (
         f"Write ONE new strategy.\n\nThe contract:\n{contract}\n\n"
         f"It runs on each of these symbols separately: {', '.join(symbols)}.\n"
@@ -57,7 +87,11 @@ def build_prompt(
         "Every idea tried so far (name, outcome, thesis). Do not resubmit any of these, even "
         "under a new name; a strategy whose trades match an earlier one is rejected as a "
         f"duplicate before it is tested:\n{tried}\n\n"
-        "Return a short snake_case name, a two-line thesis, and the full file contents as code. "
+        f"Strategy families, with how often each was tried:\n{families}\n"
+        f"Families used too much lately, which will be rejected without testing: {blocked}.\n"
+        "Pick a family that has been tried little or never, and say which family it is.\n\n"
+        "Return a short snake_case name, the family, a two-line thesis, and the full file "
+        "contents as code. "
         "Try something meaningfully different from what is already listed."
     )
 
@@ -67,13 +101,15 @@ def propose(
     rejections: list[dict],
     symbols: list[str],
     history: list[str] | None = None,
+    family_counts: dict[str, int] | None = None,
+    blocked_families: list[str] | None = None,
     *,
     cost_log: str | None = "runs/agent_costs.jsonl",
     daily_cap: int | None = 40,
     model: str | None = None,
 ) -> Proposal:
     result = call_agent(
-        build_prompt(leaderboard, rejections, symbols, history),
+        build_prompt(leaderboard, rejections, symbols, history, family_counts, blocked_families),
         schema=SCHEMA,
         tools=[],
         system_prompt=SYSTEM,
@@ -83,4 +119,34 @@ def propose(
         label="strategist",
     )
     d = result.data
-    return Proposal(d["name"], d["thesis"], d["code"], result.cost_usd)
+    return Proposal(d["name"], d["thesis"], d["code"], result.cost_usd, d.get("family", ""))
+
+
+def fix(
+    name: str,
+    thesis: str,
+    code: str,
+    error: str,
+    *,
+    cost_log: str | None = "runs/agent_costs.jsonl",
+    daily_cap: int | None = 40,
+    model: str | None = None,
+) -> tuple[str, float | None]:
+    """Ask the strategist to fix a code error in its own strategy, once."""
+    prompt = (
+        f"Your strategy {name} crashed when it ran. Fix the bug and return the whole file. "
+        "Keep the same idea; change only what the error needs.\n\n"
+        f"Thesis: {thesis}\n\nThe contract:\n{inspect.getdoc(interface)}\n\n"
+        f"The error:\n{error[-1500:]}\n\nThe code:\n{code}"
+    )
+    result = call_agent(
+        prompt,
+        schema=FIX_SCHEMA,
+        tools=[],
+        system_prompt=SYSTEM,
+        model=model,
+        cost_log=cost_log,
+        daily_cap=daily_cap,
+        label="strategist_fix",
+    )
+    return result.data["code"], result.cost_usd

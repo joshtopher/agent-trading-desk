@@ -83,6 +83,8 @@ class RoundRecord:
     holdout: dict = field(default_factory=dict)
     baseline_holdout: dict = field(default_factory=dict)
     cost_usd: float = 0.0
+    family: str = ""
+    fixed: str = ""  # the code error the strategist fixed on its one retry, if any
 
 
 def _read_jsonl(path: Path) -> list[dict]:
@@ -127,6 +129,62 @@ def idea_history(paths: Paths) -> list[str]:
         thesis = " ".join(r.get("thesis", "").split())[:THESIS_CHARS]
         lines.append(f"{r['name']} ({outcome}): {thesis}")
     return lines[-HISTORY_LIMIT:]
+
+
+RECENT_ROUNDS = 20  # the window for "used too much lately"
+OVERUSED = 6  # a family with this many of the last RECENT_ROUNDS ideas is blocked
+
+_FAMILY_WORDS = [
+    ("calendar", ("turn of month", "turn-of-month", "monday", "halloween", "season", "weekday")),
+    ("breakout", ("breakout", "donchian", "new high", "squeeze", "nr7", "range break")),
+    (
+        "dip_buying",
+        (
+            "dip",
+            "pullback",
+            "oversold",
+            "reversal",
+            "rebound",
+            "snapback",
+            "washout",
+            "bounce",
+            "down streak",
+            "sell-off",
+            "capitulation",
+            "drop",
+        ),
+    ),
+    ("volatility", ("volatility", "vol target", "vol-scaled", "atr")),
+    ("time_series_momentum", ("momentum",)),
+    ("trend_following", ("trend", "moving average", "sma")),
+    ("volume", ("volume",)),
+]
+
+
+def infer_family(thesis: str) -> str:
+    """Best guess at the family of an idea recorded before families were tracked."""
+    text = thesis.lower()
+    for family, words in _FAMILY_WORDS:
+        if any(w in text for w in words):
+            return family
+    return "other"
+
+
+def family_of(record: dict) -> str:
+    return record.get("family") or infer_family(record.get("thesis", ""))
+
+
+def family_counts(paths: Paths) -> tuple[dict[str, int], list[str]]:
+    """(how often each family was tried, families blocked for being used too much lately)."""
+    rounds = _read_jsonl(paths.rounds)
+    counts: dict[str, int] = {}
+    for r in rounds:
+        counts[family_of(r)] = counts.get(family_of(r), 0) + 1
+    recent: dict[str, int] = {}
+    for r in rounds[-RECENT_ROUNDS:]:
+        recent[family_of(r)] = recent.get(family_of(r), 0) + 1
+    blocked = sorted(f for f, n in recent.items() if n >= OVERUSED and f != "other")
+    return counts, blocked
 
 
 def recent_rejections(paths: Paths) -> list[dict]:
@@ -206,13 +264,20 @@ def run_round(
     propose: Callable,
     review: Callable,
     paths: Paths | None = None,
+    fix: Callable | None = None,
 ) -> RoundRecord:
     paths = paths or Paths()
     paths.candidates.mkdir(parents=True, exist_ok=True)
     paths.approved.mkdir(parents=True, exist_ok=True)
 
+    counts, blocked = family_counts(paths)
     proposal = propose(
-        leaderboard(paths), recent_rejections(paths), sorted(bars), history=idea_history(paths)
+        leaderboard(paths),
+        recent_rejections(paths),
+        sorted(bars),
+        history=idea_history(paths),
+        family_counts=counts,
+        blocked_families=blocked,
     )
     name = _unique_name(proposal.name, paths)
     header = f'"""{name}: {proposal.thesis}"""\n\n'
@@ -227,13 +292,29 @@ def run_round(
         approved=False,
         stage="",
         cost_usd=proposal.cost_usd or 0.0,
+        family=getattr(proposal, "family", "") or infer_family(proposal.thesis),
     )
 
+    if record.family in blocked:
+        record.stage = record.reason = "overused_family"
+        record.notes = f"{record.family} was used too much lately; try another family"
+        return _finish(record, paths)
+
     evaluation = evaluate_candidate(code, bars)
+    if fix is not None and evaluation.stage in {"sandbox", "contract"}:
+        # One retry for a plain code bug, so a good idea isn't lost to a missing import.
+        error = evaluation.error
+        code, fix_cost = fix(name, proposal.thesis, code, error)
+        record.cost_usd += fix_cost or 0.0
+        candidate_file.write_text(code, encoding="utf-8")
+        evaluation = evaluate_candidate(code, bars)
+        first = error.strip().splitlines()[-1][:120] if error.strip() else evaluation.stage
+        record.fixed = first
     if not evaluation.ok:
         record.stage = evaluation.stage
         record.reason = "unsafe_code" if evaluation.stage == "static" else evaluation.stage
-        record.notes = "; ".join(evaluation.violations) or evaluation.error
+        detail = "; ".join(evaluation.violations) or evaluation.error
+        record.notes = f"still failing after one fix: {detail}" if record.fixed else detail
         return _finish(record, paths)
 
     index = next(iter(bars.values())).index

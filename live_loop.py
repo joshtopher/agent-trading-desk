@@ -153,8 +153,10 @@ def main(argv=None) -> int:
     if args.ai_rounds > 0:
         ready, why = (True, "") if args.dry_run else claude_ready()
         if ready:
-            propose, review = run_round.make_agents(args.dry_run, args.daily_cap, args.model)
-            run_round.run_rounds(bars, args.ai_rounds, propose=propose, review=review, paths=paths)
+            propose, review, fix = run_round.make_agents(args.dry_run, args.daily_cap, args.model)
+            run_round.run_rounds(
+                bars, args.ai_rounds, propose=propose, review=review, paths=paths, fix=fix
+            )
         else:
             warn(f"Skipping AI rounds: {why}. The recheck, weights and orders still run.")
 

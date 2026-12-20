@@ -77,7 +77,12 @@ Agents run as headless Claude Code calls (`claude -p`) through
 [`jf-agentcall`](https://github.com/joshtopher/agent-toolkit/tree/main/packages/agentcall),
 with schema-checked JSON, no tools, a cost log and a daily cap. The strategist only ever sees
 training-period results, never the held-out numbers. It also gets a one-line list of every idea
-tried so far, with its outcome, so it doesn't resubmit old ideas under new names.
+tried so far, with its outcome, so it doesn't resubmit old ideas under new names. Each idea
+names its strategy family (dip buying, trend following, breakout, momentum across stocks,
+relative strength, market regime, volatility, calendar, volume); a family used for 6 of the
+last 20 ideas is rejected before testing, so the strategist has to try something new. Bars come
+with market context (SPY's close and each stock's return rank against the others), so ideas
+can look across stocks. A strategy that crashes on a plain code bug gets one fix attempt.
 
 Files are the hand-offs: candidates land in `trading/strategies/candidates/`, approved ones
 move to `trading/strategies/approved/`, and every round appends to `runs/rounds.jsonl`

@@ -52,3 +52,28 @@ def test_peek_is_caught_on_many_datasets():
     for seed in range(8):
         bars = {"X": synthetic_bars(400, seed=seed)}
         assert evaluate_candidate(src, bars).stage == "lookahead", seed
+
+
+def test_context_columns_are_there_and_honest():
+    src = (
+        "import pandas as pd\n\ndef generate_signals(bars):\n"
+        "    strong = (bars['xs_rank_63'] > 0.5) & (bars['close'] > bars['mkt_close'] * 0)\n"
+        "    return strong.astype(float)\n"
+    )
+    assert evaluate_candidate(src, BARS).ok
+
+
+def test_peeking_at_future_market_fails():
+    src = (
+        "import pandas as pd\n\ndef generate_signals(bars):\n"
+        "    return (bars['mkt_close'].shift(-1) > bars['mkt_close']).astype(float)\n"
+    )
+    assert evaluate_candidate(src, BARS).stage == "lookahead"
+
+
+def test_peeking_at_future_ranks_fails():
+    src = (
+        "import pandas as pd\n\ndef generate_signals(bars):\n"
+        "    return (bars['xs_rank_21'].shift(-5) > 0.5).astype(float)\n"
+    )
+    assert evaluate_candidate(src, BARS).stage == "lookahead"

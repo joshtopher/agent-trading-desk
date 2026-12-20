@@ -49,7 +49,7 @@ def dry_run_agents():
     ]
     count = {"n": 0}
 
-    def propose(leaderboard, rejections, symbols, history=None):
+    def propose(leaderboard, rejections, symbols, **context):
         name, thesis, code = ideas[count["n"] % len(ideas)]
         count["n"] += 1
         return Proposal(name, thesis, code, 0.0)
@@ -61,27 +61,40 @@ def dry_run_agents():
 
 
 def make_agents(dry_run: bool, daily_cap: int, model: str | None):
-    """Return (propose, review): the real agents, or stand-ins that make no Claude calls."""
+    """Return (propose, review, fix): the real agents, or stand-ins that make no Claude calls."""
     if dry_run:
-        return dry_run_agents()
+        return (*dry_run_agents(), None)
     from trading.reviewer import review_candidate
+    from trading.strategist.agent import fix as real_fix
     from trading.strategist.agent import propose as real_propose
 
-    def propose(lb, rej, syms, history=None):
-        return real_propose(lb, rej, syms, history, daily_cap=daily_cap, model=model)
+    def propose(lb, rej, syms, history=None, family_counts=None, blocked_families=None):
+        return real_propose(
+            lb,
+            rej,
+            syms,
+            history,
+            family_counts,
+            blocked_families,
+            daily_cap=daily_cap,
+            model=model,
+        )
 
     def review(code, report):
         return review_candidate(code, report, daily_cap=daily_cap, model=model)
 
-    return propose, review
+    def fix(name, thesis, code, error):
+        return real_fix(name, thesis, code, error, daily_cap=daily_cap, model=model)
+
+    return propose, review, fix
 
 
-def run_rounds(bars, rounds: int, *, propose, review, paths: pipeline.Paths) -> list:
+def run_rounds(bars, rounds: int, *, propose, review, paths: pipeline.Paths, fix=None) -> list:
     """Run up to `rounds` rounds, stopping early if the daily cap is reached."""
     records = []
     for i in range(1, rounds + 1):
         try:
-            record = pipeline.run_round(bars, propose=propose, review=review, paths=paths)
+            record = pipeline.run_round(bars, propose=propose, review=review, paths=paths, fix=fix)
         except DailyCapExceeded as exc:
             print(f"Stopping: {exc}")
             break
@@ -131,8 +144,8 @@ def main(argv=None) -> int:
         bars = load_bars(args.symbols.split(","), refresh=args.refresh_data)
 
     paths = pipeline.Paths(Path(args.root))
-    propose, review = make_agents(args.dry_run, args.daily_cap, args.model)
-    run_rounds(bars, args.rounds, propose=propose, review=review, paths=paths)
+    propose, review, fix = make_agents(args.dry_run, args.daily_cap, args.model)
+    run_rounds(bars, args.rounds, propose=propose, review=review, paths=paths, fix=fix)
 
     table = pipeline.results_markdown(paths)
     print("\n" + table)

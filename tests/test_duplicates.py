@@ -43,7 +43,7 @@ def test_fingerprint_round_trip(tmp_path):
 def _proposer(ideas):
     queue = list(ideas)
 
-    def propose(leaderboard, rejections, symbols, history=None):
+    def propose(leaderboard, rejections, symbols, **context):
         name, code = queue.pop(0)
         return Proposal(name, f"thesis for {name}", code, 0.0)
 

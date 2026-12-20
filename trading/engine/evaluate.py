@@ -30,6 +30,32 @@ def main(module, text):
 """
 
 LOOKAHEAD_CUTS = (0.3, 0.5, 0.7, 0.9)
+MARKET = "SPY"
+RANK_WINDOWS = (21, 63, 126)
+
+
+def add_context(bars: dict[str, pd.DataFrame]) -> dict[str, pd.DataFrame]:
+    """Give every symbol's bars the same market context columns, built here in trusted code:
+
+    - mkt_close: SPY's close (the market), for relative strength and market regime ideas
+    - xs_rank_21, xs_rank_63, xs_rank_126: this stock's past return over that many days,
+      ranked against the other stocks on the same day (0 = worst, 1 = best), for momentum
+      across stocks. SPY itself gets 0.5.
+
+    Every value on day t uses bars up to day t only.
+    """
+    stocks = [s for s in bars if s != MARKET] or list(bars)
+    closes = pd.DataFrame({s: bars[s]["close"] for s in stocks})
+    market = bars[MARKET]["close"] if MARKET in bars else closes.mean(axis=1)
+    ranks = {w: closes.pct_change(w).rank(axis=1, pct=True) for w in RANK_WINDOWS}
+    out = {}
+    for sym, df in bars.items():
+        d = df.copy()
+        d["mkt_close"] = market.reindex(d.index)
+        for w in RANK_WINDOWS:
+            d[f"xs_rank_{w}"] = ranks[w][sym].reindex(d.index) if sym in stocks else 0.5
+        out[sym] = d
+    return out
 
 
 @dataclass
@@ -54,23 +80,39 @@ def _change_future(bars: pd.DataFrame, cut: int, mode: str, seed: int = 0) -> pd
         return out
     prices = ["open", "high", "low", "close"]
     anchor = out["close"].iloc[cut]
+    ranks = [c for c in out.columns if c.startswith("xs_rank_")]
+    rng = np.random.default_rng(seed)
     if mode == "mirror":
         future = out[prices].iloc[cut + 1 :]
         mirrored = anchor * anchor / future
         mirrored["high"], mirrored["low"] = mirrored["low"].copy(), mirrored["high"].copy()
         out.iloc[cut + 1 :, [out.columns.get_loc(c) for c in prices]] = mirrored[prices].to_numpy()
+        if "mkt_close" in out:
+            m = out.columns.get_loc("mkt_close")
+            m_anchor = out.iloc[cut, m]
+            out.iloc[cut + 1 :, m] = m_anchor * m_anchor / out.iloc[cut + 1 :, m]
+        for col in ranks:
+            c = out.columns.get_loc(col)
+            out.iloc[cut + 1 :, c] = 1.0 - out.iloc[cut + 1 :, c]
     else:
-        rng = np.random.default_rng(seed)
         factor = np.exp(np.cumsum(rng.normal(0, 0.03, tail)))
         for col in prices:
             out.iloc[cut + 1 :, out.columns.get_loc(col)] = anchor * factor
         out.iloc[cut + 1 :, out.columns.get_loc("volume")] = rng.integers(1, 10**7, tail)
+        if "mkt_close" in out:
+            m = out.columns.get_loc("mkt_close")
+            m_factor = np.exp(np.cumsum(rng.normal(0, 0.02, tail)))
+            out.iloc[cut + 1 :, m] = out.iloc[cut, m] * m_factor
+        for col in ranks:
+            out.iloc[cut + 1 :, out.columns.get_loc(col)] = rng.uniform(0, 1, tail)
     return out
 
 
 def evaluate_candidate(
     source: str, bars: dict[str, pd.DataFrame], *, timeout_s: float = 60
 ) -> EvalResult:
+    plain = bars
+    bars = add_context(bars)
     payload = {sym: df.to_csv() for sym, df in bars.items()}
     probe = sorted(bars)[0]
     n = len(bars[probe])
@@ -90,7 +132,7 @@ def evaluate_candidate(
     raw = json.loads(result.output)
     positions = {}
     try:
-        for sym, df in bars.items():
+        for sym, df in plain.items():
             series = pd.Series(raw[sym], index=df.index, dtype=float)
             positions[sym] = validate_positions(series, df)
     except ContractError as exc:
