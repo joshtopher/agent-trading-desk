@@ -18,11 +18,11 @@ import io
 import json
 import re
 import urllib.request
-import xml.etree.ElementTree as ET
 import zipfile
 from datetime import date
 from pathlib import Path
 
+import defusedxml.ElementTree as ET
 import pandas as pd
 
 from trading.sources.base import SIGNALS_DIR, Collector

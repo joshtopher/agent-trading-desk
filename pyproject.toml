@@ -8,6 +8,7 @@ dependencies = [
   "numpy>=1.26",
   "alpaca-py>=0.30",
   "python-dotenv>=1.0",
+  "defusedxml>=0.7.1",
   "jf-agentcall",
   "jf-sandbox",
   "jf-reviewbot",
