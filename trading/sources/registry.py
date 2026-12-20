@@ -5,12 +5,17 @@ from __future__ import annotations
 from datetime import date
 from pathlib import Path
 
+import pandas as pd
+
 from trading.sources import base
 from trading.sources.congress import CongressTrades
+from trading.sources.pizza import PizzaIndex
 from trading.sources.polymarket import PolymarketFed
 from trading.sources.wikipedia import WikipediaViews
 
-COLLECTORS = {c.name: c for c in (WikipediaViews(), PolymarketFed(), CongressTrades())}
+COLLECTORS = {
+    c.name: c for c in (WikipediaViews(), PolymarketFed(), CongressTrades(), PizzaIndex())
+}
 
 
 def collect_approved(
@@ -35,12 +40,29 @@ def collect_approved(
     return lines
 
 
+# A source needs about this much saved history before ideas can be tested on it: the
+# unseen test months are the last 126 trading days, roughly 6 calendar months.
+MIN_HISTORY_DAYS = 180
+STILL_COLLECTING = {"pizza"}  # sources that started with no history
+
+
+def has_enough_history(name: str, root: Path = Path(".")) -> bool:
+    rows = base.load_raw(name, root)
+    if rows.empty:
+        return False
+    span = pd.to_datetime(rows["date"]).max() - pd.to_datetime(rows["date"]).min()
+    return span.days >= MIN_HISTORY_DAYS
+
+
 def describe_approved(root: Path = Path(".")) -> list[str]:
-    """One line per column a strategy can use, for the strategist's prompt."""
+    """One line per column a strategy can use, for the strategist's prompt. A source that is
+    still building its history is left out, so no Claude calls go to ideas we can't test."""
     lines = []
     for name in base.approved(root):
         collector = COLLECTORS.get(name)
         if collector is None:
+            continue
+        if name in STILL_COLLECTING and not has_enough_history(name, root):
             continue
         for field, meaning in collector.fields.items():
             lines.append(f"sig_{name}_{field}: {meaning} ({collector.description})")

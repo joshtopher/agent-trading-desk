@@ -54,6 +54,12 @@ jobs:
       - name: Install Claude Code
         if: env.CLAUDE_CODE_OAUTH_TOKEN != ''
         run: npm install -g @anthropic-ai/claude-code
+      - name: Get pizza snapshots
+        run: |
+          mkdir -p data
+          if git fetch -q --depth=1 origin pizza-data; then
+            git show FETCH_HEAD:snapshots.jsonl > data/pizza_snapshots.jsonl || true
+          fi
       - name: Install
         run: uv sync --python 3.12
       - name: Live loop

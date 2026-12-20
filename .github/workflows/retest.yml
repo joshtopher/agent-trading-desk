@@ -34,6 +34,12 @@ jobs:
           node-version: 22
       - name: Install Claude Code
         run: npm install -g @anthropic-ai/claude-code
+      - name: Get pizza snapshots
+        run: |
+          mkdir -p data
+          if git fetch -q --depth=1 origin pizza-data; then
+            git show FETCH_HEAD:snapshots.jsonl > data/pizza_snapshots.jsonl || true
+          fi
       - name: Install
         run: uv sync --python 3.12
       - name: Re-test every strategy
