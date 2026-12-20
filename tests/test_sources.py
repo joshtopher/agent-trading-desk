@@ -105,3 +105,16 @@ def test_no_signals_means_no_extra_columns(missing, tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     bars = synthetic_universe(("AAA", "SPY"), n=200)
     assert not [c for c in add_context(bars)["AAA"].columns if c.startswith("sig_")]
+
+
+def test_one_missing_article_does_not_lose_the_others():
+    def flaky(url):
+        if "Nvidia" in url:
+            raise OSError("HTTP Error 404: Not Found")
+        return PAYLOAD
+
+    c = WikipediaViews(get=flaky)
+    rows = c.fetch(
+        pd.Timestamp("2020-01-01").date(), pd.Timestamp("2020-01-05").date(), ["NVDA", "AAPL"]
+    )
+    assert set(rows["symbol"]) == {"AAPL"} and "NVDA" in c.errors[0]

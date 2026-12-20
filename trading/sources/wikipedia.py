@@ -27,7 +27,7 @@ ARTICLES = {
     "JPM": "JPMorgan_Chase",
     "XOM": "ExxonMobil",
     "JNJ": "Johnson_%26_Johnson",
-    "SPY": "SPDR_S%26P_500_Trust",
+    "SPY": "SPDR_S%26P_500_Trust_ETF",
 }
 
 
@@ -65,7 +65,7 @@ class WikipediaViews(Collector):
 
     def fetch(self, start: date, end: date, symbols: list[str]) -> pd.DataFrame:
         start = max(start, FIRST_DAY)
-        frames = []
+        frames, self.errors = [], []
         for symbol in symbols:
             article = ARTICLES.get(symbol)
             if not article:
@@ -73,5 +73,10 @@ class WikipediaViews(Collector):
             url = API.format(
                 article=article, start=start.strftime("%Y%m%d"), end=end.strftime("%Y%m%d")
             )
-            frames.append(parse(symbol, self._get(url)))
+            try:
+                frames.append(parse(symbol, self._get(url)))
+            except Exception as exc:  # one missing article shouldn't lose the others
+                self.errors.append(f"{symbol} ({article}): {str(exc)[:80]}")
+        if not frames and self.errors:
+            raise RuntimeError("; ".join(self.errors))
         return pd.concat(frames, ignore_index=True) if frames else parse("", {})

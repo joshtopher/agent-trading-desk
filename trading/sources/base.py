@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import tomllib
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 
@@ -20,6 +20,7 @@ class Collector:
     description: str  # what it measures, for the strategist's prompt
     history: str  # how far back free history goes
     fields: dict[str, str]  # field -> what it means
+    errors: list[str] = field(default_factory=list)  # parts that failed on the last fetch
 
     def fetch(self, start: date, end: date, symbols: list[str]) -> pd.DataFrame:
         """Return rows with COLUMNS. `date` is when the value became public."""
@@ -61,7 +62,7 @@ def columns_for(symbol: str, rows: pd.DataFrame, index: pd.DatetimeIndex) -> pd.
     on or before it (rows for "*" apply to every symbol); NaN before the first one."""
     mine = rows[(rows["symbol"] == symbol) | (rows["symbol"] == "*")]
     out = pd.DataFrame(index=index)
-    for field, group in mine.groupby("field"):
+    for col, group in mine.groupby("field"):
         series = group.groupby("date")["value"].last().sort_index()
-        out[field] = series.reindex(series.index.union(index)).ffill().reindex(index)
+        out[col] = series.reindex(series.index.union(index)).ffill().reindex(index)
     return out
