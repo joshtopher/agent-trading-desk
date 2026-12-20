@@ -16,7 +16,7 @@ Two steps are plain code, so the AI never grades its own work alone.
 ## Results
 
 <!-- results:start -->
-31 rounds, 5 approved, estimated model spend $3.42.
+53 rounds, 8 approved, estimated model spend $4.52.
 
 | Strategy | Held-out return | Sharpe | Max drawdown | Trades |
 | --- | --- | --- | --- | --- |
@@ -26,21 +26,24 @@ Two steps are plain code, so the AI never grades its own work alone.
 | ten_day_low_calm_uptrend | 1.5% | 0.67 | 2.4% | 102 |
 | turn_of_month_uptrend | 5.0% | 1.57 | 2.7% | 112 |
 | bollinger_lower_band_uptrend_snapback | 3.5% | 1.83 | 1.7% | 39 |
+| shock_day_low_uptrend_bounce | 1.3% | 0.91 | 1.4% | 116 |
+| market_ten_day_low_rebound | 5.2% | 1.84 | 1.9% | 198 |
+| market_bollinger_stretch_rebound | 3.1% | 1.07 | 2.0% | 48 |
 
 **Recent rejections**
 
 | Strategy | Caught at | Reason |
 | --- | --- | --- |
-| rising_50d_support_retest | bar | no_edge |
-| failed_breakdown_spring | bar | no_edge |
-| stochastic_washout_uptrend | review | no_edge |
-| gap_up_volume_drift | review | no_edge |
-| stress_exit_trend_hold | sandbox | sandbox |
-| deep_pullback_rising_trend | bar | no_edge |
-| graded_zscore_dip_sizing | review | no_edge |
-| halloween_season_uptrend | bar | no_edge |
-| wide_range_down_bar_rebound | review | no_edge |
-| lower_highs_lows_exhaustion | sandbox | sandbox |
+| leader_laggard_rank_rebound | bar | no_edge |
+| idiosyncratic_lag_snapback | review | no_edge |
+| pullback_reclaim_breakout | bar | no_edge |
+| intraday_selloff_uptrend_rebound | bar | no_edge |
+| relative_ratio_low_leader_rebound | review | no_edge |
+| leader_rsi14_oversold_hold | bar | no_edge |
+| monthly_loser_uptrend_reversal | review | no_edge |
+| momentum_stock_seven_day_low | bar | no_edge |
+| prior_low_break_uptrend_snapback | bar | no_edge |
+| fifteen_day_low_uptrend_bounce | review | no_edge |
 <!-- results:end -->
 
 ## Agent pass rates
@@ -135,19 +138,22 @@ a plan it already sent, a plan made before the account's positions changed, and 
 while the variable `TRADING_KILL_SWITCH` is `1`.
 
 <!-- live:start -->
-Last run: 2026-12-20 04:09 UTC.
-Paper account: $100,000.00 (+0.0% since the first live day, 4 days logged).
+Last run: 2026-12-20 04:30 UTC.
+Paper account: $100,000.00 (+0.0% since the first live run).
 
-Roster: 5 live, 0 on the bench.
+Roster: 8 live, 0 on the bench. Gain is the sleeve's own return since it opened.
 
-| Strategy | Status | Weight | Recent Sharpe | Held-out Sharpe today | Misses in a row |
+| Strategy | Status | Sleeve | Share | Gain | Held-out Sharpe today |
 | --- | --- | --- | --- | --- | --- |
-| bollinger_lower_band_uptrend_snapback | live | 40% | 0.81 | 1.83 | 0 |
-| down_streak_reversal | live | 30% | 0.13 | 0.73 | 0 |
-| rsi2_pullback_uptrend | live | 10% | -1.47 | 1.15 | 0 |
-| ten_day_low_calm_uptrend | live | 10% | -1.00 | 0.67 | 0 |
-| turn_of_month_uptrend | live | 10% | -1.00 | 1.57 | 0 |
-| Cash | | 0% | | | |
+| bollinger_lower_band_uptrend_snapback | live | $12,500 | 12% | +0.0% | 1.83 |
+| down_streak_reversal | live | $12,500 | 12% | +0.0% | 0.73 |
+| market_bollinger_stretch_rebound | live | $12,500 | 12% | +0.0% | 1.07 |
+| market_ten_day_low_rebound | live | $12,500 | 12% | +0.0% | 1.84 |
+| rsi2_pullback_uptrend | live | $12,500 | 12% | +0.0% | 1.15 |
+| shock_day_low_uptrend_bounce | live | $12,500 | 12% | +0.0% | 0.91 |
+| ten_day_low_calm_uptrend | live | $12,500 | 12% | +0.0% | 0.67 |
+| turn_of_month_uptrend | live | $12,500 | 12% | +0.0% | 1.57 |
+| Reserve (cash) | | $0 | 0% | | |
 <!-- live:end -->
 
 ## Signal sources

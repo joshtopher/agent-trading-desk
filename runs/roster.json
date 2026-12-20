@@ -4,17 +4,24 @@
     "rsi2_pullback_uptrend": 0,
     "ten_day_low_calm_uptrend": 0,
     "turn_of_month_uptrend": 0,
-    "bollinger_lower_band_uptrend_snapback": 0
+    "bollinger_lower_band_uptrend_snapback": 0,
+    "market_bollinger_stretch_rebound": 0,
+    "market_ten_day_low_rebound": 0,
+    "shock_day_low_uptrend_bounce": 0
   },
   "retired": {},
-  "updated": "2026-12-20T04:09:59+00:00",
+  "updated": "2026-12-20T04:30:28+00:00",
   "joined": {
     "bollinger_lower_band_uptrend_snapback": "before probation",
     "turn_of_month_uptrend": "before probation",
     "rsi2_pullback_uptrend": "before probation",
     "down_streak_reversal": "before probation",
-    "ten_day_low_calm_uptrend": "before probation"
+    "ten_day_low_calm_uptrend": "before probation",
+    "market_ten_day_low_rebound": "filled the roster",
+    "market_bollinger_stretch_rebound": "filled the roster",
+    "shock_day_low_uptrend_bounce": "filled the roster"
   },
   "bench": {},
-  "probation_since": "2026-12-20"
+  "probation_since": "2026-12-20",
+  "roster_was_full": true
 }

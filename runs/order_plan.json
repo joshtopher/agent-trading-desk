@@ -1,19 +1,31 @@
 {
+  "created": "2026-12-20T04:35:36+00:00",
+  "synthetic": false,
+  "account": {
+    "equity": 100000.0,
+    "positions": {}
+  },
   "blocked": "",
   "notes": [],
   "target_weights": {
-    "AAA": 0.0,
-    "BBB": 0.1,
-    "CCC": 0.0,
-    "SPY": 0.0
+    "AAPL": 0.0,
+    "AMZN": 0.0,
+    "GOOGL": 0.0,
+    "JNJ": 0.0125,
+    "JPM": 0.0,
+    "META": 0.0,
+    "MSFT": 0.0,
+    "NVDA": 0.0,
+    "SPY": 0.0,
+    "XOM": 0.0
   },
   "orders": [
     {
-      "symbol": "BBB",
+      "symbol": "JNJ",
       "side": "buy",
-      "qty": 141,
-      "est_value": 9931.65,
-      "reason": "up to 10.0% of the account"
+      "qty": 4,
+      "est_value": 1016.32,
+      "reason": "up to 1.2% of the account"
     }
   ]
 }
