@@ -16,7 +16,7 @@ Two steps are plain code, so the AI never grades its own work alone.
 ## Results
 
 <!-- results:start -->
-11 rounds, 3 approved, estimated model spend $2.70.
+16 rounds, 4 approved, estimated model spend $2.82.
 
 | Strategy | Held-out return | Sharpe | Max drawdown | Trades |
 | --- | --- | --- | --- | --- |
@@ -24,19 +24,22 @@ Two steps are plain code, so the AI never grades its own work alone.
 | rsi2_pullback_uptrend | 2.8% | 1.15 | 3.7% | 109 |
 | down_streak_reversal | 1.0% | 0.73 | 1.2% | 94 |
 | ten_day_low_calm_uptrend | 1.5% | 0.67 | 2.4% | 102 |
+| turn_of_month_uptrend | 5.0% | 1.57 | 2.7% | 112 |
 
 **Recent rejections**
 
 | Strategy | Caught at | Reason |
 | --- | --- | --- |
-| trend_vol_target | bar | no_edge |
-| turn_of_month_trend | review | no_edge |
 | ibs_reversal_uptrend | bar | no_edge |
 | donchian_breakout_chandelier | bar | no_edge |
 | volume_capitulation_reversal | bar | no_edge |
 | gap_down_uptrend_reversal | bar | no_edge |
 | vol_scaled_weekly_drop_reversal | review | no_edge |
 | vol_compression_trend_hold | review | no_edge |
+| atr_pullback_to_mean | bar | no_edge |
+| trend_hysteresis_vol_tier | bar | no_edge |
+| near_high_momentum_hold | bar | no_edge |
+| ibs_close_low_uptrend_bounce | bar | no_edge |
 <!-- results:end -->
 
 ## Agent pass rates
@@ -113,14 +116,15 @@ Scheduled runs plan orders but **send them only once the repository variable `LI
 `TRADING_KILL_SWITCH` to `1` stops all orders.
 
 <!-- live:start -->
-Last run: 2026-12-20 03:32 UTC.
-Paper account: $100,000.00 (+0.0% since the first live day, 1 days logged).
+Last run: 2026-12-20 03:39 UTC.
+Paper account: $100,000.00 (+0.0% since the first live day, 2 days logged).
 
 | Strategy | Weight | Recent Sharpe | Held-out Sharpe today | Misses in a row |
 | --- | --- | --- | --- | --- |
 | down_streak_reversal | 40% | 0.13 | 0.73 | 0 |
 | rsi2_pullback_uptrend | 0% | -1.47 | 1.15 | 0 |
 | ten_day_low_calm_uptrend | 0% | -1.00 | 0.67 | 0 |
+| turn_of_month_uptrend | 0% | -1.00 | 1.57 | 0 |
 | Cash | 60% | | | |
 <!-- live:end -->
 
