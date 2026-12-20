@@ -70,8 +70,12 @@ PRICES = {
 def fake_get(url):
     if "public-search" in url:
         return EVENTS
-    token = url.split("market=")[1].split("&")[0]
-    return {"history": [{"t": _ts(d), "p": p} for d, p in PRICES.get(token, [])]}
+    token = url.split("token_id=")[1].split("&")[0]
+    data = [
+        {"timestamp": _ts(d), "price": p, "resolution_seconds": 86400}
+        for d, p in PRICES.get(token, [])
+    ]
+    return {"data": data, "pagination": {"has_more": False, "next_cursor": None}}
 
 
 def test_fed_markets_keep_cut_and_hike_yes_tokens_only():
@@ -118,19 +122,24 @@ def test_congress_counts_by_disclosure_date_over_30_days():
     assert json.dumps(sorted(set(rows["field"]))) == '["buys_30d", "sells_30d"]'
 
 
-def test_falls_back_to_time_windows_when_max_is_empty():
-    calls = []
+def test_settlement_point_and_pages():
+    pages = {
+        None: {
+            "data": [{"timestamp": _ts("2025-01-27"), "price": 0.3, "resolution_seconds": 86400}],
+            "pagination": {"has_more": True, "next_cursor": "abc"},
+        },
+        "abc": {
+            "data": [
+                {"timestamp": _ts("2025-01-28"), "price": 0.4, "resolution_seconds": 86400},
+                {"timestamp": _ts("2025-01-29"), "price": 1.0, "resolution_seconds": 0},
+            ],
+            "pagination": {"has_more": False, "next_cursor": None},
+        },
+    }
 
     def get(url):
-        calls.append(url)
-        if "public-search" in url:
-            return EVENTS
-        if "interval=max" in url:
-            return {"history": []}
-        token = url.split("market=")[1].split("&")[0]
-        return {"history": [{"t": _ts(d), "p": p} for d, p in PRICES.get(token, [])]}
+        cursor = url.split("cursor=")[1] if "cursor=" in url else None
+        return pages[cursor]
 
-    c = PolymarketFed(get=get)
-    rows = c.fetch(date(2024, 1, 1), date(2026, 1, 1), [])
-    assert not rows.empty and any("startTs" in u for u in calls)
-    assert "windows" in c.errors[-1]
+    series = PolymarketFed(get=get)._history("tok")
+    assert list(series.values) == [0.3, 0.4]

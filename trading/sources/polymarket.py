@@ -19,12 +19,11 @@ import pandas as pd
 from trading.sources.base import Collector
 
 SEARCH = "https://gamma-api.polymarket.com/public-search"
-HISTORY = "https://clob.polymarket.com/prices-history"
+HISTORY = "https://data-api.polymarket.com/v2/prices-history"
 USER_AGENT = "agent-trading-desk-collector/0.1"
 QUERIES = ("fed decision", "fed interest rates")
 MAX_PAGES = 15
 FIRST_MEETING = pd.Timestamp("2022-11-01")  # price history starts around here
-LOOKBACK_DAYS = 120  # how far before a meeting to fetch odds when windows are needed
 
 CUT = re.compile(r"\bfed\b.*\b(decrease|cut)s?\b.*\brates?\b", re.I)
 HIKE = re.compile(r"\bfed\b.*\b(increase|hike|raise)s?\b.*\brates?\b", re.I)
@@ -75,13 +74,15 @@ def fed_markets(events: list[dict]) -> list[dict]:
     return rows
 
 
-def daily_prices(history: dict) -> pd.Series:
-    points = history.get("history") or []
+def daily_prices(points: list[dict]) -> pd.Series:
+    """Last traded price per UTC day. The settlement point a resolved market ends with
+    (resolution_seconds 0, the payout rather than a trade) is left out."""
+    points = [p for p in points if p.get("resolution_seconds", 1) != 0]
     if not points:
         return pd.Series(dtype=float)
     s = pd.Series(
-        [float(p["p"]) for p in points],
-        index=[datetime.fromtimestamp(int(p["t"]), UTC).date() for p in points],
+        [float(p["price"]) for p in points],
+        index=[datetime.fromtimestamp(int(p["timestamp"]), UTC).date() for p in points],
     )
     s.index = pd.to_datetime(s.index)
     return s.groupby(level=0).last()
@@ -148,41 +149,29 @@ class PolymarketFed(Collector):
                     break
         return events
 
-    def _history(self, token: str, meeting: pd.Timestamp) -> tuple[pd.Series, str]:
-        """Daily prices for one token. Resolved markets often return nothing for
-        interval=max, so fall back to explicit 15-day windows before the meeting."""
-        query = {"market": token, "interval": "max", "fidelity": 720}
-        prices = daily_prices(self._get(f"{HISTORY}?{urllib.parse.urlencode(query)}"))
-        if not prices.empty:
-            return prices, "max"
-        pieces = []
-        stop = meeting + pd.Timedelta(days=1)
-        t = stop - pd.Timedelta(days=LOOKBACK_DAYS)
-        while t < stop:
-            t2 = min(t + pd.Timedelta(days=15), stop)
-            query = {
-                "market": token,
-                "startTs": int(t.tz_localize(UTC).timestamp()),
-                "endTs": int(t2.tz_localize(UTC).timestamp()),
-                "fidelity": 60,
-            }
-            pieces.append(daily_prices(self._get(f"{HISTORY}?{urllib.parse.urlencode(query)}")))
-            t = t2
-        pieces = [p for p in pieces if not p.empty]
-        if not pieces:
-            return pd.Series(dtype=float), "empty"
-        joined = pd.concat(pieces).sort_index()
-        return joined.groupby(level=0).last(), "windows"
+    def _history(self, token: str) -> pd.Series:
+        """Daily prices for one outcome token, following the pagination cursor."""
+        points, cursor = [], None
+        for _ in range(20):
+            query = {"token_id": token, "interval": "max", "bucket_seconds": 86400}
+            if cursor:
+                query["cursor"] = cursor
+            page = self._get(f"{HISTORY}?{urllib.parse.urlencode(query)}")
+            points += page.get("data") or []
+            cursor = (page.get("pagination") or {}).get("next_cursor")
+            if not cursor or not (page.get("pagination") or {}).get("has_more"):
+                break
+        return daily_prices(points)
 
     def fetch(self, start: date, end: date, symbols: list[str]) -> pd.DataFrame:
         self.errors = []
         markets = [m for m in fed_markets(self._events()) if m["meeting"] >= FIRST_MEETING]
-        prices, how = {}, {"max": 0, "windows": 0, "empty": 0, "failed": 0}
+        prices, how = {}, {"with prices": 0, "empty": 0, "failed": 0}
         for m in markets:
             try:
-                series, method = self._history(m["token"], m["meeting"])
+                series = self._history(m["token"])
                 prices[m["token"]] = series
-                how[method] += 1
+                how["empty" if series.empty else "with prices"] += 1
             except Exception as exc:
                 how["failed"] += 1
                 if len(self.errors) < 3:
