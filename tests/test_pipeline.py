@@ -35,5 +35,7 @@ def test_strategist_only_sees_training_numbers(tmp_path):
         )
         + "\n"
     )
+    paths.approved.mkdir(parents=True)
+    (paths.approved / "a.py").write_text("")
     board = pipeline.leaderboard(paths)
-    assert "holdout" not in json.dumps(board)
+    assert board and "holdout" not in json.dumps(board)

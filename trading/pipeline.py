@@ -1,4 +1,4 @@
-"""One round: propose, sandbox, lookahead test, backtest, bar, review, file it."""
+"""One round: propose, sandbox, lookahead test, duplicate check, backtest, bar, review, file it."""
 
 from __future__ import annotations
 
@@ -10,6 +10,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from trading.engine import duplicates
 from trading.engine.backtest import BacktestResult, run_backtest, split_index
 from trading.engine.evaluate import evaluate_candidate
 from trading.engine.gate import check_bar
@@ -47,6 +48,10 @@ class Paths:
     @property
     def allocation_log(self) -> Path:
         return self.root / "runs/allocations.jsonl"
+
+    @property
+    def fingerprints(self) -> Path:
+        return self.root / "runs/fingerprints"
 
     @property
     def rounds(self) -> Path:
@@ -92,6 +97,27 @@ def leaderboard(paths: Paths) -> list[dict]:
     return [{"name": r["name"], "thesis": r["thesis"], "train": r["train"]} for r in approved]
 
 
+HISTORY_LIMIT = 200  # newest ideas kept in the strategist's prompt
+THESIS_CHARS = 140
+
+
+def idea_history(paths: Paths) -> list[str]:
+    """One short line per strategy ever tried, newest last: name, outcome, thesis."""
+    live = {p.stem for p in paths.approved.glob("*.py")}
+    retired = {p.stem for p in paths.retired.glob("*.py")}
+    lines = []
+    for r in _read_jsonl(paths.rounds):
+        if r["name"] in retired:
+            outcome = "retired"
+        elif r["approved"] and r["name"] in live:
+            outcome = "approved"
+        else:
+            outcome = f"rejected at {r['stage']}"
+        thesis = " ".join(r.get("thesis", "").split())[:THESIS_CHARS]
+        lines.append(f"{r['name']} ({outcome}): {thesis}")
+    return lines[-HISTORY_LIMIT:]
+
+
 def recent_rejections(paths: Paths) -> list[dict]:
     return [
         {"name": r["name"], "stage": r["stage"], "reason": r["reason"], "notes": r["notes"]}
@@ -115,6 +141,38 @@ def baseline_holdout(bars: dict[str, pd.DataFrame]) -> BacktestResult:
     return run_backtest(positions, bars, period=holdout)
 
 
+def known_fingerprints(
+    bars: dict[str, pd.DataFrame], paths: Paths, *, exclude: str = ""
+) -> dict[str, duplicates.Fingerprint]:
+    """Fingerprints of every strategy file kept so far (approved, retired or rejected).
+
+    A file with no saved fingerprint yet is run once to make one. A file that fails the
+    checks gets an empty placeholder, so it isn't run again every round.
+    """
+    index = next(iter(bars.values())).index
+    train_idx, _ = split_index(index)
+    out = {}
+    for folder in (paths.approved, paths.retired, paths.candidates):
+        for file in sorted(folder.glob("*.py")):
+            name = file.stem
+            if name == exclude or name in out:
+                continue
+            fp_path = paths.fingerprints / f"{name}.npz"
+            if not fp_path.exists():
+                evaluation = evaluate_candidate(file.read_text(encoding="utf-8"), bars)
+                if evaluation.ok:
+                    duplicates.save(
+                        duplicates.fingerprint(evaluation.positions, train_idx), fp_path
+                    )
+                else:
+                    fp_path.parent.mkdir(parents=True, exist_ok=True)
+                    fp_path.write_bytes(b"")
+            fp = duplicates.load(fp_path)
+            if fp is not None:
+                out[name] = fp
+    return out
+
+
 def run_round(
     bars: dict[str, pd.DataFrame],
     *,
@@ -126,7 +184,9 @@ def run_round(
     paths.candidates.mkdir(parents=True, exist_ok=True)
     paths.approved.mkdir(parents=True, exist_ok=True)
 
-    proposal = propose(leaderboard(paths), recent_rejections(paths), sorted(bars))
+    proposal = propose(
+        leaderboard(paths), recent_rejections(paths), sorted(bars), history=idea_history(paths)
+    )
     name = _unique_name(proposal.name, paths)
     header = f'"""{name}: {proposal.thesis}"""\n\n'
     code = proposal.code if proposal.code.lstrip().startswith('"""') else header + proposal.code
@@ -151,6 +211,14 @@ def run_round(
 
     index = next(iter(bars.values())).index
     train_idx, holdout_idx = split_index(index)
+    fp = duplicates.fingerprint(evaluation.positions, train_idx)
+    match = duplicates.find_duplicate(fp, known_fingerprints(bars, paths, exclude=name))
+    duplicates.save(fp, paths.fingerprints / f"{name}.npz")
+    if match:
+        record.stage = record.reason = "duplicate"
+        record.notes = f"trades like {match[0]}: {match[1]}"
+        return _finish(record, paths)
+
     record.train = run_backtest(evaluation.positions, bars, period=train_idx).as_dict()
     holdout = run_backtest(evaluation.positions, bars, period=holdout_idx)
     baseline = baseline_holdout(bars)

@@ -37,8 +37,14 @@ class Proposal:
     cost_usd: float | None = None
 
 
-def build_prompt(leaderboard: list[dict], rejections: list[dict], symbols: list[str]) -> str:
+def build_prompt(
+    leaderboard: list[dict],
+    rejections: list[dict],
+    symbols: list[str],
+    history: list[str] | None = None,
+) -> str:
     contract = inspect.getdoc(interface)
+    tried = "\n".join(history) if history else "none yet"
     return (
         f"Write ONE new strategy.\n\nThe contract:\n{contract}\n\n"
         f"It runs on each of these symbols separately: {', '.join(symbols)}.\n"
@@ -48,6 +54,9 @@ def build_prompt(leaderboard: list[dict], rejections: list[dict], symbols: list[
         f"{json.dumps(leaderboard[:5], indent=1) if leaderboard else 'none yet'}\n\n"
         "Recent rejections, with the reason. Do not repeat these mistakes:\n"
         f"{json.dumps(rejections[-8:], indent=1) if rejections else 'none yet'}\n\n"
+        "Every idea tried so far (name, outcome, thesis). Do not resubmit any of these, even "
+        "under a new name; a strategy whose trades match an earlier one is rejected as a "
+        f"duplicate before it is tested:\n{tried}\n\n"
         "Return a short snake_case name, a two-line thesis, and the full file contents as code. "
         "Try something meaningfully different from what is already listed."
     )
@@ -57,13 +66,14 @@ def propose(
     leaderboard: list[dict],
     rejections: list[dict],
     symbols: list[str],
+    history: list[str] | None = None,
     *,
     cost_log: str | None = "runs/agent_costs.jsonl",
     daily_cap: int | None = 40,
     model: str | None = None,
 ) -> Proposal:
     result = call_agent(
-        build_prompt(leaderboard, rejections, symbols),
+        build_prompt(leaderboard, rejections, symbols, history),
         schema=SCHEMA,
         tools=[],
         system_prompt=SYSTEM,

@@ -67,6 +67,7 @@ Each agent task runs 3 times and is graded on the result with
 | Strategist | Claude writes one strategy file per round to a fixed interface | `trading/strategist/` |
 | Sandbox | Import allowlist, banned calls, separate process, timeout, no network | [`jf-sandbox`](https://github.com/joshtopher/agent-toolkit/tree/main/packages/sandbox) |
 | Lookahead test | Scrambles future bars; any change to a past signal fails the strategy | `trading/engine/evaluate.py` |
+| Duplicate check | Rejects a strategy whose training-period trades match one already tried, before any backtest or review | `trading/engine/duplicates.py` |
 | Backtest | Equal weight, long only, 1 bp fee + 5 bp slippage, last ~6 months held out | `trading/engine/backtest.py` |
 | Bar | Beat buy-and-hold's held-out Sharpe, drawdown under 20%, 20+ trades | `trading/engine/gate.py` |
 | Reviewer | Claude with fixed reason codes: lookahead, overfitting, unsafe, no edge, messy | [`reviewbot`](https://github.com/joshtopher/reviewbot) |
@@ -74,7 +75,8 @@ Each agent task runs 3 times and is graded on the result with
 Agents run as headless Claude Code calls (`claude -p`) through
 [`jf-agentcall`](https://github.com/joshtopher/agent-toolkit/tree/main/packages/agentcall),
 with schema-checked JSON, no tools, a cost log and a daily cap. The strategist only ever sees
-training-period results, never the held-out numbers.
+training-period results, never the held-out numbers. It also gets a one-line list of every idea
+tried so far, with its outcome, so it doesn't resubmit old ideas under new names.
 
 Files are the hand-offs: candidates land in `trading/strategies/candidates/`, approved ones
 move to `trading/strategies/approved/`, and every round appends to `runs/rounds.jsonl`

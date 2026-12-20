@@ -49,7 +49,7 @@ def dry_run_agents():
     ]
     count = {"n": 0}
 
-    def propose(leaderboard, rejections, symbols):
+    def propose(leaderboard, rejections, symbols, history=None):
         name, thesis, code = ideas[count["n"] % len(ideas)]
         count["n"] += 1
         return Proposal(name, thesis, code, 0.0)
@@ -67,8 +67,8 @@ def make_agents(dry_run: bool, daily_cap: int, model: str | None):
     from trading.reviewer import review_candidate
     from trading.strategist.agent import propose as real_propose
 
-    def propose(lb, rej, syms):
-        return real_propose(lb, rej, syms, daily_cap=daily_cap, model=model)
+    def propose(lb, rej, syms, history=None):
+        return real_propose(lb, rej, syms, history, daily_cap=daily_cap, model=model)
 
     def review(code, report):
         return review_candidate(code, report, daily_cap=daily_cap, model=model)
