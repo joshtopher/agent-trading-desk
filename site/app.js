@@ -390,7 +390,12 @@ function reasonText(row) {
     const m = /Sharpe (-?[\d.]+) is not above buy-and-hold's (-?[\d.]+)/.exec(row.notes);
     if (m) return `Sharpe ${num(+m[1])}; just holding got ${num(+m[2])}`;
   }
-  const text = REASON[code] || row.reason || REASON[row.stage] || "";
+  // Reasons written by the re-test read like "Re-test: misses the bar: no_edge"; swap the codes
+  // for plain words.
+  const raw = REASON[code] || row.reason || REASON[row.stage] || "";
+  const text = raw
+    .replace(/misses the bar/gi, "failed the test")
+    .replace(/\b[a-z]+(?:_[a-z]+)+\b/g, (c) => (REASON[c] ? REASON[c].toLowerCase() : c.replace(/_/g, " ")));
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
