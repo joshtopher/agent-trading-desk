@@ -161,7 +161,6 @@ def build_history(
             "tested": tested,
             "backtest_gain_pct": _round(holdout.get("total_return", None)),
             "backtest_sharpe": _round(holdout.get("sharpe", None), 2),
-            "family": r.get("family") or row.get("family"),
             "source": r.get("source") or row.get("source"),
         }
         joined = state.get("joined", {}).get(name)

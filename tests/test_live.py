@@ -85,7 +85,7 @@ def test_live_loop_dry_run(tmp_path, monkeypatch):
     assert "peeker" not in allocation["weights"]
     assert sum(allocation["weights"].values()) + allocation["cash"] == pytest.approx(1.0)
     assert (tmp_path / "runs/order_plan.json").exists()
-    assert "Reserve" in readme.read_text()
+    assert "Unused cash" in readme.read_text()
     site = json.loads((tmp_path / "site/data/strategies.json").read_text())
     by_name = {row["name"]: row for row in site["strategies"]}
     assert by_name["ma_cross"]["status"] in {"live", "bench"}

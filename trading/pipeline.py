@@ -386,16 +386,16 @@ def results_markdown(paths: Paths) -> str:
         return "No rounds yet."
     approved = [r for r in rounds if r["approved"]]
     lines = [
-        f"{len(rounds)} rounds, {len(approved)} approved, "
-        f"estimated model spend ${sum(r.get('cost_usd') or 0 for r in rounds):.2f}.",
+        f"{len(rounds)} ideas tried, {len(approved)} approved, "
+        f"about ${sum(r.get('cost_usd') or 0 for r in rounds):.2f} of Claude usage.",
         "",
-        "| Strategy | Held-out return | Sharpe | Max drawdown | Trades |",
+        "| Strategy | Return | Sharpe | Worst drop | Trades |",
         "| --- | --- | --- | --- | --- |",
     ]
     if approved:
         base = approved[-1]["baseline_holdout"]
         lines.append(
-            f"| Buy-and-hold (baseline) | {base['total_return']:.1%} | {base['sharpe']:.2f} | "
+            f"| Buy and hold (benchmark) | {base['total_return']:.1%} | {base['sharpe']:.2f} | "
             f"{base['max_drawdown']:.1%} | {base['trades']} |"
         )
     retired = {p.stem for p in paths.retired.glob("*.py")}
@@ -415,9 +415,9 @@ def results_markdown(paths: Paths) -> str:
     if rejected:
         lines += [
             "",
-            "**Recent rejections**",
+            "**Latest rejections**",
             "",
-            "| Strategy | Caught at | Reason |",
+            "| Strategy | Stopped at | Why |",
             "| --- | --- | --- |",
         ]
         lines += [f"| {r['name']} | {r['stage']} | {r['reason']} |" for r in rejected]

@@ -78,13 +78,13 @@ def live_markdown(ledger, roster: Roster, checks, paths: pipeline.Paths, now: da
         if rows:
             first, last = rows[0]["equity"], rows[-1]["equity"]
             change = last / first - 1 if first else 0.0
-            lines.append(f"Paper account: ${last:,.2f} ({change:+.1%} since the first live run).")
+            lines.append(f"Paper account: ${last:,.2f} ({change:+.1%} since the first run).")
     lines += [
         "",
-        f"Roster: {len(roster.live)} live, {len(roster.bench)} on the bench. "
-        "Gain is the sleeve's own return since it opened.",
+        f"{len(roster.live)} strategies trading, {len(roster.bench)} on the bench. "
+        "Gain is each sleeve's own return since it opened.",
         "",
-        "| Strategy | Status | Sleeve | Share | Gain | Held-out Sharpe today |",
+        "| Strategy | Status | Sleeve | Share | Gain | Sharpe today |",
         "| --- | --- | --- | --- | --- | --- |",
     ]
     shares = ledger.shares()
@@ -99,13 +99,13 @@ def live_markdown(ledger, roster: Roster, checks, paths: pipeline.Paths, now: da
             f"{'' if sharpe is None else f'{sharpe:.2f}'} |"
         )
     cash = ledger.reserve / ledger.total if ledger.total else 1.0
-    lines.append(f"| Reserve (cash) | | ${ledger.reserve:,.0f} | {cash:.0%} | | |")
+    lines.append(f"| Unused cash | | ${ledger.reserve:,.0f} | {cash:.0%} | | |")
     if not ledger.sleeves:
         lines += ["", "No live strategies right now, so the account stays in cash."]
     bench = [c for c in checks if not c.retired and c.status == "bench"]
     if bench:
         info = state.get("bench", {})
-        lines += ["", "**On the bench** (rechecked daily, back when a slot opens)", ""]
+        lines += ["", "**On the bench** (rechecked daily, back when a spot opens)", ""]
         for c in sorted(bench, key=lambda c: -(c.holdout.get("sharpe") or -99)):
             since = info.get(c.name, {}).get("date", "")
             lines.append(f"- {c.name}, since {since}: {'passes' if c.passed else 'misses'} today")
