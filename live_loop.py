@@ -1,17 +1,17 @@
 """Version 3: the daily live loop. GitHub Actions runs it every weekday after the US close.
 
 uv run python live_loop.py --synthetic --dry-run   # made-up data, fake agents, no orders
-uv run python live_loop.py                         # real data; AI rounds if Claude is set up;
-                                                   # plans orders but sends nothing
-uv run python live_loop.py --submit                # also sends the orders to the PAPER account
+uv run python live_loop.py                         # real data; AI rounds if Claude is set up
+
+The loop never sends orders. It writes runs/order_plan.json, and send_orders.py (the separate
+"trade" workflow) sends that plan to the paper account.
 
 Steps, in order:
 1. New AI rounds (a few a day, under the daily cap).
 2. Recheck every live and benched strategy on the newest data; retire the ones that keep
    failing, and keep at most --roster-cap strategies live (the weakest go to the bench).
 3. Allocate the money across the live strategies; new ones start on probation.
-4. Plan orders to those weights under the risk limits and kill switch, and send them only
-   with --submit.
+4. Plan orders to those weights under the risk limits and kill switch (sends nothing).
 """
 
 from __future__ import annotations
@@ -117,15 +117,12 @@ def main(argv=None) -> int:
     parser.add_argument("--model", default=None)
     parser.add_argument("--synthetic", action="store_true", help="made-up bars, no Alpaca")
     parser.add_argument("--dry-run", action="store_true", help="fake agents, no Claude calls")
-    parser.add_argument("--submit", action="store_true", help="send orders to the paper account")
     parser.add_argument(
         "--roster-cap", type=int, default=ROSTER_CAP, help="most strategies live at once"
     )
     parser.add_argument("--update-readme", action="store_true")
     parser.add_argument("--root", default=".", help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
-    if args.submit and args.synthetic:
-        parser.error("--submit can't be used with --synthetic")
 
     now = datetime.now(UTC)
     paths = pipeline.Paths(Path(args.root))
@@ -195,8 +192,6 @@ def main(argv=None) -> int:
         order_args.append("--synthetic")
     else:
         order_args.append("--log-equity")
-    if args.submit:
-        order_args += ["--submit", "--yes"]
     plan_orders.main(order_args)
 
     if args.update_readme:

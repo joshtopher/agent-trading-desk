@@ -84,6 +84,9 @@ def main(argv=None) -> int:
         limits=limits,
     )
     plan.notes = notes + plan.notes
+    plan.created = datetime.now(UTC).isoformat(timespec="seconds")
+    plan.synthetic = args.synthetic
+    plan.account = {"equity": round(equity, 2), "positions": positions}
 
     print(f"Approved strategies used: {', '.join(signals) or 'none'}")
     for name, sig in signals.items():

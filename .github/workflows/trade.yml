@@ -1,0 +1,58 @@
+name: trade
+
+# Sends the order plan that the live loop committed to the Alpaca PAPER account.
+# - Automatically after a scheduled live loop run succeeds, once the repo variable
+#   LIVE_ORDERS is "on". A live loop run you start by hand never triggers it.
+# - By hand: Actions > trade > Run workflow.
+# send_orders.py refuses a stale plan (over 12 hours old), a plan already sent, a plan made
+# before the account changed, and anything while the kill switch is on.
+
+on:
+  workflow_run:
+    workflows: ["live loop"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live-loop
+  cancel-in-progress: false
+
+jobs:
+  trade:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'schedule' &&
+       vars.LIVE_ORDERS == 'on')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+      TRADING_KILL_SWITCH: ${{ vars.TRADING_KILL_SWITCH }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: astral-sh/setup-uv@v6
+      - name: Install
+        run: uv sync --python 3.12
+      - name: Send the plan
+        run: |
+          if [ -z "$ALPACA_API_KEY" ] || [ -z "$ALPACA_SECRET_KEY" ]; then
+            echo "::warning::Add the ALPACA_API_KEY and ALPACA_SECRET_KEY secrets (paper keys)."
+            exit 0
+          fi
+          uv run python send_orders.py --yes
+      - name: Save the order log to the repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add runs
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          git commit -m "Trade: $(date -u +%Y-%m-%d)"
+          git pull --rebase
+          git push

@@ -26,14 +26,32 @@ class OrderPlan:
     blocked: str = ""  # why no orders at all, if any
     notes: list[str] = field(default_factory=list)
     target_weights: dict[str, float] = field(default_factory=dict)
+    created: str = ""  # when the plan was made, UTC ISO time; also the plan's id
+    account: dict = field(default_factory=dict)  # equity and positions the plan was made from
+    synthetic: bool = False  # made from made-up data: never sent
 
     def as_dict(self) -> dict:
         return {
+            "created": self.created,
+            "synthetic": self.synthetic,
+            "account": self.account,
             "blocked": self.blocked,
             "notes": self.notes,
             "target_weights": self.target_weights,
             "orders": [asdict(o) for o in self.orders],
         }
+
+    @classmethod
+    def from_dict(cls, d: dict) -> OrderPlan:
+        return cls(
+            orders=[Order(**o) for o in d.get("orders", [])],
+            blocked=d.get("blocked", ""),
+            notes=list(d.get("notes", [])),
+            target_weights=dict(d.get("target_weights", {})),
+            created=d.get("created", ""),
+            account=dict(d.get("account", {})),
+            synthetic=bool(d.get("synthetic", False)),
+        )
 
 
 def target_weights(

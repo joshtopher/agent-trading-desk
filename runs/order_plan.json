@@ -1,0 +1,19 @@
+{
+  "blocked": "",
+  "notes": [],
+  "target_weights": {
+    "AAA": 0.0,
+    "BBB": 0.1,
+    "CCC": 0.0,
+    "SPY": 0.0
+  },
+  "orders": [
+    {
+      "symbol": "BBB",
+      "side": "buy",
+      "qty": 141,
+      "est_value": 9931.65,
+      "reason": "up to 10.0% of the account"
+    }
+  ]
+}

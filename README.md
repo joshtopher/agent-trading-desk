@@ -111,7 +111,8 @@ runs `live_loop.py`:
    a better Sharpe over the last ~3 months and less to ones that move together. Every strategy
    that passed today's recheck gets at least 10%, and none gets more than 40%. The rest stays
    in cash.
-5. **Orders:** `plan_orders.py` plans paper orders to those weights under the limits above.
+5. **Order plan:** `plan_orders.py` plans paper orders to those weights under the limits
+   above and commits them to `runs/order_plan.json`. The loop never sends orders.
 
 Steps 2 to 5 are plain code with no AI in them. Each run commits the roster, weights and logs
 back to `runs/`, and updates the table below.
@@ -119,9 +120,11 @@ back to `runs/`, and updates the table below.
 Setup: three repository secrets, `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`, so the
 AI rounds count against a Claude subscription instead of API billing), `ALPACA_API_KEY` and
 `ALPACA_SECRET_KEY` (paper keys). Without them the job skips what it can't do and says why.
-Scheduled runs plan orders but **send them only once the repository variable `LIVE_ORDERS` is
-`on`**; a manual run sends them only if you tick "send orders". Setting the variable
-`TRADING_KILL_SWITCH` to `1` stops all orders.
+**Sending is a separate workflow**, `.github/workflows/trade.yml`, which runs
+`send_orders.py`. It runs after each scheduled live loop run once the repository variable
+`LIVE_ORDERS` is `on`, or when you start it by hand. It refuses a plan more than 12 hours old,
+a plan it already sent, a plan made before the account's positions changed, and everything
+while the variable `TRADING_KILL_SWITCH` is `1`.
 
 <!-- live:start -->
 Last run: 2026-12-20 03:46 UTC.
