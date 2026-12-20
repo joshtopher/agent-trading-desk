@@ -1,12 +1,12 @@
 {
-  "ts": "2026-12-20T03:39:24+00:00",
+  "ts": "2026-12-20T03:46:22+00:00",
   "weights": {
     "down_streak_reversal": 0.4,
-    "rsi2_pullback_uptrend": 0.0,
-    "ten_day_low_calm_uptrend": 0.0,
-    "turn_of_month_uptrend": 0.0
+    "rsi2_pullback_uptrend": 0.1,
+    "ten_day_low_calm_uptrend": 0.1,
+    "turn_of_month_uptrend": 0.1
   },
-  "cash": 0.6,
+  "cash": 0.3,
   "details": {
     "down_streak_reversal": {
       "recent_sharpe": 0.126,
@@ -16,17 +16,17 @@
     "rsi2_pullback_uptrend": {
       "recent_sharpe": -1.474,
       "overlap": 0.617,
-      "weight": 0.0
+      "weight": 0.1
     },
     "ten_day_low_calm_uptrend": {
       "recent_sharpe": -1.001,
       "overlap": 0.536,
-      "weight": 0.0
+      "weight": 0.1
     },
     "turn_of_month_uptrend": {
       "recent_sharpe": -0.999,
       "overlap": 0.325,
-      "weight": 0.0
+      "weight": 0.1
     }
   }
 }

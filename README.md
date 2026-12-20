@@ -117,16 +117,16 @@ Scheduled runs plan orders but **send them only once the repository variable `LI
 `TRADING_KILL_SWITCH` to `1` stops all orders.
 
 <!-- live:start -->
-Last run: 2026-12-20 03:39 UTC.
-Paper account: $100,000.00 (+0.0% since the first live day, 2 days logged).
+Last run: 2026-12-20 03:46 UTC.
+Paper account: $100,000.00 (+0.0% since the first live day, 3 days logged).
 
 | Strategy | Weight | Recent Sharpe | Held-out Sharpe today | Misses in a row |
 | --- | --- | --- | --- | --- |
 | down_streak_reversal | 40% | 0.13 | 0.73 | 0 |
-| rsi2_pullback_uptrend | 0% | -1.47 | 1.15 | 0 |
-| ten_day_low_calm_uptrend | 0% | -1.00 | 0.67 | 0 |
-| turn_of_month_uptrend | 0% | -1.00 | 1.57 | 0 |
-| Cash | 60% | | | |
+| rsi2_pullback_uptrend | 10% | -1.47 | 1.15 | 0 |
+| ten_day_low_calm_uptrend | 10% | -1.00 | 0.67 | 0 |
+| turn_of_month_uptrend | 10% | -1.00 | 1.57 | 0 |
+| Cash | 30% | | | |
 <!-- live:end -->
 
 ## Run it
