@@ -3,9 +3,9 @@ name: pizza snapshot
 # Every hour, save how busy pizza places near the Pentagon are (from pizzint.watch).
 # The source shows only the present moment, so this builds our own history.
 # Snapshots go to the `pizza-data` branch so main's history stays clean.
+# Paused: since Dec 2026 pizzint.watch answers "payment required", so there's nothing free to
+# save. To restart, add back `schedule: [{cron: "7 * * * *"}]` once a data feed works.
 on:
-  schedule:
-    - cron: "7 * * * *"
   workflow_dispatch:
 
 permissions:
