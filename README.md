@@ -99,16 +99,20 @@ Every weekday after the US close, a scheduled GitHub Actions job (`.github/workf
 runs `live_loop.py`:
 
 1. **New strategies:** a few AI rounds, under the same daily cap.
-2. **Recheck:** every approved strategy is tested again on the newest held-out window. A safety
-   failure retires it at once; missing the bar three runs in a row retires it to
+2. **Recheck:** every live and benched strategy is tested again on the newest held-out window.
+   A safety failure retires it at once; missing the bar three runs in a row retires it to
    `trading/strategies/retired/`.
-3. **Weights:** the allocator in `trading/live/allocator.py` gives more money to strategies with
+3. **Roster:** at most 8 strategies trade at once (repo variable `ROSTER_CAP`). When a new one
+   pushes the roster over, the one with the weakest held-out Sharpe moves to
+   `trading/strategies/benched/`, still rechecked daily, and the best benched one comes back
+   when a slot opens. A strategy that joins the roster is on probation for 14 days at a fixed 5%.
+4. **Weights:** the allocator in `trading/live/allocator.py` gives more money to strategies with
    a better Sharpe over the last ~3 months and less to ones that move together. Every strategy
    that passed today's recheck gets at least 10%, and none gets more than 40%. The rest stays
    in cash.
-4. **Orders:** `plan_orders.py` plans paper orders to those weights under the limits above.
+5. **Orders:** `plan_orders.py` plans paper orders to those weights under the limits above.
 
-Steps 2 to 4 are plain code with no AI in them. Each run commits the roster, weights and logs
+Steps 2 to 5 are plain code with no AI in them. Each run commits the roster, weights and logs
 back to `runs/`, and updates the table below.
 
 Setup: three repository secrets, `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`, so the

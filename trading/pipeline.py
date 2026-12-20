@@ -34,6 +34,10 @@ class Paths:
         return self.root / "trading/strategies/retired"
 
     @property
+    def benched(self) -> Path:
+        return self.root / "trading/strategies/benched"
+
+    @property
     def roster(self) -> Path:
         return self.root / "runs/roster.json"
 
@@ -105,10 +109,13 @@ def idea_history(paths: Paths) -> list[str]:
     """One short line per strategy ever tried, newest last: name, outcome, thesis."""
     live = {p.stem for p in paths.approved.glob("*.py")}
     retired = {p.stem for p in paths.retired.glob("*.py")}
+    benched = {p.stem for p in paths.benched.glob("*.py")}
     lines = []
     for r in _read_jsonl(paths.rounds):
         if r["name"] in retired:
             outcome = "retired"
+        elif r["name"] in benched:
+            outcome = "benched"
         elif r["approved"] and r["name"] in live:
             outcome = "approved"
         else:
@@ -126,7 +133,7 @@ def recent_rejections(paths: Paths) -> list[dict]:
 
 
 def _unique_name(name: str, paths: Paths) -> str:
-    folders = (paths.candidates, paths.approved, paths.retired)
+    folders = (paths.candidates, paths.approved, paths.benched, paths.retired)
     taken = {p.stem for folder in folders for p in folder.glob("*.py")}
     candidate, i = name, 2
     while candidate in taken:
@@ -152,7 +159,7 @@ def known_fingerprints(
     index = next(iter(bars.values())).index
     train_idx, _ = split_index(index)
     out = {}
-    for folder in (paths.approved, paths.retired, paths.candidates):
+    for folder in (paths.approved, paths.benched, paths.retired, paths.candidates):
         for file in sorted(folder.glob("*.py")):
             name = file.stem
             if name == exclude or name in out:
@@ -276,7 +283,12 @@ def results_markdown(paths: Paths) -> str:
     retired = {p.stem for p in paths.retired.glob("*.py")}
     for r in approved:
         h = r["holdout"]
-        label = f"{r['name']} (retired)" if r["name"] in retired else r["name"]
+        benched = {p.stem for p in paths.benched.glob("*.py")}
+        label = r["name"]
+        if r["name"] in retired:
+            label += " (retired)"
+        elif r["name"] in benched:
+            label += " (benched)"
         lines.append(
             f"| {label} | {h['total_return']:.1%} | {h['sharpe']:.2f} | "
             f"{h['max_drawdown']:.1%} | {h['trades']} |"

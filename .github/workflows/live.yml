@@ -38,6 +38,7 @@ jobs:
         ${{ (github.event_name == 'schedule' && vars.LIVE_ORDERS == 'on')
             || (github.event_name == 'workflow_dispatch' && inputs.send_orders) }}
       AI_ROUNDS: ${{ inputs.ai_rounds || '3' }}
+      ROSTER_CAP: ${{ vars.ROSTER_CAP || '8' }}
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
@@ -52,7 +53,7 @@ jobs:
         run: uv sync --python 3.12
       - name: Live loop
         run: |
-          FLAGS="--ai-rounds $AI_ROUNDS --update-readme"
+          FLAGS="--ai-rounds $AI_ROUNDS --roster-cap $ROSTER_CAP --update-readme"
           if [ "$SEND_ORDERS" = "true" ]; then FLAGS="$FLAGS --submit"; fi
           echo "Sending orders: $SEND_ORDERS"
           uv run python live_loop.py $FLAGS
