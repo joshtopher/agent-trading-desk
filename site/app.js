@@ -1,9 +1,15 @@
 // Agent Trading Desk dashboard. Reads data/strategies.json and data/curves/*.json, which the
 // live loop writes after each daily run (trading/live/history.py). No build step, no backend.
+// The data is read live from the repo's main branch, so a new commit shows up within minutes
+// without a deploy; the copy deployed with the site is the fallback.
 
 const main = document.getElementById("main");
 const tip = document.getElementById("tip");
-const DATA = "data/strategies.json";
+const LIVE_DATA = "https://raw.githubusercontent.com/joshtopher/agent-trading-desk/main/site/data/";
+const LOCAL_DATA = "data/";
+let dataBase = LOCAL_DATA;
+// GitHub caches these files for a few minutes; a per-minute query string keeps it short.
+const fresh = () => `?t=${Math.floor(Date.now() / 60000)}`;
 
 const STATUS = {
   live: { label: "On the roster", order: 0 },
@@ -397,7 +403,7 @@ function gainCaption(row) {
 }
 
 async function getJSON(url) {
-  const res = await fetch(url, { cache: "no-cache" });
+  const res = await fetch(url);
   if (!res.ok) throw new Error(`${url}: ${res.status}`);
   return res.json();
 }
@@ -409,7 +415,7 @@ async function curve(row, kind) {
   if (!curveCache.has(key)) {
     curveCache.set(
       key,
-      getJSON(`data/curves/${encodeURIComponent(key)}.json`).catch(() => null),
+      getJSON(`${dataBase}curves/${encodeURIComponent(key)}.json${dataBase === LIVE_DATA ? fresh() : ""}`).catch(() => null),
     );
   }
   const c = await curveCache.get(key);
@@ -1403,7 +1409,12 @@ function route() {
 
 async function start() {
   try {
-    data = await getJSON(DATA);
+    try {
+      data = await getJSON(`${LIVE_DATA}strategies.json${fresh()}`);
+      dataBase = LIVE_DATA;
+    } catch {
+      data = await getJSON(`${LOCAL_DATA}strategies.json`);
+    }
     if (!data.strategies || !data.strategies.length) data = null;
   } catch {
     data = null;

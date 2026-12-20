@@ -36,7 +36,7 @@ def test_site_files_point_at_the_data():
     app = (ROOT / "site/app.js").read_text(encoding="utf-8")
     assert 'src="app.js"' in html and 'href="styles.css"' in html
     assert "No real money" in html
-    assert '"data/strategies.json"' in app and "data/curves/" in app
+    assert "site/data/" in app and "strategies.json" in app and "curves/" in app
     # Every field the site reads from a row must be one the live loop writes.
     used = set(re.findall(r"\b(?:row|r)\.([a-z_]+)", app))
     known = ROW_FIELDS | LIVE_FIELDS | {"stage", "reason", "notes", "probation_until", "positions"}
