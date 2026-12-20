@@ -141,7 +141,7 @@ Setup: three repo secrets. `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`,
 subscription), and `ALPACA_API_KEY` and `ALPACA_SECRET_KEY` (paper account keys).
 
 <!-- live:start -->
-Last run: 2026-12-20 05:56 UTC.
+Last run: 2026-12-20 12:21 UTC.
 Paper account: $100,000.00 (+0.0% since the first run).
 
 8 strategies trading, 6 on the bench. Gain is each sleeve's own return since it opened.
