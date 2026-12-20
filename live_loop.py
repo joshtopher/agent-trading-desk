@@ -109,7 +109,8 @@ def live_markdown(ledger, roster: Roster, checks, paths: pipeline.Paths, now: da
         for c in sorted(bench, key=lambda c: -(c.holdout.get("sharpe") or -99)):
             since = info.get(c.name, {}).get("date", "")
             lines.append(f"- {c.name}, since {since}: {'passes' if c.passed else 'misses'} today")
-    retired = state.get("retired", {})
+    in_play = set(ledger.sleeves) | {c.name for c in bench}
+    retired = {k: v for k, v in state.get("retired", {}).items() if k not in in_play}
     if retired:
         lines += ["", "**Retired**", ""]
         for name, info in sorted(retired.items(), key=lambda kv: kv[1]["date"], reverse=True)[:10]:

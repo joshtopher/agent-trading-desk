@@ -52,3 +52,19 @@ def test_rounds_stop_once_the_roster_is_full(tmp_path):
     bars = synthetic_universe(("AAA", "SPY"), n=400)
     records = run_rounds(bars, 5, propose=propose, review=review, paths=paths, stop_at_live=2)
     assert records == []
+
+
+def test_results_use_the_newest_recheck_and_skip_retired(tmp_path):
+    paths = pipeline.Paths(tmp_path)
+    paths.rounds.parent.mkdir(parents=True)
+    h = {"total_return": 0.01, "sharpe": 1.0, "max_drawdown": 0.01, "trades": 30}
+    paths.rounds.write_text(json.dumps({"name": "old", "approved": True, "holdout": h}) + "\n")
+    checks = [
+        {"name": "live_one", "status": "live", "retired": False, "holdout": h},
+        {"name": "bench_one", "status": "bench", "retired": False, "holdout": h},
+        {"name": "gone", "status": "live", "retired": True, "holdout": h},
+    ]
+    paths.roster_log.write_text(json.dumps({"baseline_holdout": h, "checks": checks}) + "\n")
+    md = pipeline.results_markdown(paths)
+    assert "live_one" in md and "bench_one (benched)" in md
+    assert "gone" not in md and "| old |" not in md

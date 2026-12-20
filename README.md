@@ -1,8 +1,23 @@
 # agent-trading-desk
 
+[![tests](https://github.com/joshtopher/agent-trading-desk/actions/workflows/ci.yml/badge.svg)](https://github.com/joshtopher/agent-trading-desk/actions/workflows/ci.yml)
+[![daily loop](https://github.com/joshtopher/agent-trading-desk/actions/workflows/live.yml/badge.svg)](https://github.com/joshtopher/agent-trading-desk/actions/workflows/live.yml)
+
 AI agents invent ways to trade stocks, test them, and trade the good ones with fake money.
+It runs by itself on GitHub every weekday. **[See the live dashboard](https://joshtopher.github.io/agent-trading-desk/)**
+
 The point is the engineering: the AI writes code, and nothing it writes is trusted until plain
 code has checked it.
+
+- **Agents:** a strategist (Claude) writes each trading rule as Python code. A reviewer
+  (Claude) looks for cheating or luck.
+- **Checks:** a sandbox, a test that catches peeking at future prices, a copy check, and a
+  backtest on months the agents never saw, all following the wash sale rule.
+- **Daily loop:** new ideas, a recheck of every strategy, the best 8 kept, paper orders sent.
+- **Built with:** Python, Claude Code, Alpaca (a broker with a fake-money account), GitHub
+  Actions and Pages, and my own libraries
+  [agent-toolkit](https://github.com/joshtopher/agent-toolkit) and
+  [reviewbot](https://github.com/joshtopher/reviewbot).
 
 ```
 strategist (Claude) writes a strategy
@@ -25,6 +40,9 @@ strategist (Claude) writes a strategy
 - **SPY:** a fund that holds the 500 biggest US companies. Its price stands for "the market".
 - **Fed:** the US central bank. Its interest rate decisions move the whole market.
 - **Sleeve:** the slice of money a strategy controls.
+- **Wash sale rule:** a US tax rule. If you sell a stock at a loss and buy it back within 30
+  days, the loss doesn't count. Strategies are tested as if they follow it, and orders never
+  break it.
 
 ## Which stocks
 
@@ -39,22 +57,30 @@ Strategies trade a fixed list of 100 US stocks (`trading/engine/data.py`), picke
 
 ## Results
 
-Strategies that passed, against buy and hold, on the unseen months.
+Strategies still in play (trading or on the bench), against buy and hold.
 
 <!-- results:start -->
-80 ideas tried, 8 approved, about $6.05 of Claude usage.
+80 ideas tried, about $6.05 of Claude usage.
+
+Numbers from the newest recheck, on the unseen months, with the wash sale rule.
 
 | Strategy | Return | Sharpe | Worst drop | Trades |
 | --- | --- | --- | --- | --- |
-| Buy and hold (benchmark) | 4.5% | 0.56 | 15.8% | 0 |
-| rsi2_pullback_uptrend (benched) | 2.8% | 1.15 | 3.7% | 109 |
-| down_streak_reversal | 1.0% | 0.73 | 1.2% | 94 |
-| ten_day_low_calm_uptrend (retired) | 1.5% | 0.67 | 2.4% | 102 |
-| turn_of_month_uptrend (benched) | 5.0% | 1.57 | 2.7% | 112 |
-| bollinger_lower_band_uptrend_snapback | 3.5% | 1.83 | 1.7% | 39 |
-| shock_day_low_uptrend_bounce (retired) | 1.3% | 0.91 | 1.4% | 116 |
-| market_ten_day_low_rebound | 5.2% | 1.84 | 1.9% | 198 |
-| market_bollinger_stretch_rebound (benched) | 3.1% | 1.07 | 2.0% | 48 |
+| Buy and hold (benchmark) | 2.8% | 0.38 | 9.9% | 1 |
+| market_ten_day_low_rebound | 3.6% | 2.43 | 0.8% | 948 |
+| vol_scaled_weekly_drop_reversal | 1.4% | 1.81 | 0.7% | 195 |
+| idiosyncratic_lag_snapback | 0.7% | 1.47 | 0.6% | 213 |
+| gap_down_uptrend_reversal | 1.6% | 1.11 | 1.0% | 928 |
+| fed_calm_five_day_low_rebound | 0.8% | 1.10 | 0.4% | 179 |
+| volume_capitulation_reversal | 1.0% | 1.06 | 0.7% | 366 |
+| bollinger_lower_band_uptrend_snapback | 0.8% | 1.04 | 0.8% | 193 |
+| down_streak_reversal | 0.8% | 1.00 | 0.6% | 535 |
+| fifteen_day_low_uptrend_bounce (benched) | 0.9% | 0.82 | 1.4% | 513 |
+| turn_of_month_uptrend (benched) | 1.6% | 0.80 | 1.2% | 602 |
+| prior_low_break_uptrend_snapback (benched) | 1.3% | 0.80 | 1.3% | 1071 |
+| intraday_selloff_uptrend_rebound (benched) | 0.7% | 0.66 | 0.6% | 601 |
+| rsi2_pullback_uptrend (benched) | 0.8% | 0.58 | 1.3% | 605 |
+| market_bollinger_stretch_rebound (benched) | 1.5% | 0.53 | 3.2% | 378 |
 
 **Latest rejections**
 
@@ -98,7 +124,7 @@ Each agent task runs 3 times and is graded with
 | Sandbox | The code can't touch files, the network or other programs | [`jf-sandbox`](https://github.com/joshtopher/agent-toolkit/tree/main/packages/sandbox) |
 | Peeking test | Changes future prices; if any past decision changes, it was peeking | `trading/engine/evaluate.py` |
 | Copy check | Rejects a strategy that trades just like one already tried | `trading/engine/duplicates.py` |
-| Backtest | Past prices, with trading fees included | `trading/engine/backtest.py` |
+| Backtest | Past prices, with trading fees and the wash sale rule | `trading/engine/backtest.py`, `wash_rule.py` |
 | The bar | Steadier than buy and hold (higher Sharpe), worst drop under 20%, 20+ trades | `trading/engine/gate.py` |
 | Reviewer | Claude looks for peeking, luck, unsafe code, no real edge or messy code | [`reviewbot`](https://github.com/joshtopher/reviewbot) |
 
@@ -136,6 +162,7 @@ Safety limits on every order:
 - At most 10% of the account in one stock. Buying only, no betting on drops.
 - If the account is down 3% since yesterday, it only sells.
 - Orders under $50 are skipped.
+- No wash sales: after selling a stock at a loss, it isn't bought back for 30 days.
 
 Setup: three repo secrets. `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`, uses a Claude
 subscription), and `ALPACA_API_KEY` and `ALPACA_SECRET_KEY` (paper account keys).
@@ -171,7 +198,6 @@ Paper account: $100,000.00 (+0.0% since the first run).
 
 - shock_day_low_uptrend_bounce, 2026-12-20: re-test: misses the bar: no_edge
 - ten_day_low_calm_uptrend, 2026-12-20: re-test: misses the bar: no_edge
-- turn_of_month_uptrend, 2026-12-20: re-test: misses the bar: no_edge
 - wide_range_down_bar_rebound, 2026-12-20: re-test: reviewer said no: no_edge
 <!-- live:end -->
 
@@ -186,6 +212,7 @@ once it's listed in `sources.toml`.
 | `wiki` | Daily Wikipedia page views for each company: public attention | from 2015 |
 | `poly` | [Polymarket](https://polymarket.com) betting odds that the Fed cuts or raises rates at its next meeting | from late 2022 |
 | `congress` | Stock purchases and sales that House members filed in the last 30 days | from 2020 |
+| `pizza` | How busy pizza places near the Pentagon are (the "pizza index"). Built, but paused: its data feed now charges | none yet |
 
 ## Run it
 

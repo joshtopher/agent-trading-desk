@@ -380,37 +380,44 @@ def _finish(record: RoundRecord, paths: Paths) -> RoundRecord:
     return record
 
 
+def _row(label: str, h: dict) -> str:
+    return (
+        f"| {label} | {h['total_return']:.1%} | {h['sharpe']:.2f} | "
+        f"{h['max_drawdown']:.1%} | {h['trades']} |"
+    )
+
+
 def results_markdown(paths: Paths) -> str:
+    """Today's numbers for every strategy still in play (from the newest recheck), else the
+    numbers each approved idea had when it passed."""
     rounds = _read_jsonl(paths.rounds)
     if not rounds:
         return "No rounds yet."
     approved = [r for r in rounds if r["approved"]]
     lines = [
-        f"{len(rounds)} ideas tried, {len(approved)} approved, "
-        f"about ${sum(r.get('cost_usd') or 0 for r in rounds):.2f} of Claude usage.",
+        f"{len(rounds)} ideas tried, about "
+        f"${sum(r.get('cost_usd') or 0 for r in rounds):.2f} of Claude usage.",
         "",
         "| Strategy | Return | Sharpe | Worst drop | Trades |",
         "| --- | --- | --- | --- | --- |",
     ]
-    if approved:
-        base = approved[-1]["baseline_holdout"]
-        lines.append(
-            f"| Buy and hold (benchmark) | {base['total_return']:.1%} | {base['sharpe']:.2f} | "
-            f"{base['max_drawdown']:.1%} | {base['trades']} |"
+    checks = _read_jsonl(paths.roster_log)
+    latest = checks[-1] if checks else None
+    if latest and latest.get("checks"):
+        lines.insert(1, "")
+        lines.insert(
+            2,
+            "Numbers from the newest recheck, on the unseen months, with the wash sale rule.",
         )
-    retired = {p.stem for p in paths.retired.glob("*.py")}
-    for r in approved:
-        h = r["holdout"]
-        benched = {p.stem for p in paths.benched.glob("*.py")}
-        label = r["name"]
-        if r["name"] in retired:
-            label += " (retired)"
-        elif r["name"] in benched:
-            label += " (benched)"
-        lines.append(
-            f"| {label} | {h['total_return']:.1%} | {h['sharpe']:.2f} | "
-            f"{h['max_drawdown']:.1%} | {h['trades']} |"
-        )
+        lines.append(_row("Buy and hold (benchmark)", latest["baseline_holdout"]))
+        in_play = [c for c in latest["checks"] if not c.get("retired") and c.get("holdout")]
+        for c in sorted(in_play, key=lambda c: -c["holdout"]["sharpe"]):
+            label = c["name"] if c.get("status") != "bench" else f"{c['name']} (benched)"
+            lines.append(_row(label, c["holdout"]))
+    elif approved:
+        lines.append(_row("Buy and hold (benchmark)", approved[-1]["baseline_holdout"]))
+        for r in approved:
+            lines.append(_row(r["name"], r["holdout"]))
     rejected = [r for r in rounds if not r["approved"]][-10:]
     if rejected:
         lines += [
