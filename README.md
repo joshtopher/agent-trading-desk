@@ -16,7 +16,7 @@ Two steps are plain code, so the AI never grades its own work alone.
 ## Results
 
 <!-- results:start -->
-10 rounds, 3 approved, estimated model spend $2.64.
+11 rounds, 3 approved, estimated model spend $2.70.
 
 | Strategy | Held-out return | Sharpe | Max drawdown | Trades |
 | --- | --- | --- | --- | --- |
@@ -36,6 +36,7 @@ Two steps are plain code, so the AI never grades its own work alone.
 | volume_capitulation_reversal | bar | no_edge |
 | gap_down_uptrend_reversal | bar | no_edge |
 | vol_scaled_weekly_drop_reversal | review | no_edge |
+| vol_compression_trend_hold | review | no_edge |
 <!-- results:end -->
 
 ## Agent pass rates
@@ -112,7 +113,15 @@ Scheduled runs plan orders but **send them only once the repository variable `LI
 `TRADING_KILL_SWITCH` to `1` stops all orders.
 
 <!-- live:start -->
-No live runs yet.
+Last run: 2026-12-20 03:32 UTC.
+Paper account: $100,000.00 (+0.0% since the first live day, 1 days logged).
+
+| Strategy | Weight | Recent Sharpe | Held-out Sharpe today | Misses in a row |
+| --- | --- | --- | --- | --- |
+| down_streak_reversal | 40% | 0.13 | 0.73 | 0 |
+| rsi2_pullback_uptrend | 0% | -1.47 | 1.15 | 0 |
+| ten_day_low_calm_uptrend | 0% | -1.00 | 0.67 | 0 |
+| Cash | 60% | | | |
 <!-- live:end -->
 
 ## Run it
