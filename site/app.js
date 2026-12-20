@@ -21,6 +21,7 @@ const FAMILY = {
   calendar: "Calendar",
   volatility: "Volatility",
   volume: "Volume",
+  market_regime: "Market regime",
   other: "Other",
 };
 
@@ -65,7 +66,8 @@ function s(tag, attrs = {}) {
 }
 
 const words = (name) => name.replace(/_/g, " ");
-const family = (f) => FAMILY[f] || (f ? words(f) : "Other");
+const sentence = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+const family = (f) => FAMILY[f] || (f ? sentence(words(f)) : "Other");
 const statusLabel = (st) => STATUS[st]?.label || st;
 const isOnRoster = (row) => row.status === "live" || row.status === "probation";
 
