@@ -30,7 +30,7 @@ def collect_approved(
             continue
         base.save(name, rows, root)
         lines.append(f"{name}: {len(rows)} rows saved")
-        lines += [f"{name}: skipped {err}" for err in getattr(collector, "errors", [])]
+        lines += [f"{name}: note: {err}" for err in getattr(collector, "errors", [])]
     return lines
 
 

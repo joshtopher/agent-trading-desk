@@ -116,3 +116,21 @@ def test_congress_counts_by_disclosure_date_over_30_days():
     assert values[pd.Timestamp("2025-02-19")] == 0
     assert "TSLA" not in set(rows["symbol"])
     assert json.dumps(sorted(set(rows["field"]))) == '["buys_30d", "sells_30d"]'
+
+
+def test_falls_back_to_time_windows_when_max_is_empty():
+    calls = []
+
+    def get(url):
+        calls.append(url)
+        if "public-search" in url:
+            return EVENTS
+        if "interval=max" in url:
+            return {"history": []}
+        token = url.split("market=")[1].split("&")[0]
+        return {"history": [{"t": _ts(d), "p": p} for d, p in PRICES.get(token, [])]}
+
+    c = PolymarketFed(get=get)
+    rows = c.fetch(date(2024, 1, 1), date(2026, 1, 1), [])
+    assert not rows.empty and any("startTs" in u for u in calls)
+    assert "windows" in c.errors[-1]

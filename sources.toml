@@ -1,3 +1,5 @@
 # Signal sources the live loop may download. A source runs only once its name is here,
 # so each new one is approved first. See trading/sources/registry.py for what exists.
-enabled = ["wiki", "poly", "congress"]  # all three approved by Josh on Dec 19, 2026
+# All three approved by Josh on Dec 19, 2026. congress waits until it moves to the official
+# House filings, since the free community dataset now refuses downloads.
+enabled = ["wiki", "poly"]

@@ -23,6 +23,8 @@ HISTORY = "https://clob.polymarket.com/prices-history"
 USER_AGENT = "agent-trading-desk-collector/0.1"
 QUERIES = ("fed decision", "fed interest rates")
 MAX_PAGES = 15
+FIRST_MEETING = pd.Timestamp("2022-11-01")  # price history starts around here
+LOOKBACK_DAYS = 120  # how far before a meeting to fetch odds when windows are needed
 
 CUT = re.compile(r"\bfed\b.*\b(decrease|cut)s?\b.*\brates?\b", re.I)
 HIKE = re.compile(r"\bfed\b.*\b(increase|hike|raise)s?\b.*\brates?\b", re.I)
@@ -146,19 +148,52 @@ class PolymarketFed(Collector):
                     break
         return events
 
+    def _history(self, token: str, meeting: pd.Timestamp) -> tuple[pd.Series, str]:
+        """Daily prices for one token. Resolved markets often return nothing for
+        interval=max, so fall back to explicit 15-day windows before the meeting."""
+        query = {"market": token, "interval": "max", "fidelity": 720}
+        prices = daily_prices(self._get(f"{HISTORY}?{urllib.parse.urlencode(query)}"))
+        if not prices.empty:
+            return prices, "max"
+        pieces = []
+        stop = meeting + pd.Timedelta(days=1)
+        t = stop - pd.Timedelta(days=LOOKBACK_DAYS)
+        while t < stop:
+            t2 = min(t + pd.Timedelta(days=15), stop)
+            query = {
+                "market": token,
+                "startTs": int(t.tz_localize(UTC).timestamp()),
+                "endTs": int(t2.tz_localize(UTC).timestamp()),
+                "fidelity": 60,
+            }
+            pieces.append(daily_prices(self._get(f"{HISTORY}?{urllib.parse.urlencode(query)}")))
+            t = t2
+        pieces = [p for p in pieces if not p.empty]
+        if not pieces:
+            return pd.Series(dtype=float), "empty"
+        joined = pd.concat(pieces).sort_index()
+        return joined.groupby(level=0).last(), "windows"
+
     def fetch(self, start: date, end: date, symbols: list[str]) -> pd.DataFrame:
         self.errors = []
-        markets = fed_markets(self._events())
-        prices = {}
+        markets = [m for m in fed_markets(self._events()) if m["meeting"] >= FIRST_MEETING]
+        prices, how = {}, {"max": 0, "windows": 0, "empty": 0, "failed": 0}
         for m in markets:
-            query = {"market": m["token"], "interval": "max", "fidelity": 1440}
-            url = f"{HISTORY}?{urllib.parse.urlencode(query)}"
             try:
-                prices[m["token"]] = daily_prices(self._get(url))
+                series, method = self._history(m["token"], m["meeting"])
+                prices[m["token"]] = series
+                how[method] += 1
             except Exception as exc:
-                self.errors.append(f"prices for a {m['meeting'].date()} market: {str(exc)[:60]}")
+                how["failed"] += 1
+                if len(self.errors) < 3:
+                    self.errors.append(
+                        f"prices for a {m['meeting'].date()} market: {str(exc)[:80]}"
+                    )
+        summary = ", ".join(f"{k} {v}" for k, v in how.items())
         rows = front_meeting_series(markets, prices)
         if rows.empty:
-            raise RuntimeError(f"no Fed decision odds found ({len(markets)} markets)")
+            detail = "; ".join(self.errors)
+            raise RuntimeError(f"no Fed odds from {len(markets)} markets ({summary}) {detail}")
+        self.errors.append(f"price downloads: {summary}")
         rows = rows[(rows["date"] >= pd.Timestamp(start)) & (rows["date"] <= pd.Timestamp(end))]
         return rows.reset_index(drop=True)
