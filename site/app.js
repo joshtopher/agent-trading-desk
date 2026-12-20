@@ -316,12 +316,25 @@ function multiChart({ series, label }) {
     svg.append(t);
   }
 
+  // A strategy's backtest part is dashed and its live part solid; liveFrom is its first live day.
+  const isBacktest = (ser, d) => !ser.liveFrom || d < ser.liveFrom;
+  const firstLive = series.map((x) => x.liveFrom).filter((d) => d && d > dates[0] && d <= dates.at(-1)).sort()[0];
+  if (firstLive) {
+    const i = dates.findIndex((d) => d >= firstLive);
+    svg.append(s("line", { x1: x(i), x2: x(i), y1: pad.t, y2: H - pad.b, class: "live-mark" }));
+    const t = s("text", { x: x(i) + 6, y: pad.t + 12, class: "axis live-label" });
+    t.textContent = "Live from here";
+    svg.append(t);
+  }
+  const pathOf = (pts) => pts.map(([i, v], j) => `${j ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("");
   const paths = series.map((ser, k) => {
-    const pts = dates.map((d, i) => [i, at[k].get(d)]).filter(([, v]) => v !== undefined);
-    const d = pts.map(([i, v], j) => `${j ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("");
+    const pts = dates.map((d, i) => [i, at[k].get(d), d]).filter(([, v]) => v !== undefined);
+    const back = pts.filter(([, , d]) => isBacktest(ser, d));
+    const live = pts.filter(([, , d]) => !isBacktest(ser, d));
     const g = s("g", { class: "series" });
     g.style.setProperty("--c", ser.color);
-    if (pts.length > 1) g.append(s("path", { d, class: "mline" }));
+    if (back.length > 1 || (back.length && live.length)) g.append(s("path", { d: pathOf(back), class: "mline mline-back" }));
+    if (live.length) g.append(s("path", { d: pathOf(back.length ? [back.at(-1), ...live] : live), class: "mline" }));
     const [li, lv] = pts.at(-1);
     g.append(s("circle", { cx: x(li), cy: y(lv), r: 4, class: "mdot" }));
     svg.append(g);
@@ -342,8 +355,9 @@ function multiChart({ series, label }) {
       .map((ser, k) => [ser, at[k].get(dates[i])])
       .filter(([, v]) => v !== undefined)
       .sort((a, b) => b[1] - a[1]);
+    const anyBack = rows.some(([ser]) => isBacktest(ser, dates[i]));
     tip.replaceChildren(
-      h("span", { class: "tip-date" }, day(dates[i])),
+      h("span", { class: "tip-date" }, `${day(dates[i])}${anyBack ? ", backtest" : ""}`),
       ...rows.map(([ser, v]) =>
         h("span", { class: "tip-row" }, h("i", { class: "key-line", style: `--c:${ser.color}` }), h("span", {}, ser.name), h("strong", {}, pct(v))),
       ),
@@ -392,7 +406,12 @@ function multiChart({ series, label }) {
 
   const head = h("tr", {}, h("th", {}, "Date"), series.map((ser) => h("th", { class: "n" }, ser.name)));
   const body = dates.map((d, i) =>
-    h("tr", {}, h("td", {}, day(d)), series.map((_, k) => h("td", { class: "n" }, at[k].has(d) ? pct(at[k].get(d), 2) : "—"))),
+    h(
+      "tr",
+      {},
+      h("td", {}, day(d), series.some((ser) => ser.liveFrom) && series.every((ser) => isBacktest(ser, d)) ? " (backtest)" : ""),
+      series.map((_, k) => h("td", { class: "n" }, at[k].has(d) ? pct(at[k].get(d), 2) : "—")),
+    ),
   );
   const table = h(
     "details",
@@ -431,6 +450,32 @@ function combine(series, weights) {
   return { dates, values };
 }
 
+// Whether the roster graph starts with the held-out backtests. On while there is little live
+// history; set to false to show only live results by default.
+const SHOW_BACKTEST_BY_DEFAULT = true;
+
+// A strategy's backtest curve followed by its live curve, chained so the line continues.
+function chain(back, live) {
+  if (!back) return live ? { dates: live.dates, values: live.equity.map((v) => v - 1), liveFrom: live.dates[0] } : null;
+  const bEnd = back.dates.at(-1);
+  const bLast = back.equity.at(-1);
+  const dates = [...back.dates];
+  const values = back.equity.map((v) => v - 1);
+  let liveFrom = null;
+  if (live) {
+    let base = live.equity[0];
+    live.dates.forEach((d, i) => {
+      if (d <= bEnd) base = live.equity[i];
+      else {
+        liveFrom = liveFrom || d;
+        dates.push(d);
+        values.push((bLast * live.equity[i]) / base - 1);
+      }
+    });
+  }
+  return { dates, values, liveFrom: liveFrom || "9999" };
+}
+
 function rosterGraph(live) {
   const section = h(
     "section",
@@ -444,52 +489,67 @@ function rosterGraph(live) {
   }
   // Colours follow the order strategies joined, so a strategy keeps its colour as ranks change.
   const ordered = [...live].sort((a, b) => (a.start || "").localeCompare(b.start || "") || a.name.localeCompare(b.name));
-  const toSeries = (row, c, k) =>
-    c && c.dates.length > 1
-      ? { name: words(row.name), href: `#/s/${encodeURIComponent(row.name)}`, color: SERIES[k % SERIES.length], dates: c.dates, values: c.equity.map((v) => v - 1), weight: row.weight || 0 }
-      : null;
   Promise.all(ordered.map((r) => Promise.all([curve(r, "live"), curve(r, "backtest")]))).then((pairs) => {
-    let series = ordered.map((r, k) => toSeries(r, pairs[k][0], k)).filter(Boolean);
-    let source = "Return since joining the roster, on real prices with fees.";
-    let extra = "";
-    if (!series.length) {
-      series = ordered.map((r, k) => toSeries(r, pairs[k][1], k)).filter(Boolean);
-      source =
-        "None of these strategies has a full trading day on the roster yet, so this shows their held-out backtests: the stretch of history each was tested on but never tuned on. The live record takes over after the first trading day.";
-    } else if (series.length < ordered.length) {
-      extra = ` ${ordered.length - series.length} joined too recently to have a line yet.`;
-    }
-    const notes = {
-      individual: `One line per strategy. ${source}${extra}`,
-      combined: `The whole roster as one line: each strategy's return weighted by its share of the money today, with cash left out. ${source}${extra}`,
-    };
-    const noteEl = h("p", { class: "note" });
-    if (!series.length) {
-      section.lastChild.textContent = "No performance history to show yet.";
-      return;
-    }
+    const usable = (c) => (c && c.dates.length > 1 ? c : null);
+    const build = (withBacktest) =>
+      ordered
+        .map((r, k) => {
+          const [liveC, backC] = pairs[k];
+          const c = withBacktest ? chain(usable(backC), usable(liveC)) : chain(null, usable(liveC));
+          if (!c || c.dates.length < 2) return null;
+          return {
+            ...c,
+            name: words(r.name),
+            href: `#/s/${encodeURIComponent(r.name)}`,
+            color: SERIES[k % SERIES.length],
+            weight: r.weight || 0,
+          };
+        })
+        .filter(Boolean);
+
     let view = "individual";
+    let withBacktest = SHOW_BACKTEST_BY_DEFAULT;
+    const noteEl = h("p", { class: "note" });
     const holder = h("div");
     const draw = () => {
-      if (view === "individual") {
+      const series = build(withBacktest);
+      const liveCount = build(false).length;
+      const missing = ordered.length - liveCount;
+      const lead =
+        view === "individual"
+          ? "One line per strategy."
+          : "The whole roster as one line: each strategy's return weighted by its share of the money today, with cash left out.";
+      const source = withBacktest
+        ? liveCount
+          ? "The dashed part is the held-out backtest, the stretch of history each strategy was tested on but never tuned on. The solid part is live results on real prices."
+          : "These are the held-out backtests, the stretch of history each strategy was tested on but never tuned on. Live results join the lines after the first trading day."
+        : "Live results on real prices, since each strategy joined the roster.";
+      const extra = !withBacktest && liveCount && missing ? ` ${missing} joined too recently to have a line yet.` : "";
+      noteEl.textContent = `${lead} ${source}${extra}`;
+
+      if (!series.length) {
+        noteEl.textContent = "";
+        holder.replaceChildren(
+          h(
+            "div",
+            { class: "graph-empty" },
+            h("p", {}, "No live results yet. They start after the roster's first full trading day."),
+            h("p", { class: "note" }, "Turn on Show backtest to see how these strategies did in testing."),
+          ),
+        );
+      } else if (view === "individual") {
         holder.replaceChildren(multiChart({ series, label: "Return by strategy" }));
       } else {
         const total = series.reduce((t, x) => t + x.weight, 0);
         const weights = series.map((x) => (total ? x.weight / total : 1 / series.length));
         const c = combine(series, weights);
+        const liveFrom = series.map((x) => x.liveFrom).sort()[0];
         holder.replaceChildren(
-          lineChart({
-            dates: c.dates,
-            values: c.values,
-            format: (v, st) => pct(v, st === undefined ? 1 : stepDigits(st)),
-            label: "Combined return",
-            baseline: 0,
-            maxWidth: 960,
-          }),
+          multiChart({ series: [{ ...c, liveFrom, name: "Whole roster", color: "#233db8" }], label: "Combined return" }),
         );
       }
-      noteEl.textContent = notes[view];
       for (const b of buttons) b.setAttribute("aria-pressed", String(b.dataset.view === view));
+      check.checked = withBacktest;
     };
     const buttons = [
       ["individual", "Individual"],
@@ -497,7 +557,15 @@ function rosterGraph(live) {
     ].map(([v, text]) =>
       h("button", { type: "button", class: "seg-btn", "data-view": v, onclick: () => { view = v; draw(); } }, text),
     );
-    section.firstChild.append(h("div", { class: "seg-group", role: "group", "aria-label": "Graph view" }, buttons));
+    const check = h("input", { type: "checkbox", onchange: (e) => { withBacktest = e.target.checked; draw(); } });
+    section.firstChild.append(
+      h(
+        "div",
+        { class: "graph-controls" },
+        h("label", { class: "check" }, check, "Show backtest"),
+        h("div", { class: "seg-group", role: "group", "aria-label": "Graph view" }, buttons),
+      ),
+    );
     section.lastChild.replaceWith(noteEl, holder);
     draw();
   });
