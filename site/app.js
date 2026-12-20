@@ -119,6 +119,13 @@ function reasonText(row) {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
+// Decimal places that show a percent axis step exactly (2.5% needs one, 2% none).
+function stepDigits(step) {
+  const v = step * 100;
+  const exact = (x) => Math.abs(x - Math.round(x)) < 1e-9;
+  return exact(v) ? 0 : exact(v * 10) ? 1 : 2;
+}
+
 // Round axis steps to 1, 2, 2.5 or 5 times a power of ten.
 function niceStep(range, count) {
   const raw = range / count;
@@ -164,8 +171,8 @@ function statusTag(row) {
 // ---------- chart ----------
 
 // A single-series line chart with a zero line, a hover crosshair and a table view.
-function lineChart({ dates, values, format, label, baseline = null }) {
-  const W = Math.round(Math.min(720, Math.max(320, main.clientWidth || 720)));
+function lineChart({ dates, values, format, label, baseline = null, maxWidth = 720 }) {
+  const W = Math.round(Math.min(maxWidth, Math.max(320, main.clientWidth || 720)));
   const H = W < 500 ? 200 : 240;
   const pad = { t: 16, r: 16, b: 28, l: 64 };
   const lo = Math.min(...values, baseline ?? Infinity);
@@ -259,6 +266,242 @@ function lineChart({ dates, values, format, label, baseline = null }) {
     ),
   );
   return h("figure", { class: "chart-wrap" }, svg, table);
+}
+
+// Categorical colours for the roster graph, in a fixed order that stays distinguishable for
+// colour-blind readers next to each other (the dataviz reference palette). A strategy keeps its
+// colour by the order it joined, never by its rank.
+const SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"];
+
+// Several return series on one axis, with a legend, a crosshair that lists every value at a date,
+// and a table view.
+function multiChart({ series, label }) {
+  const dates = [...new Set(series.flatMap((x) => x.dates))].sort();
+  const at = series.map((x) => new Map(x.dates.map((d, i) => [d, x.values[i]])));
+  const all = series.flatMap((x) => x.values);
+  const W = Math.round(Math.min(960, Math.max(320, main.clientWidth || 960)));
+  const H = W < 500 ? 220 : 280;
+  const pad = { t: 16, r: 16, b: 28, l: 56 };
+  const lo = Math.min(...all, 0);
+  const hi = Math.max(...all, 0);
+  const span = hi - lo || 0.01;
+  const step = niceStep(span, 4);
+  const y0 = Math.floor((lo - span * 0.04) / step) * step;
+  const y1 = Math.ceil((hi + span * 0.04) / step) * step;
+  const fmtAxis = (v) => pct(v, stepDigits(step));
+  const x = (i) => pad.l + (i / Math.max(dates.length - 1, 1)) * (W - pad.l - pad.r);
+  const y = (v) => pad.t + (1 - (v - y0) / (y1 - y0)) * (H - pad.t - pad.b);
+
+  const svg = s("svg", {
+    viewBox: `0 0 ${W} ${H}`,
+    class: "chart",
+    role: "img",
+    "aria-label": `${label}, ${day(dates[0])} to ${day(dates.at(-1))}. ${series
+      .map((x) => `${x.name} ${pct(x.values.at(-1))}`)
+      .join(", ")}`,
+  });
+  for (let k = 0; y0 + k * step <= y1 + step / 2; k++) {
+    const v = y0 + k * step;
+    svg.append(s("line", { x1: pad.l, x2: W - pad.r, y1: y(v), y2: y(v), class: "grid" }));
+    const t = s("text", { x: pad.l - 10, y: y(v) + 4, class: "axis", "text-anchor": "end" });
+    t.textContent = fmtAxis(v);
+    svg.append(t);
+  }
+  svg.append(s("line", { x1: pad.l, x2: W - pad.r, y1: y(0), y2: y(0), class: "zero" }));
+  const ticks = dates.length > 2 ? [0, Math.floor((dates.length - 1) / 2), dates.length - 1] : [0, dates.length - 1];
+  for (const i of new Set(ticks)) {
+    const anchor = i === 0 ? "start" : i === dates.length - 1 ? "end" : "middle";
+    const t = s("text", { x: x(i), y: H - 8, class: "axis", "text-anchor": anchor });
+    t.textContent = day(dates[i]);
+    svg.append(t);
+  }
+
+  const paths = series.map((ser, k) => {
+    const pts = dates.map((d, i) => [i, at[k].get(d)]).filter(([, v]) => v !== undefined);
+    const d = pts.map(([i, v], j) => `${j ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("");
+    const g = s("g", { class: "series" });
+    g.style.setProperty("--c", ser.color);
+    if (pts.length > 1) g.append(s("path", { d, class: "mline" }));
+    const [li, lv] = pts.at(-1);
+    g.append(s("circle", { cx: x(li), cy: y(lv), r: 4, class: "mdot" }));
+    svg.append(g);
+    return g;
+  });
+
+  const cross = s("line", { y1: pad.t, y2: H - pad.b, class: "cross", visibility: "hidden" });
+  const hit = s("rect", { x: pad.l, y: pad.t, width: W - pad.l - pad.r, height: H - pad.t - pad.b, class: "hit" });
+  svg.append(cross, hit);
+  hit.addEventListener("pointermove", (evt) => {
+    const box = svg.getBoundingClientRect();
+    const px = ((evt.clientX - box.left) / box.width) * W;
+    const i = Math.max(0, Math.min(dates.length - 1, Math.round(((px - pad.l) / (W - pad.l - pad.r)) * (dates.length - 1))));
+    cross.setAttribute("x1", x(i));
+    cross.setAttribute("x2", x(i));
+    cross.setAttribute("visibility", "visible");
+    const rows = series
+      .map((ser, k) => [ser, at[k].get(dates[i])])
+      .filter(([, v]) => v !== undefined)
+      .sort((a, b) => b[1] - a[1]);
+    tip.replaceChildren(
+      h("span", { class: "tip-date" }, day(dates[i])),
+      ...rows.map(([ser, v]) =>
+        h("span", { class: "tip-row" }, h("i", { class: "key-line", style: `--c:${ser.color}` }), h("span", {}, ser.name), h("strong", {}, pct(v))),
+      ),
+    );
+    tip.hidden = false;
+    const left = Math.min(window.innerWidth - tip.offsetWidth - 8, evt.clientX + 14);
+    tip.style.left = `${Math.max(8, left)}px`;
+    tip.style.top = `${evt.clientY + window.scrollY - tip.offsetHeight - 12}px`;
+  });
+  hit.addEventListener("pointerleave", () => {
+    cross.setAttribute("visibility", "hidden");
+    tip.hidden = true;
+  });
+
+  // Legend: hovering or focusing a name brings its line forward.
+  const focusOn = (k) => {
+    paths.forEach((g, j) => g.classList.toggle("dim", k !== null && j !== k));
+    if (k !== null) svg.append(paths[k]), svg.append(cross, hit);
+  };
+  const legend =
+    series.length > 1
+      ? h(
+          "ul",
+          { class: "legend" },
+          series.map((ser, k) =>
+            h(
+              "li",
+              {},
+              h(
+                "a",
+                {
+                  href: ser.href,
+                  onmouseenter: () => focusOn(k),
+                  onmouseleave: () => focusOn(null),
+                  onfocus: () => focusOn(k),
+                  onblur: () => focusOn(null),
+                },
+                h("i", { class: "key-line", style: `--c:${ser.color}` }),
+                ser.name,
+              ),
+              h("span", { class: "legend-n" }, pct(ser.values.at(-1))),
+            ),
+          ),
+        )
+      : null;
+
+  const head = h("tr", {}, h("th", {}, "Date"), series.map((ser) => h("th", { class: "n" }, ser.name)));
+  const body = dates.map((d, i) =>
+    h("tr", {}, h("td", {}, day(d)), series.map((_, k) => h("td", { class: "n" }, at[k].has(d) ? pct(at[k].get(d), 2) : "—"))),
+  );
+  const table = h(
+    "details",
+    { class: "chart-table" },
+    h("summary", {}, "Show the numbers"),
+    h("div", { class: "scroll" }, h("table", {}, h("thead", {}, head), h("tbody", {}, body))),
+  );
+  return h("figure", { class: "chart-wrap" }, svg, legend, table);
+}
+
+// The roster as a whole: each day, the strategies' returns weighted by their share of the
+// money (cash left out), using today's shares.
+function combine(series, weights) {
+  const dates = [...new Set(series.flatMap((x) => x.dates))].sort();
+  const daily = series.map((x) => {
+    const m = new Map();
+    x.dates.forEach((d, i) => {
+      if (i) m.set(d, (1 + x.values[i]) / (1 + x.values[i - 1]) - 1);
+    });
+    return m;
+  });
+  let eq = 1;
+  const values = dates.map((d, i) => {
+    if (!i) return 0;
+    let num = 0;
+    let den = 0;
+    daily.forEach((m, k) => {
+      if (m.has(d)) {
+        num += weights[k] * m.get(d);
+        den += weights[k];
+      }
+    });
+    if (den) eq *= 1 + num / den;
+    return eq - 1;
+  });
+  return { dates, values };
+}
+
+function rosterGraph(live) {
+  const section = h(
+    "section",
+    { class: "roster-graph", "aria-labelledby": "graph-h" },
+    h("div", { class: "graph-head" }, h("h2", { id: "graph-h" }, "How the roster is doing")),
+    h("p", { class: "note" }, "Loading the graph."),
+  );
+  if (!live.length) {
+    section.lastChild.textContent = "The graph appears once a strategy is on the roster.";
+    return section;
+  }
+  // Colours follow the order strategies joined, so a strategy keeps its colour as ranks change.
+  const ordered = [...live].sort((a, b) => (a.start || "").localeCompare(b.start || "") || a.name.localeCompare(b.name));
+  const toSeries = (row, c, k) =>
+    c && c.dates.length > 1
+      ? { name: words(row.name), href: `#/s/${encodeURIComponent(row.name)}`, color: SERIES[k % SERIES.length], dates: c.dates, values: c.equity.map((v) => v - 1), weight: row.weight || 0 }
+      : null;
+  Promise.all(ordered.map((r) => Promise.all([curve(r, "live"), curve(r, "backtest")]))).then((pairs) => {
+    let series = ordered.map((r, k) => toSeries(r, pairs[k][0], k)).filter(Boolean);
+    let source = "Return since joining the roster, on real prices with fees.";
+    let extra = "";
+    if (!series.length) {
+      series = ordered.map((r, k) => toSeries(r, pairs[k][1], k)).filter(Boolean);
+      source =
+        "None of these strategies has a full trading day on the roster yet, so this shows their held-out backtests: the stretch of history each was tested on but never tuned on. The live record takes over after the first trading day.";
+    } else if (series.length < ordered.length) {
+      extra = ` ${ordered.length - series.length} joined too recently to have a line yet.`;
+    }
+    const notes = {
+      individual: `One line per strategy. ${source}${extra}`,
+      combined: `The whole roster as one line: each strategy's return weighted by its share of the money today, with cash left out. ${source}${extra}`,
+    };
+    const noteEl = h("p", { class: "note" });
+    if (!series.length) {
+      section.lastChild.textContent = "No performance history to show yet.";
+      return;
+    }
+    let view = "individual";
+    const holder = h("div");
+    const draw = () => {
+      if (view === "individual") {
+        holder.replaceChildren(multiChart({ series, label: "Return by strategy" }));
+      } else {
+        const total = series.reduce((t, x) => t + x.weight, 0);
+        const weights = series.map((x) => (total ? x.weight / total : 1 / series.length));
+        const c = combine(series, weights);
+        holder.replaceChildren(
+          lineChart({
+            dates: c.dates,
+            values: c.values,
+            format: (v, st) => pct(v, st === undefined ? 1 : stepDigits(st)),
+            label: "Combined return",
+            baseline: 0,
+            maxWidth: 960,
+          }),
+        );
+      }
+      noteEl.textContent = notes[view];
+      for (const b of buttons) b.setAttribute("aria-pressed", String(b.dataset.view === view));
+    };
+    const buttons = [
+      ["individual", "Individual"],
+      ["combined", "Combined"],
+    ].map(([v, text]) =>
+      h("button", { type: "button", class: "seg-btn", "data-view": v, onclick: () => { view = v; draw(); } }, text),
+    );
+    section.firstChild.append(h("div", { class: "seg-group", role: "group", "aria-label": "Graph view" }, buttons));
+    section.lastChild.replaceWith(noteEl, holder);
+    draw();
+  });
+  return section;
 }
 
 // ---------- pages ----------
@@ -442,7 +685,7 @@ function roster() {
     ),
   );
 
-  const parts = [head, accountBlock, standings];
+  const parts = [head, rosterGraph(live), accountBlock, standings];
 
   if (bench.length) {
     parts.push(
@@ -723,7 +966,7 @@ function detail(name) {
       lineChart({
         dates: c.dates,
         values: c.equity.map((v) => v - 1),
-        format: (v, step) => pct(v, step === undefined ? 1 : step >= 0.01 ? 0 : step >= 0.001 ? 1 : 2),
+        format: (v, step) => pct(v, step === undefined ? 1 : stepDigits(step)),
         label: "Return",
         baseline: 0,
       }),

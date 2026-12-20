@@ -127,6 +127,40 @@ main > section + section { margin-top: var(--s7); }
 .spots-n { font: 800 5.5rem/0.8 var(--display); color: var(--accent); }
 .spots-of { font: 600 1.25rem/1.1 var(--display); max-width: 5.5em; color: var(--ink); }
 
+/* ---------- roster graph ---------- */
+
+.roster-graph { margin-top: var(--s6) !important; }
+.graph-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s3) var(--s5);
+}
+.graph-head h2 { margin-bottom: var(--s2); }
+.roster-graph .note { font-size: 0.9375rem; }
+.chart .series { --c: var(--accent); }
+.chart .mline { fill: none; stroke: var(--c); stroke-width: 2; stroke-linejoin: round; transition: opacity 120ms; }
+.chart .mdot { fill: var(--c); stroke: var(--surface); stroke-width: 2; transition: opacity 120ms; }
+.chart .series.dim .mline, .chart .series.dim .mdot { opacity: 0.15; }
+
+.legend {
+  list-style: none;
+  margin: var(--s3) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: var(--s1) var(--s5);
+}
+.legend li { display: flex; justify-content: space-between; gap: var(--s3); align-items: baseline; padding: var(--s1) 0; border-bottom: 1px solid var(--rule); }
+.legend a { color: var(--ink); text-decoration: none; font-size: 0.875rem; font-weight: 600; }
+.legend a:hover { text-decoration: underline; }
+.legend-n { font: 800 1.125rem/1 var(--display); }
+.key-line { display: inline-block; width: 1rem; height: 3px; border-radius: 2px; background: var(--c); vertical-align: 0.25em; margin-right: 0.5em; }
+.tip-row { display: flex; gap: var(--s3); align-items: baseline; }
+.tip-row strong { margin-left: auto; }
+.tip .key-line { flex: none; }
+
 /* ---------- the account strip ---------- */
 
 .account { margin-top: var(--s6) !important; }
@@ -424,6 +458,7 @@ blockquote footer { font-size: 0.8125rem; color: var(--ink-2); }
 
 @media (prefers-reduced-motion: reduce) {
   .seg { animation: none; }
+  .chart .mline, .chart .mdot { transition: none; }
 }
 
 @media (forced-colors: active) {
