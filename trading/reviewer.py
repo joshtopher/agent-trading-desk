@@ -14,9 +14,11 @@ REASONS = {
 
 INSTRUCTIONS = (
     "You review daily-bar trading strategies before they reach a paper account. Automated checks "
-    "already ran: a sandbox, a lookahead test and a backtest on held-out data. Look for problems "
-    "those checks miss, above all overfitting and subtle lookahead such as centered rolling "
-    "windows, shift(-n) or using the whole series to compute a threshold."
+    "already ran: a sandbox, a scan for shift(-n), centered windows and back-filling, a "
+    "lookahead test and a backtest on held-out data. Look for problems those checks miss, above "
+    "all overfitting and subtle lookahead such as using the whole series to compute a threshold. "
+    "Approve only when no rejection reason applies and you can say in one sentence why the idea "
+    "should keep working on data it hasn't seen."
 )
 
 

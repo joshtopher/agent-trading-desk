@@ -77,3 +77,21 @@ def test_peeking_at_future_ranks_fails():
         "    return (bars['xs_rank_21'].shift(-5) > 0.5).astype(float)\n"
     )
     assert evaluate_candidate(src, BARS).stage == "lookahead"
+
+
+def test_lookahead_patterns_caught_before_running():
+    from trading.engine.evaluate import lookahead_patterns
+
+    src = (
+        "def signals(df):\n"
+        "    a = df['close'].shift(-1)\n"
+        "    b = df['close'].shift(periods=-2)\n"
+        "    c = df['close'].rolling(5, center=True).mean()\n"
+        "    d = df['close'].bfill()\n"
+        "    e = df['close'].fillna(method='backfill')\n"
+        "    ok = df['close'].shift(1).rolling(5).mean()\n"
+        "    return ok\n"
+    )
+    found = lookahead_patterns(src)
+    assert [f.split(":")[0] for f in found] == ["line 2", "line 3", "line 4", "line 5", "line 6"]
+    assert lookahead_patterns("x = df.shift(1)\n") == []

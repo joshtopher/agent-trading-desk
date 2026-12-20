@@ -107,9 +107,26 @@ def build_prompt(
         + f"Strategy families, with how often each was tried:\n{families}\n"
         f"Families used too much lately, which will be rejected without testing: {blocked}.\n"
         "Pick a family that has been tried little or never, and say which family it is.\n\n"
-        "Return a short snake_case name, the family, a two-line thesis, and the full file "
+        + _rethink(rejections)
+        + "Return a short snake_case name, the family, a two-line thesis, and the full file "
         "contents as code. "
-        "Try something meaningfully different from what is already listed."
+        "Try something meaningfully different from what is already listed.\n\n"
+        "Done means: the file follows the contract, runs in the sandbox, never reads a future "
+        "row, trades in a way no earlier idea does, and clears the bar above on data you "
+        "haven't seen. Each of these is checked by code, in that order."
+    )
+
+
+def _rethink(rejections: list[dict]) -> str:
+    """When the last 3 ideas failed for the same reason, ask for a different premise rather
+    than another variation of the same one."""
+    recent = [r.get("reason") for r in rejections[-3:]]
+    if len(recent) < 3 or not recent[0] or len(set(recent)) != 1:
+        return ""
+    return (
+        f"Your last 3 ideas were all rejected for {recent[0]}. Before writing the next one, name "
+        "the assumption they shared (for example, that buying dips in an uptrend still pays "
+        "after costs) and drop it. Build on a different premise.\n\n"
     )
 
 
@@ -163,7 +180,8 @@ def fix(
     """Ask the strategist to fix a code error in its own strategy, once."""
     prompt = (
         f"Your strategy {name} crashed when it ran. Fix the bug and return the whole file. "
-        "Keep the same idea; change only what the error needs.\n\n"
+        "Keep the same idea; change only what the error needs. Done means it runs in the "
+        "sandbox and follows the contract; it will be run again to check.\n\n"
         f"Thesis: {thesis}\n\nThe contract:\n{inspect.getdoc(interface)}\n\n"
         f"The error:\n{error[-1500:]}\n\nThe code:\n{code}"
     )

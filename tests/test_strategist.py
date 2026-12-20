@@ -120,3 +120,12 @@ def test_rounds_cycle_through_required_sources(tmp_path):
         BARS, 4, propose=propose, review=review, paths=paths, require_sources=["wiki", "poly"]
     )
     assert asked == ["wiki", "poly", "wiki", "poly"]
+
+
+def test_rethink_after_three_same_rejections():
+    same = [{"name": n, "reason": "no_edge"} for n in "abc"]
+    prompt = build_prompt([], same, ["AAA"])
+    assert "last 3 ideas were all rejected for no_edge" in prompt
+    mixed = same[:2] + [{"name": "d", "reason": "duplicate"}]
+    assert "last 3 ideas" not in build_prompt([], mixed, ["AAA"])
+    assert "Done means" in prompt

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import ast
 import json
 from dataclasses import dataclass, field
 
@@ -135,6 +136,50 @@ def _change_future(bars: pd.DataFrame, cut: int, mode: str, seed: int = 0) -> pd
     return out
 
 
+BACKFILL_METHODS = {"bfill", "backfill"}
+
+
+def lookahead_patterns(source: str) -> list[str]:
+    """Plain-code scan for ways a strategy reads future rows. These were rules in the
+    reviewer's prompt; as code they're checked every time, for free, before any agent call."""
+    try:
+        tree = ast.parse(source)
+    except SyntaxError:
+        return []  # the sandbox reports syntax errors itself
+    found = []
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call) or not isinstance(node.func, ast.Attribute):
+            continue
+        name, line = node.func.attr, node.lineno
+        if name == "shift":
+            args = list(node.args) + [k.value for k in node.keywords if k.arg == "periods"]
+            if args and _is_negative(args[0]):
+                found.append(f"line {line}: shift with a negative step reads future rows")
+        elif name == "rolling" and any(
+            k.arg == "center" and isinstance(k.value, ast.Constant) and k.value.value is True
+            for k in node.keywords
+        ):
+            found.append(f"line {line}: a centered rolling window reads future rows")
+        elif name in BACKFILL_METHODS:
+            found.append(f"line {line}: {name}() fills gaps with later values")
+        elif name == "fillna" and any(
+            k.arg == "method"
+            and isinstance(k.value, ast.Constant)
+            and k.value.value in BACKFILL_METHODS
+            for k in node.keywords
+        ):
+            found.append(f"line {line}: fillna with a back-fill method uses later values")
+    return sorted(found, key=lambda f: int(f.split()[1].rstrip(":")))
+
+
+def _is_negative(node: ast.AST) -> bool:
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
+        return isinstance(node.operand, ast.Constant) and isinstance(
+            node.operand.value, int | float
+        )
+    return isinstance(node, ast.Constant) and isinstance(node.value, int | float) and node.value < 0
+
+
 def evaluate_candidate(
     source: str,
     bars: dict[str, pd.DataFrame],
@@ -142,6 +187,9 @@ def evaluate_candidate(
     timeout_s: float = 300,
     signals: pd.DataFrame | None = None,
 ) -> EvalResult:
+    peeks = lookahead_patterns(source)
+    if peeks:
+        return EvalResult(False, "lookahead", "reads future data", peeks)
     plain = bars
     bars = add_context(bars, signals)
     payload = {sym: df.to_csv() for sym, df in bars.items()}
