@@ -85,6 +85,7 @@ class RoundRecord:
     cost_usd: float = 0.0
     family: str = ""
     fixed: str = ""  # the code error the strategist fixed on its one retry, if any
+    source: str = ""  # the signal source this round was asked to use, if any
 
 
 def _read_jsonl(path: Path) -> list[dict]:
@@ -271,6 +272,7 @@ def run_round(
     review: Callable,
     paths: Paths | None = None,
     fix: Callable | None = None,
+    required_source: str | None = None,
 ) -> RoundRecord:
     paths = paths or Paths()
     paths.candidates.mkdir(parents=True, exist_ok=True)
@@ -285,6 +287,7 @@ def run_round(
         family_counts=counts,
         blocked_families=blocked,
         signal_columns=describe_signals(paths),
+        **({"required_source": required_source} if required_source else {}),
     )
     name = _unique_name(proposal.name, paths)
     header = f'"""{name}: {proposal.thesis}"""\n\n'
@@ -301,6 +304,12 @@ def run_round(
         cost_usd=proposal.cost_usd or 0.0,
         family=getattr(proposal, "family", "") or infer_family(proposal.thesis),
     )
+
+    record.source = required_source or ""
+    if required_source and f"sig_{required_source}_" not in code:
+        record.stage = record.reason = "ignored_source"
+        record.notes = f"was asked to use sig_{required_source}_* columns but didn't"
+        return _finish(record, paths)
 
     if record.family in blocked:
         record.stage = record.reason = "overused_family"

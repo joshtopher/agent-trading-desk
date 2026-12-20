@@ -130,6 +130,11 @@ def main(argv=None) -> int:
         "--roster-cap", type=int, default=ROSTER_CAP, help="most strategies live at once"
     )
     parser.add_argument(
+        "--require-sources",
+        default="",
+        help="comma-separated signal sources; each new idea must use one, in turn",
+    )
+    parser.add_argument(
         "--stop-when-full", action="store_true", help="stop AI rounds once the roster is full"
     )
     parser.add_argument("--update-readme", action="store_true")
@@ -172,6 +177,7 @@ def main(argv=None) -> int:
                 paths=paths,
                 fix=fix,
                 stop_at_live=args.roster_cap if args.stop_when_full else None,
+                require_sources=[s for s in args.require_sources.split(",") if s] or None,
             )
         else:
             warn(f"Skipping AI rounds: {why}. The recheck, weights and orders still run.")

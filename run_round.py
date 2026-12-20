@@ -81,7 +81,15 @@ def make_agents(dry_run: bool, daily_cap: int, model: str | None):
 
 
 def run_rounds(
-    bars, rounds: int, *, propose, review, paths: pipeline.Paths, fix=None, stop_at_live=None
+    bars,
+    rounds: int,
+    *,
+    propose,
+    review,
+    paths: pipeline.Paths,
+    fix=None,
+    stop_at_live=None,
+    require_sources: list[str] | None = None,
 ) -> list:
     """Run up to `rounds` rounds, stopping early if the daily cap is reached, or once
     `stop_at_live` strategies are approved and live."""
@@ -91,7 +99,10 @@ def run_rounds(
             print(f"Stopping: {stop_at_live} strategies are live, the roster is full.")
             break
         try:
-            record = pipeline.run_round(bars, propose=propose, review=review, paths=paths, fix=fix)
+            source = require_sources[(i - 1) % len(require_sources)] if require_sources else None
+            record = pipeline.run_round(
+                bars, propose=propose, review=review, paths=paths, fix=fix, required_source=source
+            )
         except DailyCapExceeded as exc:
             print(f"Stopping: {exc}")
             break
@@ -99,7 +110,8 @@ def run_rounds(
             print(f"Round {i}: agent call failed, skipping. {exc}")
             continue
         verdict = "APPROVED" if record.approved else f"rejected at {record.stage}: {record.reason}"
-        print(f"Round {i}: {record.name} -> {verdict}")
+        using = f" [{record.source}]" if record.source else ""
+        print(f"Round {i}{using}: {record.name} -> {verdict}")
         records.append(record)
     return records
 

@@ -21,6 +21,7 @@ FAMILIES = {
     "volatility": "volatility targeting, compression or expansion, calm versus stressed periods",
     "calendar": "seasonality: day of week, turn of month, month of year, holidays",
     "volume": "volume or liquidity signals, accumulation and distribution",
+    "alternative_data": "trades on the sig_* signal source columns (attention, odds, filings)",
     "other": "anything that fits none of the above",
 }
 
@@ -68,6 +69,7 @@ def build_prompt(
     family_counts: dict[str, int] | None = None,
     blocked_families: list[str] | None = None,
     signal_columns: list[str] | None = None,
+    required_source: str | None = None,
 ) -> str:
     contract = inspect.getdoc(interface)
     tried = "\n".join(history) if history else "none yet"
@@ -95,7 +97,14 @@ def build_prompt(
         "Every idea tried so far (name, outcome, thesis). Do not resubmit any of these, even "
         "under a new name; a strategy whose trades match an earlier one is rejected as a "
         f"duplicate before it is tested:\n{tried}\n\n"
-        f"{extra}Strategy families, with how often each was tried:\n{families}\n"
+        f"{extra}"
+        + (
+            f"This round's idea MUST trade on the sig_{required_source}_* columns above; a "
+            "strategy that doesn't read them is rejected before testing.\n\n"
+            if required_source
+            else ""
+        )
+        + f"Strategy families, with how often each was tried:\n{families}\n"
         f"Families used too much lately, which will be rejected without testing: {blocked}.\n"
         "Pick a family that has been tried little or never, and say which family it is.\n\n"
         "Return a short snake_case name, the family, a two-line thesis, and the full file "
@@ -112,6 +121,7 @@ def propose(
     family_counts: dict[str, int] | None = None,
     blocked_families: list[str] | None = None,
     signal_columns: list[str] | None = None,
+    required_source: str | None = None,
     *,
     cost_log: str | None = "runs/agent_costs.jsonl",
     daily_cap: int | None = 40,
@@ -126,6 +136,7 @@ def propose(
             family_counts,
             blocked_families,
             signal_columns,
+            required_source,
         ),
         schema=SCHEMA,
         tools=[],

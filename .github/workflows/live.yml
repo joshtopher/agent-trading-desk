@@ -15,6 +15,9 @@ on:
       daily_cap:
         description: "Most Claude calls allowed today (scheduled runs use 40)"
         default: "40"
+      require_sources:
+        description: "Make each new idea use one of these signal sources, in turn (e.g. wiki,poly,congress)"
+        default: ""
       stop_when_full:
         description: "Stop the AI rounds once the roster is full"
         type: boolean
@@ -40,6 +43,7 @@ jobs:
       ROSTER_CAP: ${{ vars.ROSTER_CAP || '8' }}
       DAILY_CAP: ${{ inputs.daily_cap || '40' }}
       STOP_WHEN_FULL: ${{ inputs.stop_when_full && '--stop-when-full' || '' }}
+      REQUIRE_SOURCES: ${{ inputs.require_sources || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
@@ -55,7 +59,8 @@ jobs:
       - name: Live loop
         run: |
           uv run python live_loop.py --ai-rounds "$AI_ROUNDS" --roster-cap "$ROSTER_CAP" \
-            --daily-cap "$DAILY_CAP" $STOP_WHEN_FULL --update-readme
+            --daily-cap "$DAILY_CAP" $STOP_WHEN_FULL --update-readme \
+            ${REQUIRE_SOURCES:+--require-sources "$REQUIRE_SOURCES"}
       - name: Save results to the repo
         run: |
           git config user.name "github-actions[bot]"
@@ -65,5 +70,6 @@ jobs:
           done
           if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
           git commit -m "Live loop: $(date -u +%Y-%m-%d)"
-          git pull --rebase
+          # If another run pushed first, keep this run's newer files where they clash.
+          git pull --rebase -X theirs
           git push

@@ -87,3 +87,36 @@ def test_a_failed_fix_is_still_rejected(tmp_path):
         BARS, propose=propose, review=review, paths=paths, fix=lambda *a: (BUGGY, 0.0)
     )
     assert record.stage == "sandbox" and "after one fix" in record.notes
+
+
+def test_required_source_must_be_used(tmp_path):
+    paths = pipeline.Paths(tmp_path)
+    _, review = dry_run_agents()
+    propose, seen = _propose("ignores_it", GOOD, "alternative_data")
+    record = pipeline.run_round(
+        BARS, propose=propose, review=review, paths=paths, required_source="wiki"
+    )
+    assert record.stage == "ignored_source" and record.source == "wiki"
+    assert seen["required_source"] == "wiki"
+
+
+def test_prompt_insists_on_the_required_source():
+    prompt = build_prompt([], [], ["AAA"], [], {}, [], ["sig_wiki_views: page views"], "wiki")
+    assert "MUST trade on the sig_wiki_* columns" in prompt
+
+
+def test_rounds_cycle_through_required_sources(tmp_path):
+    from run_round import run_rounds
+
+    paths = pipeline.Paths(tmp_path)
+    _, review = dry_run_agents()
+    asked = []
+
+    def propose(leaderboard, rejections, symbols, **context):
+        asked.append(context.get("required_source"))
+        return Proposal(f"idea{len(asked)}", "t", GOOD, 0.0, "alternative_data")
+
+    run_rounds(
+        BARS, 4, propose=propose, review=review, paths=paths, require_sources=["wiki", "poly"]
+    )
+    assert asked == ["wiki", "poly", "wiki", "poly"]

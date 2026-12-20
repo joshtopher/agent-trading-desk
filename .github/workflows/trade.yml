@@ -54,5 +54,6 @@ jobs:
           git add runs
           if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
           git commit -m "Trade: $(date -u +%Y-%m-%d)"
-          git pull --rebase
+          # If another run pushed first, keep this run's newer files where they clash.
+          git pull --rebase -X theirs
           git push
