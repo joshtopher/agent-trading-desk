@@ -471,6 +471,9 @@ blockquote footer { font-size: 0.8125rem; color: var(--ink-2); }
 /* ---------- holdings ---------- */
 
 .holdings .stock { display: block; font-weight: 600; }
+.row-link { cursor: pointer; }
+.row-link:hover { background: var(--accent-wash); }
+.stocks-inline { display: none; }
 
 /* ---------- small screens ---------- */
 
@@ -479,6 +482,7 @@ blockquote footer { font-size: 0.8125rem; color: var(--ink-2); }
   .big-gain { text-align: left; }
   .table .wide { display: none; }
   .why-inline { display: block; margin-top: var(--s1); }
+  .stocks-inline { display: block; }
   .strip { height: auto; flex-direction: column; }
   .seg { flex-grow: 0 !important; transform-origin: top; }
   .seg > a, .seg > span { flex-direction: row; align-items: baseline; gap: var(--s3); padding: var(--s2) var(--s3); }

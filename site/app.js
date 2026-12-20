@@ -214,9 +214,30 @@ const COMPANY = {
   SPY: "S&P 500 fund",
 };
 
+// How many stocks a strategy holds. The list itself is on the strategy's page.
+function stockCount(row) {
+  return Array.isArray(row.positions) ? row.positions.length : null;
+}
+
+// On phones the Stocks column is hidden, so the count goes under the name instead.
+function stocksLine(row) {
+  const n = stockCount(row);
+  if (n === null) return null;
+  return h("span", { class: "sub stocks-inline" }, n ? `${n} ${n === 1 ? "stock" : "stocks"}` : "No stocks");
+}
+
+function stocksCell(row) {
+  const n = stockCount(row);
+  return h("td", { class: `n wide${n === 0 ? " t-flat" : ""}` }, n === null ? "—" : String(n));
+}
+
 function positionsBlock(row) {
-  const held = row.positions || [];
   const block = h("section", { class: "holdings" }, h("h2", {}, "What it holds"));
+  if (!Array.isArray(row.positions)) {
+    block.append(h("p", { class: "note" }, "Shows after the next daily run."));
+    return block;
+  }
+  const held = row.positions;
   if (!held.length) {
     block.append(h("p", { class: "note" }, "No stocks right now. It's waiting for its next buy signal."));
     return block;
@@ -928,16 +949,18 @@ function roster() {
     body.append(
       h(
         "tr",
-        {},
+        { class: "row-link", onclick: (e) => { if (!e.target.closest("a, .term")) location.hash = `#/s/${encodeURIComponent(r.name)}`; } },
         h("td", { class: "pos" }, String(i + 1)),
         h(
           "th",
           { scope: "row" },
           strategyLink(r),
           h("span", { class: "sub" }, family(r.family), r.status === "probation" ? `, on probation until ${day(r.probation_until)}` : ""),
+          stocksLine(r),
         ),
         h("td", { class: `n gain t-${tone(r.gain_pct)}` }, pct(r.gain_pct)),
         h("td", { class: "n" }, num(r.sharpe_today)),
+        stocksCell(r),
         h("td", { class: "n wide" }, usd(r.sleeve_usd)),
         h("td", { class: `n wide t-${tone(r.sleeve_profit_usd)}` }, r.sleeve_profit_usd === null || r.sleeve_profit_usd === undefined ? "—" : `${r.sleeve_profit_usd > 0 ? "+" : ""}${usd(r.sleeve_profit_usd)}`),
         h("td", { class: "wide" }, day(r.start)),
@@ -952,7 +975,7 @@ function roster() {
         h("td", { class: "pos" }, String(i + 1)),
         h(
           "td",
-          { colspan: 6 },
+          { colspan: 7 },
           i === live.length
             ? "Open spot. Filled when a new strategy passes its checks."
             : "Open spot",
@@ -980,6 +1003,7 @@ function roster() {
             h("th", { scope: "col" }, "Strategy"),
             h("th", { class: "n", scope: "col" }, term("gain")),
             h("th", { class: "n", scope: "col" }, term("sharpe")),
+            h("th", { class: "n wide", scope: "col" }, "Stocks"),
             h("th", { class: "n wide", scope: "col" }, "Money"),
             h("th", { class: "n wide", scope: "col" }, "Profit"),
             h("th", { class: "wide", scope: "col" }, "Joined"),
