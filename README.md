@@ -16,7 +16,7 @@ Two steps are plain code, so the AI never grades its own work alone.
 ## Results
 
 <!-- results:start -->
-16 rounds, 4 approved, estimated model spend $2.82.
+31 rounds, 5 approved, estimated model spend $3.42.
 
 | Strategy | Held-out return | Sharpe | Max drawdown | Trades |
 | --- | --- | --- | --- | --- |
@@ -25,21 +25,22 @@ Two steps are plain code, so the AI never grades its own work alone.
 | down_streak_reversal | 1.0% | 0.73 | 1.2% | 94 |
 | ten_day_low_calm_uptrend | 1.5% | 0.67 | 2.4% | 102 |
 | turn_of_month_uptrend | 5.0% | 1.57 | 2.7% | 112 |
+| bollinger_lower_band_uptrend_snapback | 3.5% | 1.83 | 1.7% | 39 |
 
 **Recent rejections**
 
 | Strategy | Caught at | Reason |
 | --- | --- | --- |
-| ibs_reversal_uptrend | bar | no_edge |
-| donchian_breakout_chandelier | bar | no_edge |
-| volume_capitulation_reversal | bar | no_edge |
-| gap_down_uptrend_reversal | bar | no_edge |
-| vol_scaled_weekly_drop_reversal | review | no_edge |
-| vol_compression_trend_hold | review | no_edge |
-| atr_pullback_to_mean | bar | no_edge |
-| trend_hysteresis_vol_tier | bar | no_edge |
-| near_high_momentum_hold | bar | no_edge |
-| ibs_close_low_uptrend_bounce | bar | no_edge |
+| rising_50d_support_retest | bar | no_edge |
+| failed_breakdown_spring | bar | no_edge |
+| stochastic_washout_uptrend | review | no_edge |
+| gap_up_volume_drift | review | no_edge |
+| stress_exit_trend_hold | sandbox | sandbox |
+| deep_pullback_rising_trend | bar | no_edge |
+| graded_zscore_dip_sizing | review | no_edge |
+| halloween_season_uptrend | bar | no_edge |
+| wide_range_down_bar_rebound | review | no_edge |
+| lower_highs_lows_exhaustion | sandbox | sandbox |
 <!-- results:end -->
 
 ## Agent pass rates
@@ -127,16 +128,19 @@ a plan it already sent, a plan made before the account's positions changed, and 
 while the variable `TRADING_KILL_SWITCH` is `1`.
 
 <!-- live:start -->
-Last run: 2026-12-20 03:46 UTC.
-Paper account: $100,000.00 (+0.0% since the first live day, 3 days logged).
+Last run: 2026-12-20 04:09 UTC.
+Paper account: $100,000.00 (+0.0% since the first live day, 4 days logged).
 
-| Strategy | Weight | Recent Sharpe | Held-out Sharpe today | Misses in a row |
-| --- | --- | --- | --- | --- |
-| down_streak_reversal | 40% | 0.13 | 0.73 | 0 |
-| rsi2_pullback_uptrend | 10% | -1.47 | 1.15 | 0 |
-| ten_day_low_calm_uptrend | 10% | -1.00 | 0.67 | 0 |
-| turn_of_month_uptrend | 10% | -1.00 | 1.57 | 0 |
-| Cash | 30% | | | |
+Roster: 5 live, 0 on the bench.
+
+| Strategy | Status | Weight | Recent Sharpe | Held-out Sharpe today | Misses in a row |
+| --- | --- | --- | --- | --- | --- |
+| bollinger_lower_band_uptrend_snapback | live | 40% | 0.81 | 1.83 | 0 |
+| down_streak_reversal | live | 30% | 0.13 | 0.73 | 0 |
+| rsi2_pullback_uptrend | live | 10% | -1.47 | 1.15 | 0 |
+| ten_day_low_calm_uptrend | live | 10% | -1.00 | 0.67 | 0 |
+| turn_of_month_uptrend | live | 10% | -1.00 | 1.57 | 0 |
+| Cash | | 0% | | | |
 <!-- live:end -->
 
 ## Run it

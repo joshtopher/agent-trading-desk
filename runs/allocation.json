@@ -1,32 +1,43 @@
 {
-  "ts": "2026-12-20T03:46:22+00:00",
+  "ts": "2026-12-20T04:09:59+00:00",
   "weights": {
-    "down_streak_reversal": 0.4,
+    "bollinger_lower_band_uptrend_snapback": 0.4,
+    "down_streak_reversal": 0.3,
     "rsi2_pullback_uptrend": 0.1,
     "ten_day_low_calm_uptrend": 0.1,
     "turn_of_month_uptrend": 0.1
   },
-  "cash": 0.3,
+  "cash": 0.0,
   "details": {
+    "bollinger_lower_band_uptrend_snapback": {
+      "recent_sharpe": 0.815,
+      "overlap": 0.54,
+      "weight": 0.4,
+      "probation": false
+    },
     "down_streak_reversal": {
       "recent_sharpe": 0.126,
-      "overlap": 0.496,
-      "weight": 0.4
+      "overlap": 0.516,
+      "weight": 0.3,
+      "probation": false
     },
     "rsi2_pullback_uptrend": {
       "recent_sharpe": -1.474,
-      "overlap": 0.617,
-      "weight": 0.1
+      "overlap": 0.597,
+      "weight": 0.1,
+      "probation": false
     },
     "ten_day_low_calm_uptrend": {
       "recent_sharpe": -1.001,
-      "overlap": 0.536,
-      "weight": 0.1
+      "overlap": 0.523,
+      "weight": 0.1,
+      "probation": false
     },
     "turn_of_month_uptrend": {
       "recent_sharpe": -0.999,
-      "overlap": 0.325,
-      "weight": 0.1
+      "overlap": 0.385,
+      "weight": 0.1,
+      "probation": false
     }
   }
 }
