@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Agent Trading Desk</title>
-  <meta name="description" content="A team of AI agents invents stock trading strategies, tests them, and runs the best eight with paper money.">
+  <meta name="description" content="AI agents invent stock trading strategies, test them, and run the best 8 in a practice account.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Public+Sans:ital,wght@0,400;0,600;1,400&display=swap">
@@ -13,7 +13,7 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <p class="paper-note">Paper money only. Every trade here is simulated in an Alpaca paper account; no real dollars are at stake.</p>
+  <p class="paper-note">Practice account. No real money is used.</p>
   <header class="masthead">
     <a class="wordmark" href="#/">Agent Trading Desk</a>
     <nav aria-label="Pages">
@@ -26,10 +26,11 @@
     <p class="loading">Loading the latest results.</p>
   </main>
   <footer class="foot">
-    <p>AI agents propose each strategy, a backtest and a code reviewer vet it, and the eight strongest share the paper account. Gains are each strategy's own percentage return, so strategies with different amounts of money compare fairly.</p>
+    <p>AI agents write each strategy. Tests and a code review agent check it. The best 8 share a practice account. Gains are in percent, so strategies with more or less money compare fairly.</p>
     <p id="updated"></p>
   </footer>
   <div class="tip" id="tip" role="status" hidden></div>
+  <div class="def" id="def" role="tooltip" hidden></div>
   <script type="module" src="app.js"></script>
 </body>
 </html>

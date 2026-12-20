@@ -12,6 +12,7 @@ Two curves per strategy, when they exist:
 - "backtest": its held-out period when it was tested (every strategy that ran without errors)
 - "live": its own-signal returns since it joined the roster, on real prices
 Each row lists the curves it has under "curves", so the site only asks for files that exist.
+Roster rows also list "positions": the stocks the strategy holds today with its own money.
 
 Each row also has the strategy's family (dip buying, trend following, ...) and its status
 history: a dated entry each time its status changed (live, probation, bench, retired, rejected).
@@ -88,6 +89,40 @@ def ensure_backtest_curves(names: list[str], bars, paths: Paths) -> None:
         else:
             folder.mkdir(parents=True, exist_ok=True)
             path.write_text("{}", encoding="utf-8")
+
+
+def holdings(positions: dict[str, pd.Series], bars: dict[str, pd.DataFrame], dollars: float):
+    """What a strategy holds today with its own money: each stock its latest signal is in.
+
+    Money splits like the backtest: an equal slice per stock it trades, times its signal
+    (0 to 1). "since" is the close it bought at: the first day of its current run in the stock.
+    """
+    symbols = sorted(positions)
+    out = []
+    for sym in symbols:
+        closes = bars[sym]["close"]
+        pos = positions[sym].reindex(closes.index).fillna(0.0)
+        size = float(min(1.0, pos.iloc[-1]))
+        if size <= 0:
+            continue
+        held = (pos > 0).to_numpy()[::-1]
+        run = len(held) if held.all() else int(held.argmin())
+        since = pos.index[-run]
+        entry, price = float(closes.loc[since]), float(closes.iloc[-1])
+        value = dollars * size / len(symbols)
+        out.append(
+            {
+                "symbol": sym,
+                "size": _round(size, 3),
+                "value_usd": _round(value, 2),
+                "shares": _round(value / price, 2) if price else None,
+                "price": _round(price, 2),
+                "since": since.strftime("%Y-%m-%d"),
+                "entry_price": _round(entry, 2),
+                "gain_pct": _round(price / entry - 1) if entry else None,
+            }
+        )
+    return out
 
 
 def _note_status(row: dict, now: datetime) -> None:
@@ -194,6 +229,7 @@ def build_history(
                 row["sleeve_usd"] = _round(sleeve["dollars"], 2)
                 row["sleeve_profit_usd"] = _round(sleeve["dollars"] - sleeve["invested"], 2)
                 row["sleeve_opened"] = sleeve["opened"]
+                row["positions"] = holdings(c.positions, bars, sleeve["dollars"])
             if status == "probation":
                 row["probation_until"] = roster.probation[name]
             (curves_dir / f"{name}.live.json").write_text(json.dumps(live_curve), "utf-8")

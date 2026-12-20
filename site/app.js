@@ -26,17 +26,252 @@ const FAMILY = {
 };
 
 const REASON = {
-  no_edge: "No edge over buy-and-hold",
-  too_risky: "Drawdown too deep",
+  no_edge: "No better than just holding the stocks",
+  too_risky: "Dropped too far at its worst",
   too_few_trades: "Too few trades to judge",
   sandbox: "Its code crashed",
   unsafe_code: "Its code did something unsafe",
-  duplicate: "Same signals as an earlier strategy",
-  overused_family: "Its family was tried too often lately",
-  rejected: "The code reviewer turned it down",
-  bar: "Missed the bar",
-  review: "The code reviewer turned it down",
+  duplicate: "Same trades as an earlier strategy",
+  overused_family: "Too many recent ideas of this kind",
+  rejected: "The code reviewer said no",
+  bar: "Failed the test",
+  review: "The code reviewer said no",
 };
+
+// Plain meanings for trading words, for readers who have never traded. Each shows in a small
+// popup on hover, tap or keyboard focus, and in the "What the words mean" list at the bottom.
+// "match" finds the word inside strategy descriptions the agents wrote.
+const TERMS = {
+  paper: { word: "Paper money", def: "Pretend money in a practice account. Nothing real is bought or sold." },
+  strategy: { word: "Strategy", def: "Rules for when to buy and sell stocks, written as code by an AI agent." },
+  roster: { word: "Roster", def: "The strategies allowed to trade right now. 8 at most." },
+  gain: { word: "Gain", def: "How much a strategy's money went up or down, in percent." },
+  sharpe: {
+    word: "Sharpe",
+    def: "Return compared to how bumpy the ride was. Higher is better. Above 1 is good.",
+    match: /\bsharpe( ratio)?\b/i,
+  },
+  backtest: {
+    word: "Backtest",
+    def: "Replaying a strategy on past prices to see how it would have done. The final check uses the last 6 months, which the strategy never saw while it was built.",
+    match: /\b(held-out )?backtest(s|ed)?\b|\bheld-out\b/i,
+  },
+  live: { word: "Live", def: "Trading now on today's prices, still with pretend money." },
+  hold: {
+    word: "Buy-and-hold",
+    def: "Buying the stocks once and keeping them. The bar every strategy has to beat.",
+    match: /\bbuy-and-hold\b/i,
+  },
+  probation: { word: "Probation", def: "A newcomer's trial: it trades a small amount for 2 weeks." },
+  bench: { word: "Bench", def: "Still passes the checks but has no spot. Waits for one to open." },
+  retired: { word: "Retired", def: "Removed after failing the daily check too often." },
+  rejected: { word: "Rejected", def: "Never made the roster." },
+  cash: { word: "Cash reserve", def: "Money not given to any strategy." },
+  family: { word: "Family", def: "The kind of idea behind a strategy, like buying after a drop." },
+  spy: {
+    word: "SPY",
+    def: "A fund that holds the 500 biggest US companies. People use it to mean 'the whole market'.",
+    match: /\bSPY\b/,
+  },
+  sma: {
+    word: "Moving average (SMA)",
+    def: "The average price over the last few days, like 200d = last 200 days. Price above its 200-day average usually means a long rise.",
+    match: /\b\d+-?d(ay)? SMA\b|\bSMA\b|\bmoving averages?\b/i,
+  },
+  rsi: {
+    word: "RSI",
+    def: "A 0 to 100 score of how hard a price moved lately. Low means it just fell a lot.",
+    match: /\bRSI\d*\b/i,
+  },
+  bollinger: {
+    word: "Bollinger band",
+    def: "A normal range around the recent average price. Falling below it means an unusually big drop.",
+    match: /\bbollinger( bands?)?\b/i,
+  },
+  atr: { word: "ATR", def: "The average size of a stock's daily price swings.", match: /\bATR\b/ },
+  volatility: {
+    word: "Volatility",
+    def: "How much a price jumps around. More jumping means more risk.",
+    match: /\b(realized )?vol(atility)?\b/i,
+  },
+  drawdown: {
+    word: "Drawdown",
+    def: "The biggest drop from a high point before it recovered.",
+    match: /\bdrawdowns?\b/i,
+  },
+  uptrend: {
+    word: "Uptrend",
+    def: "A stretch where the price has mostly been rising.",
+    match: /\b(long-term )?uptrends?\b/i,
+  },
+  dip: { word: "Dip", def: "A short drop in price during a longer rise.", match: /\b(dips?|pullbacks?)\b/i },
+  meanrevert: {
+    word: "Mean reversion",
+    def: "The idea that a price that moved a lot tends to move back toward its average.",
+    match: /\bmean[- ]rever\w*\b/i,
+  },
+  momentum: {
+    word: "Momentum",
+    def: "The idea that prices that have been rising keep rising for a while.",
+    match: /\bmomentum\b/i,
+  },
+  exposure: {
+    word: "Exposure",
+    def: "How much of the money is in stocks instead of cash.",
+    match: /\b(market )?exposure\b/i,
+  },
+  long: { word: "Long", def: "Owning a stock, so you gain if it goes up.", match: /\blong only\b|\bgo(es)? long\b/i },
+  breakout: { word: "Breakout", def: "When a price climbs past its recent high.", match: /\bbreakouts?\b/i },
+  timestop: { word: "Time stop", def: "Selling after a set number of days, no matter what.", match: /\btime stop\b/i },
+  lookahead: {
+    word: "Lookahead",
+    def: "A bug where the strategy peeks at future prices. It makes a backtest look better than reality.",
+    match: /\blookahead\b/i,
+  },
+  overfit: {
+    word: "Overfitting",
+    def: "Tuning rules so closely to past prices that they stop working on new ones.",
+    match: /\boverfit\w*\b/i,
+  },
+};
+
+const defTip = document.getElementById("def");
+
+// A word with a plain meaning that pops up on hover, tap or keyboard focus.
+function term(key, text) {
+  const t = TERMS[key];
+  const node = h("span", {
+    class: "term",
+    tabindex: "0",
+    role: "button",
+    "aria-describedby": `def-${key}`,
+  }, text || t.word);
+  const show = () => {
+    defTip.replaceChildren(h("strong", {}, t.word), " ", t.def);
+    defTip.hidden = false;
+    const box = node.getBoundingClientRect();
+    const left = Math.min(window.innerWidth - defTip.offsetWidth - 8, box.left);
+    defTip.style.left = `${Math.max(8, left + window.scrollX)}px`;
+    defTip.style.top = `${box.bottom + window.scrollY + 6}px`;
+  };
+  const hide = () => (defTip.hidden = true);
+  node.addEventListener("mouseenter", show);
+  node.addEventListener("mouseleave", hide);
+  node.addEventListener("focus", show);
+  node.addEventListener("blur", hide);
+  node.addEventListener("keydown", (e) => e.key === "Escape" && hide());
+  return node;
+}
+
+// Text an agent wrote, with known trading words turned into terms (each word once per block).
+function annotate(text) {
+  const keys = Object.keys(TERMS).filter((k) => TERMS[k].match);
+  const out = [];
+  const used = new Set();
+  let rest = text;
+  while (rest) {
+    let best = null;
+    for (const k of keys) {
+      if (used.has(k)) continue;
+      const m = TERMS[k].match.exec(rest);
+      if (m && (!best || m.index < best.m.index)) best = { k, m };
+    }
+    if (!best) {
+      out.push(rest);
+      break;
+    }
+    out.push(rest.slice(0, best.m.index), term(best.k, best.m[0]));
+    used.add(best.k);
+    rest = rest.slice(best.m.index + best.m[0].length);
+  }
+  return out;
+}
+
+function glossary() {
+  return h(
+    "details",
+    { class: "glossary" },
+    h("summary", {}, "What the words mean"),
+    h(
+      "dl",
+      {},
+      Object.entries(TERMS).flatMap(([k, t]) => [h("dt", {}, t.word), h("dd", { id: `def-${k}` }, t.def)]),
+    ),
+  );
+}
+
+// Company names for the stocks the desk trades. Anything else shows its ticker.
+const COMPANY = {
+  AAPL: "Apple",
+  MSFT: "Microsoft",
+  AMZN: "Amazon",
+  GOOGL: "Alphabet (Google)",
+  META: "Meta (Facebook)",
+  NVDA: "Nvidia",
+  JPM: "JPMorgan Chase",
+  XOM: "ExxonMobil",
+  JNJ: "Johnson & Johnson",
+  SPY: "S&P 500 fund",
+};
+
+function positionsBlock(row) {
+  const held = row.positions || [];
+  const block = h("section", { class: "holdings" }, h("h2", {}, "What it holds"));
+  if (!held.length) {
+    block.append(h("p", { class: "note" }, "No stocks right now. It's waiting for its next buy signal."));
+    return block;
+  }
+  const invested = held.reduce((t, p) => t + (p.value_usd || 0), 0);
+  const cash = (row.sleeve_usd || 0) - invested;
+  block.append(
+    h("p", { class: "note" }, "Its own money only. Prices are the latest close."),
+    h(
+      "div",
+      { class: "scroll" },
+      h(
+        "table",
+        { class: "table" },
+        h(
+          "thead",
+          {},
+          h(
+            "tr",
+            {},
+            h("th", { scope: "col" }, "Stock"),
+            h("th", { class: "n", scope: "col" }, "Shares"),
+            h("th", { class: "n", scope: "col" }, "Value"),
+            h("th", { class: "n", scope: "col" }, "Gain"),
+            h("th", { class: "wide", scope: "col" }, "Bought"),
+          ),
+        ),
+        h(
+          "tbody",
+          {},
+          held.map((p) =>
+            h(
+              "tr",
+              {},
+              h(
+                "th",
+                { scope: "row" },
+                h("span", { class: "stock" }, COMPANY[p.symbol] || p.symbol),
+                h("span", { class: "sub" }, p.symbol === "SPY" ? term("spy", "SPY") : p.symbol),
+              ),
+              h("td", { class: "n" }, p.shares === null ? "—" : p.shares.toLocaleString("en-US", { maximumFractionDigits: 2 })),
+              h("td", { class: "n" }, usd(p.value_usd)),
+              h("td", { class: `n t-${tone(p.gain_pct)}` }, pct(p.gain_pct)),
+              h("td", { class: "wide" }, `${day(p.since)} at ${usd(p.entry_price, 2)}`),
+            ),
+          ),
+          cash > 0.5
+            ? h("tr", {}, h("th", { scope: "row" }, h("span", { class: "stock" }, "Cash")), h("td", {}), h("td", { class: "n" }, usd(cash)), h("td", {}), h("td", { class: "wide" }))
+            : null,
+        ),
+      ),
+    ),
+  );
+  return block;
+}
 
 let data = null;
 const curveCache = new Map();
@@ -109,11 +344,11 @@ function day(iso) {
 function reasonText(row) {
   const code = (row.reason || "").split(":")[0].trim();
   if (row.status === "rejected" && row.stage === "review" && code === "no_edge") {
-    return "The code reviewer found no real edge";
+    return "Code reviewer: no real advantage";
   }
   if (row.status === "rejected" && row.stage === "bar" && row.notes?.startsWith("no_edge:")) {
-    const detail = row.notes.slice("no_edge:".length).trim();
-    return detail.charAt(0).toUpperCase() + detail.slice(1);
+    const m = /Sharpe (-?[\d.]+) is not above buy-and-hold's (-?[\d.]+)/.exec(row.notes);
+    if (m) return `Sharpe ${num(+m[1])}; just holding got ${num(+m[2])}`;
   }
   const text = REASON[code] || row.reason || REASON[row.stage] || "";
   return text.charAt(0).toUpperCase() + text.slice(1);
@@ -135,8 +370,8 @@ function niceStep(range, count) {
 }
 
 function gainCaption(row) {
-  if (row.gain_source === "live") return `since it joined on ${day(row.start)}`;
-  if (row.gain_source === "backtest") return "in its held-out backtest";
+  if (row.gain_source === "live") return `since joining, ${day(row.start)}`;
+  if (row.gain_source === "backtest") return "in its backtest";
   return "";
 }
 
@@ -323,7 +558,7 @@ function multiChart({ series, label }) {
     const i = dates.findIndex((d) => d >= firstLive);
     svg.append(s("line", { x1: x(i), x2: x(i), y1: pad.t, y2: H - pad.b, class: "live-mark" }));
     const t = s("text", { x: x(i) + 6, y: pad.t + 12, class: "axis live-label" });
-    t.textContent = "Live from here";
+    t.textContent = "Live";
     svg.append(t);
   }
   const pathOf = (pts) => pts.map(([i, v], j) => `${j ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("");
@@ -480,7 +715,7 @@ function rosterGraph(live) {
   const section = h(
     "section",
     { class: "roster-graph", "aria-labelledby": "graph-h" },
-    h("div", { class: "graph-head" }, h("h2", { id: "graph-h" }, "How the roster is doing")),
+    h("div", { class: "graph-head" }, h("h2", { id: "graph-h" }, "Performance")),
     h("p", { class: "note" }, "Loading the graph."),
   );
   if (!live.length) {
@@ -515,26 +750,23 @@ function rosterGraph(live) {
       const series = build(withBacktest);
       const liveCount = build(false).length;
       const missing = ordered.length - liveCount;
-      const lead =
-        view === "individual"
-          ? "One line per strategy."
-          : "The whole roster as one line: each strategy's return weighted by its share of the money today, with cash left out.";
+      const lead = view === "individual" ? "One line per strategy." : "All strategies together, weighted by their money.";
       const source = withBacktest
         ? liveCount
-          ? "The dashed part is the held-out backtest, the stretch of history each strategy was tested on but never tuned on. The solid part is live results on real prices."
-          : "These are the held-out backtests, the stretch of history each strategy was tested on but never tuned on. Live results join the lines after the first trading day."
-        : "Live results on real prices, since each strategy joined the roster.";
-      const extra = !withBacktest && liveCount && missing ? ` ${missing} joined too recently to have a line yet.` : "";
-      noteEl.textContent = `${lead} ${source}${extra}`;
+          ? ["Dashed is the ", term("backtest", "backtest"), ", solid is ", term("live", "live"), "."]
+          : ["No live days yet, so this is the ", term("backtest", "backtest"), "."]
+        : [];
+      const extra = !withBacktest && liveCount && missing ? ` ${missing} joined too recently to show.` : "";
+      noteEl.replaceChildren(`${lead} `, ...source, extra);
 
       if (!series.length) {
-        noteEl.textContent = "";
+        noteEl.replaceChildren();
         holder.replaceChildren(
           h(
             "div",
             { class: "graph-empty" },
-            h("p", {}, "No live results yet. They start after the roster's first full trading day."),
-            h("p", { class: "note" }, "Turn on Show backtest to see how these strategies did in testing."),
+            h("p", {}, "No live results yet"),
+            h("p", { class: "note" }, "They start after the first trading day. Pick With backtest to see past results."),
           ),
         );
       } else if (view === "individual") {
@@ -545,11 +777,11 @@ function rosterGraph(live) {
         const c = combine(series, weights);
         const liveFrom = series.map((x) => x.liveFrom).sort()[0];
         holder.replaceChildren(
-          multiChart({ series: [{ ...c, liveFrom, name: "Whole roster", color: "#233db8" }], label: "Combined return" }),
+          multiChart({ series: [{ ...c, liveFrom, name: "All strategies", color: "#233db8" }], label: "Combined return" }),
         );
       }
       for (const b of buttons) b.setAttribute("aria-pressed", String(b.dataset.view === view));
-      check.checked = withBacktest;
+      for (const b of backBtns) b.setAttribute("aria-pressed", String(b.dataset.on === String(withBacktest)));
     };
     const buttons = [
       ["individual", "Individual"],
@@ -557,12 +789,17 @@ function rosterGraph(live) {
     ].map(([v, text]) =>
       h("button", { type: "button", class: "seg-btn", "data-view": v, onclick: () => { view = v; draw(); } }, text),
     );
-    const check = h("input", { type: "checkbox", onchange: (e) => { withBacktest = e.target.checked; draw(); } });
+    const backBtns = [
+      [false, "Live only"],
+      [true, "With backtest"],
+    ].map(([on, text]) =>
+      h("button", { type: "button", class: "seg-btn", "data-on": String(on), onclick: () => { withBacktest = on; draw(); } }, text),
+    );
     section.firstChild.append(
       h(
         "div",
         { class: "graph-controls" },
-        h("label", { class: "check" }, check, "Show backtest"),
+        h("div", { class: "seg-group", role: "group", "aria-label": "Results shown" }, backBtns),
         h("div", { class: "seg-group", role: "group", "aria-label": "Graph view" }, buttons),
       ),
     );
@@ -582,7 +819,7 @@ function emptyState() {
     h(
       "p",
       {},
-      "The live loop publishes its results here after each weekday run, at 4:30 PM New York time. Check back after the next run.",
+      "Results show up after the next daily run, weekdays at 4:30 PM New York time.",
     ),
   );
 }
@@ -615,7 +852,7 @@ function roster() {
       h(
         "p",
         {},
-        `The strategies trading the paper account right now, ranked by their own return. ${tried} ideas tried so far.`,
+        "The ", term("strategy", "strategies"), ` trading right now, best first. ${tried} ideas tried so far.`,
       ),
     ),
     h(
@@ -649,7 +886,7 @@ function roster() {
       ),
     );
   }
-  if (data.reserve_usd) {
+  if (data.reserve_usd > 0.5) {
     const share = total ? data.reserve_usd / total : 1;
     strip.append(
       h(
@@ -677,11 +914,11 @@ function roster() {
     h(
       "p",
       { class: "key" },
-      h("span", { class: "sw sw-up" }), "Gaining ",
-      h("span", { class: "sw sw-down" }), "Losing ",
+      h("span", { class: "sw sw-up" }), "Up ",
+      h("span", { class: "sw sw-down" }), "Down ",
       h("span", { class: "sw sw-flat" }), "Flat ",
       h("span", { class: "sw sw-reserve" }), "Cash. ",
-      "Each strategy starts with an equal slice, then its slice grows or shrinks with its own results, up to 40% of the account.",
+      "Each starts with an equal share. Winners get more, up to 40%.",
     ),
   );
 
@@ -717,7 +954,7 @@ function roster() {
           "td",
           { colspan: 6 },
           i === live.length
-            ? "Open spot. The agents keep proposing strategies until one passes the bar and the code review."
+            ? "Open spot. Filled when a new strategy passes its checks."
             : "Open spot",
         ),
       ),
@@ -741,10 +978,10 @@ function roster() {
             {},
             h("th", { class: "pos", scope: "col" }, h("span", { class: "sr" }, "Position")),
             h("th", { scope: "col" }, "Strategy"),
-            h("th", { class: "n", scope: "col", title: "The strategy's own percentage return since it joined" }, "Gain"),
-            h("th", { class: "n", scope: "col", title: "Held-out Sharpe ratio on today's recheck" }, "Sharpe"),
-            h("th", { class: "n wide", scope: "col" }, "Its money"),
-            h("th", { class: "n wide", scope: "col" }, "Made or lost"),
+            h("th", { class: "n", scope: "col" }, term("gain")),
+            h("th", { class: "n", scope: "col" }, term("sharpe")),
+            h("th", { class: "n wide", scope: "col" }, "Money"),
+            h("th", { class: "n wide", scope: "col" }, "Profit"),
             h("th", { class: "wide", scope: "col" }, "Joined"),
           ),
         ),
@@ -760,13 +997,13 @@ function roster() {
       h(
         "section",
         { class: "aside-list" },
-        h("h2", {}, "On the bench"),
-        h("p", {}, "Rechecked every day. The best one that still passes comes back when a spot opens."),
+        h("h2", {}, term("bench", "On the bench")),
+        h("p", {}, "Waiting for a spot to open."),
         h(
           "ul",
           {},
           bench.map((r) =>
-            h("li", {}, strategyLink(r), h("span", { class: "sub" }, `Sharpe today ${num(r.sharpe_today)}, benched ${day(r.end)}`)),
+            h("li", {}, strategyLink(r), h("span", { class: "sub" }, `Sharpe ${num(r.sharpe_today)}, benched ${day(r.end)}`)),
           ),
         ),
       ),
@@ -789,7 +1026,7 @@ function roster() {
       }),
     );
   } else {
-    chartSection.append(h("p", { class: "note" }, "The chart starts once the account has two days of history."));
+    chartSection.append(h("p", { class: "note" }, "Starts after two days of data."));
   }
   parts.push(chartSection);
 
@@ -798,7 +1035,7 @@ function roster() {
       h(
         "section",
         { class: "aside-list" },
-        h("h2", {}, "Recently retired"),
+        h("h2", {}, term("retired", "Recently retired")),
         h(
           "ul",
           {},
@@ -857,8 +1094,8 @@ function strategies() {
           h(
             "td",
             { colspan: 6, class: "none" },
-            "No strategies match these filters. ",
-            h("button", { class: "link", type: "button", onclick: () => { Object.assign(state, { status: "all", family: "all", q: "" }); syncControls(); render(); } }, "Clear the filters"),
+            "Nothing matches. ",
+            h("button", { class: "link", type: "button", onclick: () => { Object.assign(state, { status: "all", family: "all", q: "" }); syncControls(); render(); } }, "Clear filters"),
           ),
         ),
       );
@@ -914,7 +1151,7 @@ function strategies() {
   const famSelect = h(
     "select",
     { id: "fam", onchange: (e) => { state.family = e.target.value; render(); } },
-    h("option", { value: "all" }, "All families"),
+    h("option", { value: "all" }, "All kinds"),
     families.map((f) => h("option", { value: f }, family(f))),
   );
   const search = h("input", {
@@ -951,7 +1188,7 @@ function strategies() {
         h(
           "p",
           {},
-          "Each idea an agent proposed, whether it made the roster or not. Rejected ideas show their held-out backtest return and why they were turned down.",
+          "Every idea the agents came up with, and what happened to it.",
         ),
       ),
     ),
@@ -962,7 +1199,7 @@ function strategies() {
       h(
         "div",
         { class: "fields" },
-        h("label", { class: "field" }, h("span", {}, "Family"), famSelect),
+        h("label", { class: "field" }, h("span", {}, "Kind of idea"), famSelect),
         h("label", { class: "field" }, h("span", {}, "Search"), search),
         h("label", { class: "field" }, h("span", {}, "Sort"), sortSelect),
       ),
@@ -982,10 +1219,10 @@ function strategies() {
             {},
             h("th", { scope: "col" }, "Strategy"),
             h("th", { scope: "col" }, "Status"),
-            h("th", { class: "n", scope: "col" }, "Gain"),
-            h("th", { class: "n wide", scope: "col", title: "Sharpe ratio in the held-out backtest when it was tested" }, "Tested Sharpe"),
+            h("th", { class: "n", scope: "col" }, term("gain")),
+            h("th", { class: "n wide", scope: "col" }, term("sharpe", "Test Sharpe")),
             h("th", { class: "wide", scope: "col" }, "Tested"),
-            h("th", { class: "wide", scope: "col" }, "Outcome"),
+            h("th", { class: "wide", scope: "col" }, "Why"),
           ),
         ),
         tbody,
@@ -1008,20 +1245,20 @@ function detail(name) {
   }
   const facts = [
     ["Status", statusTag(row)],
-    ["Family", family(row.family)],
+    [term("family", "Kind of idea"), family(row.family)],
     ["Tested", day(row.tested)],
   ];
   if (isOnRoster(row) || row.status === "bench" || (row.status === "retired" && row.start !== row.tested)) {
-    facts.push(["On the roster since", day(row.start)]);
+    facts.push(["Joined", day(row.start)]);
   }
   if (row.status === "probation") facts.push(["Probation ends", day(row.probation_until)]);
   if (row.end && row.status !== "rejected") facts.push([row.status === "bench" ? "Benched" : "Left", day(row.end)]);
-  facts.push(["Sharpe when tested", num(row.backtest_sharpe)]);
-  facts.push(["Return when tested", pct(row.backtest_gain_pct)]);
-  if (row.sharpe_today !== undefined && row.sharpe_today !== null) facts.push(["Sharpe today", num(row.sharpe_today)]);
+  facts.push([term("sharpe", "Test Sharpe"), num(row.backtest_sharpe)]);
+  facts.push([term("backtest", "Test gain"), pct(row.backtest_gain_pct)]);
+  if (row.sharpe_today !== undefined && row.sharpe_today !== null) facts.push([term("sharpe", "Sharpe today"), num(row.sharpe_today)]);
   if (row.sleeve_usd) {
-    facts.push(["Its money", usd(row.sleeve_usd)]);
-    facts.push(["Share of the account", pct(row.weight, 0).replace("+", "")]);
+    facts.push(["Money", usd(row.sleeve_usd)]);
+    facts.push(["Share of account", pct(row.weight, 0).replace("+", "")]);
   }
 
   const charts = h("div", { class: "charts" });
@@ -1040,14 +1277,14 @@ function detail(name) {
       }),
     );
   Promise.all([curve(row, "live"), curve(row, "backtest")]).then(([live, back]) => {
-    if (live) charts.append(chartFor(live, "Since joining the roster", "Return of its own signals on real prices, fees included."));
+    if (live) charts.append(chartFor(live, "Live", "Since it joined. Real prices, fees included."));
     else if (isOnRoster(row)) {
       charts.append(
-        h("section", { class: "chart-block" }, h("h2", {}, "Since joining the roster"), h("p", { class: "note" }, "Its live record starts with its first full trading day on the roster.")),
+        h("section", { class: "chart-block" }, h("h2", {}, "Live"), h("p", { class: "note" }, "Starts after its first trading day.")),
       );
     }
-    if (back) charts.append(chartFor(back, "Held-out backtest", "The most recent stretch of history, which it was never tuned on. This is the test it had to pass."));
-    if (!live && !back) charts.append(h("p", { class: "note" }, "No performance curve was saved for this one."));
+    if (back) charts.append(chartFor(back, "Backtest", "How it did on the last 6 months of past prices, which it never saw while being built."));
+    if (!live && !back) charts.append(h("p", { class: "note" }, "No graph for this one."));
   });
 
   const thesis = (row.description || "").split("\n").filter(Boolean);
@@ -1057,9 +1294,9 @@ function detail(name) {
           "section",
           { class: "verdict" },
           h("h2", {}, row.status === "rejected" ? "Why it was rejected" : "Why it was retired"),
-          h("p", { class: "verdict-main" }, reasonText(row) || "No reason was recorded."),
+          h("p", { class: "verdict-main" }, reasonText(row) || "No reason recorded."),
           row.notes && row.stage === "review"
-            ? h("blockquote", {}, h("p", {}, row.notes), h("footer", {}, "The code reviewer agent"))
+            ? h("blockquote", {}, h("p", {}, annotate(row.notes)), h("footer", {}, "Code review agent"))
             : null,
           row.notes && (row.stage === "sandbox" || row.stage === "static")
             ? h("pre", { class: "error" }, h("code", {}, row.notes))
@@ -1090,7 +1327,7 @@ function detail(name) {
         "p",
         { class: "big-gain" },
         row.gain_pct === null || row.gain_pct === undefined
-          ? h("span", { class: "big-cap" }, "No result: it never finished a backtest")
+          ? h("span", { class: "big-cap" }, "No result")
           : [h("span", { class: `big-n t-${tone(row.gain_pct)}` }, pct(row.gain_pct)), h("span", { class: "big-cap" }, gainCaption(row))],
       ),
     ),
@@ -1100,7 +1337,8 @@ function detail(name) {
       h(
         "div",
         { class: "detail-main" },
-        thesis.length ? h("section", { class: "thesis" }, h("h2", {}, "The idea"), thesis.map((p) => h("p", {}, p))) : null,
+        thesis.length ? h("section", { class: "thesis" }, h("h2", {}, "The idea"), thesis.map((p) => h("p", {}, annotate(p)))) : null,
+        isOnRoster(row) ? positionsBlock(row) : null,
         charts,
         verdict,
       ),
@@ -1146,6 +1384,7 @@ async function start() {
   } catch {
     data = null;
   }
+  document.querySelector(".foot").append(glossary());
   if (data?.updated) {
     const t = new Date(data.updated);
     document.getElementById("updated").textContent = `Last updated ${t.toLocaleString("en-US", {

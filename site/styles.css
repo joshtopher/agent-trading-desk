@@ -148,8 +148,6 @@ main > section + section { margin-top: var(--s7); }
 .chart .live-label { fill: var(--ink); font-weight: 600; }
 
 .graph-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); }
-.check { display: inline-flex; align-items: center; gap: var(--s2); font-weight: 600; font-size: 0.875rem; min-height: 2.75rem; cursor: pointer; }
-.check input { width: 1.125rem; height: 1.125rem; accent-color: var(--accent); margin: 0; }
 .graph-empty { background: var(--surface); border: 1px dashed var(--rule-strong); border-radius: var(--r); padding: var(--s6) var(--s5); text-align: center; }
 .graph-empty p { margin-inline: auto; }
 .graph-empty p:first-child { font: 800 1.5rem/1.2 var(--display); }
@@ -446,6 +444,33 @@ blockquote footer { font-size: 0.8125rem; color: var(--ink-2); }
   line-height: 1.3;
 }
 .tip-date { display: block; opacity: 0.8; font-size: 0.8125rem; }
+
+/* ---------- plain meanings ---------- */
+
+.term { text-decoration: underline dotted var(--rule-strong); text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; cursor: help; }
+.term:hover, .term:focus-visible { text-decoration-color: var(--accent); }
+.def {
+  position: absolute;
+  z-index: 6;
+  max-width: 20rem;
+  background: var(--ink);
+  color: #fff;
+  padding: var(--s2) var(--s3);
+  border-radius: var(--r);
+  font: 400 0.875rem/1.4 var(--text);
+  text-align: left;
+  pointer-events: none;
+}
+.def strong { font-weight: 600; }
+.glossary { margin-top: var(--s4); }
+.glossary summary { cursor: pointer; color: var(--accent); }
+.glossary dl { display: grid; grid-template-columns: minmax(8rem, max-content) 1fr; gap: var(--s2) var(--s4); margin: var(--s3) 0 0; max-width: 48rem; }
+.glossary dt { font-weight: 600; color: var(--ink); }
+.glossary dd { margin: 0; }
+
+/* ---------- holdings ---------- */
+
+.holdings .stock { display: block; font-weight: 600; }
 
 /* ---------- small screens ---------- */
 

@@ -39,7 +39,7 @@ def test_site_files_point_at_the_data():
     assert '"data/strategies.json"' in app and "data/curves/" in app
     # Every field the site reads from a row must be one the live loop writes.
     used = set(re.findall(r"\b(?:row|r)\.([a-z_]+)", app))
-    known = ROW_FIELDS | LIVE_FIELDS | {"stage", "reason", "notes", "probation_until"}
+    known = ROW_FIELDS | LIVE_FIELDS | {"stage", "reason", "notes", "probation_until", "positions"}
     assert used <= known | {"length"}, used - known
 
 
@@ -90,3 +90,25 @@ def test_status_history_records_each_change():
         {"date": "2026-12-21", "status": "bench"},
         {"date": "2026-12-30", "status": "retired"},
     ]
+
+
+def test_holdings_lists_what_a_strategy_holds_today():
+    import pandas as pd
+
+    from trading.live.history import holdings
+
+    idx = pd.date_range("2026-12-01", periods=5, freq="B")
+    bars = {
+        "AAA": pd.DataFrame({"close": [10.0, 11, 12, 13, 15]}, index=idx),
+        "BBB": pd.DataFrame({"close": [5.0, 5, 5, 5, 5]}, index=idx),
+    }
+    positions = {
+        "AAA": pd.Series([1, 0, 1, 1, 1], index=idx, dtype=float),
+        "BBB": pd.Series([1, 1, 1, 1, 0], index=idx, dtype=float),
+    }
+    [held] = holdings(positions, bars, 10_000)
+    assert held["symbol"] == "AAA"
+    assert held["since"] == idx[2].strftime("%Y-%m-%d")
+    assert held["entry_price"] == 12 and held["price"] == 15
+    assert held["gain_pct"] == 0.25
+    assert held["value_usd"] == 5_000 and held["shares"] == round(5_000 / 15, 2)
