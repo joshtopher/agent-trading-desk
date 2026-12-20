@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T05:15:57+00:00",
+ "updated": "2026-12-20T05:36:10+00:00",
  "roster_cap": 8,
  "reserve_usd": 0.0,
  "account": [
@@ -42,15 +42,15 @@
    "tested": "2026-12-19",
    "backtest_gain_pct": 0.028,
    "backtest_sharpe": 1.15,
-   "status": "live",
+   "status": "bench",
    "start": "2026-12-19",
-   "end": null,
+   "end": "2026-12-20",
    "gain_pct": 0.0,
    "gain_source": "live",
-   "weight": 0.125,
-   "sleeve_usd": 12500.0,
-   "sleeve_profit_usd": 0.0,
-   "sharpe_today": 1.15,
+   "weight": 0.0,
+   "sleeve_usd": null,
+   "sleeve_profit_usd": null,
+   "sharpe_today": 0.61,
    "reason": "",
    "sleeve_opened": "2026-12-20",
    "family": "dip_buying",
@@ -58,6 +58,10 @@
     {
      "date": "2026-12-19",
      "status": "live"
+    },
+    {
+     "date": "2026-12-20",
+     "status": "bench"
     }
    ],
    "curves": [
@@ -161,7 +165,7 @@
    "weight": 0.125,
    "sleeve_usd": 12500.0,
    "sleeve_profit_usd": 0.0,
-   "sharpe_today": 0.73,
+   "sharpe_today": 0.93,
    "reason": "",
    "sleeve_opened": "2026-12-20",
    "family": "trend_following",
@@ -175,7 +179,19 @@
     "live",
     "backtest"
    ],
-   "source": null
+   "source": null,
+   "positions": [
+    {
+     "symbol": "LLY",
+     "size": 1.0,
+     "value_usd": 181.16,
+     "shares": 0.14,
+     "price": 1316.21,
+     "since": "2026-12-16",
+     "entry_price": 1326.23,
+     "gain_pct": -0.0076
+    }
+   ]
   },
   {
    "name": "ten_day_low_calm_uptrend",
@@ -183,22 +199,26 @@
    "tested": "2026-12-19",
    "backtest_gain_pct": 0.0145,
    "backtest_sharpe": 0.67,
-   "status": "live",
+   "status": "retired",
    "start": "2026-12-19",
-   "end": null,
+   "end": "2026-12-20",
    "gain_pct": 0.0,
    "gain_source": "live",
-   "weight": 0.125,
-   "sleeve_usd": 12500.0,
+   "weight": 0.0,
+   "sleeve_usd": null,
    "sleeve_profit_usd": 0.0,
    "sharpe_today": 0.67,
-   "reason": "",
+   "reason": "re-test: misses the bar: no_edge",
    "sleeve_opened": "2026-12-20",
    "family": "dip_buying",
    "status_history": [
     {
      "date": "2026-12-19",
      "status": "live"
+    },
+    {
+     "date": "2026-12-20",
+     "status": "retired"
     }
    ],
    "curves": [
@@ -213,26 +233,34 @@
    "tested": "2026-12-19",
    "backtest_gain_pct": 0.0049,
    "backtest_sharpe": 0.31,
-   "status": "rejected",
+   "status": "bench",
    "stage": "bar",
-   "reason": "no_edge",
+   "reason": "",
    "start": "2026-12-19",
-   "end": "2026-12-19",
+   "end": "2026-12-20",
    "weight": 0.0,
-   "gain_pct": 0.0049,
-   "gain_source": "backtest",
+   "gain_pct": 0.0,
+   "gain_source": "live",
    "family": "dip_buying",
    "notes": "no_edge: held-out Sharpe 0.31 is not above buy-and-hold's 0.56",
    "status_history": [
     {
      "date": "2026-12-19",
      "status": "rejected"
+    },
+    {
+     "date": "2026-12-20",
+     "status": "bench"
     }
    ],
    "curves": [
+    "live",
     "backtest"
    ],
-   "source": null
+   "source": null,
+   "sleeve_usd": null,
+   "sleeve_profit_usd": null,
+   "sharpe_today": 0.61
   },
   {
    "name": "gap_down_uptrend_reversal",
@@ -240,26 +268,34 @@
    "tested": "2026-12-19",
    "backtest_gain_pct": 0.0023,
    "backtest_sharpe": 0.12,
-   "status": "rejected",
+   "status": "bench",
    "stage": "bar",
-   "reason": "no_edge",
+   "reason": "",
    "start": "2026-12-19",
-   "end": "2026-12-19",
+   "end": "2026-12-20",
    "weight": 0.0,
-   "gain_pct": 0.0023,
-   "gain_source": "backtest",
+   "gain_pct": 0.0,
+   "gain_source": "live",
    "family": "trend_following",
    "notes": "no_edge: held-out Sharpe 0.12 is not above buy-and-hold's 0.56",
    "status_history": [
     {
      "date": "2026-12-19",
      "status": "rejected"
+    },
+    {
+     "date": "2026-12-20",
+     "status": "bench"
     }
    ],
    "curves": [
+    "live",
     "backtest"
    ],
-   "source": null
+   "source": null,
+   "sleeve_usd": null,
+   "sleeve_profit_usd": null,
+   "sharpe_today": 0.69
   },
   {
    "name": "vol_scaled_weekly_drop_reversal",
@@ -267,26 +303,117 @@
    "tested": "2026-12-19",
    "backtest_gain_pct": 0.0426,
    "backtest_sharpe": 3.12,
-   "status": "rejected",
+   "status": "live",
    "stage": "review",
-   "reason": "no_edge",
+   "reason": "",
    "start": "2026-12-19",
-   "end": "2026-12-19",
-   "weight": 0.0,
-   "gain_pct": 0.0426,
-   "gain_source": "backtest",
+   "end": null,
+   "weight": 0.125,
+   "gain_pct": 0.0,
+   "gain_source": "live",
    "family": "dip_buying",
    "notes": "No lookahead found: every input is a trailing window, and the exits use only same-day data. The training period shows no edge: a -0.8% return and a Sharpe of -0.02 over 1,483 days and 256 trades. The held-out Sharpe of 3.1 comes from only 40 trades in 126 days, which is most likely luck, and the held-out return still trails buy-and-hold (4.3% vs 4.5%). Show a positive result after costs over the full training window before resubmitting, without retuning the 1.5-sigma, 60-day or 10-day settings to get there.",
    "status_history": [
     {
      "date": "2026-12-19",
      "status": "rejected"
+    },
+    {
+     "date": "2026-12-20",
+     "status": "live"
     }
    ],
    "curves": [
+    "live",
     "backtest"
    ],
-   "source": null
+   "source": null,
+   "sleeve_usd": 12500.0,
+   "sleeve_profit_usd": 0.0,
+   "sharpe_today": 1.9,
+   "sleeve_opened": "2026-12-20",
+   "positions": [
+    {
+     "symbol": "AAPL",
+     "size": 1.0,
+     "value_usd": 181.16,
+     "shares": 0.54,
+     "price": 337.98,
+     "since": "2026-12-14",
+     "entry_price": 332.58,
+     "gain_pct": 0.0162
+    },
+    {
+     "symbol": "BBY",
+     "size": 1.0,
+     "value_usd": 181.16,
+     "shares": 1.89,
+     "price": 95.92,
+     "since": "2026-12-15",
+     "entry_price": 90.98,
+     "gain_pct": 0.0544
+    },
+    {
+     "symbol": "CMG",
+     "size": 1.0,
+     "value_usd": 181.16,
+     "shares": 5.07,
+     "price": 35.73,
+     "since": "2026-12-16",
+     "entry_price": 35.45,
+     "gain_pct": 0.008
+    },
+    {
+     "symbol": "COST",
+     "size": 1.0,
+     "value_usd": 181.16,
+     "shares": 0.17,
+     "price": 1040.7,
+     "since": "2026-12-11",
+     "entry_price": 1048.58,
+     "gain_pct": -0.0075
+    },
+    {
+     "symbol": "DIS",
+     "size": 1.0,
+     "value_usd": 181.16,
+     "shares": 1.4,
+     "price": 129.12,
+     "since": "2026-12-16",
+     "entry_price": 126.22,
+     "gain_pct": 0.023
+    },
+    {
+     "symbol": "MA",
+     "size": 1.0,
+     "value_usd": 181.16,
+     "shares": 0.28,
+     "price": 655.04,
+     "since": "2026-12-15",
+     "entry_price": 640.15,
+     "gain_pct": 0.0233
+    },
+    {
+     "symbol": "PYPL",
+     "size": 1.0,
+     "value_usd": 181.16,
+     "shares": 3.27,
+     "price": 55.36,
+     "since": "2026-12-15",
+     "entry_price": 53.05,
+     "gain_pct": 0.0435
+    },
+    {
+     "symbol": "WMT",
+     "size": 1.0,
+     "value_usd": 181.16,
+     "shares": 1.49,
+     "price": 121.76,
+     "since": "2026-12-16",
+     "entry_price": 119.37,
+     "gain_pct": 0.02
+    }
+   ]
   },
   {
    "name": "vol_compression_trend_hold",
@@ -375,22 +502,26 @@
    "tested": "2026-12-20",
    "backtest_gain_pct": 0.05,
    "backtest_sharpe": 1.57,
-   "status": "live",
+   "status": "retired",
    "start": "2026-12-20",
-   "end": null,
+   "end": "2026-12-20",
    "gain_pct": 0.0,
    "gain_source": "live",
-   "weight": 0.125,
-   "sleeve_usd": 12500.0,
+   "weight": 0.0,
+   "sleeve_usd": null,
    "sleeve_profit_usd": 0.0,
    "sharpe_today": 1.57,
-   "reason": "",
+   "reason": "re-test: misses the bar: no_edge",
    "sleeve_opened": "2026-12-20",
    "family": "calendar",
    "status_history": [
     {
      "date": "2026-12-20",
      "status": "live"
+    },
+    {
+     "date": "2026-12-20",
+     "status": "retired"
     }
    ],
    "curves": [
@@ -602,7 +733,7 @@
    "weight": 0.125,
    "sleeve_usd": 12500.0,
    "sleeve_profit_usd": 0.0,
-   "sharpe_today": 1.83,
+   "sharpe_today": 1.57,
    "reason": "",
    "sleeve_opened": "2026-12-20",
    "family": "dip_buying",
@@ -616,7 +747,59 @@
     "live",
     "backtest"
    ],
-   "source": null
+   "source": null,
+   "positions": [
+    {
+     "symbol": "BBY",
+     "size": 1.0,
+     "value_usd": 181.16,
+     "shares": 1.89,
+     "price": 95.92,
+     "since": "2026-12-14",
+     "entry_price": 94.22,
+     "gain_pct": 0.0181
+    },
+    {
+     "symbol": "HD",
+     "size": 1.0,
+     "value_usd": 181.16,
+     "shares": 0.55,
+     "price": 332.26,
+     "since": "2026-12-15",
+     "entry_price": 330.33,
+     "gain_pct": 0.0058
+    },
+    {
+     "symbol": "LLY",
+     "size": 1.0,
+     "value_usd": 181.16,
+     "shares": 0.14,
+     "price": 1316.21,
+     "since": "2026-12-16",
+     "entry_price": 1326.23,
+     "gain_pct": -0.0076
+    },
+    {
+     "symbol": "SBUX",
+     "size": 1.0,
+     "value_usd": 181.16,
+     "shares": 1.73,
+     "price": 104.87,
+     "since": "2026-12-11",
+     "entry_price": 102.75,
+     "gain_pct": 0.0206
+    },
+    {
+     "symbol": "WMT",
+     "size": 1.0,
+     "value_usd": 181.16,
+     "shares": 1.49,
+     "price": 121.76,
+     "since": "2026-12-15",
+     "entry_price": 120.36,
+     "gain_pct": 0.0116
+    }
+   ]
   },
   {
    "name": "failed_breakdown_spring",
@@ -811,26 +994,36 @@
    "tested": "2026-12-20",
    "backtest_gain_pct": 0.0141,
    "backtest_sharpe": 0.93,
-   "status": "rejected",
+   "status": "live",
    "stage": "review",
-   "reason": "no_edge",
+   "reason": "",
    "start": "2026-12-20",
-   "end": "2026-12-20",
-   "weight": 0.0,
-   "gain_pct": 0.0141,
-   "gain_source": "backtest",
+   "end": null,
+   "weight": 0.125,
+   "gain_pct": 0.0,
+   "gain_source": "live",
    "family": "dip_buying",
    "notes": "No lookahead found, and the parameters are modest. But training return was 2.5% over 1,483 days (Sharpe 0.13) across 476 trades, so there is no real edge after costs. Held-out return was 1.4% against 4.5% for buy-and-hold, and the better Sharpe comes from lower exposure over only 55 trades. Show a rebound effect that survives costs, or drop the idea.",
    "status_history": [
     {
      "date": "2026-12-20",
      "status": "rejected"
+    },
+    {
+     "date": "2026-12-20",
+     "status": "live"
     }
    ],
    "curves": [
+    "live",
     "backtest"
    ],
-   "source": null
+   "source": null,
+   "sleeve_usd": 12500.0,
+   "sleeve_profit_usd": 0.0,
+   "sharpe_today": 1.02,
+   "sleeve_opened": "2026-12-20",
+   "positions": []
   },
   {
    "name": "lower_highs_lows_exhaustion",
@@ -1133,26 +1326,137 @@
    "tested": "2026-12-20",
    "backtest_gain_pct": 0.0326,
    "backtest_sharpe": 2.5,
-   "status": "rejected",
+   "status": "live",
    "stage": "review",
-   "reason": "no_edge",
+   "reason": "",
    "start": "2026-12-20",
-   "end": "2026-12-20",
-   "weight": 0.0,
-   "gain_pct": 0.0326,
-   "gain_source": "backtest",
+   "end": null,
+   "weight": 0.125,
+   "gain_pct": 0.0,
+   "gain_source": "live",
    "family": "other",
    "notes": "The code has no lookahead; all windows are trailing. But training shows no edge (0.8% return, Sharpe 0.06 over 353 trades), so costs likely erase any gain. The held-out Sharpe of 2.5 rests on 41 trades in 126 days and its return is below buy-and-hold (3.3% vs 4.5%). Rework the snapback idea until it shows a positive edge in training.",
    "status_history": [
     {
      "date": "2026-12-20",
      "status": "rejected"
+    },
+    {
+     "date": "2026-12-20",
+     "status": "live"
     }
    ],
    "curves": [
+    "live",
     "backtest"
    ],
-   "source": null
+   "source": null,
+   "sleeve_usd": 12500.0,
+   "sleeve_profit_usd": 0.0,
+   "sharpe_today": 1.49,
+   "sleeve_opened": "2026-12-20",
+   "positions": [
+    {
+     "symbol": "AAPL",
+     "size": 1.0,
+     "value_usd": 181.16,
+     "shares": 0.54,
+     "price": 337.98,
+     "since": "2026-12-17",
+     "entry_price": 328.68,
+     "gain_pct": 0.0283
+    },
+    {
+     "symbol": "ABBV",
+     "size": 1.0,
+     "value_usd": 181.16,
+     "shares": 0.64,
+     "price": 285.13,
+     "since": "2026-12-17",
+     "entry_price": 284.91,
+     "gain_pct": 0.0008
+    },
+    {
+     "symbol": "BBY",
+     "size": 1.0,
+     "value_usd": 181.16,
+     "shares": 1.89,
+     "price": 95.92,
+     "since": "2026-12-17",
+     "entry_price": 93.47,
+     "gain_pct": 0.0263
+    },
+    {
+     "symbol": "CMG",
+     "size": 1.0,
+     "value_usd": 181.16,
+     "shares": 5.07,
+     "price": 35.73,
+     "since": "2026-12-17",
+     "entry_price": 34.61,
+     "gain_pct": 0.0325
+    },
+    {
+     "symbol": "COST",
+     "size": 1.0,
+     "value_usd": 181.16,
+     "shares": 0.17,
+     "price": 1040.7,
+     "since": "2026-12-17",
+     "entry_price": 1018.81,
+     "gain_pct": 0.0215
+    },
+    {
+     "symbol": "DAL",
+     "size": 1.0,
+     "value_usd": 181.16,
+     "shares": 2.22,
+     "price": 81.64,
+     "since": "2026-12-18",
+     "entry_price": 81.64,
+     "gain_pct": 0.0
+    },
+    {
+     "symbol": "DIS",
+     "size": 1.0,
+     "value_usd": 181.16,
+     "shares": 1.4,
+     "price": 129.12,
+     "since": "2026-12-17",
+     "entry_price": 126.38,
+     "gain_pct": 0.0217
+    },
+    {
+     "symbol": "HD",
+     "size": 1.0,
+     "value_usd": 181.16,
+     "shares": 0.55,
+     "price": 332.26,
+     "since": "2026-12-17",
+     "entry_price": 330.1,
+     "gain_pct": 0.0065
+    },
+    {
+     "symbol": "LLY",
+     "size": 1.0,
+     "value_usd": 181.16,
+     "shares": 0.14,
+     "price": 1316.21,
+     "since": "2026-12-18",
+     "entry_price": 1316.21,
+     "gain_pct": 0.0
+    },
+    {
+     "symbol": "MRK",
+     "size": 1.0,
+     "value_usd": 181.16,
+     "shares": 1.33,
+     "price": 136.12,
+     "since": "2026-12-18",
+     "entry_price": 136.12,
+     "gain_pct": 0.0
+    }
+   ]
   },
   {
    "name": "pullback_reclaim_breakout",
@@ -1187,22 +1491,26 @@
    "tested": "2026-12-20",
    "backtest_gain_pct": 0.0134,
    "backtest_sharpe": 0.91,
-   "status": "live",
+   "status": "retired",
    "start": "2026-12-20",
-   "end": null,
+   "end": "2026-12-20",
    "gain_pct": 0.0,
    "gain_source": "live",
-   "weight": 0.125,
-   "sleeve_usd": 12500.0,
+   "weight": 0.0,
+   "sleeve_usd": null,
    "sleeve_profit_usd": 0.0,
    "sharpe_today": 0.91,
-   "reason": "",
+   "reason": "re-test: misses the bar: no_edge",
    "sleeve_opened": "2026-12-20",
    "family": "volatility",
    "status_history": [
     {
      "date": "2026-12-20",
      "status": "live"
+    },
+    {
+     "date": "2026-12-20",
+     "status": "retired"
     }
    ],
    "curves": [
@@ -1217,26 +1525,36 @@
    "tested": "2026-12-20",
    "backtest_gain_pct": 0.0002,
    "backtest_sharpe": 0.03,
-   "status": "rejected",
+   "status": "live",
    "stage": "bar",
-   "reason": "no_edge",
+   "reason": "",
    "start": "2026-12-20",
-   "end": "2026-12-20",
-   "weight": 0.0,
-   "gain_pct": 0.0002,
-   "gain_source": "backtest",
+   "end": null,
+   "weight": 0.125,
+   "gain_pct": 0.0,
+   "gain_source": "live",
    "family": "other",
    "notes": "no_edge: held-out Sharpe 0.03 is not above buy-and-hold's 0.56",
    "status_history": [
     {
      "date": "2026-12-20",
      "status": "rejected"
+    },
+    {
+     "date": "2026-12-20",
+     "status": "live"
     }
    ],
    "curves": [
+    "live",
     "backtest"
    ],
-   "source": null
+   "source": null,
+   "sleeve_usd": 12500.0,
+   "sleeve_profit_usd": 0.0,
+   "sharpe_today": 0.89,
+   "sleeve_opened": "2026-12-20",
+   "positions": []
   },
   {
    "name": "relative_ratio_low_leader_rebound",
@@ -1387,7 +1705,7 @@
    "weight": 0.125,
    "sleeve_usd": 12500.0,
    "sleeve_profit_usd": 0.0,
-   "sharpe_today": 1.84,
+   "sharpe_today": 2.46,
    "reason": "",
    "sleeve_opened": "2026-12-20",
    "family": "market_regime",
@@ -1401,7 +1719,19 @@
     "live",
     "backtest"
    ],
-   "source": null
+   "source": null,
+   "positions": [
+    {
+     "symbol": "ROKU",
+     "size": 1.0,
+     "value_usd": 181.16,
+     "shares": 1.13,
+     "price": 160.56,
+     "since": "2026-11-05",
+     "entry_price": 160.42,
+     "gain_pct": 0.0009
+    }
+   ]
   },
   {
    "name": "fifteen_day_low_uptrend_bounce",
@@ -1444,7 +1774,7 @@
    "weight": 0.125,
    "sleeve_usd": 12500.0,
    "sleeve_profit_usd": 0.0,
-   "sharpe_today": 1.07,
+   "sharpe_today": 0.69,
    "reason": "",
    "sleeve_opened": "2026-12-20",
    "family": "market_regime",
@@ -1458,7 +1788,19 @@
     "live",
     "backtest"
    ],
-   "source": null
+   "source": null,
+   "positions": [
+    {
+     "symbol": "ROKU",
+     "size": 1.0,
+     "value_usd": 181.16,
+     "shares": 1.13,
+     "price": 160.56,
+     "since": "2026-10-30",
+     "entry_price": 155.15,
+     "gain_pct": 0.0349
+    }
+   ]
   },
   {
    "name": "wiki_attention_spike_dip_rebound",

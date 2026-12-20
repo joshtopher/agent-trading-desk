@@ -1,0 +1,1366 @@
+{
+ "ts": "2026-12-20T05:30:03+00:00",
+ "stocks": 69,
+ "baseline": {
+  "total_return": 0.0169,
+  "sharpe": 0.2809,
+  "max_drawdown": 0.0989,
+  "trades": 1,
+  "days": 126
+ },
+ "results": [
+  {
+   "name": "bollinger_lower_band_uptrend_snapback",
+   "was": "live",
+   "before": {
+    "total_return": 0.035,
+    "sharpe": 1.8322,
+    "max_drawdown": 0.0165,
+    "trades": 39,
+    "days": 126
+   },
+   "stage_before": "review",
+   "after": {
+    "total_return": 0.0153,
+    "sharpe": 1.5672,
+    "max_drawdown": 0.0066,
+    "trades": 141,
+    "days": 126
+   },
+   "result": "approved",
+   "now": "roster"
+  },
+  {
+   "name": "down_streak_reversal",
+   "was": "live",
+   "before": {
+    "total_return": 0.0096,
+    "sharpe": 0.731,
+    "max_drawdown": 0.0125,
+    "trades": 94,
+    "days": 126
+   },
+   "stage_before": "review",
+   "after": {
+    "total_return": 0.0095,
+    "sharpe": 0.9291,
+    "max_drawdown": 0.0085,
+    "trades": 417,
+    "days": 126
+   },
+   "result": "approved",
+   "now": "roster"
+  },
+  {
+   "name": "market_bollinger_stretch_rebound",
+   "was": "live",
+   "before": {
+    "total_return": 0.0315,
+    "sharpe": 1.0723,
+    "max_drawdown": 0.0204,
+    "trades": 48,
+    "days": 126
+   },
+   "stage_before": "review",
+   "after": {
+    "total_return": 0.0192,
+    "sharpe": 0.6939,
+    "max_drawdown": 0.0309,
+    "trades": 270,
+    "days": 126
+   },
+   "result": "approved",
+   "now": "roster"
+  },
+  {
+   "name": "market_ten_day_low_rebound",
+   "was": "live",
+   "before": {
+    "total_return": 0.0525,
+    "sharpe": 1.8448,
+    "max_drawdown": 0.0193,
+    "trades": 198,
+    "days": 126
+   },
+   "stage_before": "review",
+   "after": {
+    "total_return": 0.0387,
+    "sharpe": 2.4642,
+    "max_drawdown": 0.0133,
+    "trades": 692,
+    "days": 126
+   },
+   "result": "approved",
+   "now": "roster"
+  },
+  {
+   "name": "rsi2_pullback_uptrend",
+   "was": "live",
+   "before": {
+    "total_return": 0.028,
+    "sharpe": 1.1514,
+    "max_drawdown": 0.0368,
+    "trades": 109,
+    "days": 126
+   },
+   "stage_before": "review",
+   "after": {
+    "total_return": 0.0088,
+    "sharpe": 0.6053,
+    "max_drawdown": 0.0156,
+    "trades": 443,
+    "days": 126
+   },
+   "result": "approved",
+   "now": "bench"
+  },
+  {
+   "name": "shock_day_low_uptrend_bounce",
+   "was": "live",
+   "before": {
+    "total_return": 0.0134,
+    "sharpe": 0.9116,
+    "max_drawdown": 0.0143,
+    "trades": 116,
+    "days": 126
+   },
+   "stage_before": "review",
+   "after": {
+    "total_return": -0.0082,
+    "sharpe": -0.9224,
+    "max_drawdown": 0.0139,
+    "trades": 423,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "retired"
+  },
+  {
+   "name": "ten_day_low_calm_uptrend",
+   "was": "live",
+   "before": {
+    "total_return": 0.0145,
+    "sharpe": 0.6706,
+    "max_drawdown": 0.0236,
+    "trades": 102,
+    "days": 126
+   },
+   "stage_before": "review",
+   "after": {
+    "total_return": -0.0093,
+    "sharpe": -0.7657,
+    "max_drawdown": 0.0202,
+    "trades": 382,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "retired"
+  },
+  {
+   "name": "turn_of_month_uptrend",
+   "was": "live",
+   "before": {
+    "total_return": 0.05,
+    "sharpe": 1.5681,
+    "max_drawdown": 0.0274,
+    "trades": 112,
+    "days": 126
+   },
+   "stage_before": "review",
+   "after": {
+    "total_return": -0.0013,
+    "sharpe": -0.0629,
+    "max_drawdown": 0.0132,
+    "trades": 422,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "retired"
+  },
+  {
+   "name": "atr_pullback_to_mean",
+   "was": "rejected",
+   "before": {
+    "total_return": -0.0175,
+    "sharpe": -0.7212,
+    "max_drawdown": 0.0507,
+    "trades": 54,
+    "days": 126
+   },
+   "stage_before": "bar",
+   "after": {
+    "total_return": 0.001,
+    "sharpe": 0.1,
+    "max_drawdown": 0.0173,
+    "trades": 204,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "attention_stress_trend_hold",
+   "was": "rejected",
+   "before": {
+    "total_return": 0.0157,
+    "sharpe": 0.3418,
+    "max_drawdown": 0.0867,
+    "trades": 50,
+    "days": 126
+   },
+   "stage_before": "bar",
+   "after": {
+    "total_return": -0.0346,
+    "sharpe": -0.77,
+    "max_drawdown": 0.0608,
+    "trades": 190,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "calm_bull_market_regime_hold",
+   "was": "rejected",
+   "before": {
+    "total_return": -0.0237,
+    "sharpe": -0.5615,
+    "max_drawdown": 0.0576,
+    "trades": 62,
+    "days": 126
+   },
+   "stage_before": "bar",
+   "after": {
+    "total_return": -0.0066,
+    "sharpe": -0.1965,
+    "max_drawdown": 0.0227,
+    "trades": 234,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "congress_buy_cluster_trend_hold",
+   "was": "rejected",
+   "before": {
+    "total_return": -0.0366,
+    "sharpe": -1.8056,
+    "max_drawdown": 0.0465,
+    "trades": 24,
+    "days": 126
+   },
+   "stage_before": "bar",
+   "after": {
+    "total_return": -0.0053,
+    "sharpe": -1.933,
+    "max_drawdown": 0.0065,
+    "trades": 22,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "congress_buy_filing_dip_entry",
+   "was": "rejected",
+   "before": {
+    "total_return": 0.0027,
+    "sharpe": 0.3695,
+    "max_drawdown": 0.0153,
+    "trades": 18,
+    "days": 126
+   },
+   "stage_before": "bar",
+   "after": {
+    "total_return": 0.0015,
+    "sharpe": 1.6591,
+    "max_drawdown": 0.0011,
+    "trades": 16,
+    "days": 126
+   },
+   "result": "misses the bar: too_few_trades",
+   "now": "rejected"
+  },
+  {
+   "name": "congress_calm_seven_day_low_bounce",
+   "was": "rejected",
+   "before": {
+    "total_return": 0.0253,
+    "sharpe": 1.1445,
+    "max_drawdown": 0.0192,
+    "trades": 148,
+    "days": 126
+   },
+   "stage_before": "review",
+   "after": {
+    "total_return": -0.0101,
+    "sharpe": -0.7007,
+    "max_drawdown": 0.0191,
+    "trades": 559,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "congress_sell_filtered_dip_buy",
+   "was": "rejected",
+   "before": {
+    "total_return": 0.0044,
+    "sharpe": 0.3246,
+    "max_drawdown": 0.0303,
+    "trades": 56,
+    "days": 126
+   },
+   "stage_before": "bar",
+   "after": {
+    "total_return": -0.0054,
+    "sharpe": -0.2635,
+    "max_drawdown": 0.0267,
+    "trades": 388,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "deep_pullback_rising_trend",
+   "was": "rejected",
+   "before": {
+    "total_return": -0.0191,
+    "sharpe": -0.5946,
+    "max_drawdown": 0.0472,
+    "trades": 55,
+    "days": 126
+   },
+   "stage_before": "bar",
+   "after": {
+    "total_return": -0.0241,
+    "sharpe": -1.5194,
+    "max_drawdown": 0.0363,
+    "trades": 198,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "donchian_breakout_chandelier",
+   "was": "rejected",
+   "before": {
+    "total_return": -0.0373,
+    "sharpe": -1.7836,
+    "max_drawdown": 0.0516,
+    "trades": 25,
+    "days": 126
+   },
+   "stage_before": "bar",
+   "after": {
+    "total_return": -0.0498,
+    "sharpe": -2.1795,
+    "max_drawdown": 0.0628,
+    "trades": 180,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "dry_volume_attention_dip",
+   "was": "rejected",
+   "before": {
+    "total_return": 0.0205,
+    "sharpe": 2.1199,
+    "max_drawdown": 0.0065,
+    "trades": 27,
+    "days": 126
+   },
+   "stage_before": "review",
+   "after": {},
+   "result": "failed sandbox",
+   "now": "rejected"
+  },
+  {
+   "name": "failed_breakdown_spring",
+   "was": "rejected",
+   "before": {
+    "total_return": -0.0066,
+    "sharpe": -0.454,
+    "max_drawdown": 0.0163,
+    "trades": 40,
+    "days": 126
+   },
+   "stage_before": "bar",
+   "after": {
+    "total_return": 0.0001,
+    "sharpe": 0.0237,
+    "max_drawdown": 0.0105,
+    "trades": 213,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "fed_calm_five_day_low_rebound",
+   "was": "rejected",
+   "before": {
+    "total_return": -0.008,
+    "sharpe": -0.6039,
+    "max_drawdown": 0.0206,
+    "trades": 18,
+    "days": 126
+   },
+   "stage_before": "bar",
+   "after": {
+    "total_return": 0.007,
+    "sharpe": 1.0348,
+    "max_drawdown": 0.0042,
+    "trades": 131,
+    "days": 126
+   },
+   "result": "reviewer said no: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "fed_odds_dovish_trend_hold",
+   "was": "rejected",
+   "before": {
+    "total_return": -0.0227,
+    "sharpe": -1.2142,
+    "max_drawdown": 0.0296,
+    "trades": 54,
+    "days": 126
+   },
+   "stage_before": "bar",
+   "after": {
+    "total_return": -0.0046,
+    "sharpe": -0.4257,
+    "max_drawdown": 0.0101,
+    "trades": 224,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "fed_odds_shock_regime_hold",
+   "was": "rejected",
+   "before": {
+    "total_return": -0.016,
+    "sharpe": -1.1531,
+    "max_drawdown": 0.019,
+    "trades": 32,
+    "days": 126
+   },
+   "stage_before": "bar",
+   "after": {
+    "total_return": 0.0097,
+    "sharpe": 0.8785,
+    "max_drawdown": 0.0101,
+    "trades": 186,
+    "days": 126
+   },
+   "result": "reviewer said no: overfitting",
+   "now": "rejected"
+  },
+  {
+   "name": "fifteen_day_low_uptrend_bounce",
+   "was": "rejected",
+   "before": {
+    "total_return": 0.0205,
+    "sharpe": 0.9155,
+    "max_drawdown": 0.0281,
+    "trades": 96,
+    "days": 126
+   },
+   "stage_before": "review",
+   "after": {
+    "total_return": 0.0096,
+    "sharpe": 0.72,
+    "max_drawdown": 0.0189,
+    "trades": 374,
+    "days": 126
+   },
+   "result": "reviewer said no: overfitting",
+   "now": "rejected"
+  },
+  {
+   "name": "gap_down_uptrend_reversal",
+   "was": "rejected",
+   "before": {
+    "total_return": 0.0023,
+    "sharpe": 0.1153,
+    "max_drawdown": 0.0299,
+    "trades": 208,
+    "days": 126
+   },
+   "stage_before": "bar",
+   "after": {
+    "total_return": 0.0096,
+    "sharpe": 0.6856,
+    "max_drawdown": 0.0115,
+    "trades": 674,
+    "days": 126
+   },
+   "result": "approved",
+   "now": "bench"
+  },
+  {
+   "name": "gap_up_volume_drift",
+   "was": "rejected",
+   "before": {
+    "total_return": 0.0145,
+    "sharpe": 0.7318,
+    "max_drawdown": 0.0128,
+    "trades": 20,
+    "days": 126
+   },
+   "stage_before": "review",
+   "after": {
+    "total_return": -0.0015,
+    "sharpe": -0.1634,
+    "max_drawdown": 0.0113,
+    "trades": 90,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "graded_zscore_dip_sizing",
+   "was": "rejected",
+   "before": {
+    "total_return": 0.0118,
+    "sharpe": 1.0054,
+    "max_drawdown": 0.0087,
+    "trades": 323,
+    "days": 126
+   },
+   "stage_before": "review",
+   "after": {
+    "total_return": -0.004,
+    "sharpe": -1.0301,
+    "max_drawdown": 0.0064,
+    "trades": 722,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "halloween_season_uptrend",
+   "was": "rejected",
+   "before": {
+    "total_return": -0.0394,
+    "sharpe": -1.19,
+    "max_drawdown": 0.0723,
+    "trades": 25,
+    "days": 126
+   },
+   "stage_before": "bar",
+   "after": {
+    "total_return": -0.0417,
+    "sharpe": -1.2341,
+    "max_drawdown": 0.0628,
+    "trades": 97,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "ibs_close_low_uptrend_bounce",
+   "was": "rejected",
+   "before": {
+    "total_return": -0.0171,
+    "sharpe": -0.6056,
+    "max_drawdown": 0.0412,
+    "trades": 260,
+    "days": 126
+   },
+   "stage_before": "bar",
+   "after": {
+    "total_return": -0.0093,
+    "sharpe": -0.6624,
+    "max_drawdown": 0.0168,
+    "trades": 793,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "ibs_reversal_uptrend",
+   "was": "rejected",
+   "before": {
+    "total_return": -0.0249,
+    "sharpe": -0.9677,
+    "max_drawdown": 0.041,
+    "trades": 218,
+    "days": 126
+   },
+   "stage_before": "bar",
+   "after": {
+    "total_return": -0.0168,
+    "sharpe": -1.1467,
+    "max_drawdown": 0.0265,
+    "trades": 723,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "idiosyncratic_lag_snapback",
+   "was": "rejected",
+   "before": {
+    "total_return": 0.0326,
+    "sharpe": 2.4967,
+    "max_drawdown": 0.0177,
+    "trades": 41,
+    "days": 126
+   },
+   "stage_before": "review",
+   "after": {
+    "total_return": 0.0096,
+    "sharpe": 1.4923,
+    "max_drawdown": 0.0072,
+    "trades": 160,
+    "days": 126
+   },
+   "result": "approved",
+   "now": "roster"
+  },
+  {
+   "name": "intraday_selloff_uptrend_rebound",
+   "was": "rejected",
+   "before": {
+    "total_return": 0.0002,
+    "sharpe": 0.0311,
+    "max_drawdown": 0.0312,
+    "trades": 121,
+    "days": 126
+   },
+   "stage_before": "bar",
+   "after": {
+    "total_return": 0.0081,
+    "sharpe": 0.8917,
+    "max_drawdown": 0.0047,
+    "trades": 413,
+    "days": 126
+   },
+   "result": "approved",
+   "now": "roster"
+  },
+  {
+   "name": "leader_eight_day_low_congress_veto",
+   "was": "rejected",
+   "before": {
+    "total_return": 0.0327,
+    "sharpe": 1.6787,
+    "max_drawdown": 0.0219,
+    "trades": 97,
+    "days": 126
+   },
+   "stage_before": "review",
+   "after": {
+    "total_return": -0.0055,
+    "sharpe": -0.3926,
+    "max_drawdown": 0.0164,
+    "trades": 415,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "leader_laggard_rank_rebound",
+   "was": "rejected",
+   "before": {
+    "total_return": -0.0086,
+    "sharpe": -0.891,
+    "max_drawdown": 0.017,
+    "trades": 16,
+    "days": 126
+   },
+   "stage_before": "bar",
+   "after": {
+    "total_return": -0.0099,
+    "sharpe": -0.7179,
+    "max_drawdown": 0.0203,
+    "trades": 122,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "leader_rsi14_oversold_hold",
+   "was": "rejected",
+   "before": {
+    "total_return": -0.0063,
+    "sharpe": -0.7162,
+    "max_drawdown": 0.0164,
+    "trades": 11,
+    "days": 126
+   },
+   "stage_before": "bar",
+   "after": {
+    "total_return": 0.0106,
+    "sharpe": 1.2712,
+    "max_drawdown": 0.0082,
+    "trades": 69,
+    "days": 126
+   },
+   "result": "reviewer said no: messy_code",
+   "now": "rejected"
+  },
+  {
+   "name": "market_five_day_low_fed_calm_rebound",
+   "was": "rejected",
+   "before": {
+    "total_return": -0.0052,
+    "sharpe": -0.4701,
+    "max_drawdown": 0.0177,
+    "trades": 74,
+    "days": 126
+   },
+   "stage_before": "bar",
+   "after": {
+    "total_return": 0.0059,
+    "sharpe": 0.4868,
+    "max_drawdown": 0.0087,
+    "trades": 352,
+    "days": 126
+   },
+   "result": "reviewer said no: overfitting",
+   "now": "rejected"
+  },
+  {
+   "name": "market_selloff_uptrend_rebound",
+   "was": "rejected",
+   "before": {
+    "total_return": -0.0181,
+    "sharpe": -0.2439,
+    "max_drawdown": 0.0907,
+    "trades": 40,
+    "days": 126
+   },
+   "stage_before": "bar",
+   "after": {
+    "total_return": -0.0078,
+    "sharpe": -0.1191,
+    "max_drawdown": 0.0514,
+    "trades": 222,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "market_vol_peak_rolloff",
+   "was": "rejected",
+   "before": {
+    "total_return": 0.0137,
+    "sharpe": 0.6287,
+    "max_drawdown": 0.0403,
+    "trades": 28,
+    "days": 126
+   },
+   "stage_before": "review",
+   "after": {
+    "total_return": -0.0135,
+    "sharpe": -1.2228,
+    "max_drawdown": 0.0196,
+    "trades": 154,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "momentum_stock_seven_day_low",
+   "was": "rejected",
+   "before": {
+    "total_return": 0.0096,
+    "sharpe": 0.4065,
+    "max_drawdown": 0.0235,
+    "trades": 174,
+    "days": 126
+   },
+   "stage_before": "bar",
+   "after": {
+    "total_return": -0.0053,
+    "sharpe": -0.4063,
+    "max_drawdown": 0.0147,
+    "trades": 557,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "monthly_loser_uptrend_reversal",
+   "was": "rejected",
+   "before": {
+    "total_return": 0.0123,
+    "sharpe": 1.0891,
+    "max_drawdown": 0.0107,
+    "trades": 42,
+    "days": 126
+   },
+   "stage_before": "review",
+   "after": {
+    "total_return": -0.0047,
+    "sharpe": -0.3357,
+    "max_drawdown": 0.0155,
+    "trades": 200,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "monthly_tsmom_vol_tier",
+   "was": "rejected",
+   "before": {
+    "total_return": -0.0132,
+    "sharpe": -0.1602,
+    "max_drawdown": 0.1233,
+    "trades": 16,
+    "days": 126
+   },
+   "stage_before": "bar",
+   "after": {
+    "total_return": -0.021,
+    "sharpe": -0.3736,
+    "max_drawdown": 0.0653,
+    "trades": 109,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "near_high_momentum_hold",
+   "was": "rejected",
+   "before": {
+    "total_return": -0.0392,
+    "sharpe": -1.2722,
+    "max_drawdown": 0.0624,
+    "trades": 27,
+    "days": 126
+   },
+   "stage_before": "bar",
+   "after": {
+    "total_return": -0.0144,
+    "sharpe": -0.6763,
+    "max_drawdown": 0.0283,
+    "trades": 116,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "nr7_uptrend_squeeze_hold",
+   "was": "rejected",
+   "before": {
+    "total_return": -0.0106,
+    "sharpe": -0.5171,
+    "max_drawdown": 0.0262,
+    "trades": 129,
+    "days": 126
+   },
+   "stage_before": "bar",
+   "after": {
+    "total_return": -0.006,
+    "sharpe": -0.5325,
+    "max_drawdown": 0.0168,
+    "trades": 464,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "obv_accumulation_uptrend_hold",
+   "was": "rejected",
+   "before": {
+    "total_return": -0.0291,
+    "sharpe": -1.0898,
+    "max_drawdown": 0.0424,
+    "trades": 45,
+    "days": 126
+   },
+   "stage_before": "bar",
+   "after": {
+    "total_return": -0.033,
+    "sharpe": -1.3558,
+    "max_drawdown": 0.046,
+    "trades": 224,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "opex_week_uptrend",
+   "was": "rejected",
+   "before": {
+    "total_return": -0.0511,
+    "sharpe": -1.9281,
+    "max_drawdown": 0.0816,
+    "trades": 100,
+    "days": 126
+   },
+   "stage_before": "bar",
+   "after": {
+    "total_return": -0.0709,
+    "sharpe": -3.6372,
+    "max_drawdown": 0.0737,
+    "trades": 372,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "panic_spike_first_up_day",
+   "was": "rejected",
+   "before": {
+    "total_return": -0.0154,
+    "sharpe": -0.7334,
+    "max_drawdown": 0.036,
+    "trades": 30,
+    "days": 126
+   },
+   "stage_before": "bar",
+   "after": {
+    "total_return": -0.0146,
+    "sharpe": -1.6644,
+    "max_drawdown": 0.0179,
+    "trades": 118,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "prior_low_break_uptrend_snapback",
+   "was": "rejected",
+   "before": {
+    "total_return": -0.012,
+    "sharpe": -0.3665,
+    "max_drawdown": 0.0465,
+    "trades": 255,
+    "days": 126
+   },
+   "stage_before": "bar",
+   "after": {
+    "total_return": 0.0082,
+    "sharpe": 0.5436,
+    "max_drawdown": 0.016,
+    "trades": 753,
+    "days": 126
+   },
+   "result": "reviewer said no: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "pullback_reclaim_breakout",
+   "was": "rejected",
+   "before": {
+    "total_return": -0.021,
+    "sharpe": -1.2348,
+    "max_drawdown": 0.0502,
+    "trades": 58,
+    "days": 126
+   },
+   "stage_before": "bar",
+   "after": {
+    "total_return": -0.0069,
+    "sharpe": -1.0373,
+    "max_drawdown": 0.0159,
+    "trades": 220,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "quiet_attention_flush_rebound",
+   "was": "rejected",
+   "before": {
+    "total_return": 0.0236,
+    "sharpe": 2.3912,
+    "max_drawdown": 0.0075,
+    "trades": 34,
+    "days": 126
+   },
+   "stage_before": "review",
+   "after": {},
+   "result": "failed sandbox",
+   "now": "rejected"
+  },
+  {
+   "name": "quiet_volume_pullback",
+   "was": "rejected",
+   "before": {
+    "total_return": 0.0178,
+    "sharpe": 1.2797,
+    "max_drawdown": 0.0126,
+    "trades": 82,
+    "days": 126
+   },
+   "stage_before": "review",
+   "after": {
+    "total_return": -0.0227,
+    "sharpe": -2.2338,
+    "max_drawdown": 0.0266,
+    "trades": 401,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "relative_ratio_low_leader_rebound",
+   "was": "rejected",
+   "before": {
+    "total_return": 0.0198,
+    "sharpe": 1.0101,
+    "max_drawdown": 0.0273,
+    "trades": 99,
+    "days": 126
+   },
+   "stage_before": "review",
+   "after": {
+    "total_return": -0.0062,
+    "sharpe": -0.6111,
+    "max_drawdown": 0.0139,
+    "trades": 391,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "relative_strength_line_uptrend",
+   "was": "rejected",
+   "before": {
+    "total_return": -0.0124,
+    "sharpe": -0.3976,
+    "max_drawdown": 0.0375,
+    "trades": 75,
+    "days": 126
+   },
+   "stage_before": "bar",
+   "after": {
+    "total_return": -0.0205,
+    "sharpe": -0.9784,
+    "max_drawdown": 0.0313,
+    "trades": 334,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "rising_50d_support_retest",
+   "was": "rejected",
+   "before": {
+    "total_return": -0.0267,
+    "sharpe": -1.7075,
+    "max_drawdown": 0.0447,
+    "trades": 55,
+    "days": 126
+   },
+   "stage_before": "bar",
+   "after": {
+    "total_return": -0.0082,
+    "sharpe": -1.148,
+    "max_drawdown": 0.014,
+    "trades": 223,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "shock_exit_trend_hold",
+   "was": "rejected",
+   "before": {
+    "total_return": -0.0141,
+    "sharpe": -0.2265,
+    "max_drawdown": 0.094,
+    "trades": 70,
+    "days": 126
+   },
+   "stage_before": "bar",
+   "after": {
+    "total_return": -0.0332,
+    "sharpe": -0.9727,
+    "max_drawdown": 0.0478,
+    "trades": 272,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "stochastic_washout_uptrend",
+   "was": "rejected",
+   "before": {
+    "total_return": 0.0261,
+    "sharpe": 1.0731,
+    "max_drawdown": 0.0306,
+    "trades": 70,
+    "days": 126
+   },
+   "stage_before": "review",
+   "after": {
+    "total_return": 0.005,
+    "sharpe": 0.3544,
+    "max_drawdown": 0.0215,
+    "trades": 287,
+    "days": 126
+   },
+   "result": "reviewer said no: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "trend_hysteresis_vol_tier",
+   "was": "rejected",
+   "before": {
+    "total_return": -0.0021,
+    "sharpe": -0.0136,
+    "max_drawdown": 0.0578,
+    "trades": 83,
+    "days": 126
+   },
+   "stage_before": "bar",
+   "after": {
+    "total_return": -0.016,
+    "sharpe": -0.5769,
+    "max_drawdown": 0.0386,
+    "trades": 305,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "trend_vol_target",
+   "was": "rejected",
+   "before": {
+    "total_return": 0.0032,
+    "sharpe": 0.1726,
+    "max_drawdown": 0.0302,
+    "trades": 102,
+    "days": 126
+   },
+   "stage_before": "bar",
+   "after": {
+    "total_return": 0.0023,
+    "sharpe": 0.2595,
+    "max_drawdown": 0.0124,
+    "trades": 378,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "turn_of_month_trend",
+   "was": "rejected",
+   "before": {
+    "total_return": 0.0414,
+    "sharpe": 1.1825,
+    "max_drawdown": 0.0395,
+    "trades": 112,
+    "days": 126
+   },
+   "stage_before": "review",
+   "after": {
+    "total_return": -0.0249,
+    "sharpe": -1.3468,
+    "max_drawdown": 0.0256,
+    "trades": 460,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "vol_compression_trend_hold",
+   "was": "rejected",
+   "before": {
+    "total_return": 0.0189,
+    "sharpe": 0.8351,
+    "max_drawdown": 0.021,
+    "trades": 71,
+    "days": 126
+   },
+   "stage_before": "review",
+   "after": {
+    "total_return": -0.0038,
+    "sharpe": -0.3526,
+    "max_drawdown": 0.0135,
+    "trades": 299,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "vol_scaled_weekly_drop_reversal",
+   "was": "rejected",
+   "before": {
+    "total_return": 0.0426,
+    "sharpe": 3.1182,
+    "max_drawdown": 0.0063,
+    "trades": 40,
+    "days": 126
+   },
+   "stage_before": "review",
+   "after": {
+    "total_return": 0.0193,
+    "sharpe": 1.8986,
+    "max_drawdown": 0.0085,
+    "trades": 161,
+    "days": 126
+   },
+   "result": "approved",
+   "now": "roster"
+  },
+  {
+   "name": "volume_capitulation_reversal",
+   "was": "rejected",
+   "before": {
+    "total_return": 0.0049,
+    "sharpe": 0.3053,
+    "max_drawdown": 0.0178,
+    "trades": 62,
+    "days": 126
+   },
+   "stage_before": "bar",
+   "after": {
+    "total_return": 0.0071,
+    "sharpe": 0.6083,
+    "max_drawdown": 0.0095,
+    "trades": 269,
+    "days": 126
+   },
+   "result": "approved",
+   "now": "bench"
+  },
+  {
+   "name": "weak_monday_midweek_rebound",
+   "was": "rejected",
+   "before": {
+    "total_return": 0.015,
+    "sharpe": 0.8472,
+    "max_drawdown": 0.0156,
+    "trades": 181,
+    "days": 126
+   },
+   "stage_before": "review",
+   "after": {
+    "total_return": -0.0039,
+    "sharpe": -0.4181,
+    "max_drawdown": 0.0086,
+    "trades": 542,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "wide_range_down_bar_rebound",
+   "was": "rejected",
+   "before": {
+    "total_return": 0.0141,
+    "sharpe": 0.9343,
+    "max_drawdown": 0.0141,
+    "trades": 55,
+    "days": 126
+   },
+   "stage_before": "review",
+   "after": {
+    "total_return": 0.0092,
+    "sharpe": 1.0206,
+    "max_drawdown": 0.0056,
+    "trades": 217,
+    "days": 126
+   },
+   "result": "approved",
+   "now": "roster"
+  },
+  {
+   "name": "wiki_attention_confirmed_breakout",
+   "was": "rejected",
+   "before": {
+    "total_return": -0.0172,
+    "sharpe": -1.9756,
+    "max_drawdown": 0.0203,
+    "trades": 14,
+    "days": 126
+   },
+   "stage_before": "bar",
+   "after": {
+    "total_return": -0.0024,
+    "sharpe": -1.9698,
+    "max_drawdown": 0.0028,
+    "trades": 12,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "wiki_attention_spike_dip_rebound",
+   "was": "rejected",
+   "before": {
+    "total_return": 0.0044,
+    "sharpe": 0.3959,
+    "max_drawdown": 0.0134,
+    "trades": 37,
+    "days": 126
+   },
+   "stage_before": "bar",
+   "after": {
+    "total_return": 0.0013,
+    "sharpe": 0.9031,
+    "max_drawdown": 0.0012,
+    "trades": 29,
+    "days": 126
+   },
+   "result": "reviewer said no: no_edge",
+   "now": "rejected"
+  },
+  {
+   "name": "xs_momentum_market_regime",
+   "was": "rejected",
+   "before": {
+    "total_return": -0.0215,
+    "sharpe": -0.7974,
+    "max_drawdown": 0.0395,
+    "trades": 44,
+    "days": 126
+   },
+   "stage_before": "bar",
+   "after": {
+    "total_return": -0.0183,
+    "sharpe": -0.7256,
+    "max_drawdown": 0.0288,
+    "trades": 224,
+    "days": 126
+   },
+   "result": "misses the bar: no_edge",
+   "now": "rejected"
+  }
+ ]
+}

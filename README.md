@@ -31,23 +31,23 @@ strategist (Claude) writes a strategy
 Strategies that passed, against buy and hold, on the unseen months.
 
 <!-- results:start -->
-68 rounds, 8 approved, estimated model spend $5.37.
+68 ideas tried, 8 approved, about $5.37 of Claude usage.
 
-| Strategy | Held-out return | Sharpe | Max drawdown | Trades |
+| Strategy | Return | Sharpe | Worst drop | Trades |
 | --- | --- | --- | --- | --- |
-| Buy-and-hold (baseline) | 4.5% | 0.56 | 15.8% | 0 |
-| rsi2_pullback_uptrend | 2.8% | 1.15 | 3.7% | 109 |
+| Buy and hold (benchmark) | 4.5% | 0.56 | 15.8% | 0 |
+| rsi2_pullback_uptrend (benched) | 2.8% | 1.15 | 3.7% | 109 |
 | down_streak_reversal | 1.0% | 0.73 | 1.2% | 94 |
-| ten_day_low_calm_uptrend | 1.5% | 0.67 | 2.4% | 102 |
-| turn_of_month_uptrend | 5.0% | 1.57 | 2.7% | 112 |
+| ten_day_low_calm_uptrend (retired) | 1.5% | 0.67 | 2.4% | 102 |
+| turn_of_month_uptrend (retired) | 5.0% | 1.57 | 2.7% | 112 |
 | bollinger_lower_band_uptrend_snapback | 3.5% | 1.83 | 1.7% | 39 |
-| shock_day_low_uptrend_bounce | 1.3% | 0.91 | 1.4% | 116 |
+| shock_day_low_uptrend_bounce (retired) | 1.3% | 0.91 | 1.4% | 116 |
 | market_ten_day_low_rebound | 5.2% | 1.84 | 1.9% | 198 |
 | market_bollinger_stretch_rebound | 3.1% | 1.07 | 2.0% | 48 |
 
-**Recent rejections**
+**Latest rejections**
 
-| Strategy | Caught at | Reason |
+| Strategy | Stopped at | Why |
 | --- | --- | --- |
 | congress_buy_cluster_trend_hold | bar | no_edge |
 | quiet_attention_flush_rebound | review | no_edge |
@@ -130,22 +130,34 @@ Setup: three repo secrets. `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`,
 subscription), and `ALPACA_API_KEY` and `ALPACA_SECRET_KEY` (paper account keys).
 
 <!-- live:start -->
-Last run: 2026-12-20 05:15 UTC.
-Paper account: $100,000.00 (+0.0% since the first live run).
+Last run: 2026-12-20 05:36 UTC.
+Paper account: $100,000.00 (+0.0% since the first run).
 
-Roster: 8 live, 0 on the bench. Gain is the sleeve's own return since it opened.
+8 strategies trading, 3 on the bench. Gain is each sleeve's own return since it opened.
 
-| Strategy | Status | Sleeve | Share | Gain | Held-out Sharpe today |
+| Strategy | Status | Sleeve | Share | Gain | Sharpe today |
 | --- | --- | --- | --- | --- | --- |
-| bollinger_lower_band_uptrend_snapback | live | $12,500 | 12% | +0.0% | 1.83 |
-| down_streak_reversal | live | $12,500 | 12% | +0.0% | 0.73 |
-| market_bollinger_stretch_rebound | live | $12,500 | 12% | +0.0% | 1.07 |
-| market_ten_day_low_rebound | live | $12,500 | 12% | +0.0% | 1.84 |
-| rsi2_pullback_uptrend | live | $12,500 | 12% | +0.0% | 1.15 |
-| shock_day_low_uptrend_bounce | live | $12,500 | 12% | +0.0% | 0.91 |
-| ten_day_low_calm_uptrend | live | $12,500 | 12% | +0.0% | 0.67 |
-| turn_of_month_uptrend | live | $12,500 | 12% | +0.0% | 1.57 |
-| Reserve (cash) | | $0 | 0% | | |
+| bollinger_lower_band_uptrend_snapback | live | $12,500 | 12% | +0.0% | 1.57 |
+| down_streak_reversal | live | $12,500 | 12% | +0.0% | 0.93 |
+| idiosyncratic_lag_snapback | live | $12,500 | 12% | +0.0% | 1.49 |
+| intraday_selloff_uptrend_rebound | live | $12,500 | 12% | +0.0% | 0.89 |
+| market_bollinger_stretch_rebound | live | $12,500 | 12% | +0.0% | 0.69 |
+| market_ten_day_low_rebound | live | $12,500 | 12% | +0.0% | 2.46 |
+| vol_scaled_weekly_drop_reversal | live | $12,500 | 12% | +0.0% | 1.90 |
+| wide_range_down_bar_rebound | live | $12,500 | 12% | +0.0% | 1.02 |
+| Unused cash | | $0 | 0% | | |
+
+**On the bench** (rechecked daily, back when a spot opens)
+
+- gap_down_uptrend_reversal, since 2026-12-20: passes today
+- volume_capitulation_reversal, since 2026-12-20: passes today
+- rsi2_pullback_uptrend, since 2026-12-20: passes today
+
+**Retired**
+
+- shock_day_low_uptrend_bounce, 2026-12-20: re-test: misses the bar: no_edge
+- ten_day_low_calm_uptrend, 2026-12-20: re-test: misses the bar: no_edge
+- turn_of_month_uptrend, 2026-12-20: re-test: misses the bar: no_edge
 <!-- live:end -->
 
 ## Data beyond prices

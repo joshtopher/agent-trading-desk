@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T05:15:57+00:00",
+ "updated": "2026-12-20T05:36:10+00:00",
  "total": 100000.0,
  "reserve": 0.0,
  "sleeves": {
@@ -11,6 +11,20 @@
    "probation": false
   },
   "down_streak_reversal": {
+   "dollars": 12500.0,
+   "invested": 12500.0,
+   "opened": "2026-12-20",
+   "applied_through": "2026-12-17",
+   "probation": false
+  },
+  "idiosyncratic_lag_snapback": {
+   "dollars": 12500.0,
+   "invested": 12500.0,
+   "opened": "2026-12-20",
+   "applied_through": "2026-12-17",
+   "probation": false
+  },
+  "intraday_selloff_uptrend_rebound": {
    "dollars": 12500.0,
    "invested": 12500.0,
    "opened": "2026-12-20",
@@ -31,28 +45,14 @@
    "applied_through": "2026-12-17",
    "probation": false
   },
-  "rsi2_pullback_uptrend": {
+  "vol_scaled_weekly_drop_reversal": {
    "dollars": 12500.0,
    "invested": 12500.0,
    "opened": "2026-12-20",
    "applied_through": "2026-12-17",
    "probation": false
   },
-  "shock_day_low_uptrend_bounce": {
-   "dollars": 12500.0,
-   "invested": 12500.0,
-   "opened": "2026-12-20",
-   "applied_through": "2026-12-17",
-   "probation": false
-  },
-  "ten_day_low_calm_uptrend": {
-   "dollars": 12500.0,
-   "invested": 12500.0,
-   "opened": "2026-12-20",
-   "applied_through": "2026-12-17",
-   "probation": false
-  },
-  "turn_of_month_uptrend": {
+  "wide_range_down_bar_rebound": {
    "dollars": 12500.0,
    "invested": 12500.0,
    "opened": "2026-12-20",
