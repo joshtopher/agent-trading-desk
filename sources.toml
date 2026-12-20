@@ -1,0 +1,3 @@
+# Signal sources the live loop may download. A source runs only once its name is here,
+# so each new one is approved first. See trading/sources/registry.py for what exists.
+enabled = []

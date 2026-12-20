@@ -151,6 +151,13 @@ def main(argv=None) -> int:
     else:
         bars = load_bars(DEFAULT_SYMBOLS, refresh=True)
 
+    # 0. Signal sources (only the ones approved in sources.toml)
+    from trading.sources.registry import collect_approved
+
+    if not args.synthetic:
+        for line in collect_approved(sorted(bars), paths.root):
+            print(f"Signal source {line}")
+
     # 1. New AI rounds
     print("== 1. New strategies ==")
     if args.ai_rounds > 0:

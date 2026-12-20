@@ -1,0 +1,77 @@
+"""Daily Wikipedia page views for each company: a measure of public attention."""
+
+from __future__ import annotations
+
+import json
+import urllib.request
+from datetime import date, timedelta
+
+import pandas as pd
+
+from trading.sources.base import Collector
+
+API = (
+    "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/"
+    "all-access/user/{article}/daily/{start}00/{end}00"
+)
+USER_AGENT = "agent-trading-desk-collector/0.1"
+FIRST_DAY = date(2015, 7, 1)  # the API's daily data starts here
+
+ARTICLES = {
+    "AAPL": "Apple_Inc.",
+    "MSFT": "Microsoft",
+    "AMZN": "Amazon_(company)",
+    "GOOGL": "Alphabet_Inc.",
+    "META": "Meta_Platforms",
+    "NVDA": "Nvidia",
+    "JPM": "JPMorgan_Chase",
+    "XOM": "ExxonMobil",
+    "JNJ": "Johnson_%26_Johnson",
+    "SPY": "SPDR_S%26P_500_Trust",
+}
+
+
+def _get(url: str) -> dict:
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return json.loads(response.read().decode("utf-8"))
+
+
+def parse(symbol: str, payload: dict) -> pd.DataFrame:
+    """Views for day d count once day d is over, so the public date is d + 1."""
+    rows = []
+    for item in payload.get("items", []):
+        day = pd.Timestamp(item["timestamp"][:8])
+        rows.append(
+            {
+                "date": day + timedelta(days=1),
+                "symbol": symbol,
+                "field": "views",
+                "value": float(item["views"]),
+            }
+        )
+    return pd.DataFrame(rows, columns=["date", "symbol", "field", "value"])
+
+
+class WikipediaViews(Collector):
+    def __init__(self, get=_get):
+        super().__init__(
+            name="wiki",
+            description="daily English Wikipedia page views of the company's article",
+            history="from July 2015, free, no key",
+            fields={"views": "page views on the previous day (attention, not sentiment)"},
+        )
+        self._get = get
+
+    def fetch(self, start: date, end: date, symbols: list[str]) -> pd.DataFrame:
+        start = max(start, FIRST_DAY)
+        frames = []
+        for symbol in symbols:
+            article = ARTICLES.get(symbol)
+            if not article:
+                continue
+            url = API.format(
+                article=article, start=start.strftime("%Y%m%d"), end=end.strftime("%Y%m%d")
+            )
+            frames.append(parse(symbol, self._get(url)))
+        return pd.concat(frames, ignore_index=True) if frames else parse("", {})

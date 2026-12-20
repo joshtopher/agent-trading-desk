@@ -258,6 +258,12 @@ def known_fingerprints(
     return out
 
 
+def describe_signals(paths: Paths) -> list[str]:
+    from trading.sources.registry import describe_approved
+
+    return describe_approved(paths.root)
+
+
 def run_round(
     bars: dict[str, pd.DataFrame],
     *,
@@ -278,6 +284,7 @@ def run_round(
         history=idea_history(paths),
         family_counts=counts,
         blocked_families=blocked,
+        signal_columns=describe_signals(paths),
     )
     name = _unique_name(proposal.name, paths)
     header = f'"""{name}: {proposal.thesis}"""\n\n'

@@ -34,7 +34,9 @@ MARKET = "SPY"
 RANK_WINDOWS = (21, 63, 126)
 
 
-def add_context(bars: dict[str, pd.DataFrame]) -> dict[str, pd.DataFrame]:
+def add_context(
+    bars: dict[str, pd.DataFrame], signals: pd.DataFrame | None = None
+) -> dict[str, pd.DataFrame]:
     """Give every symbol's bars the same market context columns, built here in trusted code:
 
     - mkt_close: SPY's close (the market), for relative strength and market regime ideas
@@ -42,8 +44,16 @@ def add_context(bars: dict[str, pd.DataFrame]) -> dict[str, pd.DataFrame]:
       ranked against the other stocks on the same day (0 = worst, 1 = best), for momentum
       across stocks. SPY itself gets 0.5.
 
-    Every value on day t uses bars up to day t only.
+    - sig_<source>_<field>: data from approved signal sources (see trading/sources), the
+      newest value published on or before day t. `signals` defaults to the saved files of the
+      sources approved in sources.toml.
+
+    Every value on day t uses data up to day t only.
     """
+    from trading.sources import base as sources
+
+    if signals is None:
+        signals = sources.load(sources.approved())
     stocks = [s for s in bars if s != MARKET] or list(bars)
     closes = pd.DataFrame({s: bars[s]["close"] for s in stocks})
     market = bars[MARKET]["close"] if MARKET in bars else closes.mean(axis=1)
@@ -54,6 +64,8 @@ def add_context(bars: dict[str, pd.DataFrame]) -> dict[str, pd.DataFrame]:
         d["mkt_close"] = market.reindex(d.index)
         for w in RANK_WINDOWS:
             d[f"xs_rank_{w}"] = ranks[w][sym].reindex(d.index) if sym in stocks else 0.5
+        if len(signals):
+            d = d.join(sources.columns_for(sym, signals, d.index))
         out[sym] = d
     return out
 
@@ -81,7 +93,22 @@ def _change_future(bars: pd.DataFrame, cut: int, mode: str, seed: int = 0) -> pd
     prices = ["open", "high", "low", "close"]
     anchor = out["close"].iloc[cut]
     ranks = [c for c in out.columns if c.startswith("xs_rank_")]
+    signal_cols = [c for c in out.columns if c.startswith("sig_")]
     rng = np.random.default_rng(seed)
+    for col in signal_cols:
+        # mirror: reflect later values around today's, so a rise becomes a fall;
+        # noise: replace them with random values on the same scale.
+        values = pd.to_numeric(out[col], errors="coerce").astype(float)
+        out[col] = values
+        c = out.columns.get_loc(col)
+        future = values.iloc[cut + 1 :].to_numpy(dtype=float)
+        past = values.iloc[: cut + 1].dropna()
+        if mode == "mirror" and len(past):
+            out.iloc[cut + 1 :, c] = 2 * past.iloc[-1] - future
+        else:
+            spread = float(values.std()) if values.notna().sum() > 1 else 1.0
+            centre = float(values.mean()) if values.notna().any() else 0.0
+            out.iloc[cut + 1 :, c] = rng.normal(centre, spread or 1.0, len(future))
     if mode == "mirror":
         future = out[prices].iloc[cut + 1 :]
         mirrored = anchor * anchor / future
@@ -109,10 +136,14 @@ def _change_future(bars: pd.DataFrame, cut: int, mode: str, seed: int = 0) -> pd
 
 
 def evaluate_candidate(
-    source: str, bars: dict[str, pd.DataFrame], *, timeout_s: float = 60
+    source: str,
+    bars: dict[str, pd.DataFrame],
+    *,
+    timeout_s: float = 60,
+    signals: pd.DataFrame | None = None,
 ) -> EvalResult:
     plain = bars
-    bars = add_context(bars)
+    bars = add_context(bars, signals)
     payload = {sym: df.to_csv() for sym, df in bars.items()}
     probe = sorted(bars)[0]
     n = len(bars[probe])

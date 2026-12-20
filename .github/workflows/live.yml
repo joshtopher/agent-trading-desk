@@ -60,7 +60,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md runs trading/strategies
+          git add README.md runs trading/strategies signals
           if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
           git commit -m "Live loop: $(date -u +%Y-%m-%d)"
           git pull --rebase

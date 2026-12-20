@@ -150,6 +150,19 @@ Roster: 5 live, 0 on the bench.
 | Cash | | 0% | | | |
 <!-- live:end -->
 
+## Signal sources
+
+Strategies can also trade on data beyond prices. A collector in `trading/sources/` is plain
+code with no AI in it: the live loop runs it outside the sandbox and saves its data to
+`signals/<name>.csv`, dated by when the information became public, not when it happened.
+Strategies see it as extra `sig_<source>_<field>` columns, holding only what was public by that
+day, and the lookahead test scrambles those columns too. A collector runs only once its name
+is listed in `sources.toml`.
+
+| Source | Collector | History | Status |
+| --- | --- | --- | --- |
+| Wikipedia page views per company | `wiki` | daily from July 2015, free | built, waiting for approval |
+
 ## Run it
 
 You need [uv](https://docs.astral.sh/uv/), a signed-in Claude Code, and a free Alpaca paper

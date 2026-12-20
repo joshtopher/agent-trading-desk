@@ -67,6 +67,7 @@ def build_prompt(
     history: list[str] | None = None,
     family_counts: dict[str, int] | None = None,
     blocked_families: list[str] | None = None,
+    signal_columns: list[str] | None = None,
 ) -> str:
     contract = inspect.getdoc(interface)
     tried = "\n".join(history) if history else "none yet"
@@ -75,6 +76,13 @@ def build_prompt(
         f"- {name}: {desc} (tried {counts.get(name, 0)} times)" for name, desc in FAMILIES.items()
     )
     blocked = ", ".join(blocked_families or []) or "none"
+    extra = (
+        "Extra signal columns in bars, beyond prices (use them if they fit your idea):\n"
+        + "\n".join(f"- {line}" for line in signal_columns)
+        + "\n\n"
+        if signal_columns
+        else ""
+    )
     return (
         f"Write ONE new strategy.\n\nThe contract:\n{contract}\n\n"
         f"It runs on each of these symbols separately: {', '.join(symbols)}.\n"
@@ -87,7 +95,7 @@ def build_prompt(
         "Every idea tried so far (name, outcome, thesis). Do not resubmit any of these, even "
         "under a new name; a strategy whose trades match an earlier one is rejected as a "
         f"duplicate before it is tested:\n{tried}\n\n"
-        f"Strategy families, with how often each was tried:\n{families}\n"
+        f"{extra}Strategy families, with how often each was tried:\n{families}\n"
         f"Families used too much lately, which will be rejected without testing: {blocked}.\n"
         "Pick a family that has been tried little or never, and say which family it is.\n\n"
         "Return a short snake_case name, the family, a two-line thesis, and the full file "
@@ -103,13 +111,22 @@ def propose(
     history: list[str] | None = None,
     family_counts: dict[str, int] | None = None,
     blocked_families: list[str] | None = None,
+    signal_columns: list[str] | None = None,
     *,
     cost_log: str | None = "runs/agent_costs.jsonl",
     daily_cap: int | None = 40,
     model: str | None = None,
 ) -> Proposal:
     result = call_agent(
-        build_prompt(leaderboard, rejections, symbols, history, family_counts, blocked_families),
+        build_prompt(
+            leaderboard,
+            rejections,
+            symbols,
+            history,
+            family_counts,
+            blocked_families,
+            signal_columns,
+        ),
         schema=SCHEMA,
         tools=[],
         system_prompt=SYSTEM,

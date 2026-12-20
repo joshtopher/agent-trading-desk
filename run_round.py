@@ -68,17 +68,8 @@ def make_agents(dry_run: bool, daily_cap: int, model: str | None):
     from trading.strategist.agent import fix as real_fix
     from trading.strategist.agent import propose as real_propose
 
-    def propose(lb, rej, syms, history=None, family_counts=None, blocked_families=None):
-        return real_propose(
-            lb,
-            rej,
-            syms,
-            history,
-            family_counts,
-            blocked_families,
-            daily_cap=daily_cap,
-            model=model,
-        )
+    def propose(lb, rej, syms, **context):
+        return real_propose(lb, rej, syms, **context, daily_cap=daily_cap, model=model)
 
     def review(code, report):
         return review_candidate(code, report, daily_cap=daily_cap, model=model)
