@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T04:42:34+00:00",
+ "updated": "2026-12-20T04:46:26+00:00",
  "roster_cap": 8,
  "reserve_usd": 0.0,
  "account": [
@@ -22,7 +22,18 @@
    "end": "2026-12-19",
    "weight": 0.0,
    "gain_pct": 0.0032,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "trend_following",
+   "notes": "no_edge: held-out Sharpe 0.17 is not above buy-and-hold's 0.56",
+   "status_history": [
+    {
+     "date": "2026-12-19",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "rsi2_pullback_uptrend",
@@ -40,7 +51,18 @@
    "sleeve_profit_usd": 0.0,
    "sharpe_today": 1.15,
    "reason": "",
-   "sleeve_opened": "2026-12-20"
+   "sleeve_opened": "2026-12-20",
+   "family": "dip_buying",
+   "status_history": [
+    {
+     "date": "2026-12-19",
+     "status": "live"
+    }
+   ],
+   "curves": [
+    "live",
+    "backtest"
+   ]
   },
   {
    "name": "turn_of_month_trend",
@@ -55,7 +77,18 @@
    "end": "2026-12-19",
    "weight": 0.0,
    "gain_pct": 0.0414,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "trend_following",
+   "notes": "No lookahead or overfitting found: the trading-day count, the day>=27 rule and the 200d SMA all use only past or calendar data. The edge isn't shown: training Sharpe is 0.33 (about 1.7%/yr over 1483 days with 912 trades), and the held-out win rests on only about 6 month-end windows while still trailing buy-and-hold on return. Tighten the window to the last trading day through the 3rd trading day as in the literature (use an exchange calendar, not later bars, to find month end), and show the edge after costs across subperiods. Also check why 112 trades appear in 126 days.",
+   "status_history": [
+    {
+     "date": "2026-12-19",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "ibs_reversal_uptrend",
@@ -70,7 +103,18 @@
    "end": "2026-12-19",
    "weight": 0.0,
    "gain_pct": -0.0249,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "dip_buying",
+   "notes": "no_edge: held-out Sharpe -0.97 is not above buy-and-hold's 0.56",
+   "status_history": [
+    {
+     "date": "2026-12-19",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "donchian_breakout_chandelier",
@@ -85,7 +129,18 @@
    "end": "2026-12-19",
    "weight": 0.0,
    "gain_pct": -0.0373,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "breakout",
+   "notes": "no_edge: held-out Sharpe -1.78 is not above buy-and-hold's 0.56",
+   "status_history": [
+    {
+     "date": "2026-12-19",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "down_streak_reversal",
@@ -103,7 +158,18 @@
    "sleeve_profit_usd": 0.0,
    "sharpe_today": 0.73,
    "reason": "",
-   "sleeve_opened": "2026-12-20"
+   "sleeve_opened": "2026-12-20",
+   "family": "trend_following",
+   "status_history": [
+    {
+     "date": "2026-12-19",
+     "status": "live"
+    }
+   ],
+   "curves": [
+    "live",
+    "backtest"
+   ]
   },
   {
    "name": "ten_day_low_calm_uptrend",
@@ -121,7 +187,18 @@
    "sleeve_profit_usd": 0.0,
    "sharpe_today": 0.67,
    "reason": "",
-   "sleeve_opened": "2026-12-20"
+   "sleeve_opened": "2026-12-20",
+   "family": "dip_buying",
+   "status_history": [
+    {
+     "date": "2026-12-19",
+     "status": "live"
+    }
+   ],
+   "curves": [
+    "live",
+    "backtest"
+   ]
   },
   {
    "name": "volume_capitulation_reversal",
@@ -136,7 +213,18 @@
    "end": "2026-12-19",
    "weight": 0.0,
    "gain_pct": 0.0049,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "dip_buying",
+   "notes": "no_edge: held-out Sharpe 0.31 is not above buy-and-hold's 0.56",
+   "status_history": [
+    {
+     "date": "2026-12-19",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "gap_down_uptrend_reversal",
@@ -151,7 +239,18 @@
    "end": "2026-12-19",
    "weight": 0.0,
    "gain_pct": 0.0023,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "trend_following",
+   "notes": "no_edge: held-out Sharpe 0.12 is not above buy-and-hold's 0.56",
+   "status_history": [
+    {
+     "date": "2026-12-19",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "vol_scaled_weekly_drop_reversal",
@@ -166,7 +265,18 @@
    "end": "2026-12-19",
    "weight": 0.0,
    "gain_pct": 0.0426,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "dip_buying",
+   "notes": "No lookahead found: every input is a trailing window, and the exits use only same-day data. The training period shows no edge: a -0.8% return and a Sharpe of -0.02 over 1,483 days and 256 trades. The held-out Sharpe of 3.1 comes from only 40 trades in 126 days, which is most likely luck, and the held-out return still trails buy-and-hold (4.3% vs 4.5%). Show a positive result after costs over the full training window before resubmitting, without retuning the 1.5-sigma, 60-day or 10-day settings to get there.",
+   "status_history": [
+    {
+     "date": "2026-12-19",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "vol_compression_trend_hold",
@@ -181,7 +291,18 @@
    "end": "2026-12-20",
    "weight": 0.0,
    "gain_pct": 0.0189,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "volatility",
+   "notes": "There's no lookahead: all windows are trailing. But the strategy is only a defensive filter, and it trails buy-and-hold on held-out return (1.9% vs 4.5%). The training return is weak, at 29% over about 6 years. The vol20<=vol60 condition flips often (71 trades in 126 days, 758 in training), so costs will eat the small edge. The Sharpe gain comes from sitting in cash during a short 126-day window, which is too little to trust. Add hysteresis or a slower vol filter to cut turnover, and show it beats buy-and-hold after costs. Also remove the unused numpy and math imports.",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "atr_pullback_to_mean",
@@ -196,7 +317,18 @@
    "end": "2026-12-20",
    "weight": 0.0,
    "gain_pct": -0.0175,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "dip_buying",
+   "notes": "no_edge: held-out Sharpe -0.72 is not above buy-and-hold's 0.56",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "trend_hysteresis_vol_tier",
@@ -211,7 +343,18 @@
    "end": "2026-12-20",
    "weight": 0.0,
    "gain_pct": -0.0021,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "trend_following",
+   "notes": "no_edge: held-out Sharpe -0.01 is not above buy-and-hold's 0.56",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "turn_of_month_uptrend",
@@ -229,7 +372,18 @@
    "sleeve_profit_usd": 0.0,
    "sharpe_today": 1.57,
    "reason": "",
-   "sleeve_opened": "2026-12-20"
+   "sleeve_opened": "2026-12-20",
+   "family": "calendar",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "live"
+    }
+   ],
+   "curves": [
+    "live",
+    "backtest"
+   ]
   },
   {
    "name": "near_high_momentum_hold",
@@ -244,7 +398,18 @@
    "end": "2026-12-20",
    "weight": 0.0,
    "gain_pct": -0.0392,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "time_series_momentum",
+   "notes": "no_edge: held-out Sharpe -1.27 is not above buy-and-hold's 0.56",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "ibs_close_low_uptrend_bounce",
@@ -259,7 +424,18 @@
    "end": "2026-12-20",
    "weight": 0.0,
    "gain_pct": -0.0171,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "dip_buying",
+   "notes": "no_edge: held-out Sharpe -0.61 is not above buy-and-hold's 0.56",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "nr7_uptrend_squeeze_hold",
@@ -274,7 +450,18 @@
    "end": "2026-12-20",
    "weight": 0.0,
    "gain_pct": -0.0106,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "breakout",
+   "notes": "no_edge: held-out Sharpe -0.52 is not above buy-and-hold's 0.56",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "weak_monday_midweek_rebound",
@@ -289,7 +476,18 @@
    "end": "2026-12-20",
    "weight": 0.0,
    "gain_pct": 0.015,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "calendar",
+   "notes": "The \"weekend-news overreaction fades\" story is a calendar anomaly with no evidence behind it. The strategy is only in the market a small share of days. Held-out return (1.5%) trails buy-and-hold (4.5%), and the higher Sharpe comes from about 126 days with only a handful of entries, so it is noise. Training Sharpe is just 0.68. The docstring says exit at Tuesday's close, but the Tuesday signal carries the Tue->Wed return, so the code holds one day longer than described. Fix that mismatch, and show an edge that holds across years and costs.",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "panic_spike_first_up_day",
@@ -304,7 +502,18 @@
    "end": "2026-12-20",
    "weight": 0.0,
    "gain_pct": -0.0154,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "volatility",
+   "notes": "no_edge: held-out Sharpe -0.73 is not above buy-and-hold's 0.56",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "quiet_volume_pullback",
@@ -319,7 +528,18 @@
    "end": "2026-12-20",
    "weight": 0.0,
    "gain_pct": 0.0178,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "dip_buying",
+   "notes": "I found no lookahead: every window is trailing and the shifts are positive. The strategy still trails buy-and-hold on return. Held-out return is 1.8% against 4.5%, and training return is only 8% over about 6 years with a Sharpe of 0.53. The higher held-out Sharpe comes from low exposure and a small sample, not from a demonstrated edge. It also uses seven hand-picked constants (200, 4, 1.5%, 3, 50, 0.85, 6), so the author should show the result holds across nearby parameter values and beats buy-and-hold net of costs. The `uptrend` check is also redundant with the entry condition.",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "rising_50d_support_retest",
@@ -334,7 +554,18 @@
    "end": "2026-12-20",
    "weight": 0.0,
    "gain_pct": -0.0267,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "dip_buying",
+   "notes": "no_edge: held-out Sharpe -1.71 is not above buy-and-hold's 0.56",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "bollinger_lower_band_uptrend_snapback",
@@ -352,7 +583,18 @@
    "sleeve_profit_usd": 0.0,
    "sharpe_today": 1.83,
    "reason": "",
-   "sleeve_opened": "2026-12-20"
+   "sleeve_opened": "2026-12-20",
+   "family": "dip_buying",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "live"
+    }
+   ],
+   "curves": [
+    "live",
+    "backtest"
+   ]
   },
   {
    "name": "failed_breakdown_spring",
@@ -367,7 +609,18 @@
    "end": "2026-12-20",
    "weight": 0.0,
    "gain_pct": -0.0066,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "trend_following",
+   "notes": "no_edge: held-out Sharpe -0.45 is not above buy-and-hold's 0.56",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "stochastic_washout_uptrend",
@@ -382,7 +635,18 @@
    "end": "2026-12-20",
    "weight": 0.0,
    "gain_pct": 0.0261,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "dip_buying",
+   "notes": "The code has no lookahead: every rolling window is backward-looking and the loop only uses data up to day i. The edge is weak, though. Training return was only 15% over about 6 years (Sharpe 0.53) with roughly 400 trades, and held-out return (2.6%) trails buy-and-hold (4.5%). The better held-out Sharpe and drawdown come mostly from sitting in cash, and a 126-day Sharpe is too noisy to trust. Show that the strategy beats buy-and-hold after realistic costs over the training period, or reduce turnover.",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "gap_up_volume_drift",
@@ -397,7 +661,18 @@
    "end": "2026-12-20",
    "weight": 0.0,
    "gain_pct": 0.0145,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "volume",
+   "notes": "No lookahead found: the rolling stats are shifted and the stop uses the gap day's own low. But the strategy has no demonstrable edge. Training return was 3.8% over about 6 years, and held-out return was 1.45% against 4.54% for buy-and-hold. The held-out Sharpe of 0.73 rests on only 20 trades, and the lower drawdown comes from being mostly in cash. Show a per-trade edge after costs on a larger sample, or tighten the signal.",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "stress_exit_trend_hold",
@@ -412,7 +687,16 @@
    "end": "2026-12-20",
    "weight": 0.0,
    "gain_pct": null,
-   "gain_source": null
+   "gain_source": null,
+   "family": "trend_following",
+   "notes": "NameError: name 'pandas' is not defined",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": []
   },
   {
    "name": "deep_pullback_rising_trend",
@@ -427,7 +711,18 @@
    "end": "2026-12-20",
    "weight": 0.0,
    "gain_pct": -0.0191,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "trend_following",
+   "notes": "no_edge: held-out Sharpe -0.59 is not above buy-and-hold's 0.56",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "graded_zscore_dip_sizing",
@@ -442,7 +737,18 @@
    "end": "2026-12-20",
    "weight": 0.0,
    "gain_pct": 0.0118,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "dip_buying",
+   "notes": "No lookahead found; all rolling windows are trailing. But the strategy returned only 3.6% over about 6 years of training (Sharpe 0.26) and 1.2% held-out against 4.5% for buy-and-hold. The graded sizing changes position almost every day (2,270 trades), so costs would likely erase the gross return, and the held-out Sharpe is high only because exposure is low. Show an edge that survives costs. Also reduce the hand-picked constants (-1.0, 0.5, 2.0, 0.3, 8 days).",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "halloween_season_uptrend",
@@ -457,7 +763,18 @@
    "end": "2026-12-20",
    "weight": 0.0,
    "gain_pct": -0.0394,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "calendar",
+   "notes": "no_edge: held-out Sharpe -1.19 is not above buy-and-hold's 0.56",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "wide_range_down_bar_rebound",
@@ -472,7 +789,18 @@
    "end": "2026-12-20",
    "weight": 0.0,
    "gain_pct": 0.0141,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "dip_buying",
+   "notes": "No lookahead found, and the parameters are modest. But training return was 2.5% over 1,483 days (Sharpe 0.13) across 476 trades, so there is no real edge after costs. Held-out return was 1.4% against 4.5% for buy-and-hold, and the better Sharpe comes from lower exposure over only 55 trades. Show a rebound effect that survives costs, or drop the idea.",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "lower_highs_lows_exhaustion",
@@ -487,7 +815,16 @@
    "end": "2026-12-20",
    "weight": 0.0,
    "gain_pct": null,
-   "gain_source": null
+   "gain_source": null,
+   "family": "dip_buying",
+   "notes": "NameError: name 'pandas' is not defined",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": []
   },
   {
    "name": "xs_momentum_market_regime",
@@ -502,7 +839,18 @@
    "end": "2026-12-20",
    "weight": 0.0,
    "gain_pct": -0.0215,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "cross_sectional_momentum",
+   "notes": "no_edge: held-out Sharpe -0.80 is not above buy-and-hold's 0.56",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "calm_bull_market_regime_hold",
@@ -517,7 +865,18 @@
    "end": "2026-12-20",
    "weight": 0.0,
    "gain_pct": -0.0237,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "market_regime",
+   "notes": "no_edge: held-out Sharpe -0.56 is not above buy-and-hold's 0.56",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "relative_strength_line_uptrend",
@@ -532,7 +891,18 @@
    "end": "2026-12-20",
    "weight": 0.0,
    "gain_pct": -0.0124,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "relative_strength",
+   "notes": "no_edge: held-out Sharpe -0.40 is not above buy-and-hold's 0.56",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "obv_accumulation_uptrend_hold",
@@ -547,7 +917,18 @@
    "end": "2026-12-20",
    "weight": 0.0,
    "gain_pct": -0.0291,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "volume",
+   "notes": "no_edge: held-out Sharpe -1.09 is not above buy-and-hold's 0.56",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "monthly_tsmom_vol_tier",
@@ -562,7 +943,18 @@
    "end": "2026-12-20",
    "weight": 0.0,
    "gain_pct": -0.0132,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "time_series_momentum",
+   "notes": "no_edge: held-out Sharpe -0.16 is not above buy-and-hold's 0.56; too_few_trades: 16 trades, needs 20",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "market_vol_peak_rolloff",
@@ -577,7 +969,18 @@
    "end": "2026-12-20",
    "weight": 0.0,
    "gain_pct": 0.0137,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "volatility",
+   "notes": "No lookahead found, but the rule stacks about nine arbitrary constants (10/60/15 windows, 1.5 and 0.75 vol multipliers, 200/5 SMAs, 10d low, 15d hold) that were likely tuned to a few vol-spike episodes. Held-out return (1.4%) trails buy-and-hold (4.5%), and the small Sharpe edge comes mostly from time in cash, on only 28 trades. Simplify to one or two parameters and show the result is robust across a range of thresholds and a longer out-of-sample window.",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "opex_week_uptrend",
@@ -592,7 +995,18 @@
    "end": "2026-12-20",
    "weight": 0.0,
    "gain_pct": -0.0511,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "calendar",
+   "notes": "no_edge: held-out Sharpe -1.93 is not above buy-and-hold's 0.56",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "shock_exit_trend_hold",
@@ -607,7 +1021,18 @@
    "end": "2026-12-20",
    "weight": 0.0,
    "gain_pct": -0.0141,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "volatility",
+   "notes": "no_edge: held-out Sharpe -0.23 is not above buy-and-hold's 0.56",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "market_selloff_uptrend_rebound",
@@ -622,7 +1047,18 @@
    "end": "2026-12-20",
    "weight": 0.0,
    "gain_pct": -0.0181,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "market_regime",
+   "notes": "no_edge: held-out Sharpe -0.24 is not above buy-and-hold's 0.56",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "leader_laggard_rank_rebound",
@@ -637,7 +1073,18 @@
    "end": "2026-12-20",
    "weight": 0.0,
    "gain_pct": -0.0086,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "cross_sectional_momentum",
+   "notes": "no_edge: held-out Sharpe -0.89 is not above buy-and-hold's 0.56; too_few_trades: 16 trades, needs 20",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "idiosyncratic_lag_snapback",
@@ -652,7 +1099,18 @@
    "end": "2026-12-20",
    "weight": 0.0,
    "gain_pct": 0.0326,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "other",
+   "notes": "The code has no lookahead; all windows are trailing. But training shows no edge (0.8% return, Sharpe 0.06 over 353 trades), so costs likely erase any gain. The held-out Sharpe of 2.5 rests on 41 trades in 126 days and its return is below buy-and-hold (3.3% vs 4.5%). Rework the snapback idea until it shows a positive edge in training.",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "pullback_reclaim_breakout",
@@ -667,7 +1125,18 @@
    "end": "2026-12-20",
    "weight": 0.0,
    "gain_pct": -0.021,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "breakout",
+   "notes": "no_edge: held-out Sharpe -1.23 is not above buy-and-hold's 0.56",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "shock_day_low_uptrend_bounce",
@@ -685,7 +1154,18 @@
    "sleeve_profit_usd": 0.0,
    "sharpe_today": 0.91,
    "reason": "",
-   "sleeve_opened": "2026-12-20"
+   "sleeve_opened": "2026-12-20",
+   "family": "volatility",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "live"
+    }
+   ],
+   "curves": [
+    "live",
+    "backtest"
+   ]
   },
   {
    "name": "intraday_selloff_uptrend_rebound",
@@ -700,7 +1180,18 @@
    "end": "2026-12-20",
    "weight": 0.0,
    "gain_pct": 0.0002,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "other",
+   "notes": "no_edge: held-out Sharpe 0.03 is not above buy-and-hold's 0.56",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "relative_ratio_low_leader_rebound",
@@ -715,7 +1206,18 @@
    "end": "2026-12-20",
    "weight": 0.0,
    "gain_pct": 0.0198,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "relative_strength",
+   "notes": "Training Sharpe is 0.11 with 0.02 total return over about 1,480 days and 740 trades. That is almost no edge after costs. The held-out Sharpe of 1.0 comes from 99 trades over 126 days and returns less than buy-and-hold (2.0% vs 4.5%), so it is a short, noisy window. The rule stack is also stacked with arbitrary parameters (200d, 10d, 5d, 0.99, 6 days). Rework the idea so it shows a robust edge in training, not just in a short held-out window.",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "leader_rsi14_oversold_hold",
@@ -730,7 +1232,18 @@
    "end": "2026-12-20",
    "weight": 0.0,
    "gain_pct": -0.0063,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "cross_sectional_momentum",
+   "notes": "no_edge: held-out Sharpe -0.72 is not above buy-and-hold's 0.56; too_few_trades: 11 trades, needs 20",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "monthly_loser_uptrend_reversal",
@@ -745,7 +1258,18 @@
    "end": "2026-12-20",
    "weight": 0.0,
    "gain_pct": 0.0123,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "cross_sectional_momentum",
+   "notes": "No lookahead or unsafe code, and the parameters are few and conventional. But training return was only 1.7% over about 6 years (Sharpe 0.19), so costs would likely erase it. Held-out return was 1.2% against 4.5% for buy-and-hold, and the Sharpe of 1.09 rests on 42 trades. Try a stronger or more selective reversal trigger that adds return beyond simply being in the market less.",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "momentum_stock_seven_day_low",
@@ -760,7 +1284,18 @@
    "end": "2026-12-20",
    "weight": 0.0,
    "gain_pct": 0.0096,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "time_series_momentum",
+   "notes": "no_edge: held-out Sharpe 0.41 is not above buy-and-hold's 0.56",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "prior_low_break_uptrend_snapback",
@@ -775,7 +1310,18 @@
    "end": "2026-12-20",
    "weight": 0.0,
    "gain_pct": -0.012,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "other",
+   "notes": "no_edge: held-out Sharpe -0.37 is not above buy-and-hold's 0.56",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "market_ten_day_low_rebound",
@@ -793,7 +1339,18 @@
    "sleeve_profit_usd": 0.0,
    "sharpe_today": 1.84,
    "reason": "",
-   "sleeve_opened": "2026-12-20"
+   "sleeve_opened": "2026-12-20",
+   "family": "market_regime",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "live"
+    }
+   ],
+   "curves": [
+    "live",
+    "backtest"
+   ]
   },
   {
    "name": "fifteen_day_low_uptrend_bounce",
@@ -808,7 +1365,18 @@
    "end": "2026-12-20",
    "weight": 0.0,
    "gain_pct": 0.0205,
-   "gain_source": "backtest"
+   "gain_source": "backtest",
+   "family": "dip_buying",
+   "notes": "There's no lookahead: every window is backward-looking. But the training return is only 2.1% over about 1,483 days (Sharpe 0.10), and the held-out return of 2.0% is below buy-and-hold's 4.5%. The better held-out Sharpe comes from low exposure over just 126 days, which isn't evidence of an edge. The rule also stacks six hand-picked constants (200, 20, 5, 15, 8, 0.97) and looks like one of many near-identical N-day-low variants, so it needs a real rationale and a much stronger training result.",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   },
   {
    "name": "market_bollinger_stretch_rebound",
@@ -826,7 +1394,18 @@
    "sleeve_profit_usd": 0.0,
    "sharpe_today": 1.07,
    "reason": "",
-   "sleeve_opened": "2026-12-20"
+   "sleeve_opened": "2026-12-20",
+   "family": "market_regime",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "live"
+    }
+   ],
+   "curves": [
+    "live",
+    "backtest"
+   ]
   }
  ]
 }
