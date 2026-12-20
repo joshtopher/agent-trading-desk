@@ -168,6 +168,8 @@ is listed in `sources.toml`.
 | Source | Collector | History | Status |
 | --- | --- | --- | --- |
 | Wikipedia page views per company | `wiki` | daily from July 2015, free | on (approved Dec 19) |
+| Polymarket odds of a Fed cut or hike at the next meeting | `poly` | daily from late 2022, free | on (approved Dec 19) |
+| House members' disclosed trades per stock, last 30 days | `congress` | community dataset, free | on (approved Dec 19) |
 
 ## Run it
 

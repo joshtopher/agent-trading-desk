@@ -6,9 +6,11 @@ from datetime import date
 from pathlib import Path
 
 from trading.sources import base
+from trading.sources.congress import CongressTrades
+from trading.sources.polymarket import PolymarketFed
 from trading.sources.wikipedia import WikipediaViews
 
-COLLECTORS = {c.name: c for c in (WikipediaViews(),)}
+COLLECTORS = {c.name: c for c in (WikipediaViews(), PolymarketFed(), CongressTrades())}
 
 
 def collect_approved(
