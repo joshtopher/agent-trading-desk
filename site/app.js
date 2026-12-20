@@ -300,6 +300,19 @@ function positionsBlock(row) {
   return block;
 }
 
+// Standings sorts: each puts the "best" first. Gain ties (common early on) fall back to Sharpe.
+const desc = (f) => (a, b) => (f(b) ?? -Infinity) - (f(a) ?? -Infinity);
+const bySharpe = desc((r) => r.sharpe_today);
+const SORTS = {
+  gain: (a, b) => desc((r) => r.gain_pct)(a, b) || bySharpe(a, b),
+  sharpe: (a, b) => bySharpe(a, b) || desc((r) => r.gain_pct)(a, b),
+  stocks: (a, b) => desc((r) => (Array.isArray(r.positions) ? r.positions.length : null))(a, b) || SORTS.gain(a, b),
+  money: (a, b) => desc((r) => r.sleeve_usd)(a, b) || SORTS.gain(a, b),
+  profit: (a, b) => desc((r) => r.sleeve_profit_usd)(a, b) || SORTS.gain(a, b),
+  joined: (a, b) => (b.start || "").localeCompare(a.start || "") || SORTS.gain(a, b),
+};
+let rosterSort = { key: "gain", dir: -1 };
+
 let data = null;
 const curveCache = new Map();
 
@@ -855,7 +868,7 @@ function roster() {
   const cap = data.roster_cap || 8;
   const live = data.strategies
     .filter(isOnRoster)
-    .sort((a, b) => (b.gain_pct ?? -9) - (a.gain_pct ?? -9) || (b.sleeve_usd ?? 0) - (a.sleeve_usd ?? 0));
+    .sort(SORTS.gain);
   const bench = data.strategies.filter((r) => r.status === "bench");
   const retired = data.strategies
     .filter((r) => r.status === "retired")
@@ -949,46 +962,82 @@ function roster() {
     ),
   );
 
-  // Standings
+  // Standings, sortable by any number column; best gain first, Sharpe breaks ties.
   const body = h("tbody");
-  live.forEach((r, i) => {
-    body.append(
-      h(
-        "tr",
-        { class: "row-link", onclick: (e) => { if (!e.target.closest("a, .term")) location.hash = `#/s/${encodeURIComponent(r.name)}`; } },
-        h("td", { class: "pos" }, String(i + 1)),
+  const fillBody = () => {
+    const rows = [...live].sort(SORTS[rosterSort.key]);
+    if (rosterSort.dir > 0) rows.reverse();
+    body.replaceChildren(
+      ...rows.map((r, i) =>
         h(
-          "th",
-          { scope: "row" },
-          strategyLink(r),
-          h("span", { class: "sub" }, family(r.family), r.status === "probation" ? `, on probation until ${day(r.probation_until)}` : ""),
-          stocksLine(r),
-        ),
-        h("td", { class: `n gain t-${tone(r.gain_pct)}` }, pct(r.gain_pct)),
-        h("td", { class: "n" }, num(r.sharpe_today)),
-        stocksCell(r),
-        h("td", { class: "n wide" }, usd(r.sleeve_usd)),
-        h("td", { class: `n wide t-${tone(r.sleeve_profit_usd)}` }, r.sleeve_profit_usd === null || r.sleeve_profit_usd === undefined ? "—" : `${r.sleeve_profit_usd > 0 ? "+" : ""}${usd(r.sleeve_profit_usd)}`),
-        h("td", { class: "wide" }, day(r.start)),
-      ),
-    );
-  });
-  for (let i = live.length; i < cap; i++) {
-    body.append(
-      h(
-        "tr",
-        { class: "open" },
-        h("td", { class: "pos" }, String(i + 1)),
-        h(
-          "td",
-          { colspan: 7 },
-          i === live.length
-            ? "Open spot. Filled when a new strategy passes its checks."
-            : "Open spot",
+          "tr",
+          { class: "row-link", onclick: (e) => { if (!e.target.closest("a, button, .term")) location.hash = `#/s/${encodeURIComponent(r.name)}`; } },
+          h("td", { class: "pos" }, String(i + 1)),
+          h(
+            "th",
+            { scope: "row" },
+            strategyLink(r),
+            h("span", { class: "sub" }, family(r.family), r.status === "probation" ? `, on probation until ${day(r.probation_until)}` : ""),
+            stocksLine(r),
+          ),
+          h("td", { class: `n gain t-${tone(r.gain_pct)}` }, pct(r.gain_pct)),
+          h("td", { class: "n" }, num(r.sharpe_today)),
+          stocksCell(r),
+          h("td", { class: "n wide" }, usd(r.sleeve_usd)),
+          h("td", { class: `n wide t-${tone(r.sleeve_profit_usd)}` }, r.sleeve_profit_usd === null || r.sleeve_profit_usd === undefined ? "—" : `${r.sleeve_profit_usd > 0 ? "+" : ""}${usd(r.sleeve_profit_usd)}`),
+          h("td", { class: "wide" }, day(r.start)),
         ),
       ),
     );
-  }
+    for (let i = live.length; i < cap; i++) {
+      body.append(
+        h(
+          "tr",
+          { class: "open" },
+          h("td", { class: "pos" }, String(i + 1)),
+          h("td", { colspan: 7 }, i === live.length ? "Open spot. Filled when a new strategy passes its checks." : "Open spot"),
+        ),
+      );
+    }
+    for (const th of headCells) {
+      const on = th.dataset.key === rosterSort.key;
+      th.setAttribute("aria-sort", on ? (rosterSort.dir < 0 ? "descending" : "ascending") : "none");
+      // Both arrows when idle; the active one alone when sorted.
+      const icon = th.querySelector(".sort");
+      const up = s("path", { d: "M5 1 9 5H1Z" });
+      const down = s("path", { d: "M5 11 1 7h8Z" });
+      icon.replaceChildren(...(on ? [rosterSort.dir < 0 ? down : up] : [up, down]));
+      icon.classList.toggle("on", on);
+    }
+  };
+  const sortable = (key, label, cls) =>
+    h(
+      "th",
+      { class: cls, scope: "col", "data-key": key },
+      label,
+      h(
+        "button",
+        {
+          type: "button",
+          class: "sort-btn",
+          "aria-label": `Sort by ${typeof label === "string" ? label : label.textContent}`,
+          onclick: () => {
+            rosterSort = rosterSort.key === key ? { key, dir: -rosterSort.dir } : { key, dir: -1 };
+            fillBody();
+          },
+        },
+        s("svg", { class: "sort", viewBox: "0 0 10 12", width: "10", height: "12", "aria-hidden": "true" }),
+      ),
+    );
+  const headCells = [
+    sortable("gain", term("gain"), "n"),
+    sortable("sharpe", term("sharpe"), "n"),
+    sortable("stocks", "Stocks", "n wide"),
+    sortable("money", "Money", "n wide"),
+    sortable("profit", "Profit", "n wide"),
+    sortable("joined", "Joined", "wide"),
+  ];
+  fillBody();
   const standings = h(
     "section",
     { class: "standings", "aria-labelledby": "standings-h" },
@@ -1007,12 +1056,7 @@ function roster() {
             {},
             h("th", { class: "pos", scope: "col" }, h("span", { class: "sr" }, "Position")),
             h("th", { scope: "col" }, "Strategy"),
-            h("th", { class: "n", scope: "col" }, term("gain")),
-            h("th", { class: "n", scope: "col" }, term("sharpe")),
-            h("th", { class: "n wide", scope: "col" }, "Stocks"),
-            h("th", { class: "n wide", scope: "col" }, "Money"),
-            h("th", { class: "n wide", scope: "col" }, "Profit"),
-            h("th", { class: "wide", scope: "col" }, "Joined"),
+            headCells,
           ),
         ),
         body,

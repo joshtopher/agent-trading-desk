@@ -472,6 +472,12 @@ blockquote footer { font-size: 0.8125rem; color: var(--ink-2); }
 
 .holdings .stock { display: block; font-weight: 600; }
 .row-link { cursor: pointer; }
+.sort-btn { font: inherit; color: var(--ink-2); background: none; border: 0; padding: 0.35rem 0.3rem; margin: -0.35rem -0.3rem -0.35rem 0.1rem; cursor: pointer; min-width: 1.5rem; }
+.sort-btn:hover { color: var(--accent); }
+.sort { fill: var(--rule-strong); vertical-align: -0.05em; }
+.sort.on { fill: var(--accent); }
+.sort-btn:hover .sort { fill: var(--accent); }
+th[aria-sort="descending"], th[aria-sort="ascending"] { color: var(--ink); }
 .row-link:hover { background: var(--accent-wash); }
 .stocks-inline { display: none; }
 
