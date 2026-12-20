@@ -17,7 +17,7 @@ def test_dry_run_rounds_file_everything(tmp_path):
     rounds = [json.loads(x) for x in paths.rounds.read_text().splitlines()]
     assert len(rounds) == 3
     assert len(paths.rejections.read_text().splitlines()) >= 2
-    assert "rounds" in pipeline.results_markdown(paths)
+    assert "ideas tried" in pipeline.results_markdown(paths)
 
 
 def test_strategist_only_sees_training_numbers(tmp_path):
