@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import json
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -21,6 +21,7 @@ class Account:
     equity: float
     last_equity: float
     positions: dict[str, float]
+    avg_cost: dict[str, float] = field(default_factory=dict)
 
 
 def paper_client():
@@ -36,8 +37,10 @@ def paper_client():
 
 def read_account(client) -> Account:
     account = client.get_account()
-    positions = {p.symbol: float(p.qty) for p in client.get_all_positions()}
-    return Account(float(account.equity), float(account.last_equity), positions)
+    held = client.get_all_positions()
+    positions = {p.symbol: float(p.qty) for p in held}
+    avg_cost = {p.symbol: float(getattr(p, "avg_entry_price", 0) or 0) for p in held}
+    return Account(float(account.equity), float(account.last_equity), positions, avg_cost)
 
 
 def submit(plan: OrderPlan, client, log: Path = ORDER_LOG) -> list[dict]:
@@ -61,6 +64,10 @@ def submit(plan: OrderPlan, client, log: Path = ORDER_LOG) -> list[dict]:
             "symbol": order.symbol,
             "side": order.side,
             "qty": order.qty,
+            "price": order.price,
+            "avg_cost": order.avg_cost,
+            "loss": order.loss,
+            "closed_position": order.closed_position,
         }
         try:
             placed = client.submit_order(request)

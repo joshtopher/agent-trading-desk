@@ -7,6 +7,7 @@ from dataclasses import asdict, dataclass
 import pandas as pd
 
 from trading.engine import metrics
+from trading.engine.wash_rule import apply_wash_rule
 
 HOLDOUT_DAYS = 126  # about 6 months of trading days
 
@@ -34,16 +35,20 @@ def daily_returns(
     *,
     fee_bps: float = 1.0,
     slippage_bps: float = 5.0,
+    wash_rule: bool = True,
 ) -> tuple[pd.Series, pd.DataFrame]:
     """Return (daily strategy returns, positions table) over the whole history.
 
     Signal on day t earns the close-to-close return from t to t+1. Each symbol gets an equal
     share of capital; the cost of every change in position is (fee + slippage) basis points
-    of the traded amount.
+    of the traded amount. Positions first go through the wash sale rule (wash_rule.py), so a
+    strategy is scored as it would really trade.
     """
     symbols = sorted(positions)
     closes = pd.DataFrame({s: bars[s]["close"] for s in symbols})
     pos = pd.DataFrame({s: positions[s] for s in symbols}).reindex(closes.index).fillna(0.0)
+    if wash_rule:
+        pos = pd.DataFrame({s: apply_wash_rule(pos[s], closes[s]) for s in symbols})
     next_return = closes.pct_change().shift(-1).fillna(0.0)
     weight = 1.0 / len(symbols)
     cost = pos.diff().abs().fillna(pos.abs()) * (fee_bps + slippage_bps) / 10_000
@@ -58,9 +63,12 @@ def run_backtest(
     period: pd.DatetimeIndex | None = None,
     fee_bps: float = 1.0,
     slippage_bps: float = 5.0,
+    wash_rule: bool = True,
 ) -> BacktestResult:
     """Backtest the positions, optionally over one period only. See daily_returns."""
-    daily, pos = daily_returns(positions, bars, fee_bps=fee_bps, slippage_bps=slippage_bps)
+    daily, pos = daily_returns(
+        positions, bars, fee_bps=fee_bps, slippage_bps=slippage_bps, wash_rule=wash_rule
+    )
     if period is not None:
         daily = daily.loc[period]
         pos = pos.loc[period]

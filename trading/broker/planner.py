@@ -18,6 +18,10 @@ class Order:
     qty: int
     est_value: float
     reason: str
+    price: float = 0.0
+    avg_cost: float = 0.0  # the account's average cost per share, for sells
+    loss: bool = False  # a sell below the average cost
+    closed_position: bool = False  # a sell of every share held
 
 
 @dataclass
@@ -91,11 +95,19 @@ def plan_orders(
     weights: dict[str, float],
     limits: RiskLimits = DEFAULT_LIMITS,
     root: Path = Path("."),
+    avg_cost: dict[str, float] | None = None,
+    wash_blocked: dict[str, str] | None = None,
+    recent_buys: set[str] | None = None,
 ) -> OrderPlan:
     """Return the orders that move current positions (in shares) to the target weights.
 
-    Long only, whole shares. Sells come before buys so cash frees up first.
+    Long only, whole shares. Sells come before buys so cash frees up first. The wash sale
+    guard (see wash.py): no buys of a stock in `wash_blocked`, and a sale at a loss of a stock
+    in `recent_buys` sells the whole position.
     """
+    avg_cost = avg_cost or {}
+    wash_blocked = wash_blocked or {}
+    recent_buys = recent_buys or set()
     plan = OrderPlan(target_weights={s: round(w, 4) for s, w in weights.items()})
     if kill_switch_on(limits, root):
         plan.blocked = "kill switch is on"
@@ -123,17 +135,32 @@ def plan_orders(
         if delta == 0 or value < limits.min_order_value:
             continue
         if delta < 0:
+            cost = float(avg_cost.get(sym, 0.0))
+            loss = bool(cost) and price < cost
+            qty = int(abs(delta))
+            reason = f"down to {weights.get(sym, 0.0):.1%} of the account"
+            if loss and sym in recent_buys and qty < held:
+                qty = int(held)
+                reason = "selling all: a loss sale while recent buys are held (wash sale rule)"
             sells.append(
                 Order(
                     sym,
                     "sell",
-                    int(abs(delta)),
-                    round(value, 2),
-                    f"down to {weights.get(sym, 0.0):.1%} of the account",
+                    qty,
+                    round(qty * price, 2),
+                    reason,
+                    price=round(price, 4),
+                    avg_cost=round(cost, 4),
+                    loss=loss,
+                    closed_position=qty >= held,
                 )
             )
         elif no_buys:
             continue
+        elif sym in wash_blocked:
+            plan.notes.append(
+                f"{sym}: no buy until {wash_blocked[sym]}; it was sold at a loss (wash sale rule)"
+            )
         else:
             buys.append(
                 Order(
@@ -142,6 +169,7 @@ def plan_orders(
                     int(delta),
                     round(value, 2),
                     f"up to {weights[sym]:.1%} of the account",
+                    price=round(price, 4),
                 )
             )
     plan.orders = sells + buys

@@ -17,6 +17,7 @@ from pathlib import Path
 from trading.broker.planner import plan_orders, target_weights
 from trading.broker.risk import RiskLimits
 from trading.broker.signals import latest_signals
+from trading.broker.wash import guard, read_orders
 from trading.engine.data import DEFAULT_SYMBOLS, load_bars, synthetic_universe
 
 PLAN_FILE = Path("runs/order_plan.json")
@@ -45,6 +46,7 @@ def main(argv=None) -> int:
         parser.error("--submit can't be used with --synthetic")
 
     client = None
+    avg_cost = {}
     if args.synthetic:
         bars = synthetic_universe()
         equity, last_equity, positions = args.equity, args.equity, {}
@@ -55,6 +57,7 @@ def main(argv=None) -> int:
         client = paper_client()
         account = read_account(client)
         equity, last_equity, positions = account.equity, account.last_equity, account.positions
+        avg_cost = account.avg_cost
         print(f"Paper account: equity ${equity:,.2f}, {len(positions)} open positions")
         if args.log_equity:
             EQUITY_LOG.parent.mkdir(parents=True, exist_ok=True)
@@ -75,6 +78,7 @@ def main(argv=None) -> int:
         print(f"Strategy weights: {strategy_weights or 'none (all cash)'}")
     weights = target_weights(signals, symbols, limits, strategy_weights)
     prices = {s: float(df["close"].iloc[-1]) for s, df in bars.items()}
+    wash_blocked, recent_buys = guard(read_orders())
     plan = plan_orders(
         equity=equity,
         last_equity=last_equity,
@@ -82,6 +86,9 @@ def main(argv=None) -> int:
         prices=prices,
         weights=weights,
         limits=limits,
+        avg_cost=avg_cost,
+        wash_blocked=wash_blocked,
+        recent_buys=recent_buys,
     )
     plan.notes = notes + plan.notes
     plan.created = datetime.now(UTC).isoformat(timespec="seconds")

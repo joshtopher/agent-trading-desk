@@ -32,6 +32,7 @@ class Check:
     stage: str  # "passed", "bar", or the safety stage it failed
     reasons: list[str] = field(default_factory=list)
     holdout: dict = field(default_factory=dict)
+    holdout_no_wash: dict = field(default_factory=dict)  # the same, ignoring the wash sale rule
     strikes: int = 0
     retired: bool = False
     status: str = "live"  # "live" (in approved/) or "bench" (in benched/)
@@ -44,6 +45,7 @@ class Check:
             "stage": self.stage,
             "reasons": self.reasons,
             "holdout": self.holdout,
+            "holdout_no_wash": self.holdout_no_wash,
             "strikes": self.strikes,
             "retired": self.retired,
             "status": self.status,
@@ -102,6 +104,9 @@ def recheck(
                 result.as_dict(),
                 positions=evaluation.positions,
             )
+            check.holdout_no_wash = run_backtest(
+                evaluation.positions, bars, period=holdout_idx, wash_rule=False
+            ).as_dict()
             check.strikes = 0 if gate.passed else state["strikes"].get(name, 0) + 1
         check.status = status
 

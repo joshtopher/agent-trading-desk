@@ -248,6 +248,14 @@ def main(argv=None) -> int:
     # Dashboard data
     data = build_history(bars, checks, roster, ledger, paths, roster_cap=args.roster_cap, now=now)
     print(f"\nDashboard data: {len(data['strategies'])} strategies written to site/data/")
+    from trading.broker.wash import read_orders, wash_sale_report
+
+    report = wash_sale_report(read_orders(paths.root / "runs/orders.jsonl"))
+    report["updated"] = now.isoformat(timespec="seconds")
+    wash_file = paths.root / "site/data/wash_sales.json"
+    wash_file.parent.mkdir(parents=True, exist_ok=True)
+    wash_file.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
+    print(f"Wash sales found in the order log: {report['wash_sales']} (should be 0)")
 
     if args.update_readme:
         run_round.update_readme(pipeline.results_markdown(paths))

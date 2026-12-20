@@ -1,6 +1,6 @@
 {
-  "created": "2026-12-20T05:19:49+00:00",
-  "synthetic": false,
+  "created": "2026-12-20T05:23:21+00:00",
+  "synthetic": true,
   "account": {
     "equity": 100000.0,
     "positions": {}
@@ -8,24 +8,10 @@
   "blocked": "",
   "notes": [],
   "target_weights": {
-    "AAPL": 0.0,
-    "AMZN": 0.0,
-    "GOOGL": 0.0,
-    "JNJ": 0.0125,
-    "JPM": 0.0,
-    "META": 0.0,
-    "MSFT": 0.0,
-    "NVDA": 0.0,
-    "SPY": 0.0,
-    "XOM": 0.0
+    "AAA": 0.0,
+    "BBB": 0.0,
+    "CCC": 0.0,
+    "SPY": 0.0
   },
-  "orders": [
-    {
-      "symbol": "JNJ",
-      "side": "buy",
-      "qty": 4,
-      "est_value": 1016.32,
-      "reason": "up to 1.2% of the account"
-    }
-  ]
+  "orders": []
 }
