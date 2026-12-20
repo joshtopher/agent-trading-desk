@@ -167,7 +167,7 @@ is listed in `sources.toml`.
 
 | Source | Collector | History | Status |
 | --- | --- | --- | --- |
-| Wikipedia page views per company | `wiki` | daily from July 2015, free | built, waiting for approval |
+| Wikipedia page views per company | `wiki` | daily from July 2015, free | on (approved Dec 19) |
 
 ## Run it
 
