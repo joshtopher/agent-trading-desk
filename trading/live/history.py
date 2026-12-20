@@ -11,6 +11,10 @@ strategy's sleeve (its dollars, and what it has made or lost in dollars) is show
 Two curves per strategy, when they exist:
 - "backtest": its held-out period when it was tested (every strategy that ran without errors)
 - "live": its own-signal returns since it joined the roster, on real prices
+Each row lists the curves it has under "curves", so the site only asks for files that exist.
+
+Each row also has the strategy's family (dip buying, trend following, ...) and its status
+history: a dated entry each time its status changed (live, probation, bench, retired, rejected).
 
 Rows and curves for strategies that are no longer rechecked (retired, rejected) are kept from
 earlier runs, so a retired strategy keeps the live record it had.
@@ -29,7 +33,7 @@ from trading.engine.backtest import daily_returns, split_index
 from trading.engine.evaluate import evaluate_candidate
 from trading.live.recheck import Check, load_state
 from trading.live.roster import FILLING, GRANDFATHERED, Roster
-from trading.pipeline import Paths, _read_jsonl
+from trading.pipeline import Paths, _read_jsonl, family_of
 
 SITE_DATA = Path("site/data")
 
@@ -86,6 +90,21 @@ def ensure_backtest_curves(names: list[str], bars, paths: Paths) -> None:
             path.write_text("{}", encoding="utf-8")
 
 
+def _note_status(row: dict, now: datetime) -> None:
+    """Add a dated entry to the row's status history when its status changed."""
+    history = row.setdefault("status_history", [])
+    status = row["status"]
+    if history and history[-1]["status"] == status:
+        return
+    if status in ("retired", "bench") and row.get("end"):
+        day = row["end"]
+    elif not history:
+        day = row.get("start") or row.get("tested")
+    else:
+        day = None
+    history.append({"date": day or now.date().isoformat(), "status": status})
+
+
 def _latest_by_date(rows: list[dict]) -> dict[str, dict]:
     out = {}
     for r in rows:
@@ -138,6 +157,7 @@ def build_history(
         row |= {
             "name": name,
             "description": r.get("thesis", ""),
+            "family": family_of(r),
             "tested": tested,
             "backtest_gain_pct": _round(holdout.get("total_return", None)),
             "backtest_sharpe": _round(holdout.get("sharpe", None), 2),
@@ -191,6 +211,7 @@ def build_history(
                 "status": "rejected",
                 "stage": r.get("stage"),
                 "reason": r.get("reason") or r.get("stage"),
+                "notes": (r.get("notes") or "")[:600],
                 "start": tested,
                 "end": tested,
                 "weight": 0.0,
@@ -198,9 +219,13 @@ def build_history(
         if row.get("gain_pct") is None:
             row["gain_pct"] = row["backtest_gain_pct"]
             row["gain_source"] = "backtest" if row["gain_pct"] is not None else None
+        _note_status(row, now)
         bt = paths.root / "runs/curves" / f"{name}.json"
         if bt.exists() and bt.read_text("utf-8") not in ("", "{}"):
             (curves_dir / f"{name}.backtest.json").write_text(bt.read_text("utf-8"), "utf-8")
+        row["curves"] = [
+            kind for kind in ("live", "backtest") if (curves_dir / f"{name}.{kind}.json").exists()
+        ]
         rows.append(row)
 
     account = [{"date": day, "equity": rec["equity"]} for day, rec in sorted(equity_by_day.items())]
