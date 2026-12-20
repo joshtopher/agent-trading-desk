@@ -105,7 +105,8 @@ runs `live_loop.py`:
 3. **Roster:** at most 8 strategies trade at once (repo variable `ROSTER_CAP`). When a new one
    pushes the roster over, the one with the weakest held-out Sharpe moves to
    `trading/strategies/benched/`, still rechecked daily, and the best benched one comes back
-   when a slot opens. A strategy that joins the roster is on probation for 14 days at a fixed 5%.
+   when a slot opens. Once the roster has been full, a strategy that joins it is on probation
+   for 14 days at a fixed 3%; the first 8 start at full weight.
 4. **Weights:** the allocator in `trading/live/allocator.py` gives more money to strategies with
    a better Sharpe over the last ~3 months and less to ones that move together. Every strategy
    that passed today's recheck gets at least 10%, and none gets more than 40%. The rest stays

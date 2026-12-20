@@ -5,8 +5,9 @@ new strategy was just approved), the one with the weakest held-out Sharpe today 
 its file moves to trading/strategies/benched/, and it keeps being rechecked. When a slot opens,
 the best benched strategy that passes today's recheck comes back.
 
-A strategy that joins the roster is on probation for PROBATION_DAYS: it trades at a small fixed
-weight, so one lucky backtest can't take a big share on day one.
+Once the roster has been full, a strategy that joins it is on probation for PROBATION_DAYS: it
+trades at a small fixed weight, so one lucky backtest can't take a big share on day one. The
+strategies that first fill the roster start at full weight.
 """
 
 from __future__ import annotations
@@ -20,6 +21,7 @@ from trading.pipeline import Paths
 ROSTER_CAP = 8
 PROBATION_DAYS = 14
 GRANDFATHERED = "before probation"
+FILLING = "filled the roster"  # joined before the roster was ever full: no probation
 
 
 @dataclass
@@ -55,10 +57,24 @@ def update_roster(
     live = [c for c in checks if not c.retired and c.status == "live"]
     bench = [c for c in checks if not c.retired and c.status == "bench"]
     moves = []
-    for c in live:
-        if c.name not in joined:
+
+    def join_mark() -> str:
+        return today.isoformat() if state.get("roster_was_full") else FILLING
+
+    incumbents = sum(1 for c in live if c.name in joined)
+    for c in sorted(live, key=_score, reverse=True):
+        if c.name in joined:
+            continue
+        if first_run:
             # Strategies already trading when probation was added keep their full share.
-            joined[c.name] = GRANDFATHERED if first_run else today.isoformat()
+            joined[c.name] = GRANDFATHERED
+            continue
+        joined[c.name] = join_mark()
+        incumbents += 1
+        if incumbents >= cap:
+            state["roster_was_full"] = True
+    if len(live) >= cap:
+        state["roster_was_full"] = True
 
     while len(live) > cap:
         newest_last = sorted(live, key=lambda c: (_score(c), joined.get(c.name) != GRANDFATHERED))
@@ -84,14 +100,14 @@ def update_roster(
         best.status = "live"
         live.append(best)
         bench_info.pop(best.name, None)
-        joined[best.name] = today.isoformat()
+        joined[best.name] = join_mark()
         moves.append(f"brought back {best.name}")
 
     live_names = {c.name for c in live}
     state["joined"] = {k: v for k, v in joined.items() if k in live_names}
     probation = {}
     for name, start in state["joined"].items():
-        if start == GRANDFATHERED:
+        if start in (GRANDFATHERED, FILLING):
             continue
         ends = date.fromisoformat(start) + timedelta(days=probation_days)
         if today < ends:

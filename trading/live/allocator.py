@@ -21,7 +21,7 @@ from trading.engine import metrics
 LOOKBACK_DAYS = 63  # about 3 months of trading days
 MAX_STRATEGY_WEIGHT = 0.40
 MIN_STRATEGY_WEIGHT = 0.10
-PROBATION_WEIGHT = 0.05
+PROBATION_WEIGHT = 0.03
 
 
 @dataclass
