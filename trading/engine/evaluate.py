@@ -139,7 +139,7 @@ def evaluate_candidate(
     source: str,
     bars: dict[str, pd.DataFrame],
     *,
-    timeout_s: float = 60,
+    timeout_s: float = 300,
     signals: pd.DataFrame | None = None,
 ) -> EvalResult:
     plain = bars

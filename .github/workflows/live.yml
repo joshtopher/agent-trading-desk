@@ -66,7 +66,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for path in README.md runs trading/strategies signals site/data; do
-            if [ -e "$path" ]; then git add "$path"; fi
+            if [ -e "$path" ]; then git add -A "$path"; fi
           done
           if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
           git commit -m "Live loop: $(date -u +%Y-%m-%d)"
