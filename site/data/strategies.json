@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T05:49:48+00:00",
+ "updated": "2026-12-20T05:56:20+00:00",
  "roster_cap": 8,
  "reserve_usd": 0.0,
  "account": [
@@ -2443,6 +2443,330 @@
    "weight": 0.0,
    "gain_pct": 0.0327,
    "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "attention_fade_uptrend_hold",
+   "description": "After a Wikipedia attention spike (5d avg views >1.5x 60d median) has cooled back to normal while the stock holds above its 50d and 200d SMAs, the news shock is digested and the trend resumes.\nHold up to 15 days; exit on a close below the 50d SMA.",
+   "family": "volume",
+   "tested": "2026-12-20",
+   "backtest_gain_pct": -0.0035,
+   "backtest_sharpe": -0.94,
+   "source": "wiki",
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "no_edge",
+   "notes": "no_edge: held-out Sharpe -0.94 is not above buy-and-hold's 0.38",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "weight": 0.0,
+   "gain_pct": -0.0035,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "fed_uncertainty_scaled_trend",
+   "description": "Stocks in uptrends (close > 200d SMA) earn the drift, but markets are jumpy when the Fed outcome is a coin flip. Scale exposure down when Polymarket odds are uncertain (cut/hike near 50%) and when 20d vol is high.",
+   "family": "volatility",
+   "tested": "2026-12-20",
+   "backtest_gain_pct": 0.007,
+   "backtest_sharpe": 0.4,
+   "source": "poly",
+   "status": "rejected",
+   "stage": "review",
+   "reason": "no_edge",
+   "notes": "No lookahead found, but held-out return (0.7%) trails buy-and-hold (2.76%) and the Sharpe (0.40 vs 0.38) is only marginally higher. The training Sharpe of 0.18 is weak, and the lower drawdown looks like it comes from being in the market less rather than from timing skill. Show that the Fed-uncertainty scaling adds value beyond a plain trend and volatility filter, and that it beats buy-and-hold by a clear margin. The hand-picked constants (0.6, 0.8, 0.5, quarter-step rounding) add some overfitting risk.",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "weight": 0.0,
+   "gain_pct": 0.007,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "market_bull_congress_selling_exit",
+   "description": "Hold stocks only when SPY and the stock are both above their 200d SMAs, a healthy bull regime.\nStep aside while House members' 30d sales of the stock reach 3+ and outnumber purchases, since insider-style selling flags trouble.",
+   "family": "market_regime",
+   "tested": "2026-12-20",
+   "backtest_gain_pct": -0.0071,
+   "backtest_sharpe": -0.15,
+   "source": "congress",
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "no_edge",
+   "notes": "no_edge: held-out Sharpe -0.15 is not above buy-and-hold's 0.38",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "weight": 0.0,
+   "gain_pct": -0.0071,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "quiet_attention_uptrend_hold",
+   "description": "Uptrending stocks (close above 50d and 200d SMA) whose Wikipedia views are at or below their 60d median are under-the-radar and drift up calmly.\nStep aside when attention runs hot, which tends to mark crowded, volatile phases.",
+   "family": "volume",
+   "tested": "2026-12-20",
+   "backtest_gain_pct": -0.0186,
+   "backtest_sharpe": -1.09,
+   "source": "wiki",
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "no_edge",
+   "notes": "no_edge: held-out Sharpe -1.09 is not above buy-and-hold's 0.38",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "weight": 0.0,
+   "gain_pct": -0.0186,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "sharp_drop_fed_hike_calm_bounce",
+   "description": "In uptrends (close > 200d SMA), a 3-day drop of 4%+ is a sharp flush that tends to bounce, unless Polymarket Fed hike odds are elevated or rising, when drops reflect policy fear.\nExit on a close above the prior high or after 5 days.",
+   "family": "dip_buying",
+   "tested": "2026-12-20",
+   "backtest_gain_pct": -0.0035,
+   "backtest_sharpe": -0.7,
+   "source": "poly",
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "no_edge",
+   "notes": "no_edge: held-out Sharpe -0.70 is not above buy-and-hold's 0.38",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "weight": 0.0,
+   "gain_pct": -0.0035,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "twenty_day_high_congress_calm_hold",
+   "description": "In uptrends (close > 200d SMA), a close at a 20-day high with a positive 5d return is a breakout that tends to drift for several days. Skip it when House members' 30d sales of the stock exceed their purchases; hold 5 days and exit early if close falls below the 10d mean.",
+   "family": "breakout",
+   "tested": "2026-12-20",
+   "backtest_gain_pct": -0.0043,
+   "backtest_sharpe": -0.32,
+   "source": "congress",
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "no_edge",
+   "notes": "no_edge: held-out Sharpe -0.32 is not above buy-and-hold's 0.38",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "weight": 0.0,
+   "gain_pct": -0.0043,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "newsless_bollinger_dip_snapback",
+   "description": "In uptrends (close > 200d SMA), a close 2+ std below its 20d mean with no Wikipedia attention surge is a technical dip, not news, so it snaps back.\nBuy it, exit at the 20d mean or after 6 days; skip dips where 3d views exceed 1.3x the 60d median.",
+   "family": "alternative_data",
+   "tested": "2026-12-20",
+   "backtest_gain_pct": null,
+   "backtest_sharpe": null,
+   "source": "wiki",
+   "status": "rejected",
+   "stage": "duplicate",
+   "reason": "duplicate",
+   "notes": "trades like bollinger_lower_band_uptrend_snapback: positions differ by 0.005 on average, correlation 0.94",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "weight": 0.0,
+   "gain_pct": null,
+   "gain_source": null,
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "fed_easing_bias_dip_snapback",
+   "description": "In uptrends (close > 200d SMA), a 1.5-sd stretch below the 20d mean that is also a 3-day low snaps back, mainly when Polymarket odds show the Fed leaning to ease (cut odds > hike odds) so policy isn't adding pressure.\nExit at the 20d mean or after 6 days.",
+   "family": "market_regime",
+   "tested": "2026-12-20",
+   "backtest_gain_pct": -0.0005,
+   "backtest_sharpe": -1.45,
+   "source": "poly",
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "no_edge",
+   "notes": "no_edge: held-out Sharpe -1.45 is not above buy-and-hold's 0.38; too_few_trades: 2 trades, needs 20",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "weight": 0.0,
+   "gain_pct": -0.0005,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "congress_buy_laggard_rebound",
+   "description": "In uptrends (close > 200d SMA), a stock in the bottom quartile of 21d returns vs peers, below its 10d mean, while House members were net buyers (30d buys > sells) is a laggard with informed support.\nBuy; exit on close above 5d SMA or after 6 days.",
+   "family": "relative_strength",
+   "tested": "2026-12-20",
+   "backtest_gain_pct": -0.0004,
+   "backtest_sharpe": -0.13,
+   "source": "congress",
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "no_edge",
+   "notes": "no_edge: held-out Sharpe -0.13 is not above buy-and-hold's 0.38",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "weight": 0.0,
+   "gain_pct": -0.0004,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "quiet_drawdown_turn_up_bounce",
+   "description": "In uptrends (close > 200d SMA), a 6%+ drop from the 20d high with no Wikipedia attention surge is a technical pullback, not news. Buy the first up close, exit above the 5d SMA or after 8 days.",
+   "family": "alternative_data",
+   "tested": "2026-12-20",
+   "backtest_gain_pct": -0.0002,
+   "backtest_sharpe": -0.02,
+   "source": "wiki",
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "no_edge",
+   "notes": "no_edge: held-out Sharpe -0.02 is not above buy-and-hold's 0.38",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "weight": 0.0,
+   "gain_pct": -0.0002,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "fed_calm_two_day_flush_bounce",
+   "description": "In uptrends (close > 200d SMA), a 2-day drop over 2% that closes at a 4-day low is a flush that tends to bounce within days. Skip it when Polymarket Fed hike odds are above 30% or rising fast; missing odds count as neutral.",
+   "family": "alternative_data",
+   "tested": "2026-12-20",
+   "backtest_gain_pct": -0.0065,
+   "backtest_sharpe": -1.43,
+   "source": "poly",
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "no_edge",
+   "notes": "no_edge: held-out Sharpe -1.43 is not above buy-and-hold's 0.38",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "weight": 0.0,
+   "gain_pct": -0.0065,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "congress_unsold_zscore_dip",
+   "description": "In uptrends (close > 200d SMA), a close 1.5+ std below its 20d mean that is also a 3-day low snaps back, unless House sales of the stock clearly exceed purchases (insiders leaving).\nExit at the 20d mean or after 6 days.",
+   "family": "dip_buying",
+   "tested": "2026-12-20",
+   "backtest_gain_pct": null,
+   "backtest_sharpe": null,
+   "source": "congress",
+   "status": "rejected",
+   "stage": "duplicate",
+   "reason": "duplicate",
+   "notes": "trades like fed_easing_bias_dip_snapback: positions differ by 0.019 on average, correlation 0.84",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "weight": 0.0,
+   "gain_pct": null,
+   "gain_source": null,
    "status_history": [
     {
      "date": "2026-12-20",

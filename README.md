@@ -42,7 +42,7 @@ Strategies trade a fixed list of 100 US stocks (`trading/engine/data.py`), picke
 Strategies that passed, against buy and hold, on the unseen months.
 
 <!-- results:start -->
-68 ideas tried, 8 approved, about $5.37 of Claude usage.
+80 ideas tried, 8 approved, about $6.05 of Claude usage.
 
 | Strategy | Return | Sharpe | Worst drop | Trades |
 | --- | --- | --- | --- | --- |
@@ -60,16 +60,16 @@ Strategies that passed, against buy and hold, on the unseen months.
 
 | Strategy | Stopped at | Why |
 | --- | --- | --- |
-| congress_buy_cluster_trend_hold | bar | no_edge |
-| quiet_attention_flush_rebound | review | no_edge |
-| fed_calm_five_day_low_rebound | bar | no_edge |
-| congress_buy_filing_dip_entry | bar | no_edge |
-| attention_stress_trend_hold | bar | no_edge |
-| fed_odds_shock_regime_hold | bar | no_edge |
-| congress_calm_seven_day_low_bounce | review | no_edge |
-| dry_volume_attention_dip | review | no_edge |
-| market_five_day_low_fed_calm_rebound | bar | no_edge |
-| leader_eight_day_low_congress_veto | review | no_edge |
+| market_bull_congress_selling_exit | bar | no_edge |
+| quiet_attention_uptrend_hold | bar | no_edge |
+| sharp_drop_fed_hike_calm_bounce | bar | no_edge |
+| twenty_day_high_congress_calm_hold | bar | no_edge |
+| newsless_bollinger_dip_snapback | duplicate | duplicate |
+| fed_easing_bias_dip_snapback | bar | no_edge |
+| congress_buy_laggard_rebound | bar | no_edge |
+| quiet_drawdown_turn_up_bounce | bar | no_edge |
+| fed_calm_two_day_flush_bounce | bar | no_edge |
+| congress_unsold_zscore_dip | duplicate | duplicate |
 <!-- results:end -->
 
 ## Agent tests
@@ -141,7 +141,7 @@ Setup: three repo secrets. `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`,
 subscription), and `ALPACA_API_KEY` and `ALPACA_SECRET_KEY` (paper account keys).
 
 <!-- live:start -->
-Last run: 2026-12-20 05:49 UTC.
+Last run: 2026-12-20 05:56 UTC.
 Paper account: $100,000.00 (+0.0% since the first run).
 
 8 strategies trading, 6 on the bench. Gain is each sleeve's own return since it opened.

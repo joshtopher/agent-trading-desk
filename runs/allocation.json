@@ -1,5 +1,5 @@
 {
-  "ts": "2026-12-20T05:49:48+00:00",
+  "ts": "2026-12-20T05:56:20+00:00",
   "weights": {
     "bollinger_lower_band_uptrend_snapback": 0.125,
     "down_streak_reversal": 0.125,
@@ -11,14 +11,5 @@
     "volume_capitulation_reversal": 0.125
   },
   "cash": 0.0,
-  "events": [
-    "opened bollinger_lower_band_uptrend_snapback with $12,500",
-    "opened down_streak_reversal with $12,500",
-    "opened fed_calm_five_day_low_rebound with $12,500",
-    "opened gap_down_uptrend_reversal with $12,500",
-    "opened idiosyncratic_lag_snapback with $12,500",
-    "opened market_ten_day_low_rebound with $12,500",
-    "opened vol_scaled_weekly_drop_reversal with $12,500",
-    "opened volume_capitulation_reversal with $12,500"
-  ]
+  "events": []
 }
