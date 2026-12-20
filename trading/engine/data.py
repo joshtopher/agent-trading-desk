@@ -9,9 +9,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-# Big, widely watched companies plus mid-size, less-watched ones (where outside data like
-# attention or Congress trades may matter more). All traded since at least 2018. SPY is a fund
-# that holds the 500 biggest US companies and stands for "the market".
+# 100 US stocks, picked by fixed rules (see the README): about half big, widely watched
+# companies and half mid-size consumer, travel and retail companies, where outside data like
+# attention or Congress trades may matter more. Every one has traded under the same ticker
+# since 2018. SPY is a fund that holds the 500 biggest US companies; it stands for "the market".
 DEFAULT_SYMBOLS = (
     "AAPL",
     "MSFT",
@@ -82,6 +83,37 @@ DEFAULT_SYMBOLS = (
     "MGM",
     "EXPE",
     "CLX",
+    "ULTA",
+    "DPZ",
+    "HOG",
+    "WHR",
+    "URBN",
+    "AEO",
+    "ANF",
+    "DKS",
+    "RL",
+    "TPR",
+    "YELP",
+    "TRIP",
+    "LYV",
+    "NCLH",
+    "RCL",
+    "UAL",
+    "LUV",
+    "JBLU",
+    "HLT",
+    "MAR",
+    "DRI",
+    "TXRH",
+    "WEN",
+    "KR",
+    "DG",
+    "DLTR",
+    "AZO",
+    "ORLY",
+    "WSM",
+    "W",
+    "CROX",
 )
 COLUMNS = ["open", "high", "low", "close", "volume"]
 

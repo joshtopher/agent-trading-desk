@@ -26,6 +26,17 @@ strategist (Claude) writes a strategy
 - **Fed:** the US central bank. Its interest rate decisions move the whole market.
 - **Sleeve:** the slice of money a strategy controls.
 
+## Which stocks
+
+Strategies trade a fixed list of 100 US stocks (`trading/engine/data.py`), picked by these rules:
+
+- **Half big, half mid-size:** about 50 of the biggest, most-watched companies, and about 50
+  mid-size consumer, travel and retail companies that get less attention.
+- **Long history:** each has traded under the same ticker since 2018, so every backtest covers
+  the same years.
+- **Easy to trade:** all are heavily traded on US exchanges, so prices are real and orders fill.
+- **SPY included:** a fund holding the 500 biggest US companies, used as "the market".
+
 ## Results
 
 Strategies that passed, against buy and hold, on the unseen months.

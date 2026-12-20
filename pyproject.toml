@@ -32,7 +32,12 @@ dev = ["pytest>=8", "ruff>=0.6", "import-linter>=2.1"]
 [tool.ruff]
 line-length = 100
 target-version = "py311"
-extend-exclude = ["trading/strategies/candidates", "trading/strategies/approved"]
+extend-exclude = [
+  "trading/strategies/candidates",
+  "trading/strategies/approved",
+  "trading/strategies/benched",
+  "trading/strategies/retired",
+]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
