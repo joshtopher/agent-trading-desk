@@ -2,15 +2,18 @@
   "strikes": {
     "bollinger_lower_band_uptrend_snapback": 0,
     "down_streak_reversal": 0,
+    "fed_calm_five_day_low_rebound": 0,
+    "gap_down_uptrend_reversal": 0,
     "idiosyncratic_lag_snapback": 0,
-    "intraday_selloff_uptrend_rebound": 0,
-    "market_bollinger_stretch_rebound": 0,
     "market_ten_day_low_rebound": 0,
     "vol_scaled_weekly_drop_reversal": 0,
-    "wide_range_down_bar_rebound": 0,
-    "gap_down_uptrend_reversal": 0,
+    "volume_capitulation_reversal": 0,
+    "fifteen_day_low_uptrend_bounce": 0,
+    "intraday_selloff_uptrend_rebound": 0,
+    "market_bollinger_stretch_rebound": 0,
+    "prior_low_break_uptrend_snapback": 0,
     "rsi2_pullback_uptrend": 0,
-    "volume_capitulation_reversal": 0
+    "turn_of_month_uptrend": 0
   },
   "retired": {
     "shock_day_low_uptrend_bounce": {
@@ -27,18 +30,23 @@
       "date": "2026-12-20",
       "stage": "retest",
       "reason": "re-test: misses the bar: no_edge"
+    },
+    "wide_range_down_bar_rebound": {
+      "date": "2026-12-20",
+      "stage": "retest",
+      "reason": "re-test: reviewer said no: no_edge"
     }
   },
-  "updated": "2026-12-20T05:36:10+00:00",
+  "updated": "2026-12-20T05:49:48+00:00",
   "joined": {
-    "intraday_selloff_uptrend_rebound": "filled the roster",
-    "market_bollinger_stretch_rebound": "filled the roster",
+    "volume_capitulation_reversal": "filled the roster",
+    "gap_down_uptrend_reversal": "filled the roster",
     "bollinger_lower_band_uptrend_snapback": "filled the roster",
+    "fed_calm_five_day_low_rebound": "filled the roster",
+    "down_streak_reversal": "filled the roster",
     "vol_scaled_weekly_drop_reversal": "filled the roster",
     "market_ten_day_low_rebound": "filled the roster",
-    "down_streak_reversal": "filled the roster",
-    "idiosyncratic_lag_snapback": "filled the roster",
-    "wide_range_down_bar_rebound": "filled the roster"
+    "idiosyncratic_lag_snapback": "filled the roster"
   },
   "bench": {
     "rsi2_pullback_uptrend": {
@@ -50,6 +58,26 @@
       "reason": "re-test: approved, outside the best 8"
     },
     "volume_capitulation_reversal": {
+      "date": "2026-12-20",
+      "reason": "re-test: approved, outside the best 8"
+    },
+    "intraday_selloff_uptrend_rebound": {
+      "date": "2026-12-20",
+      "reason": "re-test: approved, outside the best 8"
+    },
+    "market_bollinger_stretch_rebound": {
+      "date": "2026-12-20",
+      "reason": "re-test: approved, outside the best 8"
+    },
+    "turn_of_month_uptrend": {
+      "date": "2026-12-20",
+      "reason": "re-test: approved, outside the best 8"
+    },
+    "fifteen_day_low_uptrend_bounce": {
+      "date": "2026-12-20",
+      "reason": "re-test: approved, outside the best 8"
+    },
+    "prior_low_break_uptrend_snapback": {
       "date": "2026-12-20",
       "reason": "re-test: approved, outside the best 8"
     }

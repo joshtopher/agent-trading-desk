@@ -50,11 +50,11 @@ Strategies that passed, against buy and hold, on the unseen months.
 | rsi2_pullback_uptrend (benched) | 2.8% | 1.15 | 3.7% | 109 |
 | down_streak_reversal | 1.0% | 0.73 | 1.2% | 94 |
 | ten_day_low_calm_uptrend (retired) | 1.5% | 0.67 | 2.4% | 102 |
-| turn_of_month_uptrend (retired) | 5.0% | 1.57 | 2.7% | 112 |
+| turn_of_month_uptrend (benched) | 5.0% | 1.57 | 2.7% | 112 |
 | bollinger_lower_band_uptrend_snapback | 3.5% | 1.83 | 1.7% | 39 |
 | shock_day_low_uptrend_bounce (retired) | 1.3% | 0.91 | 1.4% | 116 |
 | market_ten_day_low_rebound | 5.2% | 1.84 | 1.9% | 198 |
-| market_bollinger_stretch_rebound | 3.1% | 1.07 | 2.0% | 48 |
+| market_bollinger_stretch_rebound (benched) | 3.1% | 1.07 | 2.0% | 48 |
 
 **Latest rejections**
 
@@ -141,34 +141,38 @@ Setup: three repo secrets. `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`,
 subscription), and `ALPACA_API_KEY` and `ALPACA_SECRET_KEY` (paper account keys).
 
 <!-- live:start -->
-Last run: 2026-12-20 05:36 UTC.
+Last run: 2026-12-20 05:49 UTC.
 Paper account: $100,000.00 (+0.0% since the first run).
 
-8 strategies trading, 3 on the bench. Gain is each sleeve's own return since it opened.
+8 strategies trading, 6 on the bench. Gain is each sleeve's own return since it opened.
 
 | Strategy | Status | Sleeve | Share | Gain | Sharpe today |
 | --- | --- | --- | --- | --- | --- |
-| bollinger_lower_band_uptrend_snapback | live | $12,500 | 12% | +0.0% | 1.57 |
-| down_streak_reversal | live | $12,500 | 12% | +0.0% | 0.93 |
-| idiosyncratic_lag_snapback | live | $12,500 | 12% | +0.0% | 1.49 |
-| intraday_selloff_uptrend_rebound | live | $12,500 | 12% | +0.0% | 0.89 |
-| market_bollinger_stretch_rebound | live | $12,500 | 12% | +0.0% | 0.69 |
-| market_ten_day_low_rebound | live | $12,500 | 12% | +0.0% | 2.46 |
-| vol_scaled_weekly_drop_reversal | live | $12,500 | 12% | +0.0% | 1.90 |
-| wide_range_down_bar_rebound | live | $12,500 | 12% | +0.0% | 1.02 |
+| bollinger_lower_band_uptrend_snapback | live | $12,500 | 12% | +0.0% | 1.04 |
+| down_streak_reversal | live | $12,500 | 12% | +0.0% | 1.00 |
+| fed_calm_five_day_low_rebound | live | $12,500 | 12% | +0.0% | 1.10 |
+| gap_down_uptrend_reversal | live | $12,500 | 12% | +0.0% | 1.11 |
+| idiosyncratic_lag_snapback | live | $12,500 | 12% | +0.0% | 1.47 |
+| market_ten_day_low_rebound | live | $12,500 | 12% | +0.0% | 2.43 |
+| vol_scaled_weekly_drop_reversal | live | $12,500 | 12% | +0.0% | 1.81 |
+| volume_capitulation_reversal | live | $12,500 | 12% | +0.0% | 1.06 |
 | Unused cash | | $0 | 0% | | |
 
 **On the bench** (rechecked daily, back when a spot opens)
 
-- gap_down_uptrend_reversal, since 2026-12-20: passes today
-- volume_capitulation_reversal, since 2026-12-20: passes today
+- fifteen_day_low_uptrend_bounce, since 2026-12-20: passes today
+- turn_of_month_uptrend, since 2026-12-20: passes today
+- prior_low_break_uptrend_snapback, since 2026-12-20: passes today
+- intraday_selloff_uptrend_rebound, since 2026-12-20: passes today
 - rsi2_pullback_uptrend, since 2026-12-20: passes today
+- market_bollinger_stretch_rebound, since 2026-12-20: passes today
 
 **Retired**
 
 - shock_day_low_uptrend_bounce, 2026-12-20: re-test: misses the bar: no_edge
 - ten_day_low_calm_uptrend, 2026-12-20: re-test: misses the bar: no_edge
 - turn_of_month_uptrend, 2026-12-20: re-test: misses the bar: no_edge
+- wide_range_down_bar_rebound, 2026-12-20: re-test: reviewer said no: no_edge
 <!-- live:end -->
 
 ## Data beyond prices

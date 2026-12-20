@@ -1,10 +1,10 @@
 {
- "ts": "2026-12-20T05:30:03+00:00",
- "stocks": 69,
+ "ts": "2026-12-20T05:42:52+00:00",
+ "stocks": 100,
  "baseline": {
-  "total_return": 0.0169,
-  "sharpe": 0.2809,
-  "max_drawdown": 0.0989,
+  "total_return": 0.0276,
+  "sharpe": 0.3848,
+  "max_drawdown": 0.0986,
   "trades": 1,
   "days": 126
  },
@@ -21,10 +21,10 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": 0.0153,
-    "sharpe": 1.5672,
-    "max_drawdown": 0.0066,
-    "trades": 141,
+    "total_return": 0.0081,
+    "sharpe": 1.0431,
+    "max_drawdown": 0.008,
+    "trades": 193,
     "days": 126
    },
    "result": "approved",
@@ -42,14 +42,56 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": 0.0095,
-    "sharpe": 0.9291,
-    "max_drawdown": 0.0085,
-    "trades": 417,
+    "total_return": 0.0077,
+    "sharpe": 0.9967,
+    "max_drawdown": 0.0059,
+    "trades": 535,
     "days": 126
    },
    "result": "approved",
    "now": "roster"
+  },
+  {
+   "name": "idiosyncratic_lag_snapback",
+   "was": "live",
+   "before": {
+    "total_return": 0.0326,
+    "sharpe": 2.4967,
+    "max_drawdown": 0.0177,
+    "trades": 41,
+    "days": 126
+   },
+   "stage_before": "review",
+   "after": {
+    "total_return": 0.0072,
+    "sharpe": 1.4708,
+    "max_drawdown": 0.0062,
+    "trades": 213,
+    "days": 126
+   },
+   "result": "approved",
+   "now": "roster"
+  },
+  {
+   "name": "intraday_selloff_uptrend_rebound",
+   "was": "live",
+   "before": {
+    "total_return": 0.0002,
+    "sharpe": 0.0311,
+    "max_drawdown": 0.0312,
+    "trades": 121,
+    "days": 126
+   },
+   "stage_before": "bar",
+   "after": {
+    "total_return": 0.0067,
+    "sharpe": 0.6618,
+    "max_drawdown": 0.0056,
+    "trades": 601,
+    "days": 126
+   },
+   "result": "approved",
+   "now": "bench"
   },
   {
    "name": "market_bollinger_stretch_rebound",
@@ -63,14 +105,14 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": 0.0192,
-    "sharpe": 0.6939,
-    "max_drawdown": 0.0309,
-    "trades": 270,
+    "total_return": 0.015,
+    "sharpe": 0.532,
+    "max_drawdown": 0.0317,
+    "trades": 378,
     "days": 126
    },
    "result": "approved",
-   "now": "roster"
+   "now": "bench"
   },
   {
    "name": "market_ten_day_low_rebound",
@@ -84,10 +126,73 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": 0.0387,
-    "sharpe": 2.4642,
-    "max_drawdown": 0.0133,
-    "trades": 692,
+    "total_return": 0.0356,
+    "sharpe": 2.4328,
+    "max_drawdown": 0.0084,
+    "trades": 948,
+    "days": 126
+   },
+   "result": "approved",
+   "now": "roster"
+  },
+  {
+   "name": "vol_scaled_weekly_drop_reversal",
+   "was": "live",
+   "before": {
+    "total_return": 0.0426,
+    "sharpe": 3.1182,
+    "max_drawdown": 0.0063,
+    "trades": 40,
+    "days": 126
+   },
+   "stage_before": "review",
+   "after": {
+    "total_return": 0.014,
+    "sharpe": 1.8101,
+    "max_drawdown": 0.0069,
+    "trades": 195,
+    "days": 126
+   },
+   "result": "approved",
+   "now": "roster"
+  },
+  {
+   "name": "wide_range_down_bar_rebound",
+   "was": "live",
+   "before": {
+    "total_return": 0.0141,
+    "sharpe": 0.9343,
+    "max_drawdown": 0.0141,
+    "trades": 55,
+    "days": 126
+   },
+   "stage_before": "review",
+   "after": {
+    "total_return": 0.0088,
+    "sharpe": 0.9186,
+    "max_drawdown": 0.0058,
+    "trades": 304,
+    "days": 126
+   },
+   "result": "reviewer said no: no_edge",
+   "now": "retired"
+  },
+  {
+   "name": "gap_down_uptrend_reversal",
+   "was": "bench",
+   "before": {
+    "total_return": 0.0023,
+    "sharpe": 0.1153,
+    "max_drawdown": 0.0299,
+    "trades": 208,
+    "days": 126
+   },
+   "stage_before": "bar",
+   "after": {
+    "total_return": 0.0155,
+    "sharpe": 1.1097,
+    "max_drawdown": 0.0104,
+    "trades": 928,
     "days": 126
    },
    "result": "approved",
@@ -95,7 +200,7 @@
   },
   {
    "name": "rsi2_pullback_uptrend",
-   "was": "live",
+   "was": "bench",
    "before": {
     "total_return": 0.028,
     "sharpe": 1.1514,
@@ -105,18 +210,39 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": 0.0088,
-    "sharpe": 0.6053,
-    "max_drawdown": 0.0156,
-    "trades": 443,
+    "total_return": 0.0076,
+    "sharpe": 0.579,
+    "max_drawdown": 0.0132,
+    "trades": 605,
     "days": 126
    },
    "result": "approved",
    "now": "bench"
   },
   {
+   "name": "volume_capitulation_reversal",
+   "was": "bench",
+   "before": {
+    "total_return": 0.0049,
+    "sharpe": 0.3053,
+    "max_drawdown": 0.0178,
+    "trades": 62,
+    "days": 126
+   },
+   "stage_before": "bar",
+   "after": {
+    "total_return": 0.0102,
+    "sharpe": 1.0572,
+    "max_drawdown": 0.0065,
+    "trades": 366,
+    "days": 126
+   },
+   "result": "approved",
+   "now": "roster"
+  },
+  {
    "name": "shock_day_low_uptrend_bounce",
-   "was": "live",
+   "was": "retired",
    "before": {
     "total_return": 0.0134,
     "sharpe": 0.9116,
@@ -126,10 +252,10 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": -0.0082,
-    "sharpe": -0.9224,
-    "max_drawdown": 0.0139,
-    "trades": 423,
+    "total_return": -0.0036,
+    "sharpe": -0.4315,
+    "max_drawdown": 0.0092,
+    "trades": 603,
     "days": 126
    },
    "result": "misses the bar: no_edge",
@@ -137,7 +263,7 @@
   },
   {
    "name": "ten_day_low_calm_uptrend",
-   "was": "live",
+   "was": "retired",
    "before": {
     "total_return": 0.0145,
     "sharpe": 0.6706,
@@ -147,10 +273,10 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": -0.0093,
-    "sharpe": -0.7657,
-    "max_drawdown": 0.0202,
-    "trades": 382,
+    "total_return": -0.0025,
+    "sharpe": -0.2003,
+    "max_drawdown": 0.0141,
+    "trades": 535,
     "days": 126
    },
    "result": "misses the bar: no_edge",
@@ -158,7 +284,7 @@
   },
   {
    "name": "turn_of_month_uptrend",
-   "was": "live",
+   "was": "retired",
    "before": {
     "total_return": 0.05,
     "sharpe": 1.5681,
@@ -168,14 +294,14 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": -0.0013,
-    "sharpe": -0.0629,
-    "max_drawdown": 0.0132,
-    "trades": 422,
+    "total_return": 0.0158,
+    "sharpe": 0.8044,
+    "max_drawdown": 0.0125,
+    "trades": 602,
     "days": 126
    },
-   "result": "misses the bar: no_edge",
-   "now": "retired"
+   "result": "approved",
+   "now": "bench"
   },
   {
    "name": "atr_pullback_to_mean",
@@ -189,10 +315,10 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": 0.001,
-    "sharpe": 0.1,
-    "max_drawdown": 0.0173,
-    "trades": 204,
+    "total_return": 0.0014,
+    "sharpe": 0.1435,
+    "max_drawdown": 0.0158,
+    "trades": 267,
     "days": 126
    },
    "result": "misses the bar: no_edge",
@@ -210,10 +336,10 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0346,
-    "sharpe": -0.77,
-    "max_drawdown": 0.0608,
-    "trades": 190,
+    "total_return": -0.0269,
+    "sharpe": -0.5801,
+    "max_drawdown": 0.0572,
+    "trades": 294,
     "days": 126
    },
    "result": "misses the bar: no_edge",
@@ -231,10 +357,10 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0066,
-    "sharpe": -0.1965,
-    "max_drawdown": 0.0227,
-    "trades": 234,
+    "total_return": 0.0025,
+    "sharpe": 0.1066,
+    "max_drawdown": 0.0271,
+    "trades": 346,
     "days": 126
    },
    "result": "misses the bar: no_edge",
@@ -252,10 +378,10 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0053,
-    "sharpe": -1.933,
-    "max_drawdown": 0.0065,
-    "trades": 22,
+    "total_return": -0.0152,
+    "sharpe": -1.8427,
+    "max_drawdown": 0.0196,
+    "trades": 64,
     "days": 126
    },
    "result": "misses the bar: no_edge",
@@ -273,13 +399,13 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": 0.0015,
-    "sharpe": 1.6591,
-    "max_drawdown": 0.0011,
-    "trades": 16,
+    "total_return": 0.0003,
+    "sharpe": 0.0995,
+    "max_drawdown": 0.0038,
+    "trades": 54,
     "days": 126
    },
-   "result": "misses the bar: too_few_trades",
+   "result": "misses the bar: no_edge",
    "now": "rejected"
   },
   {
@@ -294,10 +420,10 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": -0.0101,
-    "sharpe": -0.7007,
-    "max_drawdown": 0.0191,
-    "trades": 559,
+    "total_return": -0.001,
+    "sharpe": -0.0521,
+    "max_drawdown": 0.0136,
+    "trades": 790,
     "days": 126
    },
    "result": "misses the bar: no_edge",
@@ -315,10 +441,10 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0054,
-    "sharpe": -0.2635,
-    "max_drawdown": 0.0267,
-    "trades": 388,
+    "total_return": 0.0049,
+    "sharpe": 0.3371,
+    "max_drawdown": 0.0188,
+    "trades": 533,
     "days": 126
    },
    "result": "misses the bar: no_edge",
@@ -336,10 +462,10 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0241,
-    "sharpe": -1.5194,
-    "max_drawdown": 0.0363,
-    "trades": 198,
+    "total_return": -0.0104,
+    "sharpe": -0.6995,
+    "max_drawdown": 0.0231,
+    "trades": 271,
     "days": 126
    },
    "result": "misses the bar: no_edge",
@@ -357,10 +483,10 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0498,
-    "sharpe": -2.1795,
-    "max_drawdown": 0.0628,
-    "trades": 180,
+    "total_return": -0.053,
+    "sharpe": -1.9514,
+    "max_drawdown": 0.0665,
+    "trades": 265,
     "days": 126
    },
    "result": "misses the bar: no_edge",
@@ -393,10 +519,10 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": 0.0001,
-    "sharpe": 0.0237,
-    "max_drawdown": 0.0105,
-    "trades": 213,
+    "total_return": -0.0044,
+    "sharpe": -0.5251,
+    "max_drawdown": 0.0136,
+    "trades": 284,
     "days": 126
    },
    "result": "misses the bar: no_edge",
@@ -414,14 +540,14 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": 0.007,
-    "sharpe": 1.0348,
-    "max_drawdown": 0.0042,
-    "trades": 131,
+    "total_return": 0.0075,
+    "sharpe": 1.1022,
+    "max_drawdown": 0.0044,
+    "trades": 179,
     "days": 126
    },
-   "result": "reviewer said no: no_edge",
-   "now": "rejected"
+   "result": "approved",
+   "now": "roster"
   },
   {
    "name": "fed_odds_dovish_trend_hold",
@@ -435,10 +561,10 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0046,
-    "sharpe": -0.4257,
-    "max_drawdown": 0.0101,
-    "trades": 224,
+    "total_return": -0.0034,
+    "sharpe": -0.2466,
+    "max_drawdown": 0.0141,
+    "trades": 314,
     "days": 126
    },
    "result": "misses the bar: no_edge",
@@ -456,13 +582,13 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": 0.0097,
-    "sharpe": 0.8785,
-    "max_drawdown": 0.0101,
-    "trades": 186,
+    "total_return": 0.0131,
+    "sharpe": 1.1049,
+    "max_drawdown": 0.0083,
+    "trades": 272,
     "days": 126
    },
-   "result": "reviewer said no: overfitting",
+   "result": "reviewer said no: messy_code",
    "now": "rejected"
   },
   {
@@ -477,31 +603,10 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": 0.0096,
-    "sharpe": 0.72,
-    "max_drawdown": 0.0189,
-    "trades": 374,
-    "days": 126
-   },
-   "result": "reviewer said no: overfitting",
-   "now": "rejected"
-  },
-  {
-   "name": "gap_down_uptrend_reversal",
-   "was": "rejected",
-   "before": {
-    "total_return": 0.0023,
-    "sharpe": 0.1153,
-    "max_drawdown": 0.0299,
-    "trades": 208,
-    "days": 126
-   },
-   "stage_before": "bar",
-   "after": {
-    "total_return": 0.0096,
-    "sharpe": 0.6856,
-    "max_drawdown": 0.0115,
-    "trades": 674,
+    "total_return": 0.009,
+    "sharpe": 0.8237,
+    "max_drawdown": 0.0144,
+    "trades": 513,
     "days": 126
    },
    "result": "approved",
@@ -519,10 +624,10 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": -0.0015,
-    "sharpe": -0.1634,
-    "max_drawdown": 0.0113,
-    "trades": 90,
+    "total_return": -0.0001,
+    "sharpe": -0.0061,
+    "max_drawdown": 0.0093,
+    "trades": 130,
     "days": 126
    },
    "result": "misses the bar: no_edge",
@@ -540,10 +645,10 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": -0.004,
-    "sharpe": -1.0301,
-    "max_drawdown": 0.0064,
-    "trades": 722,
+    "total_return": -0.002,
+    "sharpe": -0.4545,
+    "max_drawdown": 0.0052,
+    "trades": 1017,
     "days": 126
    },
    "result": "misses the bar: no_edge",
@@ -561,10 +666,10 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0417,
-    "sharpe": -1.2341,
-    "max_drawdown": 0.0628,
-    "trades": 97,
+    "total_return": -0.0354,
+    "sharpe": -0.9595,
+    "max_drawdown": 0.0614,
+    "trades": 144,
     "days": 126
    },
    "result": "misses the bar: no_edge",
@@ -582,10 +687,10 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0093,
-    "sharpe": -0.6624,
-    "max_drawdown": 0.0168,
-    "trades": 793,
+    "total_return": -0.0086,
+    "sharpe": -0.5414,
+    "max_drawdown": 0.0164,
+    "trades": 1092,
     "days": 126
    },
    "result": "misses the bar: no_edge",
@@ -603,56 +708,14 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0168,
-    "sharpe": -1.1467,
-    "max_drawdown": 0.0265,
-    "trades": 723,
+    "total_return": -0.0158,
+    "sharpe": -1.0294,
+    "max_drawdown": 0.0254,
+    "trades": 1016,
     "days": 126
    },
    "result": "misses the bar: no_edge",
    "now": "rejected"
-  },
-  {
-   "name": "idiosyncratic_lag_snapback",
-   "was": "rejected",
-   "before": {
-    "total_return": 0.0326,
-    "sharpe": 2.4967,
-    "max_drawdown": 0.0177,
-    "trades": 41,
-    "days": 126
-   },
-   "stage_before": "review",
-   "after": {
-    "total_return": 0.0096,
-    "sharpe": 1.4923,
-    "max_drawdown": 0.0072,
-    "trades": 160,
-    "days": 126
-   },
-   "result": "approved",
-   "now": "roster"
-  },
-  {
-   "name": "intraday_selloff_uptrend_rebound",
-   "was": "rejected",
-   "before": {
-    "total_return": 0.0002,
-    "sharpe": 0.0311,
-    "max_drawdown": 0.0312,
-    "trades": 121,
-    "days": 126
-   },
-   "stage_before": "bar",
-   "after": {
-    "total_return": 0.0081,
-    "sharpe": 0.8917,
-    "max_drawdown": 0.0047,
-    "trades": 413,
-    "days": 126
-   },
-   "result": "approved",
-   "now": "roster"
   },
   {
    "name": "leader_eight_day_low_congress_veto",
@@ -666,10 +729,10 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": -0.0055,
-    "sharpe": -0.3926,
-    "max_drawdown": 0.0164,
-    "trades": 415,
+    "total_return": -0.0018,
+    "sharpe": -0.1204,
+    "max_drawdown": 0.0131,
+    "trades": 595,
     "days": 126
    },
    "result": "misses the bar: no_edge",
@@ -687,10 +750,10 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0099,
-    "sharpe": -0.7179,
-    "max_drawdown": 0.0203,
-    "trades": 122,
+    "total_return": 0.0015,
+    "sharpe": 0.1412,
+    "max_drawdown": 0.0154,
+    "trades": 173,
     "days": 126
    },
    "result": "misses the bar: no_edge",
@@ -708,10 +771,10 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": 0.0106,
-    "sharpe": 1.2712,
-    "max_drawdown": 0.0082,
-    "trades": 69,
+    "total_return": 0.0116,
+    "sharpe": 1.9644,
+    "max_drawdown": 0.0056,
+    "trades": 87,
     "days": 126
    },
    "result": "reviewer said no: messy_code",
@@ -729,10 +792,10 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": 0.0059,
-    "sharpe": 0.4868,
-    "max_drawdown": 0.0087,
-    "trades": 352,
+    "total_return": 0.0095,
+    "sharpe": 0.8398,
+    "max_drawdown": 0.0072,
+    "trades": 486,
     "days": 126
    },
    "result": "reviewer said no: overfitting",
@@ -750,10 +813,10 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0078,
-    "sharpe": -0.1191,
-    "max_drawdown": 0.0514,
-    "trades": 222,
+    "total_return": -0.0014,
+    "sharpe": 0.0235,
+    "max_drawdown": 0.0556,
+    "trades": 324,
     "days": 126
    },
    "result": "misses the bar: no_edge",
@@ -771,10 +834,10 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": -0.0135,
-    "sharpe": -1.2228,
-    "max_drawdown": 0.0196,
-    "trades": 154,
+    "total_return": -0.0199,
+    "sharpe": -1.7181,
+    "max_drawdown": 0.0241,
+    "trades": 237,
     "days": 126
    },
    "result": "misses the bar: no_edge",
@@ -792,10 +855,10 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0053,
-    "sharpe": -0.4063,
-    "max_drawdown": 0.0147,
-    "trades": 557,
+    "total_return": 0.0026,
+    "sharpe": 0.2174,
+    "max_drawdown": 0.0142,
+    "trades": 783,
     "days": 126
    },
    "result": "misses the bar: no_edge",
@@ -813,10 +876,10 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": -0.0047,
-    "sharpe": -0.3357,
-    "max_drawdown": 0.0155,
-    "trades": 200,
+    "total_return": 0.0007,
+    "sharpe": 0.0808,
+    "max_drawdown": 0.0117,
+    "trades": 280,
     "days": 126
    },
    "result": "misses the bar: no_edge",
@@ -834,10 +897,10 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.021,
-    "sharpe": -0.3736,
-    "max_drawdown": 0.0653,
-    "trades": 109,
+    "total_return": -0.0149,
+    "sharpe": -0.2332,
+    "max_drawdown": 0.0611,
+    "trades": 159,
     "days": 126
    },
    "result": "misses the bar: no_edge",
@@ -855,10 +918,10 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0144,
-    "sharpe": -0.6763,
-    "max_drawdown": 0.0283,
-    "trades": 116,
+    "total_return": -0.0222,
+    "sharpe": -0.9556,
+    "max_drawdown": 0.0336,
+    "trades": 181,
     "days": 126
    },
    "result": "misses the bar: no_edge",
@@ -876,10 +939,10 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.006,
-    "sharpe": -0.5325,
-    "max_drawdown": 0.0168,
-    "trades": 464,
+    "total_return": -0.0096,
+    "sharpe": -0.8955,
+    "max_drawdown": 0.0174,
+    "trades": 668,
     "days": 126
    },
    "result": "misses the bar: no_edge",
@@ -897,10 +960,10 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.033,
-    "sharpe": -1.3558,
-    "max_drawdown": 0.046,
-    "trades": 224,
+    "total_return": -0.0318,
+    "sharpe": -1.0789,
+    "max_drawdown": 0.043,
+    "trades": 332,
     "days": 126
    },
    "result": "misses the bar: no_edge",
@@ -918,10 +981,10 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0709,
-    "sharpe": -3.6372,
-    "max_drawdown": 0.0737,
-    "trades": 372,
+    "total_return": -0.0631,
+    "sharpe": -3.0885,
+    "max_drawdown": 0.0659,
+    "trades": 520,
     "days": 126
    },
    "result": "misses the bar: no_edge",
@@ -939,10 +1002,10 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0146,
-    "sharpe": -1.6644,
-    "max_drawdown": 0.0179,
-    "trades": 118,
+    "total_return": -0.0142,
+    "sharpe": -1.4809,
+    "max_drawdown": 0.018,
+    "trades": 166,
     "days": 126
    },
    "result": "misses the bar: no_edge",
@@ -960,14 +1023,14 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": 0.0082,
-    "sharpe": 0.5436,
-    "max_drawdown": 0.016,
-    "trades": 753,
+    "total_return": 0.0134,
+    "sharpe": 0.7951,
+    "max_drawdown": 0.0132,
+    "trades": 1071,
     "days": 126
    },
-   "result": "reviewer said no: no_edge",
-   "now": "rejected"
+   "result": "approved",
+   "now": "bench"
   },
   {
    "name": "pullback_reclaim_breakout",
@@ -981,10 +1044,10 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0069,
-    "sharpe": -1.0373,
-    "max_drawdown": 0.0159,
-    "trades": 220,
+    "total_return": -0.0055,
+    "sharpe": -0.8418,
+    "max_drawdown": 0.0129,
+    "trades": 296,
     "days": 126
    },
    "result": "misses the bar: no_edge",
@@ -1017,10 +1080,10 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": -0.0227,
-    "sharpe": -2.2338,
-    "max_drawdown": 0.0266,
-    "trades": 401,
+    "total_return": -0.0136,
+    "sharpe": -1.2099,
+    "max_drawdown": 0.0186,
+    "trades": 603,
     "days": 126
    },
    "result": "misses the bar: no_edge",
@@ -1038,10 +1101,10 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": -0.0062,
-    "sharpe": -0.6111,
-    "max_drawdown": 0.0139,
-    "trades": 391,
+    "total_return": -0.0042,
+    "sharpe": -0.4503,
+    "max_drawdown": 0.0134,
+    "trades": 552,
     "days": 126
    },
    "result": "misses the bar: no_edge",
@@ -1059,10 +1122,10 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0205,
-    "sharpe": -0.9784,
-    "max_drawdown": 0.0313,
-    "trades": 334,
+    "total_return": -0.0213,
+    "sharpe": -1.0092,
+    "max_drawdown": 0.0318,
+    "trades": 473,
     "days": 126
    },
    "result": "misses the bar: no_edge",
@@ -1080,10 +1143,10 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0082,
-    "sharpe": -1.148,
-    "max_drawdown": 0.014,
-    "trades": 223,
+    "total_return": -0.0028,
+    "sharpe": -0.4091,
+    "max_drawdown": 0.0124,
+    "trades": 325,
     "days": 126
    },
    "result": "misses the bar: no_edge",
@@ -1101,10 +1164,10 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0332,
-    "sharpe": -0.9727,
-    "max_drawdown": 0.0478,
-    "trades": 272,
+    "total_return": -0.0298,
+    "sharpe": -0.81,
+    "max_drawdown": 0.0444,
+    "trades": 392,
     "days": 126
    },
    "result": "misses the bar: no_edge",
@@ -1122,13 +1185,13 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": 0.005,
-    "sharpe": 0.3544,
-    "max_drawdown": 0.0215,
-    "trades": 287,
+    "total_return": 0.0034,
+    "sharpe": 0.2743,
+    "max_drawdown": 0.0168,
+    "trades": 398,
     "days": 126
    },
-   "result": "reviewer said no: no_edge",
+   "result": "misses the bar: no_edge",
    "now": "rejected"
   },
   {
@@ -1143,10 +1206,10 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.016,
-    "sharpe": -0.5769,
-    "max_drawdown": 0.0386,
-    "trades": 305,
+    "total_return": -0.0115,
+    "sharpe": -0.3865,
+    "max_drawdown": 0.0373,
+    "trades": 422,
     "days": 126
    },
    "result": "misses the bar: no_edge",
@@ -1164,10 +1227,10 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": 0.0023,
-    "sharpe": 0.2595,
-    "max_drawdown": 0.0124,
-    "trades": 378,
+    "total_return": 0.0015,
+    "sharpe": 0.168,
+    "max_drawdown": 0.0125,
+    "trades": 539,
     "days": 126
    },
    "result": "misses the bar: no_edge",
@@ -1185,10 +1248,10 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": -0.0249,
-    "sharpe": -1.3468,
-    "max_drawdown": 0.0256,
-    "trades": 460,
+    "total_return": -0.0095,
+    "sharpe": -0.4204,
+    "max_drawdown": 0.0219,
+    "trades": 656,
     "days": 126
    },
    "result": "misses the bar: no_edge",
@@ -1206,56 +1269,14 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": -0.0038,
-    "sharpe": -0.3526,
-    "max_drawdown": 0.0135,
-    "trades": 299,
+    "total_return": -0.0084,
+    "sharpe": -0.7439,
+    "max_drawdown": 0.0127,
+    "trades": 439,
     "days": 126
    },
    "result": "misses the bar: no_edge",
    "now": "rejected"
-  },
-  {
-   "name": "vol_scaled_weekly_drop_reversal",
-   "was": "rejected",
-   "before": {
-    "total_return": 0.0426,
-    "sharpe": 3.1182,
-    "max_drawdown": 0.0063,
-    "trades": 40,
-    "days": 126
-   },
-   "stage_before": "review",
-   "after": {
-    "total_return": 0.0193,
-    "sharpe": 1.8986,
-    "max_drawdown": 0.0085,
-    "trades": 161,
-    "days": 126
-   },
-   "result": "approved",
-   "now": "roster"
-  },
-  {
-   "name": "volume_capitulation_reversal",
-   "was": "rejected",
-   "before": {
-    "total_return": 0.0049,
-    "sharpe": 0.3053,
-    "max_drawdown": 0.0178,
-    "trades": 62,
-    "days": 126
-   },
-   "stage_before": "bar",
-   "after": {
-    "total_return": 0.0071,
-    "sharpe": 0.6083,
-    "max_drawdown": 0.0095,
-    "trades": 269,
-    "days": 126
-   },
-   "result": "approved",
-   "now": "bench"
   },
   {
    "name": "weak_monday_midweek_rebound",
@@ -1269,35 +1290,14 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": -0.0039,
-    "sharpe": -0.4181,
-    "max_drawdown": 0.0086,
-    "trades": 542,
+    "total_return": -0.0031,
+    "sharpe": -0.3283,
+    "max_drawdown": 0.0066,
+    "trades": 774,
     "days": 126
    },
    "result": "misses the bar: no_edge",
    "now": "rejected"
-  },
-  {
-   "name": "wide_range_down_bar_rebound",
-   "was": "rejected",
-   "before": {
-    "total_return": 0.0141,
-    "sharpe": 0.9343,
-    "max_drawdown": 0.0141,
-    "trades": 55,
-    "days": 126
-   },
-   "stage_before": "review",
-   "after": {
-    "total_return": 0.0092,
-    "sharpe": 1.0206,
-    "max_drawdown": 0.0056,
-    "trades": 217,
-    "days": 126
-   },
-   "result": "approved",
-   "now": "roster"
   },
   {
    "name": "wiki_attention_confirmed_breakout",
@@ -1311,10 +1311,10 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0024,
-    "sharpe": -1.9698,
-    "max_drawdown": 0.0028,
-    "trades": 12,
+    "total_return": -0.002,
+    "sharpe": -0.6993,
+    "max_drawdown": 0.0051,
+    "trades": 22,
     "days": 126
    },
    "result": "misses the bar: no_edge",
@@ -1332,13 +1332,13 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": 0.0013,
-    "sharpe": 0.9031,
-    "max_drawdown": 0.0012,
-    "trades": 29,
+    "total_return": -0.0026,
+    "sharpe": -1.1631,
+    "max_drawdown": 0.0033,
+    "trades": 45,
     "days": 126
    },
-   "result": "reviewer said no: no_edge",
+   "result": "misses the bar: no_edge",
    "now": "rejected"
   },
   {
@@ -1353,10 +1353,10 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0183,
-    "sharpe": -0.7256,
-    "max_drawdown": 0.0288,
-    "trades": 224,
+    "total_return": -0.0144,
+    "sharpe": -0.5414,
+    "max_drawdown": 0.0301,
+    "trades": 323,
     "days": 126
    },
    "result": "misses the bar: no_edge",
