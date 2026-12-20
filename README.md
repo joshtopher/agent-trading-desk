@@ -101,8 +101,9 @@ runs `live_loop.py`:
    failure retires it at once; missing the bar three runs in a row retires it to
    `trading/strategies/retired/`.
 3. **Weights:** the allocator in `trading/live/allocator.py` gives more money to strategies with
-   a better Sharpe over the last ~3 months and less to ones that move together, with no strategy
-   above 40%. The rest stays in cash.
+   a better Sharpe over the last ~3 months and less to ones that move together. Every strategy
+   that passed today's recheck gets at least 10%, and none gets more than 40%. The rest stays
+   in cash.
 4. **Orders:** `plan_orders.py` plans paper orders to those weights under the limits above.
 
 Steps 2 to 4 are plain code with no AI in them. Each run commits the roster, weights and logs

@@ -147,7 +147,7 @@ def main(argv=None) -> int:
     # 3. Weights
     print("\n== 3. Weights ==")
     returns = {c.name: daily_returns(c.positions, bars)[0] for c in checks if not c.retired}
-    allocation = allocate(returns)
+    allocation = allocate(returns, min_for={c.name for c in checks if c.passed})
     for name, w in sorted(allocation.weights.items(), key=lambda kv: -kv[1]):
         print(f"{name}: {w:.0%}")
     print(f"cash: {allocation.cash:.0%}")

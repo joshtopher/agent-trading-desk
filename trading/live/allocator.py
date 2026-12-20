@@ -4,6 +4,9 @@ Each strategy's score is its recent Sharpe ratio (never below zero), divided by 
 moves with the others, so two strategies that make the same bets don't count twice. Weights
 follow the scores, and no strategy gets more than MAX_STRATEGY_WEIGHT; whatever the cap leaves
 over stays in cash.
+
+Every strategy that passed today's recheck keeps at least MIN_STRATEGY_WEIGHT, so strategies
+that still clear the bar keep trading even after a weak few months.
 """
 
 from __future__ import annotations
@@ -16,6 +19,7 @@ from trading.engine import metrics
 
 LOOKBACK_DAYS = 63  # about 3 months of trading days
 MAX_STRATEGY_WEIGHT = 0.40
+MIN_STRATEGY_WEIGHT = 0.10
 
 
 @dataclass
@@ -35,28 +39,33 @@ class Allocation:
         }
 
 
+def fill_weights(
+    raw: dict[str, float], floors: dict[str, float] | None = None, cap: float = 1.0
+) -> dict[str, float]:
+    """Start every strategy at its floor, then hand out the rest in proportion to `raw`,
+    never letting a weight go above `cap`. What can't be handed out stays unallocated."""
+    floors = floors or {}
+    weights = {k: min(floors.get(k, 0.0), cap) for k in raw}
+    left = 1.0 - sum(weights.values())
+    active = {k for k, v in raw.items() if v > 0 and weights[k] < cap}
+    while left > 1e-12 and active:
+        total = sum(raw[k] for k in active)
+        give = {k: left * raw[k] / total for k in active}
+        left = 0.0
+        for k, amount in give.items():
+            room = cap - weights[k]
+            if amount >= room:
+                weights[k] = cap
+                left += amount - room
+            else:
+                weights[k] += amount
+        active = {k for k in active if weights[k] < cap - 1e-12}
+    return weights
+
+
 def cap_weights(raw: dict[str, float], cap: float) -> dict[str, float]:
-    """Normalise `raw` to sum to 1, then cap each weight and hand the excess to the uncapped
-    ones in proportion. If every weight hits the cap, the rest stays unallocated."""
-    total = sum(raw.values())
-    if total <= 0:
-        return {k: 0.0 for k in raw}
-    weights = {k: v / total for k, v in raw.items()}
-    capped: set[str] = set()
-    while True:
-        over = [k for k, w in weights.items() if w > cap + 1e-12]
-        if not over:
-            return weights
-        for k in over:
-            capped.add(k)
-            weights[k] = cap
-        free = [k for k in weights if k not in capped and weights[k] > 0]
-        left = 1.0 - cap * len(capped)
-        free_total = sum(raw[k] for k in free)
-        if not free or free_total <= 0 or left <= 0:
-            return weights
-        for k in free:
-            weights[k] = left * raw[k] / free_total
+    """Weights in proportion to `raw`, each at most `cap`; the excess goes to the others."""
+    return fill_weights(raw, None, cap)
 
 
 def allocate(
@@ -64,8 +73,14 @@ def allocate(
     *,
     lookback: int = LOOKBACK_DAYS,
     max_weight: float = MAX_STRATEGY_WEIGHT,
+    min_weight: float = MIN_STRATEGY_WEIGHT,
+    min_for: set[str] | None = None,
 ) -> Allocation:
-    """returns: {strategy: daily returns}. Only the last `lookback` days are used."""
+    """returns: {strategy: daily returns}. Only the last `lookback` days are used.
+
+    min_for: the strategies that get at least `min_weight` (default: all of them). If there
+    are too many for that, they share the money evenly.
+    """
     if not returns:
         return Allocation()
     recent = pd.DataFrame(returns).iloc[-lookback:].fillna(0.0)
@@ -82,7 +97,9 @@ def allocate(
         overlap[k] = float(sum(others) / len(others)) if others else 0.0
     raw = {k: scores[k] / (1.0 + overlap[k]) for k in names}
 
-    weights = cap_weights(raw, max_weight)
+    eligible = set(names) if min_for is None else set(names) & set(min_for)
+    floor = min(min_weight, 1.0 / len(eligible)) if eligible else 0.0
+    weights = fill_weights(raw, {k: floor for k in eligible}, max_weight)
     details = {
         k: {
             "recent_sharpe": round(sharpes[k], 3),
