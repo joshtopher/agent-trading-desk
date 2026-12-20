@@ -12,6 +12,7 @@ dependencies = [
   "jf-sandbox",
   "jf-reviewbot",
   "jf-evalkit",
+  "pypdf>=7.4.2",
 ]
 
 [tool.uv]
