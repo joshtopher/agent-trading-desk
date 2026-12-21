@@ -10,6 +10,11 @@ const LOCAL_DATA = "data/";
 let dataBase = LOCAL_DATA;
 // GitHub caches these files for a few minutes; a per-minute query string keeps it short.
 const fresh = () => `?t=${Math.floor(Date.now() / 60000)}`;
+// The paper account with live prices, from a small Cloudflare Worker that keeps the broker
+// keys as its secrets (live-prices/worker.js). Empty: prices from the last daily run
+// (data/account.json) instead.
+const LIVE_ACCOUNT_URL = "";
+const LIVE_EVERY_MS = 30_000;
 
 const STATUS = {
   live: { label: "On the roster", order: 0 },
@@ -49,6 +54,10 @@ const REASON = {
 // "match" finds the word inside strategy descriptions the agents wrote.
 const TERMS = {
   paper: { word: "Paper money", def: "Pretend money in a practice account. Nothing real is bought or sold." },
+  share: {
+    word: "Share",
+    def: "One small piece of a company. The account can also buy part of a share, so a pricey stock still fits.",
+  },
   strategy: { word: "Strategy", def: "Rules for when to buy and sell stocks, written as code by an AI agent." },
   roster: { word: "Roster", def: "The strategies allowed to trade right now. 8 at most." },
   gain: { word: "Gain", def: "How much a strategy's money went up or down, in percent." },
@@ -218,10 +227,188 @@ const COMPANY = {
   XOM: "ExxonMobil",
   JNJ: "Johnson & Johnson",
   SPY: "S&P 500 fund",
+  TSLA: "Tesla",
+  V: "Visa",
+  MA: "Mastercard",
+  UNH: "UnitedHealth",
+  HD: "Home Depot",
+  PG: "Procter & Gamble",
+  KO: "Coca-Cola",
+  PEP: "PepsiCo",
+  COST: "Costco",
+  WMT: "Walmart",
+  DIS: "Disney",
+  NFLX: "Netflix",
+  AMD: "AMD",
+  INTC: "Intel",
+  CSCO: "Cisco",
+  ORCL: "Oracle",
+  CRM: "Salesforce",
+  ADBE: "Adobe",
+  BA: "Boeing",
+  CAT: "Caterpillar",
+  GS: "Goldman Sachs",
+  BAC: "Bank of America",
+  WFC: "Wells Fargo",
+  CVX: "Chevron",
+  PFE: "Pfizer",
+  MRK: "Merck",
+  ABBV: "AbbVie",
+  LLY: "Eli Lilly",
+  NKE: "Nike",
+  MCD: "McDonald's",
+  SBUX: "Starbucks",
+  PYPL: "PayPal",
+  ETSY: "Etsy",
+  ROKU: "Roku",
+  LULU: "Lululemon",
+  CMG: "Chipotle",
+  F: "Ford",
+  GM: "General Motors",
+  AAL: "American Airlines",
+  DAL: "Delta Air Lines",
+  CCL: "Carnival",
+  EBAY: "eBay",
+  TGT: "Target",
+  BBY: "Best Buy",
+  MU: "Micron",
+  QCOM: "Qualcomm",
+  TXN: "Texas Instruments",
+  AMAT: "Applied Materials",
+  SHOP: "Shopify",
+  TWLO: "Twilio",
+  ZION: "Zions Bank",
+  KSS: "Kohl's",
+  M: "Macy's",
+  HAS: "Hasbro",
+  MAT: "Mattel",
+  WYNN: "Wynn Resorts",
+  MGM: "MGM Resorts",
+  EXPE: "Expedia",
+  CLX: "Clorox",
+  ULTA: "Ulta Beauty",
+  DPZ: "Domino's",
+  HOG: "Harley-Davidson",
+  WHR: "Whirlpool",
+  URBN: "Urban Outfitters",
+  AEO: "American Eagle",
+  ANF: "Abercrombie & Fitch",
+  DKS: "Dick's Sporting Goods",
+  RL: "Ralph Lauren",
+  TPR: "Tapestry (Coach)",
+  YELP: "Yelp",
+  TRIP: "Tripadvisor",
+  LYV: "Live Nation",
+  NCLH: "Norwegian Cruise Line",
+  RCL: "Royal Caribbean",
+  UAL: "United Airlines",
+  LUV: "Southwest Airlines",
+  JBLU: "JetBlue",
+  HLT: "Hilton",
+  MAR: "Marriott",
+  DRI: "Darden (Olive Garden)",
+  TXRH: "Texas Roadhouse",
+  WEN: "Wendy's",
+  KR: "Kroger",
+  DG: "Dollar General",
+  DLTR: "Dollar Tree",
+  AZO: "AutoZone",
+  ORLY: "O'Reilly Auto Parts",
+  WSM: "Williams-Sonoma",
+  W: "Wayfair",
+  CROX: "Crocs",
 };
 
-// How many stocks a strategy holds. The list itself is on the strategy's page.
+// ---------- the account's real positions ----------
+
+// Strategies share stocks: when two want Chipotle, the account buys it once. Each real
+// position is split between the roster strategies that want the stock today, in proportion
+// to the money each puts in it (row.positions, written by the daily run).
+function owners(symbol) {
+  const out = [];
+  for (const r of data.strategies) {
+    if (!isOnRoster(r) || !Array.isArray(r.positions)) continue;
+    const p = r.positions.find((x) => x.symbol === symbol);
+    if (p && p.value_usd > 0) out.push({ row: r, w: p.value_usd });
+  }
+  return out;
+}
+
+// A strategy's share of each real position.
+function slices(row) {
+  if (!acct) return null;
+  const out = [];
+  for (const pos of acct.positions || []) {
+    const own = owners(pos.symbol);
+    const mine = own.find((o) => o.row === row);
+    if (!mine) continue;
+    const f = mine.w / own.reduce((t, o) => t + o.w, 0);
+    out.push({
+      symbol: pos.symbol,
+      qty: pos.qty * f,
+      paid: pos.cost_basis * f,
+      value: pos.market_value * f,
+      gain: pos.unrealized_pl * f,
+      gain_pct: pos.unrealized_plpc,
+      price: pos.current_price,
+    });
+  }
+  return out;
+}
+
+function shares(x) {
+  if (x === null || x === undefined) return "—";
+  return x.toLocaleString("en-US", { maximumFractionDigits: Math.abs(x) < 10 ? 3 : 1 });
+}
+
+function signedUsd(x, digits = 0) {
+  if (x === null || x === undefined) return "—";
+  return `${x > 0.005 ? "+" : ""}${usd(x, digits)}`;
+}
+
+function priceNote() {
+  const t = new Date(acct.updated);
+  const when = t.toLocaleString("en-US", {
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    timeZone: "America/New_York",
+  });
+  return acct.source === "live"
+    ? `Live prices from the broker, updated ${when} New York time.`
+    : `Prices from the last daily run, ${when} New York time.`;
+}
+
+function stockCell(symbol) {
+  return h(
+    "th",
+    { scope: "row" },
+    h("span", { class: "stock" }, COMPANY[symbol] || symbol),
+    h("span", { class: "sub" }, symbol === "SPY" ? term("spy", "SPY") : symbol),
+  );
+}
+
+// Re-drawn in place each time live prices arrive.
+const liveRender = new WeakMap();
+function liveBlock(render) {
+  const el = render();
+  liveRender.set(el, render);
+  el.dataset.live = "";
+  return el;
+}
+
+function refreshLiveBlocks() {
+  for (const el of main.querySelectorAll("[data-live]")) {
+    const render = liveRender.get(el);
+    if (render) el.replaceWith(liveBlock(render));
+  }
+}
+
+// How many stocks a strategy owns now, or wants if the account isn't loaded.
 function stockCount(row) {
+  const mine = slices(row);
+  if (mine) return mine.length;
   return Array.isArray(row.positions) ? row.positions.length : null;
 }
 
@@ -237,62 +424,150 @@ function stocksCell(row) {
   return h("td", { class: `n wide${n === 0 ? " t-flat" : ""}` }, n === null ? "—" : String(n));
 }
 
+const moneyHead = () => [
+  h("th", { class: "n", scope: "col" }, term("share", "Shares")),
+  h("th", { class: "n wide", scope: "col" }, "Paid"),
+  h("th", { class: "n", scope: "col" }, "Worth now"),
+  h("th", { class: "n", scope: "col" }, term("gain")),
+];
+
+const moneyCells = (qty, paid, value, gain, gainPct) => [
+  h("td", { class: "n" }, shares(qty)),
+  h("td", { class: "n wide" }, usd(paid)),
+  h("td", { class: "n" }, usd(value)),
+  h(
+    "td",
+    { class: `n t-${tone(gainPct)}` },
+    h("span", { class: "gain-usd" }, signedUsd(gain, gain !== null && Math.abs(gain) < 100 ? 2 : 0)),
+    h("span", { class: "sub" }, pct(gainPct, 2)),
+  ),
+];
+
+// On a strategy's page: its share of the account's real positions, and what it still wants.
 function positionsBlock(row) {
-  const block = h("section", { class: "holdings" }, h("h2", {}, "What it holds"));
-  if (!Array.isArray(row.positions)) {
+  const block = h("section", { class: "holdings" }, h("h2", {}, "What it owns"));
+  const wanted = Array.isArray(row.positions) ? row.positions.map((p) => p.symbol) : [];
+  const mine = slices(row);
+  if (!mine) {
     block.append(h("p", { class: "note" }, "Shows after the next daily run."));
     return block;
   }
-  const held = row.positions;
-  if (!held.length) {
-    block.append(h("p", { class: "note" }, "No stocks right now. It's waiting for its next buy signal."));
+  const notYet = wanted.filter((sym) => !mine.some((m) => m.symbol === sym));
+  const wantsLine = notYet.length
+    ? h(
+        "p",
+        { class: "note" },
+        `Wants to buy at the next trade: ${notYet.map((sym) => COMPANY[sym] || sym).join(", ")}.`,
+      )
+    : null;
+  if (!mine.length) {
+    block.append(
+      h("p", { class: "note" }, notYet.length ? "Nothing yet." : "Nothing right now. It's waiting for its next buy signal."),
+      wantsLine,
+    );
     return block;
   }
-  const invested = held.reduce((t, p) => t + (p.value_usd || 0), 0);
-  const cash = (row.sleeve_usd || 0) - invested;
+  const paid = mine.reduce((t, m) => t + m.paid, 0);
+  const value = mine.reduce((t, m) => t + m.value, 0);
+  const gain = mine.reduce((t, m) => t + m.gain, 0);
+  const cash = (row.sleeve_usd || 0) - paid;
   block.append(
-    h("p", { class: "note" }, "Its own money only. Prices are the latest close."),
+    h(
+      "p",
+      { class: "note" },
+      "Its share of the practice account's real stocks. When several strategies want the same stock, they split it. ",
+      priceNote(),
+    ),
     h(
       "div",
       { class: "scroll" },
       h(
         "table",
         { class: "table" },
-        h(
-          "thead",
-          {},
-          h(
-            "tr",
-            {},
-            h("th", { scope: "col" }, "Stock"),
-            h("th", { class: "n", scope: "col" }, "Shares"),
-            h("th", { class: "n", scope: "col" }, "Value"),
-            h("th", { class: "n", scope: "col" }, "Gain"),
-            h("th", { class: "wide", scope: "col" }, "Bought"),
-          ),
-        ),
+        h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Stock"), moneyHead())),
         h(
           "tbody",
           {},
-          held.map((p) =>
-            h(
-              "tr",
-              {},
-              h(
-                "th",
-                { scope: "row" },
-                h("span", { class: "stock" }, COMPANY[p.symbol] || p.symbol),
-                h("span", { class: "sub" }, p.symbol === "SPY" ? term("spy", "SPY") : p.symbol),
-              ),
-              h("td", { class: "n" }, p.shares === null ? "—" : p.shares.toLocaleString("en-US", { maximumFractionDigits: 2 })),
-              h("td", { class: "n" }, usd(p.value_usd)),
-              h("td", { class: `n t-${tone(p.gain_pct)}` }, pct(p.gain_pct)),
-              h("td", { class: "wide" }, `${day(p.since)} at ${usd(p.entry_price, 2)}`),
-            ),
+          mine.map((m) => h("tr", {}, stockCell(m.symbol), moneyCells(m.qty, m.paid, m.value, m.gain, m.gain_pct))),
+          h(
+            "tr",
+            { class: "total" },
+            h("th", { scope: "row" }, h("span", { class: "stock" }, "Total")),
+            moneyCells(null, paid, value, gain, paid ? gain / paid : null),
           ),
           cash > 0.5
-            ? h("tr", {}, h("th", { scope: "row" }, h("span", { class: "stock" }, "Cash")), h("td", {}), h("td", { class: "n" }, usd(cash)), h("td", {}), h("td", { class: "wide" }))
+            ? h(
+                "tr",
+                {},
+                h("th", { scope: "row" }, h("span", { class: "stock" }, "Cash"), h("span", { class: "sub" }, "Not in stocks yet")),
+                h("td", {}),
+                h("td", { class: "n wide" }),
+                h("td", { class: "n" }, usd(cash)),
+                h("td", {}),
+              )
             : null,
+        ),
+      ),
+    ),
+    wantsLine,
+  );
+  return block;
+}
+
+// On the roster page: every stock the account owns, what it's worth now and who owns it.
+function accountHoldings() {
+  const block = h(
+    "section",
+    { class: "holdings", "aria-labelledby": "owns-h" },
+    h("h2", { id: "owns-h" }, "What the account owns"),
+  );
+  if (!acct) {
+    block.append(h("p", { class: "note" }, "Shows after the next daily run."));
+    return block;
+  }
+  const held = acct.positions || [];
+  if (!held.length) {
+    block.append(h("p", { class: "note" }, "No stocks yet. ", priceNote()));
+    return block;
+  }
+  const paid = held.reduce((t, p) => t + (p.cost_basis || 0), 0);
+  const value = held.reduce((t, p) => t + (p.market_value || 0), 0);
+  const gain = held.reduce((t, p) => t + (p.unrealized_pl || 0), 0);
+  block.append(
+    h(
+      "p",
+      { class: "account-line" },
+      `${held.length} stocks worth ${usd(value)}, `,
+      h("span", { class: `t-${tone(paid ? gain / paid : 0)}` }, `${signedUsd(gain, Math.abs(gain) < 100 ? 2 : 0)} (${pct(paid ? gain / paid : 0, 2)})`),
+      ` since they were bought. ${usd(acct.cash)} is still cash.`,
+    ),
+    h("p", { class: "note" }, priceNote()),
+    h(
+      "div",
+      { class: "scroll" },
+      h(
+        "table",
+        { class: "table" },
+        h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Stock"), moneyHead(), h("th", { class: "wide", scope: "col" }, "Owned by"))),
+        h(
+          "tbody",
+          {},
+          held.map((p) => {
+            const own = owners(p.symbol);
+            return h(
+              "tr",
+              {},
+              stockCell(p.symbol),
+              moneyCells(p.qty, p.cost_basis, p.market_value, p.unrealized_pl, p.unrealized_plpc),
+              h(
+                "td",
+                { class: "wide owners" },
+                own.length
+                  ? own.map((o) => strategyLink(o.row, "owner"))
+                  : h("span", { class: "sub" }, "No strategy wants it now"),
+              ),
+            );
+          }),
         ),
       ),
     ),
@@ -300,13 +575,14 @@ function positionsBlock(row) {
   return block;
 }
 
+
 // Standings sorts: each puts the "best" first. Gain ties (common early on) fall back to Sharpe.
 const desc = (f) => (a, b) => (f(b) ?? -Infinity) - (f(a) ?? -Infinity);
 const bySharpe = desc((r) => r.sharpe_today);
 const SORTS = {
   gain: (a, b) => desc((r) => r.gain_pct)(a, b) || bySharpe(a, b),
   sharpe: (a, b) => bySharpe(a, b) || desc((r) => r.gain_pct)(a, b),
-  stocks: (a, b) => desc((r) => (Array.isArray(r.positions) ? r.positions.length : null))(a, b) || SORTS.gain(a, b),
+  stocks: (a, b) => desc(stockCount)(a, b) || SORTS.gain(a, b),
   money: (a, b) => desc((r) => r.sleeve_usd)(a, b) || SORTS.gain(a, b),
   profit: (a, b) => desc((r) => r.sleeve_profit_usd)(a, b) || SORTS.gain(a, b),
   joined: (a, b) => (b.start || "").localeCompare(a.start || "") || SORTS.gain(a, b),
@@ -314,6 +590,10 @@ const SORTS = {
 let rosterSort = { key: "gain", dir: -1 };
 
 let data = null;
+// The paper account's real positions: {source: "live" | "daily run", updated, equity, cash,
+// positions: [{symbol, qty, avg_entry_price, current_price, market_value, cost_basis,
+// unrealized_pl, unrealized_plpc}]}.
+let acct = null;
 const curveCache = new Map();
 
 // ---------- helpers ----------
@@ -882,8 +1162,9 @@ function roster() {
   const tried = data.strategies.length;
 
   const account = data.account || [];
-  const equity = account.at(-1)?.equity;
-  const since = account.length > 1 ? equity / account[0].equity - 1 : null;
+  // The broker's latest value when the account is loaded, else the last daily run's.
+  const equity = acct?.equity ?? account.at(-1)?.equity;
+  const since = account.length && equity !== undefined && (acct || account.length > 1) ? equity / account[0].equity - 1 : null;
   const sleeveTotal = live.reduce((t, r) => t + (r.sleeve_usd || 0), 0);
   const total = sleeveTotal + (data.reserve_usd || 0);
 
@@ -1069,7 +1350,7 @@ function roster() {
     ),
   );
 
-  const parts = [head, rosterGraph(live), accountBlock, standings];
+  const parts = [head, rosterGraph(live), accountBlock, liveBlock(accountHoldings), standings];
 
   if (bench.length) {
     parts.push(
@@ -1417,7 +1698,7 @@ function detail(name) {
         "div",
         { class: "detail-main" },
         thesis.length ? h("section", { class: "thesis" }, h("h2", {}, "The idea"), thesis.map((p) => h("p", {}, annotate(p)))) : null,
-        isOnRoster(row) ? positionsBlock(row) : null,
+        isOnRoster(row) ? liveBlock(() => positionsBlock(row)) : null,
         charts,
         verdict,
       ),
@@ -1468,6 +1749,7 @@ async function start() {
   } catch {
     data = null;
   }
+  await loadAccount();
   document.querySelector(".foot").append(glossary());
   if (data?.updated) {
     const t = new Date(data.updated);
@@ -1490,4 +1772,50 @@ async function start() {
   onHash();
 }
 
-start();
+// The account's real positions: live from the Worker if it's set up and answering, else the
+// last daily run's copy.
+async function loadAccount() {
+  if (LIVE_ACCOUNT_URL) {
+    try {
+      acct = await getJSON(LIVE_ACCOUNT_URL);
+      return;
+    } catch {
+      // fall back to the daily copy
+    }
+  }
+  if (!data) return;
+  try {
+    acct = await getJSON(`${dataBase}account.json${dataBase === LIVE_DATA ? fresh() : ""}`);
+  } catch {
+    acct = null;
+  }
+}
+
+// While the page is open and visible, ask for live prices every 30 seconds.
+function pollLive() {
+  if (!LIVE_ACCOUNT_URL || !data) return;
+  setInterval(async () => {
+    if (document.hidden) return;
+    try {
+      const next = await getJSON(LIVE_ACCOUNT_URL);
+      acct = next;
+      refreshLiveBlocks();
+      refreshTotal();
+    } catch {
+      // keep showing the last prices
+    }
+  }, LIVE_EVERY_MS);
+}
+
+// The account value at the top of the roster page.
+function refreshTotal() {
+  const el = main.querySelector(".account-total");
+  if (!el || !acct) return;
+  const first = data.account?.[0]?.equity;
+  el.replaceChildren(
+    usd(acct.equity),
+    first ? h("span", { class: `t-${tone(acct.equity / first - 1)}` }, ` ${pct(acct.equity / first - 1)} since the first live run`) : null,
+  );
+}
+
+start().then(pollLive);
