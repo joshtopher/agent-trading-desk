@@ -463,7 +463,7 @@ function positionsBlock(row) {
   if (!mine.length) {
     block.append(
       h("p", { class: "note" }, notYet.length ? "Nothing yet." : "Nothing right now. It's waiting for its next buy signal."),
-      wantsLine,
+      ...(wantsLine ? [wantsLine] : []),
     );
     return block;
   }
@@ -509,7 +509,7 @@ function positionsBlock(row) {
         ),
       ),
     ),
-    wantsLine,
+    ...(wantsLine ? [wantsLine] : []),
   );
   return block;
 }
