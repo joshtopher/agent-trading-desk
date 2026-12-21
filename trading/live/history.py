@@ -12,7 +12,9 @@ Two curves per strategy, when they exist:
 - "backtest": its held-out period when it was tested (every strategy that ran without errors)
 - "live": its own-signal returns since it joined the roster, on real prices
 Each row lists the curves it has under "curves", so the site only asks for files that exist.
-Roster rows also list "positions": the stocks the strategy holds today with its own money.
+Roster rows also list "positions": the stocks the strategy wants today with its own money.
+The dashboard splits the account's real positions (site/data/account.json) between
+strategies in proportion to these.
 
 Each row also has the strategy's family (dip buying, trend following, ...) and its status
 history: a dated entry each time its status changed (live, probation, bench, retired, rejected).
@@ -92,12 +94,18 @@ def ensure_backtest_curves(names: list[str], bars, paths: Paths) -> None:
 
 
 def holdings(positions: dict[str, pd.Series], bars: dict[str, pd.DataFrame], dollars: float):
-    """What a strategy holds today with its own money: each stock its latest signal is in.
+    """The stocks a strategy wants today with its own money: each stock its latest signal is in.
 
-    Money splits like the backtest: an equal slice per stock it trades, times its signal
-    (0 to 1). "since" is the close it bought at: the first day of its current run in the stock.
+    Money splits like the order planner (planner.strategy_targets): an equal slice per stock it
+    wants today, times its signal (0 to 1). The dashboard uses these slices to split the paper
+    account's real positions between strategies. "since" is the first day of its current run
+    in the stock, and "entry_price" that day's close.
     """
     symbols = sorted(positions)
+    latest = {
+        s: float(positions[s].reindex(bars[s]["close"].index).fillna(0.0).iloc[-1]) for s in symbols
+    }
+    wanted = [s for s in symbols if latest[s] > 0]
     out = []
     for sym in symbols:
         closes = bars[sym]["close"]
@@ -109,7 +117,7 @@ def holdings(positions: dict[str, pd.Series], bars: dict[str, pd.DataFrame], dol
         run = len(held) if held.all() else int(held.argmin())
         since = pos.index[-run]
         entry, price = float(closes.loc[since]), float(closes.iloc[-1])
-        value = dollars * size / len(symbols)
+        value = dollars * size / len(wanted)
         out.append(
             {
                 "symbol": sym,

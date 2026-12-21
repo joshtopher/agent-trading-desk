@@ -14,7 +14,7 @@ import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
-from trading.broker.planner import plan_orders, target_weights
+from trading.broker.planner import capped_strategy_targets, plan_orders, target_weights
 from trading.broker.risk import RiskLimits
 from trading.broker.signals import latest_signals
 from trading.broker.wash import guard, read_orders
@@ -22,6 +22,7 @@ from trading.engine.data import DEFAULT_SYMBOLS, load_bars, synthetic_universe
 
 PLAN_FILE = Path("runs/order_plan.json")
 EQUITY_LOG = Path("runs/equity.jsonl")
+ACCOUNT_FILE = Path("site/data/account.json")
 
 
 def main(argv=None) -> int:
@@ -47,11 +48,18 @@ def main(argv=None) -> int:
 
     client = None
     avg_cost = {}
+    fractionable = None
     if args.synthetic:
         bars = synthetic_universe()
         equity, last_equity, positions = args.equity, args.equity, {}
+        fractionable = set(bars)
     else:
-        from trading.broker.alpaca_paper import paper_client, read_account
+        from trading.broker.alpaca_paper import (
+            account_snapshot,
+            fractionable_symbols,
+            paper_client,
+            read_account,
+        )
 
         bars = load_bars(DEFAULT_SYMBOLS, refresh=True)
         client = paper_client()
@@ -59,6 +67,11 @@ def main(argv=None) -> int:
         equity, last_equity, positions = account.equity, account.last_equity, account.positions
         avg_cost = account.avg_cost
         print(f"Paper account: equity ${equity:,.2f}, {len(positions)} open positions")
+        try:
+            fractionable = fractionable_symbols(client, bars)
+            print(f"{len(fractionable)} of {len(bars)} stocks can be bought in fractions")
+        except Exception as exc:  # whole shares only if the broker can't say
+            print(f"Couldn't read which stocks allow fractions ({exc}); whole shares only")
         if args.log_equity:
             EQUITY_LOG.parent.mkdir(parents=True, exist_ok=True)
             with EQUITY_LOG.open("a", encoding="utf-8") as f:
@@ -68,6 +81,10 @@ def main(argv=None) -> int:
                     "positions": len(positions),
                 }
                 f.write(json.dumps(entry) + "\n")
+            ACCOUNT_FILE.parent.mkdir(parents=True, exist_ok=True)
+            ACCOUNT_FILE.write_text(
+                json.dumps(account_snapshot(client), indent=1) + "\n", encoding="utf-8"
+            )
 
     symbols = sorted(bars)
     limits = RiskLimits()
@@ -77,6 +94,7 @@ def main(argv=None) -> int:
         strategy_weights = json.loads(Path(args.allocation).read_text(encoding="utf-8"))["weights"]
         print(f"Strategy weights: {strategy_weights or 'none (all cash)'}")
     weights = target_weights(signals, symbols, limits, strategy_weights)
+    per_strategy = capped_strategy_targets(signals, symbols, limits, strategy_weights)
     prices = {s: float(df["close"].iloc[-1]) for s, df in bars.items()}
     wash_blocked, recent_buys = guard(read_orders())
     plan = plan_orders(
@@ -89,7 +107,11 @@ def main(argv=None) -> int:
         avg_cost=avg_cost,
         wash_blocked=wash_blocked,
         recent_buys=recent_buys,
+        fractionable=fractionable,
     )
+    plan.strategy_targets = {
+        name: {sym: round(w, 5) for sym, w in sorted(t.items())} for name, t in per_strategy.items()
+    }
     plan.notes = notes + plan.notes
     plan.created = datetime.now(UTC).isoformat(timespec="seconds")
     plan.synthetic = args.synthetic
@@ -105,7 +127,7 @@ def main(argv=None) -> int:
     for note in plan.notes:
         print(f"Note: {note}")
     for o in plan.orders:
-        print(f"{o.side.upper():4} {o.qty:>6} {o.symbol:<6} ~${o.est_value:>10,.2f}  {o.reason}")
+        print(f"{o.side.upper():4} {o.qty:>9g} {o.symbol:<6} ~${o.est_value:>10,.2f}  {o.reason}")
     if not plan.orders and not plan.blocked:
         print("No orders needed.")
     PLAN_FILE.parent.mkdir(parents=True, exist_ok=True)

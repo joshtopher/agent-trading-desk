@@ -99,3 +99,61 @@ def test_latest_signals_skips_strategies_that_now_fail(tmp_path):
     signals, notes = latest_signals(tmp_path, synthetic_universe(("AAA", "BBB"), n=300))
     assert signals == {"good": {"AAA": 1.0, "BBB": 1.0}}
     assert "bad" in notes[0]
+
+
+def test_each_strategy_invests_its_whole_share():
+    # 100 stocks to choose from, but each strategy only wants a few: its money still goes in
+    symbols = [f"S{i}" for i in range(100)]
+    signals = {"a": {"S0": 1.0, "S1": 1.0, "S2": 0.0}, "b": {"S3": 1.0}}
+    w = target_weights(signals, symbols, RiskLimits(max_position_pct=1.0), {"a": 0.5, "b": 0.5})
+    assert w["S0"] == pytest.approx(0.25) and w["S1"] == pytest.approx(0.25)
+    assert w["S3"] == pytest.approx(0.5)
+    assert sum(w.values()) == pytest.approx(1.0)
+
+
+def test_half_signal_keeps_half_in_cash():
+    w = target_weights({"a": {"X": 0.5, "Y": 1.0}}, ["X", "Y"], RiskLimits(max_position_pct=1.0))
+    assert w["X"] == pytest.approx(0.25) and w["Y"] == pytest.approx(0.5)
+
+
+def test_capped_slices_add_up_to_the_capped_target():
+    from trading.broker.planner import capped_strategy_targets
+
+    signals = {"a": {"X": 1.0}, "b": {"X": 1.0, "Y": 1.0}}
+    limits = RiskLimits(max_position_pct=0.3)
+    per = capped_strategy_targets(signals, ["X", "Y"], limits, {"a": 0.5, "b": 0.5})
+    w = target_weights(signals, ["X", "Y"], limits, {"a": 0.5, "b": 0.5})
+    assert per["a"]["X"] + per["b"]["X"] == pytest.approx(w["X"]) == pytest.approx(0.3)
+    assert per["a"]["X"] / per["b"]["X"] == pytest.approx(2.0)  # same split as before the cap
+    assert per["b"]["Y"] == pytest.approx(0.25)
+
+
+def test_pricey_stock_gets_fractional_shares(tmp_path):
+    plan = plan_orders(
+        equity=100_000,
+        last_equity=100_000,
+        positions={},
+        prices={"LLY": 950.0, "AAPL": 250.0},
+        weights={"LLY": 0.005, "AAPL": 0.005},
+        limits=LIMITS,
+        root=tmp_path,
+        fractionable={"LLY"},
+    )
+    buys = {o.symbol: o.qty for o in plan.orders}
+    assert buys["LLY"] == pytest.approx(0.526)  # $500 / $950, down to 0.001 of a share
+    assert buys["AAPL"] == 2  # not fractionable: whole shares
+
+
+def test_selling_out_sells_every_fraction(tmp_path):
+    plan = plan_orders(
+        equity=10_000,
+        last_equity=10_000,
+        positions={"X": 1.2345},
+        prices={"X": 100.0},
+        weights={"X": 0.0},
+        limits=LIMITS,
+        root=tmp_path,
+        fractionable={"X"},
+    )
+    [sell] = plan.orders
+    assert sell.side == "sell" and sell.qty == 1.2345 and sell.closed_position

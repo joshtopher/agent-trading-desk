@@ -44,3 +44,44 @@ def test_blocked_plan_sends_nothing(tmp_path):
     client = FakeClient()
     assert submit(OrderPlan(blocked="kill switch is on"), client, log=tmp_path / "o.jsonl") == []
     assert client.sent == []
+
+
+def test_fractional_order_request(tmp_path):
+    plan = OrderPlan(orders=[Order("LLY", "buy", 0.526, 500, "r")])
+    client = FakeClient()
+    submit(plan, client, log=tmp_path / "o.jsonl")
+    assert client.sent[0].qty == 0.526
+
+
+def test_account_snapshot_and_fractionable():
+    from trading.broker.alpaca_paper import account_snapshot, fractionable_symbols
+
+    class Client(FakeClient):
+        def get_account(self):
+            return SimpleNamespace(equity="100010", last_equity="100000", cash="97800.5")
+
+        def get_all_positions(self):
+            return [
+                SimpleNamespace(
+                    symbol="CMG",
+                    qty="10",
+                    avg_entry_price="35.7",
+                    current_price="36.1",
+                    market_value="361",
+                    cost_basis="357",
+                    unrealized_pl="4",
+                    unrealized_plpc="0.0112",
+                )
+            ]
+
+        def get_all_assets(self, request):
+            return [
+                SimpleNamespace(symbol="CMG", fractionable=True, tradable=True),
+                SimpleNamespace(symbol="XYZ", fractionable=False, tradable=True),
+                SimpleNamespace(symbol="OTHER", fractionable=True, tradable=True),
+            ]
+
+    snap = account_snapshot(Client())
+    assert snap["cash"] == 97800.5 and snap["positions"][0]["unrealized_pl"] == 4
+    assert "id" not in snap and "account_number" not in snap
+    assert fractionable_symbols(Client(), ["CMG", "XYZ"]) == {"CMG"}

@@ -15,7 +15,7 @@ DEFAULT_LIMITS = RiskLimits()
 class Order:
     symbol: str
     side: str  # "buy" or "sell"
-    qty: int
+    qty: float  # whole shares, or fractions of a share where the broker allows them
     est_value: float
     reason: str
     price: float = 0.0
@@ -30,6 +30,8 @@ class OrderPlan:
     blocked: str = ""  # why no orders at all, if any
     notes: list[str] = field(default_factory=list)
     target_weights: dict[str, float] = field(default_factory=dict)
+    # each strategy's slice of each target: {strategy: {symbol: weight}}
+    strategy_targets: dict[str, dict[str, float]] = field(default_factory=dict)
     created: str = ""  # when the plan was made, UTC ISO time; also the plan's id
     account: dict = field(default_factory=dict)  # equity and positions the plan was made from
     synthetic: bool = False  # made from made-up data: never sent
@@ -42,6 +44,7 @@ class OrderPlan:
             "blocked": self.blocked,
             "notes": self.notes,
             "target_weights": self.target_weights,
+            "strategy_targets": self.strategy_targets,
             "orders": [asdict(o) for o in self.orders],
         }
 
@@ -52,10 +55,62 @@ class OrderPlan:
             blocked=d.get("blocked", ""),
             notes=list(d.get("notes", [])),
             target_weights=dict(d.get("target_weights", {})),
+            strategy_targets=dict(d.get("strategy_targets", {})),
             created=d.get("created", ""),
             account=dict(d.get("account", {})),
             synthetic=bool(d.get("synthetic", False)),
         )
+
+
+def strategy_targets(
+    signals: dict[str, dict[str, float]],
+    strategy_weights: dict[str, float] | None = None,
+) -> dict[str, dict[str, float]]:
+    """Each strategy's own target weight per symbol, as a share of the whole account.
+
+    A strategy splits its share of the money evenly across the stocks it wants today, scaled
+    by its signal (0 to 1). So a strategy that wants 3 stocks puts a third of its money in
+    each; one that wants nothing keeps its share in cash.
+    """
+    if strategy_weights is None:
+        strategy_weights = {name: 1.0 / len(signals) for name in signals} if signals else {}
+    out = {}
+    for name, sig in signals.items():
+        wanted = {sym: max(0.0, min(1.0, v)) for sym, v in sig.items() if v > 0}
+        share = strategy_weights.get(name, 0.0)
+        if not wanted or share <= 0:
+            out[name] = {}
+            continue
+        out[name] = {sym: share * size / len(wanted) for sym, size in wanted.items()}
+    return out
+
+
+def capped_strategy_targets(
+    signals: dict[str, dict[str, float]],
+    symbols: list[str],
+    limits: RiskLimits,
+    strategy_weights: dict[str, float] | None = None,
+) -> dict[str, dict[str, float]]:
+    """strategy_targets, with each symbol held to the position limit across all strategies.
+
+    When several strategies together want more of a stock than the limit allows, each one's
+    slice shrinks by the same factor, so the slices still add up to the stock's target.
+    """
+    per = strategy_targets(signals, strategy_weights)
+    allowed = set(symbols)
+    totals: dict[str, float] = {}
+    for targets in per.values():
+        for sym, w in targets.items():
+            if sym in allowed:
+                totals[sym] = totals.get(sym, 0.0) + w
+    scale = {
+        sym: (limits.max_position_pct / t if t > limits.max_position_pct else 1.0)
+        for sym, t in totals.items()
+    }
+    return {
+        name: {sym: w * scale[sym] for sym, w in targets.items() if sym in allowed}
+        for name, targets in per.items()
+    }
 
 
 def target_weights(
@@ -68,22 +123,23 @@ def target_weights(
 
     signals: {strategy: {symbol: latest position 0..1}}
     strategy_weights: {strategy: share of the money}, from the sleeves. Without it every
-    strategy gets an equal share. Each symbol gets an equal slice of a strategy's share, and
-    every symbol is capped at the position limit.
+    strategy gets an equal share. Each strategy splits its share evenly across the stocks it
+    wants today (see strategy_targets), and every symbol is capped at the position limit.
     """
+    weights = {s: 0.0 for s in symbols}
     if not signals or not symbols:
-        return {s: 0.0 for s in symbols}
-    if strategy_weights is None:
-        strategy_weights = {name: 1.0 / len(signals) for name in signals}
-    share = 1.0 / len(symbols)
-    weights = {}
-    for sym in symbols:
-        total = sum(
-            strategy_weights.get(name, 0.0) * max(0.0, min(1.0, sig.get(sym, 0.0)))
-            for name, sig in signals.items()
-        )
-        weights[sym] = min(total * share, limits.max_position_pct)
-    return weights
+        return weights
+    for targets in capped_strategy_targets(signals, symbols, limits, strategy_weights).values():
+        for sym, w in targets.items():
+            weights[sym] += w
+    return {sym: min(w, limits.max_position_pct) for sym, w in weights.items()}
+
+
+def _shares(value: float, price: float, fractional: bool) -> float:
+    """Shares that value buys: down to 0.001 of a share if fractional, else whole shares."""
+    if fractional:
+        return math.floor(value / price * 1000) / 1000
+    return float(math.floor(value / price))
 
 
 def plan_orders(
@@ -98,16 +154,20 @@ def plan_orders(
     avg_cost: dict[str, float] | None = None,
     wash_blocked: dict[str, str] | None = None,
     recent_buys: set[str] | None = None,
+    fractionable: set[str] | None = None,
 ) -> OrderPlan:
     """Return the orders that move current positions (in shares) to the target weights.
 
-    Long only, whole shares. Sells come before buys so cash frees up first. The wash sale
+    Long only. Stocks in `fractionable` are bought in fractions of a share (to 0.001), so a
+    pricey stock still gets its slice; others in whole shares. Sells come before buys so cash
+    frees up first. The wash sale
     guard (see wash.py): no buys of a stock in `wash_blocked`, and a sale at a loss of a stock
     in `recent_buys` sells the whole position.
     """
     avg_cost = avg_cost or {}
     wash_blocked = wash_blocked or {}
     recent_buys = recent_buys or set()
+    fractionable = fractionable or set()
     plan = OrderPlan(target_weights={s: round(w, 4) for s, w in weights.items()})
     if kill_switch_on(limits, root):
         plan.blocked = "kill switch is on"
@@ -127,20 +187,22 @@ def plan_orders(
             continue
         held = positions.get(sym, 0.0)
         target_value = weights.get(sym, 0.0) * equity
-        target_qty = math.floor(target_value / price)
+        target_qty = _shares(target_value, price, sym in fractionable)
         if held > 0 and sym not in weights:
-            target_qty = 0
-        delta = target_qty - held
+            target_qty = 0.0
+        delta = round(target_qty - held, 3)
         value = abs(delta) * price
         if delta == 0 or value < limits.min_order_value:
             continue
         if delta < 0:
             cost = float(avg_cost.get(sym, 0.0))
             loss = bool(cost) and price < cost
-            qty = int(abs(delta))
+            qty = abs(delta)
+            if target_qty == 0:
+                qty = held  # sell every share, fractions included
             reason = f"down to {weights.get(sym, 0.0):.1%} of the account"
             if loss and sym in recent_buys and qty < held:
-                qty = int(held)
+                qty = held
                 reason = "selling all: a loss sale while recent buys are held (wash sale rule)"
             sells.append(
                 Order(
@@ -166,7 +228,7 @@ def plan_orders(
                 Order(
                     sym,
                     "buy",
-                    int(delta),
+                    delta,
                     round(value, 2),
                     f"up to {weights[sym]:.1%} of the account",
                     price=round(price, 4),

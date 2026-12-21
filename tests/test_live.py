@@ -22,7 +22,8 @@ def test_planner_uses_strategy_weights():
     signals = {"a": {"X": 1.0, "Y": 0.0}, "b": {"X": 0.0, "Y": 1.0}}
     limits = RiskLimits(max_position_pct=1.0)
     w = target_weights(signals, ["X", "Y"], limits, {"a": 0.75, "b": 0.25})
-    assert w["X"] == pytest.approx(0.375) and w["Y"] == pytest.approx(0.125)
+    # each strategy wants one stock, so its whole share goes into it
+    assert w["X"] == pytest.approx(0.75) and w["Y"] == pytest.approx(0.25)
     assert target_weights(signals, ["X", "Y"], limits, {}) == {"X": 0.0, "Y": 0.0}
 
 

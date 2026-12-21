@@ -43,6 +43,56 @@ def read_account(client) -> Account:
     return Account(float(account.equity), float(account.last_equity), positions, avg_cost)
 
 
+def fractionable_symbols(client, symbols) -> set[str]:
+    """The symbols the broker lets us buy in fractions of a share."""
+    from alpaca.trading.enums import AssetClass, AssetStatus
+    from alpaca.trading.requests import GetAssetsRequest
+
+    wanted = set(symbols)
+    assets = client.get_all_assets(
+        GetAssetsRequest(status=AssetStatus.ACTIVE, asset_class=AssetClass.US_EQUITY)
+    )
+    return {a.symbol for a in assets if a.symbol in wanted and a.fractionable and a.tradable}
+
+
+def _num(x, n=4):
+    try:
+        return round(float(x), n)
+    except (TypeError, ValueError):
+        return None
+
+
+def account_snapshot(client) -> dict:
+    """The paper account's value and every stock it holds, for the dashboard.
+
+    Prices are the broker's latest at the time of the run. Nothing here is secret: no keys,
+    no account number.
+    """
+    account = client.get_account()
+    positions = []
+    for p in client.get_all_positions():
+        positions.append(
+            {
+                "symbol": p.symbol,
+                "qty": _num(p.qty, 6),
+                "avg_entry_price": _num(p.avg_entry_price),
+                "current_price": _num(p.current_price),
+                "market_value": _num(p.market_value, 2),
+                "cost_basis": _num(p.cost_basis, 2),
+                "unrealized_pl": _num(p.unrealized_pl, 2),
+                "unrealized_plpc": _num(p.unrealized_plpc, 5),
+            }
+        )
+    return {
+        "updated": datetime.now(UTC).isoformat(timespec="seconds"),
+        "source": "daily run",
+        "equity": _num(account.equity, 2),
+        "last_equity": _num(account.last_equity, 2),
+        "cash": _num(account.cash, 2),
+        "positions": sorted(positions, key=lambda x: x["symbol"]),
+    }
+
+
 def submit(plan: OrderPlan, client, log: Path = ORDER_LOG) -> list[dict]:
     """Send each planned order as a day market order and log what Alpaca answered."""
     from alpaca.trading.enums import OrderSide, TimeInForce

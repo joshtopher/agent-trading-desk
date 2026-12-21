@@ -89,7 +89,7 @@ def main(argv=None) -> int:
 
     print(f"Plan from {plan.created}:")
     for o in plan.orders:
-        print(f"{o.side.upper():4} {o.qty:>6} {o.symbol:<6} ~${o.est_value:>10,.2f}  {o.reason}")
+        print(f"{o.side.upper():4} {o.qty:>9g} {o.symbol:<6} ~${o.est_value:>10,.2f}  {o.reason}")
     if not args.yes:
         answer = input(f"Send these {len(plan.orders)} orders to your Alpaca PAPER account? [y/N] ")
         if answer.strip().lower() not in {"y", "yes"}:

@@ -111,4 +111,5 @@ def test_holdings_lists_what_a_strategy_holds_today():
     assert held["since"] == idx[2].strftime("%Y-%m-%d")
     assert held["entry_price"] == 12 and held["price"] == 15
     assert held["gain_pct"] == 0.25
-    assert held["value_usd"] == 5_000 and held["shares"] == round(5_000 / 15, 2)
+    # the whole sleeve goes to the one stock it wants today
+    assert held["value_usd"] == 10_000 and held["shares"] == round(10_000 / 15, 2)
