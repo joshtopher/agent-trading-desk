@@ -1,60 +1,60 @@
 {
- "updated": "2026-12-20T12:21:02+00:00",
- "total": 100000.0,
+ "updated": "2026-12-21T23:24:18+00:00",
+ "total": 99980.98,
  "reserve": 0.0,
  "sleeves": {
   "bollinger_lower_band_uptrend_snapback": {
-   "dollars": 12500.0,
-   "invested": 12500.0,
+   "dollars": 12497.62,
+   "invested": 12497.62,
    "opened": "2026-12-20",
    "applied_through": "2026-12-17",
    "probation": false
   },
   "down_streak_reversal": {
-   "dollars": 12500.0,
-   "invested": 12500.0,
+   "dollars": 12497.62,
+   "invested": 12497.62,
    "opened": "2026-12-20",
    "applied_through": "2026-12-17",
    "probation": false
   },
   "fed_calm_five_day_low_rebound": {
-   "dollars": 12500.0,
-   "invested": 12500.0,
+   "dollars": 12497.62,
+   "invested": 12497.62,
    "opened": "2026-12-20",
    "applied_through": "2026-12-17",
    "probation": false
   },
   "gap_down_uptrend_reversal": {
-   "dollars": 12500.0,
-   "invested": 12500.0,
+   "dollars": 12497.62,
+   "invested": 12497.62,
    "opened": "2026-12-20",
    "applied_through": "2026-12-17",
    "probation": false
   },
   "idiosyncratic_lag_snapback": {
-   "dollars": 12500.0,
-   "invested": 12500.0,
+   "dollars": 12497.62,
+   "invested": 12497.62,
    "opened": "2026-12-20",
    "applied_through": "2026-12-17",
    "probation": false
   },
   "market_ten_day_low_rebound": {
-   "dollars": 12500.0,
-   "invested": 12500.0,
+   "dollars": 12497.62,
+   "invested": 12497.62,
    "opened": "2026-12-20",
    "applied_through": "2026-12-17",
    "probation": false
   },
   "vol_scaled_weekly_drop_reversal": {
-   "dollars": 12500.0,
-   "invested": 12500.0,
+   "dollars": 12497.62,
+   "invested": 12497.62,
    "opened": "2026-12-20",
    "applied_through": "2026-12-17",
    "probation": false
   },
   "volume_capitulation_reversal": {
-   "dollars": 12500.0,
-   "invested": 12500.0,
+   "dollars": 12497.62,
+   "invested": 12497.62,
    "opened": "2026-12-20",
    "applied_through": "2026-12-17",
    "probation": false

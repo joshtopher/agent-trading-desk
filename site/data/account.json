@@ -1,0 +1,129 @@
+{
+ "updated": "2026-12-21T23:37:13+00:00",
+ "source": "daily run",
+ "equity": 99980.56,
+ "last_equity": 100000.0,
+ "cash": 97799.66,
+ "positions": [
+  {
+   "symbol": "BBY",
+   "qty": 3.0,
+   "avg_entry_price": 95.89,
+   "current_price": 91.88,
+   "market_value": 275.64,
+   "cost_basis": 287.67,
+   "unrealized_pl": -12.03,
+   "unrealized_plpc": -0.04182
+  },
+  {
+   "symbol": "CLX",
+   "qty": 1.0,
+   "avg_entry_price": 109.25,
+   "current_price": 104.45,
+   "market_value": 104.45,
+   "cost_basis": 109.25,
+   "unrealized_pl": -4.8,
+   "unrealized_plpc": -0.04394
+  },
+  {
+   "symbol": "CMG",
+   "qty": 10.0,
+   "avg_entry_price": 35.951,
+   "current_price": 36.0898,
+   "market_value": 360.9,
+   "cost_basis": 359.51,
+   "unrealized_pl": 1.39,
+   "unrealized_plpc": 0.00386
+  },
+  {
+   "symbol": "DAL",
+   "qty": 1.0,
+   "avg_entry_price": 82.82,
+   "current_price": 82.21,
+   "market_value": 82.21,
+   "cost_basis": 82.82,
+   "unrealized_pl": -0.61,
+   "unrealized_plpc": -0.00737
+  },
+  {
+   "symbol": "DIS",
+   "qty": 1.0,
+   "avg_entry_price": 130.13,
+   "current_price": 130.73,
+   "market_value": 130.73,
+   "cost_basis": 130.13,
+   "unrealized_pl": 0.6,
+   "unrealized_plpc": 0.00461
+  },
+  {
+   "symbol": "HAS",
+   "qty": 1.0,
+   "avg_entry_price": 111.7,
+   "current_price": 104.5419,
+   "market_value": 104.54,
+   "cost_basis": 111.7,
+   "unrealized_pl": -7.16,
+   "unrealized_plpc": -0.06408
+  },
+  {
+   "symbol": "HLT",
+   "qty": 1.0,
+   "avg_entry_price": 352.98,
+   "current_price": 357.81,
+   "market_value": 357.81,
+   "cost_basis": 352.98,
+   "unrealized_pl": 4.83,
+   "unrealized_plpc": 0.01368
+  },
+  {
+   "symbol": "HOG",
+   "qty": 4.0,
+   "avg_entry_price": 29.24,
+   "current_price": 28.89,
+   "market_value": 115.56,
+   "cost_basis": 116.96,
+   "unrealized_pl": -1.4,
+   "unrealized_plpc": -0.01197
+  },
+  {
+   "symbol": "LYV",
+   "qty": 1.0,
+   "avg_entry_price": 191.54,
+   "current_price": 190.85,
+   "market_value": 190.85,
+   "cost_basis": 191.54,
+   "unrealized_pl": -0.69,
+   "unrealized_plpc": -0.0036
+  },
+  {
+   "symbol": "PYPL",
+   "qty": 2.0,
+   "avg_entry_price": 55.39,
+   "current_price": 55.5387,
+   "market_value": 111.08,
+   "cost_basis": 110.78,
+   "unrealized_pl": 0.3,
+   "unrealized_plpc": 0.00268
+  },
+  {
+   "symbol": "SBUX",
+   "qty": 1.0,
+   "avg_entry_price": 105.0,
+   "current_price": 103.55,
+   "market_value": 103.55,
+   "cost_basis": 105.0,
+   "unrealized_pl": -1.45,
+   "unrealized_plpc": -0.01381
+  },
+  {
+   "symbol": "WMT",
+   "qty": 2.0,
+   "avg_entry_price": 121.0,
+   "current_price": 121.7912,
+   "market_value": 243.58,
+   "cost_basis": 242.0,
+   "unrealized_pl": 1.58,
+   "unrealized_plpc": 0.00654
+  }
+ ]
+}

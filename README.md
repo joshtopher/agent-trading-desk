@@ -168,21 +168,21 @@ Setup: three repo secrets. `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`,
 subscription), and `ALPACA_API_KEY` and `ALPACA_SECRET_KEY` (paper account keys).
 
 <!-- live:start -->
-Last run: 2026-12-20 12:21 UTC.
-Paper account: $100,000.00 (+0.0% since the first run).
+Last run: 2026-12-21 23:24 UTC.
+Paper account: $99,980.56 (-0.0% since the first run).
 
 8 strategies trading, 6 on the bench. Gain is each sleeve's own return since it opened.
 
 | Strategy | Status | Sleeve | Share | Gain | Sharpe today |
 | --- | --- | --- | --- | --- | --- |
-| bollinger_lower_band_uptrend_snapback | live | $12,500 | 12% | +0.0% | 1.04 |
-| down_streak_reversal | live | $12,500 | 12% | +0.0% | 1.00 |
-| fed_calm_five_day_low_rebound | live | $12,500 | 12% | +0.0% | 1.10 |
-| gap_down_uptrend_reversal | live | $12,500 | 12% | +0.0% | 1.11 |
-| idiosyncratic_lag_snapback | live | $12,500 | 12% | +0.0% | 1.47 |
-| market_ten_day_low_rebound | live | $12,500 | 12% | +0.0% | 2.43 |
-| vol_scaled_weekly_drop_reversal | live | $12,500 | 12% | +0.0% | 1.81 |
-| volume_capitulation_reversal | live | $12,500 | 12% | +0.0% | 1.06 |
+| bollinger_lower_band_uptrend_snapback | live | $12,498 | 12% | +0.0% | 1.04 |
+| down_streak_reversal | live | $12,498 | 12% | +0.0% | 1.00 |
+| fed_calm_five_day_low_rebound | live | $12,498 | 12% | +0.0% | 1.10 |
+| gap_down_uptrend_reversal | live | $12,498 | 12% | +0.0% | 1.11 |
+| idiosyncratic_lag_snapback | live | $12,498 | 12% | +0.0% | 1.47 |
+| market_ten_day_low_rebound | live | $12,498 | 12% | +0.0% | 2.43 |
+| vol_scaled_weekly_drop_reversal | live | $12,498 | 12% | +0.0% | 1.81 |
+| volume_capitulation_reversal | live | $12,498 | 12% | +0.0% | 1.06 |
 | Unused cash | | $0 | 0% | | |
 
 **On the bench** (rechecked daily, back when a spot opens)
