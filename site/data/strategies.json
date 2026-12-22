@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T23:24:18+00:00",
+ "updated": "2026-12-22T02:50:06+00:00",
  "roster_cap": 8,
  "reserve_usd": 0.0,
  "account": [
@@ -10,6 +10,10 @@
   {
    "date": "2026-12-21",
    "equity": 99980.56
+  },
+  {
+   "date": "2026-12-22",
+   "equity": 99980.74
   }
  ],
  "strategies": [
@@ -49,12 +53,12 @@
    "status": "bench",
    "start": "2026-12-19",
    "end": "2026-12-20",
-   "gain_pct": 0.0,
+   "gain_pct": -0.0,
    "gain_source": "live",
    "weight": 0.0,
    "sleeve_usd": null,
    "sleeve_profit_usd": null,
-   "sharpe_today": 0.58,
+   "sharpe_today": 0.55,
    "reason": "",
    "sleeve_opened": "2026-12-20",
    "family": "dip_buying",
@@ -164,12 +168,12 @@
    "status": "live",
    "start": "2026-12-19",
    "end": null,
-   "gain_pct": 0.0,
+   "gain_pct": -0.0,
    "gain_source": "live",
    "weight": 0.125,
-   "sleeve_usd": 12497.62,
-   "sleeve_profit_usd": 0.0,
-   "sharpe_today": 1.0,
+   "sleeve_usd": 12501.29,
+   "sleeve_profit_usd": -0.35,
+   "sharpe_today": 0.99,
    "reason": "",
    "sleeve_opened": "2026-12-20",
    "family": "trend_following",
@@ -186,14 +190,24 @@
    "source": null,
    "positions": [
     {
+     "symbol": "HAS",
+     "size": 1.0,
+     "value_usd": 6250.64,
+     "shares": 59.48,
+     "price": 105.08,
+     "since": "2026-12-21",
+     "entry_price": 105.08,
+     "gain_pct": 0.0
+    },
+    {
      "symbol": "LLY",
      "size": 1.0,
-     "value_usd": 12497.62,
-     "shares": 9.5,
-     "price": 1316.21,
+     "value_usd": 6250.64,
+     "shares": 4.76,
+     "price": 1314.11,
      "since": "2026-12-16",
      "entry_price": 1326.23,
-     "gain_pct": -0.0076
+     "gain_pct": -0.0091
     }
    ]
   },
@@ -242,8 +256,8 @@
    "reason": "",
    "start": "2026-12-19",
    "end": null,
-   "weight": 0.125,
-   "gain_pct": 0.0,
+   "weight": 0.1251,
+   "gain_pct": -0.0,
    "gain_source": "live",
    "family": "dip_buying",
    "notes": "no_edge: held-out Sharpe 0.31 is not above buy-and-hold's 0.56",
@@ -266,40 +280,40 @@
     "backtest"
    ],
    "source": null,
-   "sleeve_usd": 12497.62,
-   "sleeve_profit_usd": 0.0,
-   "sharpe_today": 1.06,
+   "sleeve_usd": 12503.48,
+   "sleeve_profit_usd": 1.84,
+   "sharpe_today": 1.09,
    "sleeve_opened": "2026-12-20",
    "positions": [
     {
-     "symbol": "CMG",
+     "symbol": "HAS",
      "size": 1.0,
-     "value_usd": 4165.87,
-     "shares": 116.58,
-     "price": 35.73,
-     "since": "2026-12-14",
-     "entry_price": 37.69,
-     "gain_pct": -0.0519
-    },
-    {
-     "symbol": "HLT",
-     "size": 1.0,
-     "value_usd": 4165.87,
-     "shares": 11.89,
-     "price": 350.44,
-     "since": "2026-12-15",
-     "entry_price": 351.65,
-     "gain_pct": -0.0034
+     "value_usd": 4167.83,
+     "shares": 39.66,
+     "price": 105.08,
+     "since": "2026-12-21",
+     "entry_price": 105.08,
+     "gain_pct": 0.0
     },
     {
      "symbol": "LYV",
      "size": 1.0,
-     "value_usd": 4165.87,
-     "shares": 21.88,
-     "price": 190.39,
+     "value_usd": 4167.83,
+     "shares": 21.83,
+     "price": 190.94,
      "since": "2026-12-17",
      "entry_price": 188.25,
-     "gain_pct": 0.0114
+     "gain_pct": 0.0143
+    },
+    {
+     "symbol": "ULTA",
+     "size": 1.0,
+     "value_usd": 4167.83,
+     "shares": 6.82,
+     "price": 611.3,
+     "since": "2026-12-21",
+     "entry_price": 611.3,
+     "gain_pct": 0.0
     }
    ]
   },
@@ -338,60 +352,80 @@
     "backtest"
    ],
    "source": null,
-   "sleeve_usd": 12497.62,
-   "sleeve_profit_usd": 0.0,
-   "sharpe_today": 1.11,
+   "sleeve_usd": 12495.09,
+   "sleeve_profit_usd": -6.55,
+   "sharpe_today": 0.98,
    "sleeve_opened": "2026-12-20",
    "positions": [
     {
      "symbol": "CLX",
      "size": 1.0,
-     "value_usd": 2499.52,
-     "shares": 22.89,
-     "price": 109.18,
+     "value_usd": 1785.01,
+     "shares": 17.08,
+     "price": 104.5,
      "since": "2026-12-16",
      "entry_price": 109.32,
-     "gain_pct": -0.0013
+     "gain_pct": -0.0441
+    },
+    {
+     "symbol": "CROX",
+     "size": 1.0,
+     "value_usd": 1785.01,
+     "shares": 12.39,
+     "price": 144.04,
+     "since": "2026-12-21",
+     "entry_price": 144.04,
+     "gain_pct": 0.0
     },
     {
      "symbol": "HAS",
      "size": 1.0,
-     "value_usd": 2499.52,
-     "shares": 22.25,
-     "price": 112.33,
+     "value_usd": 1785.01,
+     "shares": 16.99,
+     "price": 105.08,
      "since": "2026-12-18",
      "entry_price": 112.33,
+     "gain_pct": -0.0645
+    },
+    {
+     "symbol": "HOG",
+     "size": 1.0,
+     "value_usd": 1785.01,
+     "shares": 61.81,
+     "price": 28.88,
+     "since": "2026-12-21",
+     "entry_price": 28.88,
      "gain_pct": 0.0
     },
     {
      "symbol": "LLY",
      "size": 1.0,
-     "value_usd": 2499.52,
-     "shares": 1.9,
-     "price": 1316.21,
+     "value_usd": 1785.01,
+     "shares": 1.36,
+     "price": 1314.11,
      "since": "2026-12-09",
      "entry_price": 1407.54,
-     "gain_pct": -0.0649
+     "gain_pct": -0.0664
     },
     {
      "symbol": "LYV",
      "size": 1.0,
-     "value_usd": 2499.52,
-     "shares": 13.13,
-     "price": 190.39,
+     "value_usd": 1785.01,
+     "shares": 9.35,
+     "price": 190.94,
      "since": "2026-12-16",
      "entry_price": 192.39,
-     "gain_pct": -0.0104
+     "gain_pct": -0.0076
     },
     {
      "symbol": "MU",
      "size": 1.0,
-     "value_usd": 2499.52,
-     "shares": 3.1,
-     "price": 806.55,
+     "value_usd": 1785.01,
+     "shares": 2.23,
+     "price": 799.97,
      "since": "2026-12-18",
      "entry_price": 806.55,
-     "gain_pct": 0.0
+     "gain_pct": -0.0082
     }
    ]
   },
@@ -407,7 +441,7 @@
    "start": "2026-12-19",
    "end": null,
    "weight": 0.125,
-   "gain_pct": 0.0,
+   "gain_pct": -0.0,
    "gain_source": "live",
    "family": "dip_buying",
    "notes": "No lookahead found: every input is a trailing window, and the exits use only same-day data. The training period shows no edge: a -0.8% return and a Sharpe of -0.02 over 1,483 days and 256 trades. The held-out Sharpe of 3.1 comes from only 40 trades in 126 days, which is most likely luck, and the held-out return still trails buy-and-hold (4.3% vs 4.5%). Show a positive result after costs over the full training window before resubmitting, without retuning the 1.5-sigma, 60-day or 10-day settings to get there.",
@@ -426,130 +460,100 @@
     "backtest"
    ],
    "source": null,
-   "sleeve_usd": 12497.62,
-   "sleeve_profit_usd": 0.0,
-   "sharpe_today": 1.81,
+   "sleeve_usd": 12493.68,
+   "sleeve_profit_usd": -7.96,
+   "sharpe_today": 1.78,
    "sleeve_opened": "2026-12-20",
    "positions": [
     {
-     "symbol": "AAPL",
-     "size": 1.0,
-     "value_usd": 1041.47,
-     "shares": 3.08,
-     "price": 337.98,
-     "since": "2026-12-14",
-     "entry_price": 332.58,
-     "gain_pct": 0.0162
-    },
-    {
      "symbol": "BBY",
      "size": 1.0,
-     "value_usd": 1041.47,
-     "shares": 10.86,
-     "price": 95.92,
+     "value_usd": 1388.19,
+     "shares": 15.11,
+     "price": 91.9,
      "since": "2026-12-15",
      "entry_price": 90.98,
-     "gain_pct": 0.0544
+     "gain_pct": 0.0101
     },
     {
      "symbol": "CMG",
      "size": 1.0,
-     "value_usd": 1041.47,
-     "shares": 29.14,
-     "price": 35.73,
+     "value_usd": 1388.19,
+     "shares": 38.48,
+     "price": 36.08,
      "since": "2026-12-16",
      "entry_price": 35.45,
-     "gain_pct": 0.008
+     "gain_pct": 0.0178
     },
     {
      "symbol": "COST",
      "size": 1.0,
-     "value_usd": 1041.47,
-     "shares": 1.0,
-     "price": 1040.7,
+     "value_usd": 1388.19,
+     "shares": 1.35,
+     "price": 1031.04,
      "since": "2026-12-11",
      "entry_price": 1048.58,
-     "gain_pct": -0.0075
+     "gain_pct": -0.0167
     },
     {
      "symbol": "DIS",
      "size": 1.0,
-     "value_usd": 1041.47,
-     "shares": 8.07,
-     "price": 129.12,
+     "value_usd": 1388.19,
+     "shares": 10.62,
+     "price": 130.73,
      "since": "2026-12-16",
      "entry_price": 126.22,
-     "gain_pct": 0.023
+     "gain_pct": 0.0357
+    },
+    {
+     "symbol": "HAS",
+     "size": 1.0,
+     "value_usd": 1388.19,
+     "shares": 13.21,
+     "price": 105.08,
+     "since": "2026-12-21",
+     "entry_price": 105.08,
+     "gain_pct": 0.0
     },
     {
      "symbol": "HLT",
      "size": 1.0,
-     "value_usd": 1041.47,
-     "shares": 2.97,
-     "price": 350.44,
+     "value_usd": 1388.19,
+     "shares": 3.95,
+     "price": 351.84,
      "since": "2026-12-15",
      "entry_price": 351.65,
-     "gain_pct": -0.0034
-    },
-    {
-     "symbol": "HOG",
-     "size": 1.0,
-     "value_usd": 1041.47,
-     "shares": 35.64,
-     "price": 29.22,
-     "since": "2026-12-11",
-     "entry_price": 29.74,
-     "gain_pct": -0.0175
-    },
-    {
-     "symbol": "MA",
-     "size": 1.0,
-     "value_usd": 1041.47,
-     "shares": 1.59,
-     "price": 655.04,
-     "since": "2026-12-15",
-     "entry_price": 640.15,
-     "gain_pct": 0.0233
+     "gain_pct": 0.0005
     },
     {
      "symbol": "MAR",
      "size": 1.0,
-     "value_usd": 1041.47,
-     "shares": 2.58,
-     "price": 402.92,
+     "value_usd": 1388.19,
+     "shares": 3.46,
+     "price": 401.18,
      "since": "2026-12-15",
      "entry_price": 397.96,
-     "gain_pct": 0.0125
-    },
-    {
-     "symbol": "PYPL",
-     "size": 1.0,
-     "value_usd": 1041.47,
-     "shares": 18.81,
-     "price": 55.36,
-     "since": "2026-12-15",
-     "entry_price": 53.05,
-     "gain_pct": 0.0435
+     "gain_pct": 0.0081
     },
     {
      "symbol": "ULTA",
      "size": 1.0,
-     "value_usd": 1041.47,
-     "shares": 1.64,
-     "price": 635.76,
+     "value_usd": 1388.19,
+     "shares": 2.27,
+     "price": 611.3,
      "since": "2026-12-15",
      "entry_price": 599.16,
-     "gain_pct": 0.0611
+     "gain_pct": 0.0203
     },
     {
      "symbol": "WMT",
      "size": 1.0,
-     "value_usd": 1041.47,
-     "shares": 8.55,
-     "price": 121.76,
+     "value_usd": 1388.19,
+     "shares": 11.42,
+     "price": 121.61,
      "since": "2026-12-16",
      "entry_price": 119.37,
-     "gain_pct": 0.02
+     "gain_pct": 0.0188
     }
    ]
   },
@@ -870,12 +874,12 @@
    "status": "live",
    "start": "2026-12-20",
    "end": null,
-   "gain_pct": 0.0,
+   "gain_pct": -0.0,
    "gain_source": "live",
-   "weight": 0.125,
-   "sleeve_usd": 12497.62,
-   "sleeve_profit_usd": 0.0,
-   "sharpe_today": 1.04,
+   "weight": 0.1249,
+   "sleeve_usd": 12487.1,
+   "sleeve_profit_usd": -14.54,
+   "sharpe_today": 0.95,
    "reason": "",
    "sleeve_opened": "2026-12-20",
    "family": "dip_buying",
@@ -894,92 +898,102 @@
     {
      "symbol": "BBY",
      "size": 1.0,
-     "value_usd": 1388.62,
-     "shares": 14.48,
-     "price": 95.92,
+     "value_usd": 1248.71,
+     "shares": 13.59,
+     "price": 91.9,
      "since": "2026-12-14",
      "entry_price": 94.22,
-     "gain_pct": 0.0181
+     "gain_pct": -0.0246
+    },
+    {
+     "symbol": "CLX",
+     "size": 1.0,
+     "value_usd": 1248.71,
+     "shares": 11.95,
+     "price": 104.5,
+     "since": "2026-12-21",
+     "entry_price": 104.5,
+     "gain_pct": 0.0
     },
     {
      "symbol": "CROX",
      "size": 1.0,
-     "value_usd": 1388.62,
-     "shares": 9.61,
-     "price": 144.56,
+     "value_usd": 1248.71,
+     "shares": 8.67,
+     "price": 144.04,
      "since": "2026-12-14",
      "entry_price": 145.97,
-     "gain_pct": -0.0096
+     "gain_pct": -0.0132
+    },
+    {
+     "symbol": "HAS",
+     "size": 1.0,
+     "value_usd": 1248.71,
+     "shares": 11.88,
+     "price": 105.08,
+     "since": "2026-12-21",
+     "entry_price": 105.08,
+     "gain_pct": 0.0
     },
     {
      "symbol": "HD",
      "size": 1.0,
-     "value_usd": 1388.62,
-     "shares": 4.18,
-     "price": 332.26,
+     "value_usd": 1248.71,
+     "shares": 3.81,
+     "price": 327.69,
      "since": "2026-12-15",
      "entry_price": 330.33,
-     "gain_pct": 0.0058
+     "gain_pct": -0.008
     },
     {
      "symbol": "HLT",
      "size": 1.0,
-     "value_usd": 1388.62,
-     "shares": 3.96,
-     "price": 350.44,
+     "value_usd": 1248.71,
+     "shares": 3.55,
+     "price": 351.84,
      "since": "2026-12-15",
      "entry_price": 351.65,
-     "gain_pct": -0.0034
+     "gain_pct": 0.0005
     },
     {
      "symbol": "LLY",
      "size": 1.0,
-     "value_usd": 1388.62,
-     "shares": 1.06,
-     "price": 1316.21,
+     "value_usd": 1248.71,
+     "shares": 0.95,
+     "price": 1314.11,
      "since": "2026-12-16",
      "entry_price": 1326.23,
-     "gain_pct": -0.0076
+     "gain_pct": -0.0091
     },
     {
      "symbol": "MAR",
      "size": 1.0,
-     "value_usd": 1388.62,
-     "shares": 3.45,
-     "price": 402.92,
+     "value_usd": 1248.71,
+     "shares": 3.11,
+     "price": 401.18,
      "since": "2026-12-15",
      "entry_price": 397.96,
-     "gain_pct": 0.0125
-    },
-    {
-     "symbol": "SBUX",
-     "size": 1.0,
-     "value_usd": 1388.62,
-     "shares": 13.24,
-     "price": 104.87,
-     "since": "2026-12-11",
-     "entry_price": 102.75,
-     "gain_pct": 0.0206
+     "gain_pct": 0.0081
     },
     {
      "symbol": "ULTA",
      "size": 1.0,
-     "value_usd": 1388.62,
-     "shares": 2.18,
-     "price": 635.76,
+     "value_usd": 1248.71,
+     "shares": 2.04,
+     "price": 611.3,
      "since": "2026-12-15",
      "entry_price": 599.16,
-     "gain_pct": 0.0611
+     "gain_pct": 0.0203
     },
     {
      "symbol": "WMT",
      "size": 1.0,
-     "value_usd": 1388.62,
-     "shares": 11.4,
-     "price": 121.76,
+     "value_usd": 1248.71,
+     "shares": 10.27,
+     "price": 121.61,
      "since": "2026-12-15",
      "entry_price": 120.36,
-     "gain_pct": 0.0116
+     "gain_pct": 0.0104
     }
    ]
   },
@@ -1518,7 +1532,7 @@
    "start": "2026-12-20",
    "end": null,
    "weight": 0.125,
-   "gain_pct": 0.0,
+   "gain_pct": -0.0001,
    "gain_source": "live",
    "family": "other",
    "notes": "The code has no lookahead; all windows are trailing. But training shows no edge (0.8% return, Sharpe 0.06 over 353 trades), so costs likely erase any gain. The held-out Sharpe of 2.5 rests on 41 trades in 126 days and its return is below buy-and-hold (3.3% vs 4.5%). Rework the snapback idea until it shows a positive edge in training.",
@@ -1537,139 +1551,229 @@
     "backtest"
    ],
    "source": null,
-   "sleeve_usd": 12497.62,
-   "sleeve_profit_usd": 0.0,
-   "sharpe_today": 1.47,
+   "sleeve_usd": 12496.83,
+   "sleeve_profit_usd": -4.81,
+   "sharpe_today": 1.39,
    "sleeve_opened": "2026-12-20",
    "positions": [
     {
      "symbol": "AAPL",
      "size": 1.0,
-     "value_usd": 961.36,
-     "shares": 2.84,
-     "price": 337.98,
+     "value_usd": 568.04,
+     "shares": 1.66,
+     "price": 341.92,
      "since": "2026-12-17",
      "entry_price": 328.68,
-     "gain_pct": 0.0283
+     "gain_pct": 0.0403
     },
     {
      "symbol": "ABBV",
      "size": 1.0,
-     "value_usd": 961.36,
-     "shares": 3.37,
-     "price": 285.13,
+     "value_usd": 568.04,
+     "shares": 1.98,
+     "price": 287.3,
      "since": "2026-12-17",
      "entry_price": 284.91,
-     "gain_pct": 0.0008
+     "gain_pct": 0.0084
     },
     {
      "symbol": "BBY",
      "size": 1.0,
-     "value_usd": 961.36,
-     "shares": 10.02,
-     "price": 95.92,
+     "value_usd": 568.04,
+     "shares": 6.18,
+     "price": 91.9,
      "since": "2026-12-17",
      "entry_price": 93.47,
-     "gain_pct": 0.0263
+     "gain_pct": -0.0167
+    },
+    {
+     "symbol": "CLX",
+     "size": 1.0,
+     "value_usd": 568.04,
+     "shares": 5.44,
+     "price": 104.5,
+     "since": "2026-12-21",
+     "entry_price": 104.5,
+     "gain_pct": 0.0
     },
     {
      "symbol": "CMG",
      "size": 1.0,
-     "value_usd": 961.36,
-     "shares": 26.9,
-     "price": 35.73,
+     "value_usd": 568.04,
+     "shares": 15.74,
+     "price": 36.08,
      "since": "2026-12-17",
      "entry_price": 34.61,
-     "gain_pct": 0.0325
+     "gain_pct": 0.0425
     },
     {
      "symbol": "COST",
      "size": 1.0,
-     "value_usd": 961.36,
-     "shares": 0.92,
-     "price": 1040.7,
+     "value_usd": 568.04,
+     "shares": 0.55,
+     "price": 1031.04,
      "since": "2026-12-17",
      "entry_price": 1018.81,
-     "gain_pct": 0.0215
+     "gain_pct": 0.012
     },
     {
      "symbol": "DAL",
      "size": 1.0,
-     "value_usd": 961.36,
-     "shares": 11.78,
-     "price": 81.64,
+     "value_usd": 568.04,
+     "shares": 6.91,
+     "price": 82.2,
      "since": "2026-12-18",
      "entry_price": 81.64,
-     "gain_pct": 0.0
+     "gain_pct": 0.0069
     },
     {
      "symbol": "DIS",
      "size": 1.0,
-     "value_usd": 961.36,
-     "shares": 7.45,
-     "price": 129.12,
+     "value_usd": 568.04,
+     "shares": 4.35,
+     "price": 130.73,
      "since": "2026-12-17",
      "entry_price": 126.38,
-     "gain_pct": 0.0217
+     "gain_pct": 0.0344
     },
     {
-     "symbol": "HD",
+     "symbol": "HAS",
      "size": 1.0,
-     "value_usd": 961.36,
-     "shares": 2.89,
-     "price": 332.26,
-     "since": "2026-12-17",
-     "entry_price": 330.1,
-     "gain_pct": 0.0065
+     "value_usd": 568.04,
+     "shares": 5.41,
+     "price": 105.08,
+     "since": "2026-12-21",
+     "entry_price": 105.08,
+     "gain_pct": 0.0
     },
     {
      "symbol": "HLT",
      "size": 1.0,
-     "value_usd": 961.36,
-     "shares": 2.74,
-     "price": 350.44,
+     "value_usd": 568.04,
+     "shares": 1.61,
+     "price": 351.84,
      "since": "2026-12-17",
      "entry_price": 350.57,
-     "gain_pct": -0.0004
+     "gain_pct": 0.0036
+    },
+    {
+     "symbol": "JNJ",
+     "size": 1.0,
+     "value_usd": 568.04,
+     "shares": 2.23,
+     "price": 254.53,
+     "since": "2026-12-21",
+     "entry_price": 254.53,
+     "gain_pct": 0.0
+    },
+    {
+     "symbol": "KR",
+     "size": 1.0,
+     "value_usd": 568.04,
+     "shares": 8.43,
+     "price": 67.39,
+     "since": "2026-12-21",
+     "entry_price": 67.39,
+     "gain_pct": 0.0
     },
     {
      "symbol": "LLY",
      "size": 1.0,
-     "value_usd": 961.36,
-     "shares": 0.73,
-     "price": 1316.21,
+     "value_usd": 568.04,
+     "shares": 0.43,
+     "price": 1314.11,
      "since": "2026-12-18",
      "entry_price": 1316.21,
-     "gain_pct": 0.0
+     "gain_pct": -0.0016
     },
     {
      "symbol": "LYV",
      "size": 1.0,
-     "value_usd": 961.36,
-     "shares": 5.05,
-     "price": 190.39,
+     "value_usd": 568.04,
+     "shares": 2.98,
+     "price": 190.94,
      "since": "2026-12-17",
      "entry_price": 188.25,
-     "gain_pct": 0.0114
+     "gain_pct": 0.0143
     },
     {
      "symbol": "MAR",
      "size": 1.0,
-     "value_usd": 961.36,
-     "shares": 2.39,
-     "price": 402.92,
+     "value_usd": 568.04,
+     "shares": 1.42,
+     "price": 401.18,
      "since": "2026-12-17",
      "entry_price": 398.15,
-     "gain_pct": 0.012
+     "gain_pct": 0.0076
+    },
+    {
+     "symbol": "MCD",
+     "size": 1.0,
+     "value_usd": 568.04,
+     "shares": 2.02,
+     "price": 281.66,
+     "since": "2026-12-21",
+     "entry_price": 281.66,
+     "gain_pct": 0.0
     },
     {
      "symbol": "MRK",
      "size": 1.0,
-     "value_usd": 961.36,
-     "shares": 7.06,
-     "price": 136.12,
+     "value_usd": 568.04,
+     "shares": 4.17,
+     "price": 136.07,
      "since": "2026-12-18",
      "entry_price": 136.12,
+     "gain_pct": -0.0004
+    },
+    {
+     "symbol": "RL",
+     "size": 1.0,
+     "value_usd": 568.04,
+     "shares": 1.49,
+     "price": 380.53,
+     "since": "2026-12-21",
+     "entry_price": 380.53,
+     "gain_pct": 0.0
+    },
+    {
+     "symbol": "SBUX",
+     "size": 1.0,
+     "value_usd": 568.04,
+     "shares": 5.49,
+     "price": 103.45,
+     "since": "2026-12-21",
+     "entry_price": 103.45,
+     "gain_pct": 0.0
+    },
+    {
+     "symbol": "TGT",
+     "size": 1.0,
+     "value_usd": 568.04,
+     "shares": 3.57,
+     "price": 159.19,
+     "since": "2026-12-21",
+     "entry_price": 159.19,
+     "gain_pct": 0.0
+    },
+    {
+     "symbol": "TXRH",
+     "size": 1.0,
+     "value_usd": 568.04,
+     "shares": 3.16,
+     "price": 179.73,
+     "since": "2026-12-21",
+     "entry_price": 179.73,
+     "gain_pct": 0.0
+    },
+    {
+     "symbol": "ULTA",
+     "size": 1.0,
+     "value_usd": 568.04,
+     "shares": 0.93,
+     "price": 611.3,
+     "since": "2026-12-21",
+     "entry_price": 611.3,
      "gain_pct": 0.0
     }
    ]
@@ -1747,7 +1851,7 @@
    "start": "2026-12-20",
    "end": "2026-12-20",
    "weight": 0.0,
-   "gain_pct": 0.0,
+   "gain_pct": -0.0,
    "gain_source": "live",
    "family": "other",
    "notes": "no_edge: held-out Sharpe 0.03 is not above buy-and-hold's 0.56",
@@ -1896,7 +2000,7 @@
    "start": "2026-12-20",
    "end": "2026-12-20",
    "weight": 0.0,
-   "gain_pct": 0.0,
+   "gain_pct": -0.0,
    "gain_source": "live",
    "family": "other",
    "notes": "no_edge: held-out Sharpe -0.37 is not above buy-and-hold's 0.56",
@@ -1917,7 +2021,7 @@
    "source": null,
    "sleeve_usd": null,
    "sleeve_profit_usd": null,
-   "sharpe_today": 0.8
+   "sharpe_today": 0.7
   },
   {
    "name": "market_ten_day_low_rebound",
@@ -1931,7 +2035,7 @@
    "gain_pct": 0.0,
    "gain_source": "live",
    "weight": 0.125,
-   "sleeve_usd": 12497.62,
+   "sleeve_usd": 12501.64,
    "sleeve_profit_usd": 0.0,
    "sharpe_today": 2.43,
    "reason": "",
@@ -1952,8 +2056,8 @@
     {
      "symbol": "ROKU",
      "size": 1.0,
-     "value_usd": 12497.62,
-     "shares": 77.84,
+     "value_usd": 12501.64,
+     "shares": 77.86,
      "price": 160.56,
      "since": "2026-11-05",
      "entry_price": 160.42,
@@ -1973,7 +2077,7 @@
    "start": "2026-12-20",
    "end": "2026-12-20",
    "weight": 0.0,
-   "gain_pct": 0.0,
+   "gain_pct": -0.0,
    "gain_source": "live",
    "family": "dip_buying",
    "notes": "There's no lookahead: every window is backward-looking. But the training return is only 2.1% over about 1,483 days (Sharpe 0.10), and the held-out return of 2.0% is below buy-and-hold's 4.5%. The better held-out Sharpe comes from low exposure over just 126 days, which isn't evidence of an edge. The rule also stacks six hand-picked constants (200, 20, 5, 15, 8, 0.97) and looks like one of many near-identical N-day-low variants, so it needs a real rationale and a much stronger training result.",
@@ -1994,7 +2098,7 @@
    "source": null,
    "sleeve_usd": null,
    "sleeve_profit_usd": null,
-   "sharpe_today": 0.82
+   "sharpe_today": 0.84
   },
   {
    "name": "market_bollinger_stretch_rebound",
@@ -2262,9 +2366,9 @@
     "live",
     "backtest"
    ],
-   "sleeve_usd": 12497.62,
+   "sleeve_usd": 12501.64,
    "sleeve_profit_usd": 0.0,
-   "sharpe_today": 1.1,
+   "sharpe_today": 1.12,
    "sleeve_opened": "2026-12-20",
    "positions": []
   },
@@ -2774,6 +2878,87 @@
    "status_history": [
     {
      "date": "2026-12-20",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "pre_holiday_drift_uptrend",
+   "description": "Stocks have tended to drift up in the sessions before exchange holidays, as short sellers cover and selling pressure thins.\nHold only for the last 3 sessions before a scheduled NYSE holiday, when the stock and SPY are both above their 100d SMAs.",
+   "family": "calendar",
+   "tested": "2026-12-22",
+   "backtest_gain_pct": 0.002,
+   "backtest_sharpe": 0.44,
+   "source": null,
+   "status": "rejected",
+   "stage": "review",
+   "reason": "no_edge",
+   "notes": "No lookahead found and the code is clear, but the pre-holiday effect is widely reported to have faded, and held-out return (0.2% vs 0.85% buy-and-hold) rests on only a few holiday clusters, not 200 independent trades. To resubmit, show after costs that these windows beat random or non-holiday 3-session windows using the same SMA filters, with results per holiday event and per year, and that the result holds for 1-5 day windows.",
+   "start": "2026-12-22",
+   "end": "2026-12-22",
+   "weight": 0.0,
+   "gain_pct": 0.002,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-22",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "smooth_path_momentum_hold",
+   "description": "Gains built from many small up days draw less attention than jumpy ones, so they tend to persist (frog-in-the-pan momentum).\nHold 6-month winners whose up days clearly outnumber down days, in stock and market uptrends; size by volatility at entry.",
+   "family": "time_series_momentum",
+   "tested": "2026-12-22",
+   "backtest_gain_pct": -0.006,
+   "backtest_sharpe": -0.88,
+   "source": null,
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "no_edge",
+   "notes": "no_edge: held-out Sharpe -0.88 is not above buy-and-hold's 0.18",
+   "start": "2026-12-22",
+   "end": "2026-12-22",
+   "weight": 0.0,
+   "gain_pct": -0.006,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-22",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "selloff_day_resilience_hold",
+   "description": "A stock that closes flat or up while SPY has an unusually bad day shows real demand that tends to persist once market pressure lifts.\nBuy it if above its 200d SMA; hold up to 8 days, exit early if it closes below that day's low.",
+   "family": "relative_strength",
+   "tested": "2026-12-22",
+   "backtest_gain_pct": 0.0058,
+   "backtest_sharpe": 0.53,
+   "source": null,
+   "status": "rejected",
+   "stage": "review",
+   "reason": "no_edge",
+   "notes": "The training period shows essentially no edge (Sharpe 0.02, +0.11% over 1484 days and 2460 trades), so the 126-day held-out Sharpe of 0.53 is not convincing evidence and could easily be noise. I found no lookahead and the code is clear; before resubmitting, show on training data that stocks holding up on SPY selloff days beat other stocks in the same uptrend over the following sessions, net of costs, and avoid tuning the hold length or stop to rescue the result.",
+   "start": "2026-12-22",
+   "end": "2026-12-22",
+   "weight": 0.0,
+   "gain_pct": 0.0058,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-22",
      "status": "rejected"
     }
    ],

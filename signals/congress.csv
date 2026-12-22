@@ -9693,10 +9693,16 @@ date,symbol,field,value
 2026-12-15,WFC,sells_30d,1.0
 2026-12-16,GOOGL,buys_30d,2.0
 2026-12-16,NFLX,sells_30d,0.0
+2026-12-18,AAPL,sells_30d,2.0
+2026-12-18,AMAT,buys_30d,1.0
+2026-12-18,AMD,buys_30d,2.0
+2026-12-18,CAT,buys_30d,1.0
 2026-12-18,COST,sells_30d,0.0
 2026-12-18,GOOGL,sells_30d,2.0
 2026-12-18,LLY,sells_30d,1.0
 2026-12-18,MSFT,buys_30d,7.0
+2026-12-18,NKE,sells_30d,2.0
+2026-12-18,NVDA,buys_30d,5.0
 2026-12-18,NVDA,sells_30d,7.0
 2026-12-18,TPR,sells_30d,0.0
 2026-12-19,JNJ,sells_30d,0.0

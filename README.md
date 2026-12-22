@@ -60,35 +60,32 @@ Strategies trade a fixed list of 100 US stocks (`trading/engine/data.py`), picke
 Strategies still in play (trading or on the bench), against buy and hold.
 
 <!-- results:start -->
-80 ideas tried, about $6.05 of Claude usage.
+83 ideas tried, about $6.30 of Claude usage.
 
 Numbers from the newest recheck, on the unseen months, with the wash sale rule.
 
 | Strategy | Return | Sharpe | Worst drop | Trades |
 | --- | --- | --- | --- | --- |
-| Buy and hold (benchmark) | 2.8% | 0.38 | 9.9% | 1 |
+| Buy and hold (benchmark) | 0.9% | 0.18 | 9.9% | 1 |
 | market_ten_day_low_rebound | 3.6% | 2.43 | 0.8% | 948 |
-| vol_scaled_weekly_drop_reversal | 1.4% | 1.81 | 0.7% | 195 |
-| idiosyncratic_lag_snapback | 0.7% | 1.47 | 0.6% | 213 |
-| gap_down_uptrend_reversal | 1.6% | 1.11 | 1.0% | 928 |
-| fed_calm_five_day_low_rebound | 0.8% | 1.10 | 0.4% | 179 |
-| volume_capitulation_reversal | 1.0% | 1.06 | 0.7% | 366 |
-| bollinger_lower_band_uptrend_snapback | 0.8% | 1.04 | 0.8% | 193 |
-| down_streak_reversal | 0.8% | 1.00 | 0.6% | 535 |
-| fifteen_day_low_uptrend_bounce (benched) | 0.9% | 0.82 | 1.4% | 513 |
+| vol_scaled_weekly_drop_reversal | 1.4% | 1.78 | 0.7% | 198 |
+| idiosyncratic_lag_snapback | 0.7% | 1.39 | 0.6% | 223 |
+| fed_calm_five_day_low_rebound | 0.8% | 1.12 | 0.4% | 178 |
+| volume_capitulation_reversal | 1.1% | 1.09 | 0.7% | 368 |
+| down_streak_reversal | 0.8% | 0.99 | 0.6% | 531 |
+| gap_down_uptrend_reversal | 1.4% | 0.98 | 1.0% | 921 |
+| bollinger_lower_band_uptrend_snapback | 0.7% | 0.95 | 0.8% | 195 |
+| fifteen_day_low_uptrend_bounce (benched) | 0.9% | 0.84 | 1.4% | 513 |
 | turn_of_month_uptrend (benched) | 1.6% | 0.80 | 1.2% | 602 |
-| prior_low_break_uptrend_snapback (benched) | 1.3% | 0.80 | 1.3% | 1071 |
-| intraday_selloff_uptrend_rebound (benched) | 0.7% | 0.66 | 0.6% | 601 |
-| rsi2_pullback_uptrend (benched) | 0.8% | 0.58 | 1.3% | 605 |
+| prior_low_break_uptrend_snapback (benched) | 1.2% | 0.70 | 1.3% | 1062 |
+| intraday_selloff_uptrend_rebound (benched) | 0.7% | 0.66 | 0.6% | 606 |
+| rsi2_pullback_uptrend (benched) | 0.7% | 0.55 | 1.3% | 604 |
 | market_bollinger_stretch_rebound (benched) | 1.5% | 0.53 | 3.2% | 378 |
 
 **Latest rejections**
 
 | Strategy | Stopped at | Why |
 | --- | --- | --- |
-| market_bull_congress_selling_exit | bar | no_edge |
-| quiet_attention_uptrend_hold | bar | no_edge |
-| sharp_drop_fed_hike_calm_bounce | bar | no_edge |
 | twenty_day_high_congress_calm_hold | bar | no_edge |
 | newsless_bollinger_dip_snapback | duplicate | duplicate |
 | fed_easing_bias_dip_snapback | bar | no_edge |
@@ -96,6 +93,9 @@ Numbers from the newest recheck, on the unseen months, with the wash sale rule.
 | quiet_drawdown_turn_up_bounce | bar | no_edge |
 | fed_calm_two_day_flush_bounce | bar | no_edge |
 | congress_unsold_zscore_dip | duplicate | duplicate |
+| pre_holiday_drift_uptrend | review | no_edge |
+| smooth_path_momentum_hold | bar | no_edge |
+| selloff_day_resilience_hold | review | no_edge |
 <!-- results:end -->
 
 ## Agent tests
@@ -168,21 +168,21 @@ Setup: three repo secrets. `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`,
 subscription), and `ALPACA_API_KEY` and `ALPACA_SECRET_KEY` (paper account keys).
 
 <!-- live:start -->
-Last run: 2026-12-21 23:24 UTC.
-Paper account: $99,980.56 (-0.0% since the first run).
+Last run: 2026-12-22 02:50 UTC.
+Paper account: $99,980.74 (-0.0% since the first run).
 
 8 strategies trading, 6 on the bench. Gain is each sleeve's own return since it opened.
 
 | Strategy | Status | Sleeve | Share | Gain | Sharpe today |
 | --- | --- | --- | --- | --- | --- |
-| bollinger_lower_band_uptrend_snapback | live | $12,498 | 12% | +0.0% | 1.04 |
-| down_streak_reversal | live | $12,498 | 12% | +0.0% | 1.00 |
-| fed_calm_five_day_low_rebound | live | $12,498 | 12% | +0.0% | 1.10 |
-| gap_down_uptrend_reversal | live | $12,498 | 12% | +0.0% | 1.11 |
-| idiosyncratic_lag_snapback | live | $12,498 | 12% | +0.0% | 1.47 |
-| market_ten_day_low_rebound | live | $12,498 | 12% | +0.0% | 2.43 |
-| vol_scaled_weekly_drop_reversal | live | $12,498 | 12% | +0.0% | 1.81 |
-| volume_capitulation_reversal | live | $12,498 | 12% | +0.0% | 1.06 |
+| volume_capitulation_reversal | live | $12,503 | 13% | +0.0% | 1.09 |
+| fed_calm_five_day_low_rebound | live | $12,502 | 13% | +0.0% | 1.12 |
+| market_ten_day_low_rebound | live | $12,502 | 13% | +0.0% | 2.43 |
+| down_streak_reversal | live | $12,501 | 13% | -0.0% | 0.99 |
+| idiosyncratic_lag_snapback | live | $12,497 | 12% | -0.0% | 1.39 |
+| gap_down_uptrend_reversal | live | $12,495 | 12% | -0.1% | 0.98 |
+| vol_scaled_weekly_drop_reversal | live | $12,494 | 12% | -0.1% | 1.78 |
+| bollinger_lower_band_uptrend_snapback | live | $12,487 | 12% | -0.1% | 0.95 |
 | Unused cash | | $0 | 0% | | |
 
 **On the bench** (rechecked daily, back when a spot opens)

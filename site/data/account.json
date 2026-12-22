@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-21T23:37:13+00:00",
+ "updated": "2026-12-22T03:03:32+00:00",
  "source": "daily run",
- "equity": 99980.56,
+ "equity": 99980.74,
  "last_equity": 100000.0,
  "cash": 97799.66,
  "positions": [
@@ -19,41 +19,41 @@
    "symbol": "CLX",
    "qty": 1.0,
    "avg_entry_price": 109.25,
-   "current_price": 104.45,
-   "market_value": 104.45,
+   "current_price": 104.99,
+   "market_value": 104.99,
    "cost_basis": 109.25,
-   "unrealized_pl": -4.8,
-   "unrealized_plpc": -0.04394
+   "unrealized_pl": -4.26,
+   "unrealized_plpc": -0.03899
   },
   {
    "symbol": "CMG",
    "qty": 10.0,
    "avg_entry_price": 35.951,
-   "current_price": 36.0898,
-   "market_value": 360.9,
+   "current_price": 35.97,
+   "market_value": 359.7,
    "cost_basis": 359.51,
-   "unrealized_pl": 1.39,
-   "unrealized_plpc": 0.00386
+   "unrealized_pl": 0.19,
+   "unrealized_plpc": 0.00053
   },
   {
    "symbol": "DAL",
    "qty": 1.0,
    "avg_entry_price": 82.82,
-   "current_price": 82.21,
-   "market_value": 82.21,
+   "current_price": 82.3,
+   "market_value": 82.3,
    "cost_basis": 82.82,
-   "unrealized_pl": -0.61,
-   "unrealized_plpc": -0.00737
+   "unrealized_pl": -0.52,
+   "unrealized_plpc": -0.00628
   },
   {
    "symbol": "DIS",
    "qty": 1.0,
    "avg_entry_price": 130.13,
-   "current_price": 130.73,
-   "market_value": 130.73,
+   "current_price": 131.28,
+   "market_value": 131.28,
    "cost_basis": 130.13,
-   "unrealized_pl": 0.6,
-   "unrealized_plpc": 0.00461
+   "unrealized_pl": 1.15,
+   "unrealized_plpc": 0.00884
   },
   {
    "symbol": "HAS",
@@ -99,31 +99,31 @@
    "symbol": "PYPL",
    "qty": 2.0,
    "avg_entry_price": 55.39,
-   "current_price": 55.5387,
-   "market_value": 111.08,
+   "current_price": 55.42,
+   "market_value": 110.84,
    "cost_basis": 110.78,
-   "unrealized_pl": 0.3,
-   "unrealized_plpc": 0.00268
+   "unrealized_pl": 0.06,
+   "unrealized_plpc": 0.00054
   },
   {
    "symbol": "SBUX",
    "qty": 1.0,
    "avg_entry_price": 105.0,
-   "current_price": 103.55,
-   "market_value": 103.55,
+   "current_price": 103.76,
+   "market_value": 103.76,
    "cost_basis": 105.0,
-   "unrealized_pl": -1.45,
-   "unrealized_plpc": -0.01381
+   "unrealized_pl": -1.24,
+   "unrealized_plpc": -0.01181
   },
   {
    "symbol": "WMT",
    "qty": 2.0,
    "avg_entry_price": 121.0,
-   "current_price": 121.7912,
-   "market_value": 243.58,
+   "current_price": 121.903,
+   "market_value": 243.81,
    "cost_basis": 242.0,
-   "unrealized_pl": 1.58,
-   "unrealized_plpc": 0.00654
+   "unrealized_pl": 1.81,
+   "unrealized_plpc": 0.00746
   }
  ]
 }
