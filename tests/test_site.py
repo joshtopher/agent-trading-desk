@@ -34,7 +34,8 @@ TOP_FIELDS = {"updated", "roster_cap", "reserve_usd", "account", "strategies"}
 def test_site_files_point_at_the_data():
     html = (ROOT / "site/index.html").read_text(encoding="utf-8")
     app = (ROOT / "site/app.js").read_text(encoding="utf-8")
-    assert 'src="app.js"' in html and 'href="styles.css"' in html
+    # a ?v= on each file makes browsers fetch the new copy after a change
+    assert 'src="app.js' in html and 'href="styles.css' in html
     assert "No real money" in html
     assert "site/data/" in app and "strategies.json" in app and "curves/" in app
     # Every field the site reads from a row must be one the live loop writes.
