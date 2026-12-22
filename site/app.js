@@ -416,7 +416,16 @@ function realStats(row) {
   const paid = mine.reduce((t, m) => t + m.paid, 0);
   const value = mine.reduce((t, m) => t + m.value, 0);
   const gain = mine.reduce((t, m) => t + m.gain, 0);
-  return { paid, value, gain, gainPct: paid ? gain / paid : null, cash: Math.max(0, (row.sleeve_usd || 0) - paid) };
+  // The money it was given: its sleeve less what the sleeve has made or lost.
+  const budget = (row.sleeve_usd || 0) - (row.sleeve_profit_usd || 0);
+  return {
+    paid,
+    value,
+    gain,
+    budget,
+    gainPct: budget ? gain / budget : null,
+    cash: Math.max(0, (row.sleeve_usd || 0) - paid),
+  };
 }
 
 // Gain on the stocks it really bought when the account is loaded; else its own-signal gain.
@@ -597,7 +606,8 @@ const isOnRoster = (row) => row.status === "live" || row.status === "probation";
 function pct(x, digits = 1) {
   if (x === null || x === undefined) return "—";
   const v = x * 100;
-  const sign = v > 0.05 ? "+" : v < -0.05 ? "−" : "";
+  const half = 0.5 / 10 ** digits; // below this it rounds to zero: no sign
+  const sign = v >= half ? "+" : v <= -half ? "−" : "";
   return `${sign}${Math.abs(v).toFixed(digits)}%`;
 }
 
@@ -666,11 +676,12 @@ function niceStep(range, count) {
 function bigGain(row) {
   const st = isOnRoster(row) ? realStats(row) : null;
   if (st && !st.paid) return h("span", { class: "big-cap" }, "No stocks yet");
+  if (st && !st.budget) return h("span", { class: "big-cap" }, "No result");
   const g = st ? st.gainPct : row.gain_pct;
   if (g === null || g === undefined) return h("span", { class: "big-cap" }, "No result");
   return [
     h("span", { class: `big-n t-${tone(g)}` }, pct(g, st ? 2 : 1)),
-    h("span", { class: "big-cap" }, st ? `on ${usd(st.paid)} of stocks so far` : gainCaption(row)),
+    h("span", { class: "big-cap" }, st ? `on the ${usd(st.budget)} it was given` : gainCaption(row)),
   ];
 }
 
@@ -1314,7 +1325,7 @@ function roster() {
     h(
       "p",
       { class: "note" },
-      "Pick a strategy to see the stocks it owns. Gain is on the stocks it has bought so far; cash is the rest of its money, not spent yet.",
+      "Pick a strategy to see the stocks it owns. Gain is on the money each strategy was given. Cash is the part it hasn't spent yet.",
     ),
     h(
       "div",
