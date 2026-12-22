@@ -12,7 +12,7 @@ code has checked it.
 - **Agents:** a strategist (Claude) writes each trading rule as Python code. A reviewer
   (Claude) looks for cheating or luck.
 - **Checks:** a sandbox, a test that catches peeking at future prices, a copy check, and a
-  backtest on months the agents never saw, all following the wash sale rule.
+  backtest on recent months held out from training, all following the wash sale rule.
 - **Daily loop:** new ideas, a recheck of every strategy, the best 8 kept, paper orders sent.
 - **Built with:** Python, Claude Code, Alpaca (a broker with a fake-money account), GitHub
   Actions and Pages, and my own libraries
@@ -22,7 +22,7 @@ code has checked it.
 ```
 strategist (Claude) writes a strategy
    -> safety checks: sandbox, no peeking at the future, no copies
-   -> backtest: would it have made money on past months it never saw?
+   -> backtest: would it have made money on recent months held out from training?
    -> reviewer (Claude) looks for cheating or luck
    -> every rejection, with its reason, goes back to the strategist
 ```
@@ -32,7 +32,7 @@ strategist (Claude) writes a strategy
 - **Strategy:** a rule that says, each day, how much of a stock to own (from none to all).
 - **Paper trading:** trading with fake money at a real broker ([Alpaca](https://alpaca.markets)), so nothing real is at risk.
 - **Backtest:** running a strategy on past prices to see how it would have done.
-- **Unseen months:** the last ~6 months of prices. The strategist never sees results for them, so a strategy can't be tuned to fit them.
+- **Unseen months:** the last ~6 months of prices, held out from training. The strategist isn't shown these prices, but rejection notes can tell it how earlier ideas did on them, so later ideas could still be tuned to fit them.
 - **Buy and hold:** buy every stock once and never sell. The simple benchmark to beat.
 - **Return:** how much the money grew or shrank, in %.
 - **Sharpe:** return divided by how bumpy the ride was. Higher means steadier gains.
