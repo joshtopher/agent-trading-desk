@@ -390,6 +390,7 @@ function stockCell(symbol) {
 }
 
 // Re-drawn in place each time live prices arrive.
+let refreshStandings = null;
 const liveRender = new WeakMap();
 function liveBlock(render) {
   const el = render();
@@ -399,11 +400,39 @@ function liveBlock(render) {
 }
 
 function refreshLiveBlocks() {
+  if (refreshStandings) refreshStandings();
   for (const el of main.querySelectorAll("[data-live]")) {
     const render = liveRender.get(el);
     if (render) el.replaceWith(liveBlock(render));
   }
 }
+
+// A roster strategy's real numbers from its share of the account's stocks: what it paid,
+// what that's worth now, the gain, and the cash it hasn't spent yet. Null when the account
+// isn't loaded.
+function realStats(row) {
+  const mine = slices(row);
+  if (!mine) return null;
+  const paid = mine.reduce((t, m) => t + m.paid, 0);
+  const value = mine.reduce((t, m) => t + m.value, 0);
+  const gain = mine.reduce((t, m) => t + m.gain, 0);
+  return { paid, value, gain, gainPct: paid ? gain / paid : null, cash: Math.max(0, (row.sleeve_usd || 0) - paid) };
+}
+
+// Gain on the stocks it really bought when the account is loaded; else its own-signal gain.
+function realGain(row) {
+  const st = isOnRoster(row) ? realStats(row) : null;
+  return st ? st.gainPct : row.gain_pct;
+}
+
+// What a strategy's real stocks have made or lost so far, in dollars.
+function profit(row) {
+  const st = realStats(row);
+  return st ? st.gain : row.sleeve_profit_usd ?? null;
+}
+
+const inStocks = (row) => realStats(row)?.value ?? null;
+const cashLeft = (row) => realStats(row)?.cash ?? row.sleeve_usd ?? null;
 
 // How many stocks a strategy owns now, or wants if the account isn't loaded.
 function stockCount(row) {
@@ -445,7 +474,7 @@ const moneyCells = (qty, paid, value, gain, gainPct) => [
 
 // On a strategy's page: its share of the account's real positions, and what it still wants.
 function positionsBlock(row) {
-  const block = h("section", { class: "holdings" }, h("h2", {}, "What it owns"));
+  const block = h("section", { class: "holdings" }, h("h2", {}, "Stocks it owns"));
   const wanted = Array.isArray(row.positions) ? row.positions.map((p) => p.symbol) : [];
   const mine = slices(row);
   if (!mine) {
@@ -475,7 +504,7 @@ function positionsBlock(row) {
     h(
       "p",
       { class: "note" },
-      "Its share of the practice account's real stocks. When several strategies want the same stock, they split it. ",
+      "Its share of the practice account's stocks. When strategies want the same stock, they split it. ",
       priceNote(),
     ),
     h(
@@ -514,77 +543,16 @@ function positionsBlock(row) {
   return block;
 }
 
-// On the roster page: every stock the account owns, what it's worth now and who owns it.
-function accountHoldings() {
-  const block = h(
-    "section",
-    { class: "holdings", "aria-labelledby": "owns-h" },
-    h("h2", { id: "owns-h" }, "What the account owns"),
-  );
-  if (!acct) {
-    block.append(h("p", { class: "note" }, "Shows after the next daily run."));
-    return block;
-  }
-  const held = acct.positions || [];
-  if (!held.length) {
-    block.append(h("p", { class: "note" }, "No stocks yet. ", priceNote()));
-    return block;
-  }
-  const paid = held.reduce((t, p) => t + (p.cost_basis || 0), 0);
-  const value = held.reduce((t, p) => t + (p.market_value || 0), 0);
-  const gain = held.reduce((t, p) => t + (p.unrealized_pl || 0), 0);
-  block.append(
-    h(
-      "p",
-      { class: "account-line" },
-      `${held.length} stocks worth ${usd(value)}, `,
-      h("span", { class: `t-${tone(paid ? gain / paid : 0)}` }, `${signedUsd(gain, Math.abs(gain) < 100 ? 2 : 0)} (${pct(paid ? gain / paid : 0, 2)})`),
-      ` since they were bought. ${usd(acct.cash)} is still cash.`,
-    ),
-    h("p", { class: "note" }, priceNote()),
-    h(
-      "div",
-      { class: "scroll" },
-      h(
-        "table",
-        { class: "table" },
-        h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Stock"), moneyHead(), h("th", { class: "wide", scope: "col" }, "Owned by"))),
-        h(
-          "tbody",
-          {},
-          held.map((p) => {
-            const own = owners(p.symbol);
-            return h(
-              "tr",
-              {},
-              stockCell(p.symbol),
-              moneyCells(p.qty, p.cost_basis, p.market_value, p.unrealized_pl, p.unrealized_plpc),
-              h(
-                "td",
-                { class: "wide owners" },
-                own.length
-                  ? own.map((o) => strategyLink(o.row, "owner"))
-                  : h("span", { class: "sub" }, "No strategy wants it now"),
-              ),
-            );
-          }),
-        ),
-      ),
-    ),
-  );
-  return block;
-}
-
-
 // Standings sorts: each puts the "best" first. Gain ties (common early on) fall back to Sharpe.
 const desc = (f) => (a, b) => (f(b) ?? -Infinity) - (f(a) ?? -Infinity);
 const bySharpe = desc((r) => r.sharpe_today);
 const SORTS = {
-  gain: (a, b) => desc((r) => r.gain_pct)(a, b) || bySharpe(a, b),
+  gain: (a, b) => desc(realGain)(a, b) || bySharpe(a, b),
   sharpe: (a, b) => bySharpe(a, b) || desc((r) => r.gain_pct)(a, b),
   stocks: (a, b) => desc(stockCount)(a, b) || SORTS.gain(a, b),
-  money: (a, b) => desc((r) => r.sleeve_usd)(a, b) || SORTS.gain(a, b),
-  profit: (a, b) => desc((r) => r.sleeve_profit_usd)(a, b) || SORTS.gain(a, b),
+  money: (a, b) => desc(inStocks)(a, b) || SORTS.gain(a, b),
+  cash: (a, b) => desc(cashLeft)(a, b) || SORTS.gain(a, b),
+  profit: (a, b) => desc(profit)(a, b) || SORTS.gain(a, b),
   joined: (a, b) => (b.start || "").localeCompare(a.start || "") || SORTS.gain(a, b),
 };
 let rosterSort = { key: "gain", dir: -1 };
@@ -692,6 +660,18 @@ function niceStep(range, count) {
   const mag = 10 ** Math.floor(Math.log10(raw));
   const f = raw / mag;
   return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * mag;
+}
+
+// The big number on a strategy's page: its real gain once it owns stocks.
+function bigGain(row) {
+  const st = isOnRoster(row) ? realStats(row) : null;
+  if (st && !st.paid) return h("span", { class: "big-cap" }, "No stocks yet");
+  const g = st ? st.gainPct : row.gain_pct;
+  if (g === null || g === undefined) return h("span", { class: "big-cap" }, "No result");
+  return [
+    h("span", { class: `big-n t-${tone(g)}` }, pct(g, st ? 2 : 1)),
+    h("span", { class: "big-cap" }, st ? `on ${usd(st.paid)} of stocks so far` : gainCaption(row)),
+  ];
 }
 
 function gainCaption(row) {
@@ -1266,11 +1246,12 @@ function roster() {
             h("span", { class: "sub" }, family(r.family), r.status === "probation" ? `, on probation until ${day(r.probation_until)}` : ""),
             stocksLine(r),
           ),
-          h("td", { class: `n gain t-${tone(r.gain_pct)}` }, pct(r.gain_pct)),
+          h("td", { class: `n gain t-${tone(realGain(r))}` }, pct(realGain(r), 2)),
           h("td", { class: "n" }, num(r.sharpe_today)),
           stocksCell(r),
-          h("td", { class: "n wide" }, usd(r.sleeve_usd)),
-          h("td", { class: `n wide t-${tone(r.sleeve_profit_usd)}` }, r.sleeve_profit_usd === null || r.sleeve_profit_usd === undefined ? "—" : `${r.sleeve_profit_usd > 0 ? "+" : ""}${usd(r.sleeve_profit_usd)}`),
+          h("td", { class: "n wide" }, usd(inStocks(r))),
+          h("td", { class: "n wide" }, usd(cashLeft(r))),
+          h("td", { class: `n wide t-${tone(profit(r))}` }, signedUsd(profit(r), profit(r) !== null && Math.abs(profit(r)) < 100 ? 2 : 0)),
           h("td", { class: "wide" }, day(r.start)),
         ),
       ),
@@ -1281,7 +1262,7 @@ function roster() {
           "tr",
           { class: "open" },
           h("td", { class: "pos" }, String(i + 1)),
-          h("td", { colspan: 7 }, i === live.length ? "Open spot. Filled when a new strategy passes its checks." : "Open spot"),
+          h("td", { colspan: 8 }, i === live.length ? "Open spot. Filled when a new strategy passes its checks." : "Open spot"),
         ),
       );
     }
@@ -1319,15 +1300,22 @@ function roster() {
     sortable("gain", term("gain"), "n"),
     sortable("sharpe", term("sharpe"), "n"),
     sortable("stocks", "Stocks", "n wide"),
-    sortable("money", "Money", "n wide"),
+    sortable("money", "In stocks", "n wide"),
+    sortable("cash", "Cash", "n wide"),
     sortable("profit", "Profit", "n wide"),
     sortable("joined", "Joined", "wide"),
   ];
   fillBody();
+  refreshStandings = () => body.isConnected && fillBody();
   const standings = h(
     "section",
     { class: "standings", "aria-labelledby": "standings-h" },
     h("h2", { id: "standings-h" }, "Standings"),
+    h(
+      "p",
+      { class: "note" },
+      "Pick a strategy to see the stocks it owns. Gain is on the stocks it has bought so far; cash is the rest of its money, not spent yet.",
+    ),
     h(
       "div",
       { class: "scroll" },
@@ -1350,7 +1338,7 @@ function roster() {
     ),
   );
 
-  const parts = [head, rosterGraph(live), accountBlock, liveBlock(accountHoldings), standings];
+  const parts = [head, standings, rosterGraph(live), accountBlock];
 
   if (bench.length) {
     parts.push(
@@ -1686,9 +1674,7 @@ function detail(name) {
       h(
         "p",
         { class: "big-gain" },
-        row.gain_pct === null || row.gain_pct === undefined
-          ? h("span", { class: "big-cap" }, "No result")
-          : [h("span", { class: `big-n t-${tone(row.gain_pct)}` }, pct(row.gain_pct)), h("span", { class: "big-cap" }, gainCaption(row))],
+        bigGain(row),
       ),
     ),
     h(
@@ -1697,8 +1683,8 @@ function detail(name) {
       h(
         "div",
         { class: "detail-main" },
-        thesis.length ? h("section", { class: "thesis" }, h("h2", {}, "The idea"), thesis.map((p) => h("p", {}, annotate(p)))) : null,
         isOnRoster(row) ? liveBlock(() => positionsBlock(row)) : null,
+        thesis.length ? h("section", { class: "thesis" }, h("h2", {}, "The idea"), thesis.map((p) => h("p", {}, annotate(p)))) : null,
         charts,
         verdict,
       ),
