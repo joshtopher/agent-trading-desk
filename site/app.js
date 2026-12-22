@@ -322,10 +322,19 @@ const COMPANY = {
 // ---------- the account's real positions ----------
 
 // Strategies share stocks: when two want Chipotle, the account buys it once. Each real
-// position is split between the roster strategies that want the stock today, in proportion
-// to the money each puts in it (row.positions, written by the daily run).
+// position is split between the strategies it was bought for, in proportion to each one's
+// slice in the plan that bought it (data/owners.json, written by the daily run). Without that
+// file, it's split between the strategies that want the stock today (row.positions).
 function owners(symbol) {
   const out = [];
+  const bought = stockOwners?.owners?.[symbol];
+  if (bought) {
+    for (const [name, w] of Object.entries(bought)) {
+      const row = data.strategies.find((r) => r.name === name && isOnRoster(r));
+      if (row && w > 0) out.push({ row, w });
+    }
+    return out;
+  }
   for (const r of data.strategies) {
     if (!isOnRoster(r) || !Array.isArray(r.positions)) continue;
     const p = r.positions.find((x) => x.symbol === symbol);
@@ -571,6 +580,8 @@ let data = null;
 // positions: [{symbol, qty, avg_entry_price, current_price, market_value, cost_basis,
 // unrealized_pl, unrealized_plpc}]}.
 let acct = null;
+// {plan, owners: {symbol: {strategy: weight}}}: who each stock was bought for.
+let stockOwners = null;
 const curveCache = new Map();
 
 // ---------- helpers ----------
@@ -1636,7 +1647,7 @@ function detail(name) {
       }),
     );
   Promise.all([curve(row, "live"), curve(row, "backtest")]).then(([live, back]) => {
-    if (live) charts.append(chartFor(live, "Live", "Since it joined. Real prices, fees included."));
+    if (live) charts.append(chartFor(live, "Live", "Its stocks in the practice account since it joined, as a share of the money it was given."));
     else if (isOnRoster(row)) {
       charts.append(
         h("section", { class: "chart-block" }, h("h2", {}, "Live"), h("p", { class: "note" }, "Starts after its first trading day.")),
@@ -1781,11 +1792,11 @@ async function loadAccount() {
     }
   }
   if (!data) return;
-  try {
-    acct = await getJSON(`${dataBase}account.json${dataBase === LIVE_DATA ? fresh() : ""}`);
-  } catch {
-    acct = null;
-  }
+  const q = dataBase === LIVE_DATA ? fresh() : "";
+  [acct, stockOwners] = await Promise.all([
+    getJSON(`${dataBase}account.json${q}`).catch(() => null),
+    getJSON(`${dataBase}owners.json${q}`).catch(() => null),
+  ]);
 }
 
 // While the page is open and visible, ask for live prices every 30 seconds.

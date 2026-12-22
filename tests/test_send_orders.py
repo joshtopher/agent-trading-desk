@@ -62,3 +62,27 @@ def test_kill_switch_stops_sending(tmp_path, monkeypatch):
 def test_plan_round_trips():
     plan = _plan()
     assert OrderPlan.from_dict(plan.as_dict()) == plan
+
+
+def test_owners_come_from_the_last_sent_plan(tmp_path, monkeypatch):
+    import json
+
+    import plan_orders
+    import send_orders
+
+    plan = tmp_path / "order_plan.json"
+    plan.write_text(
+        json.dumps(
+            {
+                "created": "2026-12-22T03:04:06+00:00",
+                "strategy_targets": {"a": {"HLT": 0.02, "CMG": 0.01}, "b": {"HLT": 0.01}, "c": {}},
+            }
+        )
+    )
+    out = tmp_path / "owners.json"
+    monkeypatch.setattr(send_orders, "sent_ids", lambda: set())
+    assert not plan_orders.save_owners(plan, out)  # never sent: it didn't buy anything
+    monkeypatch.setattr(send_orders, "sent_ids", lambda: {"2026-12-22T03:04:06+00:00"})
+    assert plan_orders.save_owners(plan, out)
+    owners = json.loads(out.read_text())["owners"]
+    assert owners == {"CMG": {"a": 0.01}, "HLT": {"a": 0.02, "b": 0.01}}

@@ -1,0 +1,97 @@
+{
+ "plan": "2026-12-20T12:34:08+00:00",
+ "owners": {
+  "AAPL": {
+   "vol_scaled_weekly_drop_reversal": 0.01041,
+   "idiosyncratic_lag_snapback": 0.00961
+  },
+  "ABBV": {
+   "idiosyncratic_lag_snapback": 0.00961
+  },
+  "BBY": {
+   "vol_scaled_weekly_drop_reversal": 0.01041,
+   "bollinger_lower_band_uptrend_snapback": 0.01389,
+   "idiosyncratic_lag_snapback": 0.00961
+  },
+  "CLX": {
+   "gap_down_uptrend_reversal": 0.025
+  },
+  "CMG": {
+   "volume_capitulation_reversal": 0.04166,
+   "vol_scaled_weekly_drop_reversal": 0.01041,
+   "idiosyncratic_lag_snapback": 0.00961
+  },
+  "COST": {
+   "vol_scaled_weekly_drop_reversal": 0.01041,
+   "idiosyncratic_lag_snapback": 0.00961
+  },
+  "CROX": {
+   "bollinger_lower_band_uptrend_snapback": 0.01389
+  },
+  "DAL": {
+   "idiosyncratic_lag_snapback": 0.00961
+  },
+  "DIS": {
+   "vol_scaled_weekly_drop_reversal": 0.01041,
+   "idiosyncratic_lag_snapback": 0.00961
+  },
+  "HAS": {
+   "gap_down_uptrend_reversal": 0.025
+  },
+  "HD": {
+   "bollinger_lower_band_uptrend_snapback": 0.01389,
+   "idiosyncratic_lag_snapback": 0.00961
+  },
+  "HLT": {
+   "volume_capitulation_reversal": 0.04166,
+   "vol_scaled_weekly_drop_reversal": 0.01041,
+   "bollinger_lower_band_uptrend_snapback": 0.01389,
+   "idiosyncratic_lag_snapback": 0.00961
+  },
+  "HOG": {
+   "vol_scaled_weekly_drop_reversal": 0.01041
+  },
+  "LLY": {
+   "down_streak_reversal": 0.12498,
+   "gap_down_uptrend_reversal": 0.025,
+   "bollinger_lower_band_uptrend_snapback": 0.01389,
+   "idiosyncratic_lag_snapback": 0.00961
+  },
+  "LYV": {
+   "volume_capitulation_reversal": 0.04166,
+   "gap_down_uptrend_reversal": 0.025,
+   "idiosyncratic_lag_snapback": 0.00961
+  },
+  "MA": {
+   "vol_scaled_weekly_drop_reversal": 0.01041
+  },
+  "MAR": {
+   "vol_scaled_weekly_drop_reversal": 0.01041,
+   "bollinger_lower_band_uptrend_snapback": 0.01389,
+   "idiosyncratic_lag_snapback": 0.00961
+  },
+  "MRK": {
+   "idiosyncratic_lag_snapback": 0.00961
+  },
+  "MU": {
+   "gap_down_uptrend_reversal": 0.025
+  },
+  "PYPL": {
+   "vol_scaled_weekly_drop_reversal": 0.01041
+  },
+  "ROKU": {
+   "market_ten_day_low_rebound": 0.12498
+  },
+  "SBUX": {
+   "bollinger_lower_band_uptrend_snapback": 0.01389
+  },
+  "ULTA": {
+   "vol_scaled_weekly_drop_reversal": 0.01041,
+   "bollinger_lower_band_uptrend_snapback": 0.01389
+  },
+  "WMT": {
+   "vol_scaled_weekly_drop_reversal": 0.01041,
+   "bollinger_lower_band_uptrend_snapback": 0.01389
+  }
+ }
+}

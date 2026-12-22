@@ -133,6 +133,112 @@ def holdings(positions: dict[str, pd.Series], bars: dict[str, pd.DataFrame], dol
     return out
 
 
+REAL_LOG = "runs/real_results.jsonl"
+
+
+def _ny_date(ts: str) -> str:
+    from zoneinfo import ZoneInfo
+
+    return datetime.fromisoformat(ts).astimezone(ZoneInfo("America/New_York")).date().isoformat()
+
+
+def real_results(account: dict, owners: dict, wants: dict[str, dict[str, float]]) -> dict:
+    """Each strategy's share of the paper account's real positions: {name: {paid, value, profit}}.
+
+    A position belongs to the strategies the last sent plan bought it for (owners, from
+    site/data/owners.json), split by their slices. A stock not in owners is split between the
+    strategies that want it now (wants: {name: {symbol: dollars}}). The site splits the same way.
+    """
+    out: dict[str, dict] = {}
+    for pos in account.get("positions", []):
+        sym = pos["symbol"]
+        weights = owners.get(sym) or {n: w[sym] for n, w in wants.items() if w.get(sym, 0) > 0}
+        weights = {n: w for n, w in weights.items() if n in wants and w > 0}
+        total = sum(weights.values())
+        for name, w in weights.items():
+            f = w / total
+            r = out.setdefault(name, {"paid": 0.0, "value": 0.0, "profit": 0.0})
+            r["paid"] += (pos.get("cost_basis") or 0) * f
+            r["value"] += (pos.get("market_value") or 0) * f
+            r["profit"] += (pos.get("unrealized_pl") or 0) * f
+    return out
+
+
+def real_curves(log: list[dict], budgets: dict[str, float], starts: dict[str, str]) -> dict:
+    """{name: curve} from the real results log: 1 + profit / the money the strategy was given.
+
+    One point per day (the day's last record), starting at 1.0 on the day it joined.
+    """
+    by_name: dict[str, dict[str, float]] = {}
+    for rec in log:
+        by_name.setdefault(rec["strategy"], {})[rec["date"]] = rec["profit"]
+    out = {}
+    for name, days in by_name.items():
+        budget = budgets.get(name)
+        if not budget:
+            continue
+        dates = sorted(days)
+        points = [(d, 1 + days[d] / budget) for d in dates]
+        start = starts.get(name)
+        if start and start < dates[0]:
+            points.insert(0, (start, 1.0))
+        out[name] = {
+            "dates": [d for d, _ in points],
+            "equity": [round(v, 6) for _, v in points],
+            "source": "paper account",
+        }
+    return out
+
+
+def record_real_results(out: Path, paths: Paths, rows: list[dict]) -> dict:
+    """Log today's real results per roster strategy and return their curves ({} if no account)."""
+    account_file, owners_file = out / "account.json", out / "owners.json"
+    if not account_file.exists():
+        return {}
+    account = json.loads(account_file.read_text("utf-8"))
+    owners = (
+        json.loads(owners_file.read_text("utf-8")).get("owners", {}) if owners_file.exists() else {}
+    )
+    roster = [r for r in rows if r.get("status") in ("live", "probation")]
+    wants = {
+        r["name"]: {p["symbol"]: p.get("value_usd") or 0 for p in r.get("positions") or []}
+        for r in roster
+    }
+    results = real_results(account, owners, wants)
+    day = _ny_date(account["updated"])
+    log_path = paths.root / REAL_LOG
+    log = [x for x in _read_jsonl(log_path) if x["date"] != day]
+    for name in wants:
+        r = results.get(name, {"paid": 0.0, "value": 0.0, "profit": 0.0})
+        log.append({"date": day, "strategy": name, **{k: round(v, 2) for k, v in r.items()}})
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    log_path.write_text("".join(json.dumps(x) + "\n" for x in log), encoding="utf-8")
+    budgets = {
+        r["name"]: (r.get("sleeve_usd") or 0) - (r.get("sleeve_profit_usd") or 0) for r in roster
+    }
+    starts = {r["name"]: r.get("start") for r in roster}
+    return real_curves(log, budgets, starts)
+
+
+def apply_real_results(out: Path, paths: Paths, rows: list[dict]) -> None:
+    """Roster strategies' live results from their real share of the paper account.
+
+    Once the account has positions, each roster row's live curve and gain come from
+    record_real_results. Their own-signal curve stays as the fallback (no account yet, tests,
+    dry runs).
+    """
+    curves_dir = out / "curves"
+    for name, real in record_real_results(out, paths, rows).items():
+        row = next(r for r in rows if r["name"] == name)
+        if len(real["dates"]) < 2:
+            continue
+        (curves_dir / f"{name}.live.json").write_text(json.dumps(real), "utf-8")
+        row["gain_pct"] = _round(real["equity"][-1] - 1)
+        row["gain_source"] = "live"
+        if "live" not in row.get("curves", []):
+            row["curves"] = ["live", *row.get("curves", [])]
+
+
 def _note_status(row: dict, now: datetime) -> None:
     """Add a dated entry to the row's status history when its status changed."""
     history = row.setdefault("status_history", [])
@@ -272,6 +378,8 @@ def build_history(
             kind for kind in ("live", "backtest") if (curves_dir / f"{name}.{kind}.json").exists()
         ]
         rows.append(row)
+
+    apply_real_results(out, paths, rows)
 
     account = [{"date": day, "equity": rec["equity"]} for day, rec in sorted(equity_by_day.items())]
     data = {

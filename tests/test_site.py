@@ -114,3 +114,26 @@ def test_holdings_lists_what_a_strategy_holds_today():
     assert held["gain_pct"] == 0.25
     # the whole sleeve goes to the one stock it wants today
     assert held["value_usd"] == 10_000 and held["shares"] == round(10_000 / 15, 2)
+
+
+def test_real_results_split_by_who_bought_and_make_a_curve():
+    from trading.live.history import real_curves, real_results
+
+    account = {
+        "positions": [
+            {"symbol": "HLT", "cost_basis": 300, "market_value": 330, "unrealized_pl": 30},
+            {"symbol": "CMG", "cost_basis": 100, "market_value": 90, "unrealized_pl": -10},
+        ]
+    }
+    owners = {"HLT": {"a": 0.02, "b": 0.01}}  # HLT was bought for a and b
+    wants = {"a": {"CMG": 100.0}, "b": {}, "c": {"HLT": 500.0}}  # c wants HLT now: not its stock
+    r = real_results(account, owners, wants)
+    assert round(r["a"]["profit"], 6) == 20 - 10 and round(r["b"]["profit"], 6) == 10
+    assert "c" not in r
+
+    log = [
+        {"date": "2026-12-21", "strategy": "a", "profit": 10.0},
+        {"date": "2026-12-21", "strategy": "a", "profit": 25.0},  # the day's last record wins
+    ]
+    c = real_curves(log, {"a": 12_500}, {"a": "2026-12-19"})["a"]
+    assert c["dates"] == ["2026-12-19", "2026-12-21"] and c["equity"] == [1.0, 1.002]

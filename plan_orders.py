@@ -23,6 +23,33 @@ from trading.engine.data import DEFAULT_SYMBOLS, load_bars, synthetic_universe
 PLAN_FILE = Path("runs/order_plan.json")
 EQUITY_LOG = Path("runs/equity.jsonl")
 ACCOUNT_FILE = Path("site/data/account.json")
+OWNERS_FILE = Path("site/data/owners.json")
+
+
+def save_owners(plan_file: Path = PLAN_FILE, out: Path = OWNERS_FILE) -> bool:
+    """Record which strategies own the account's stocks, before a new plan replaces the old one.
+
+    The account holds what the last sent plan bought, so each stock belongs to the strategies
+    that plan bought it for, in proportion to their slices. The dashboard splits each real
+    position this way. Returns whether owners were written.
+    """
+    from send_orders import sent_ids
+
+    if not plan_file.exists():
+        return False
+    plan = json.loads(plan_file.read_text(encoding="utf-8"))
+    targets = plan.get("strategy_targets") or {}
+    if plan.get("synthetic") or not targets or plan.get("created") not in sent_ids():
+        return False
+    owners: dict[str, dict[str, float]] = {}
+    for name, slices in targets.items():
+        for sym, w in slices.items():
+            if w > 0:
+                owners.setdefault(sym, {})[name] = w
+    out.parent.mkdir(parents=True, exist_ok=True)
+    data = {"plan": plan["created"], "owners": dict(sorted(owners.items()))}
+    out.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
+    return True
 
 
 def main(argv=None) -> int:
@@ -81,6 +108,8 @@ def main(argv=None) -> int:
                     "positions": len(positions),
                 }
                 f.write(json.dumps(entry) + "\n")
+            if save_owners():
+                print(f"Stock owners saved to {OWNERS_FILE} from the last sent plan")
             ACCOUNT_FILE.parent.mkdir(parents=True, exist_ok=True)
             ACCOUNT_FILE.write_text(
                 json.dumps(account_snapshot(client), indent=1) + "\n", encoding="utf-8"
