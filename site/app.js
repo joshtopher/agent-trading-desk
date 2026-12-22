@@ -960,7 +960,7 @@ function multiChart({ series, label }) {
                 h("i", { class: "key-line", style: `--c:${ser.color}` }),
                 ser.name,
               ),
-              h("span", { class: "legend-n" }, pct(ser.values.at(-1))),
+              h("span", { class: "legend-n" }, pct(ser.values.at(-1), 2)),
             ),
           ),
         )
