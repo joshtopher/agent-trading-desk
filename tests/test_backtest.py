@@ -51,3 +51,22 @@ def test_gate():
     weak = BacktestResult(0.0, 0.5, 0.3, 5, 126)
     reasons = " ".join(check_bar(weak, base).reasons)
     assert "no_edge" in reasons and "too_risky" in reasons and "too_few_trades" in reasons
+
+
+def test_bars_reach_the_day_that_just_closed():
+    from datetime import UTC, date, datetime
+
+    import pandas as pd
+
+    from trading.engine.data import _bars_end, drop_unfinished_day
+
+    # 4:30 PM in New York, Monday Dec 21: Monday's bar must be included
+    after_close = datetime(2026, 12, 21, 21, 30, tzinfo=UTC)
+    assert _bars_end(None, after_close) > datetime(2026, 12, 21, 21, 0, tzinfo=UTC)
+    assert _bars_end(date(2026, 12, 18)) == datetime(2026, 12, 19, tzinfo=UTC)
+
+    idx = pd.to_datetime(["2026-12-18", "2026-12-21"])
+    df = pd.DataFrame({"close": [1.0, 2.0]}, index=idx)
+    assert len(drop_unfinished_day(df, after_close)) == 2
+    midday = datetime(2026, 12, 21, 17, 0, tzinfo=UTC)  # noon in New York
+    assert list(drop_unfinished_day(df, midday)["close"]) == [1.0]

@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import os
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
@@ -129,7 +130,32 @@ def _client():
     return StockHistoricalDataClient(key, secret)
 
 
-def fetch_bars(symbol: str, start: date, end: date) -> pd.DataFrame:
+NEW_YORK = ZoneInfo("America/New_York")
+# Alpaca's free plan refuses the last 15 minutes of data, so requests stop a bit before now.
+RECENT_DATA_DELAY = timedelta(minutes=16)
+
+
+def _bars_end(end: date | None, now: datetime | None = None) -> datetime:
+    """Where a request for bars stops.
+
+    A given end date is read as "through that day". With no end date, it's now, minus the
+    delay Alpaca's free plan needs. (It used to be today's date at midnight UTC, which left out
+    the day that had just closed, so the daily run planned on the day before's prices.)
+    """
+    if end is not None:
+        return datetime.combine(end + timedelta(days=1), datetime.min.time(), tzinfo=UTC)
+    return (now or datetime.now(UTC)) - RECENT_DATA_DELAY
+
+
+def drop_unfinished_day(df: pd.DataFrame, now: datetime | None = None) -> pd.DataFrame:
+    """Leave out today's bar while the market is still open: it isn't a full day yet."""
+    ny = (now or datetime.now(UTC)).astimezone(NEW_YORK)
+    if ny.hour < 16 and len(df) and df.index[-1].date() == ny.date():
+        return df.iloc[:-1]
+    return df
+
+
+def fetch_bars(symbol: str, start: date, end: date | None = None) -> pd.DataFrame:
     from alpaca.data.enums import DataFeed
     from alpaca.data.requests import StockBarsRequest
     from alpaca.data.timeframe import TimeFrame
@@ -138,7 +164,7 @@ def fetch_bars(symbol: str, start: date, end: date) -> pd.DataFrame:
         symbol_or_symbols=symbol,
         timeframe=TimeFrame.Day,
         start=datetime.combine(start, datetime.min.time(), tzinfo=UTC),
-        end=datetime.combine(end, datetime.min.time(), tzinfo=UTC),
+        end=_bars_end(end),
         feed=DataFeed.IEX,
     )
     df = _client().get_stock_bars(request).df
@@ -147,7 +173,7 @@ def fetch_bars(symbol: str, start: date, end: date) -> pd.DataFrame:
     df = df.reset_index()
     df.index = pd.DatetimeIndex(pd.to_datetime(df["timestamp"]).dt.tz_convert(None).dt.normalize())
     df.index.name = "date"
-    return df[COLUMNS].astype(float)
+    return drop_unfinished_day(df[COLUMNS].astype(float))
 
 
 def load_bars(
@@ -157,8 +183,10 @@ def load_bars(
     cache_dir: str | Path = "data/bars",
     refresh: bool = False,
 ) -> dict[str, pd.DataFrame]:
-    """Return {symbol: bars}, reading from the cache when it exists."""
-    end = end or date.today()
+    """Return {symbol: bars}, reading from the cache when it exists.
+
+    With no end date, bars run through the last finished trading day.
+    """
     cache = Path(cache_dir)
     cache.mkdir(parents=True, exist_ok=True)
     out = {}
