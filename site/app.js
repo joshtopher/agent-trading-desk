@@ -1177,14 +1177,14 @@ function roster() {
       h(
         "li",
         {
-          class: `seg seg-${tone(r.gain_pct)}${r.status === "probation" ? " seg-probation" : ""}${share < 0.07 ? " seg-narrow" : ""}`,
+          class: `seg seg-${tone(realGain(r))}${r.status === "probation" ? " seg-probation" : ""}${share < 0.07 ? " seg-narrow" : ""}`,
           style: `flex-grow:${share}`,
         },
         h(
           "a",
           {
             href: `#/s/${encodeURIComponent(r.name)}`,
-            "aria-label": `${words(r.name)}: ${usd(r.sleeve_usd)}, ${pct(r.gain_pct)}`,
+            "aria-label": `${words(r.name)}: ${usd(r.sleeve_usd)}, ${pct(realGain(r), 2)}`,
           },
           h("span", { class: "seg-name" }, words(r.name)),
           h("span", { class: "seg-figs" }, `${usd(r.sleeve_usd)}`),
