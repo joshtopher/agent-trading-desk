@@ -66,20 +66,20 @@ Numbers from the newest recheck, on the unseen months, with the wash sale rule.
 
 | Strategy | Return | Sharpe | Worst drop | Trades |
 | --- | --- | --- | --- | --- |
-| Buy and hold (benchmark) | 0.9% | 0.18 | 9.9% | 1 |
+| Buy and hold (benchmark) | 0.6% | 0.16 | 9.9% | 1 |
 | market_ten_day_low_rebound | 3.6% | 2.43 | 0.8% | 948 |
-| vol_scaled_weekly_drop_reversal | 1.4% | 1.78 | 0.7% | 198 |
-| idiosyncratic_lag_snapback | 0.7% | 1.39 | 0.6% | 223 |
-| fed_calm_five_day_low_rebound | 0.8% | 1.12 | 0.4% | 178 |
-| volume_capitulation_reversal | 1.1% | 1.09 | 0.7% | 368 |
-| down_streak_reversal | 0.8% | 0.99 | 0.6% | 531 |
-| gap_down_uptrend_reversal | 1.4% | 0.98 | 1.0% | 921 |
-| bollinger_lower_band_uptrend_snapback | 0.7% | 0.95 | 0.8% | 195 |
-| fifteen_day_low_uptrend_bounce (benched) | 0.9% | 0.84 | 1.4% | 513 |
+| vol_scaled_weekly_drop_reversal | 1.5% | 1.87 | 0.7% | 203 |
+| idiosyncratic_lag_snapback | 0.8% | 1.62 | 0.6% | 224 |
+| fed_calm_five_day_low_rebound | 0.8% | 1.20 | 0.4% | 178 |
+| down_streak_reversal | 0.9% | 1.09 | 0.6% | 533 |
+| volume_capitulation_reversal | 1.0% | 1.03 | 0.7% | 367 |
+| bollinger_lower_band_uptrend_snapback | 0.8% | 0.96 | 0.8% | 196 |
+| fifteen_day_low_uptrend_bounce (benched) | 0.9% | 0.84 | 1.4% | 510 |
+| gap_down_uptrend_reversal | 1.1% | 0.81 | 1.0% | 919 |
 | turn_of_month_uptrend (benched) | 1.6% | 0.80 | 1.2% | 602 |
-| prior_low_break_uptrend_snapback (benched) | 1.2% | 0.70 | 1.3% | 1062 |
-| intraday_selloff_uptrend_rebound (benched) | 0.7% | 0.66 | 0.6% | 606 |
-| rsi2_pullback_uptrend (benched) | 0.7% | 0.55 | 1.3% | 604 |
+| intraday_selloff_uptrend_rebound (benched) | 0.7% | 0.70 | 0.6% | 606 |
+| prior_low_break_uptrend_snapback (benched) | 0.9% | 0.57 | 1.3% | 1056 |
+| rsi2_pullback_uptrend (benched) | 0.8% | 0.57 | 1.3% | 604 |
 | market_bollinger_stretch_rebound (benched) | 1.5% | 0.53 | 3.2% | 378 |
 
 **Latest rejections**
@@ -168,29 +168,29 @@ Setup: three repo secrets. `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`,
 subscription), and `ALPACA_API_KEY` and `ALPACA_SECRET_KEY` (paper account keys).
 
 <!-- live:start -->
-Last run: 2026-12-22 02:50 UTC.
-Paper account: $99,980.74 (-0.0% since the first run).
+Last run: 2026-12-23 00:13 UTC.
+Paper account: $99,857.48 (-0.1% since the first run).
 
 8 strategies trading, 6 on the bench. Gain is each sleeve's own return since it opened.
 
 | Strategy | Status | Sleeve | Share | Gain | Sharpe today |
 | --- | --- | --- | --- | --- | --- |
-| volume_capitulation_reversal | live | $12,503 | 13% | +0.0% | 1.09 |
-| fed_calm_five_day_low_rebound | live | $12,502 | 13% | +0.0% | 1.12 |
-| market_ten_day_low_rebound | live | $12,502 | 13% | +0.0% | 2.43 |
-| down_streak_reversal | live | $12,501 | 13% | -0.0% | 0.99 |
-| idiosyncratic_lag_snapback | live | $12,497 | 12% | -0.0% | 1.39 |
-| gap_down_uptrend_reversal | live | $12,495 | 12% | -0.1% | 0.98 |
-| vol_scaled_weekly_drop_reversal | live | $12,494 | 12% | -0.1% | 1.78 |
-| bollinger_lower_band_uptrend_snapback | live | $12,487 | 12% | -0.1% | 0.95 |
+| idiosyncratic_lag_snapback | live | $12,492 | 13% | +0.1% | 1.62 |
+| volume_capitulation_reversal | live | $12,488 | 13% | +0.1% | 1.03 |
+| down_streak_reversal | live | $12,485 | 13% | +0.0% | 1.09 |
+| vol_scaled_weekly_drop_reversal | live | $12,484 | 13% | +0.0% | 1.87 |
+| fed_calm_five_day_low_rebound | live | $12,482 | 12% | +0.0% | 1.20 |
+| market_ten_day_low_rebound | live | $12,482 | 12% | +0.0% | 2.43 |
+| gap_down_uptrend_reversal | live | $12,474 | 12% | -0.1% | 0.81 |
+| bollinger_lower_band_uptrend_snapback | live | $12,469 | 12% | -0.1% | 0.96 |
 | Unused cash | | $0 | 0% | | |
 
 **On the bench** (rechecked daily, back when a spot opens)
 
 - fifteen_day_low_uptrend_bounce, since 2026-12-20: passes today
 - turn_of_month_uptrend, since 2026-12-20: passes today
-- prior_low_break_uptrend_snapback, since 2026-12-20: passes today
 - intraday_selloff_uptrend_rebound, since 2026-12-20: passes today
+- prior_low_break_uptrend_snapback, since 2026-12-20: passes today
 - rsi2_pullback_uptrend, since 2026-12-20: passes today
 - market_bollinger_stretch_rebound, since 2026-12-20: passes today
 
