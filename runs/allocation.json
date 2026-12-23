@@ -1,15 +1,18 @@
 {
-  "ts": "2026-12-23T00:13:11+00:00",
+  "ts": "2026-12-23T01:37:39+00:00",
   "weights": {
     "bollinger_lower_band_uptrend_snapback": 0.1249,
     "down_streak_reversal": 0.125,
     "fed_calm_five_day_low_rebound": 0.125,
-    "gap_down_uptrend_reversal": 0.1249,
     "idiosyncratic_lag_snapback": 0.1251,
     "market_ten_day_low_rebound": 0.125,
     "vol_scaled_weekly_drop_reversal": 0.125,
-    "volume_capitulation_reversal": 0.1251
+    "volume_capitulation_reversal": 0.1251,
+    "flat_price_volume_shock_premium": 0.03
   },
-  "cash": 0.0,
-  "events": []
+  "cash": 0.0949,
+  "events": [
+    "closed gap_down_uptrend_reversal's sleeve into the reserve",
+    "opened flat_price_volume_shock_premium with $2,995 (probation)"
+  ]
 }

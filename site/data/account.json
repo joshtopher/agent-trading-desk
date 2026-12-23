@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-23T00:26:52+00:00",
+ "updated": "2026-12-23T01:51:12+00:00",
  "source": "daily run",
- "equity": 99857.15,
+ "equity": 99839.97,
  "last_equity": 99974.33,
  "cash": 29761.2,
  "positions": [
@@ -9,21 +9,21 @@
    "symbol": "AAPL",
    "qty": 1.661,
    "avg_entry_price": 345.14,
-   "current_price": 341.22,
-   "market_value": 566.77,
+   "current_price": 340.61,
+   "market_value": 565.75,
    "cost_basis": 573.28,
-   "unrealized_pl": -6.51,
-   "unrealized_plpc": -0.01136
+   "unrealized_pl": -7.52,
+   "unrealized_plpc": -0.01313
   },
   {
    "symbol": "ABBV",
    "qty": 1.977,
    "avg_entry_price": 292.2,
-   "current_price": 288.17,
-   "market_value": 569.71,
+   "current_price": 289.0,
+   "market_value": 571.35,
    "cost_basis": 577.68,
-   "unrealized_pl": -7.97,
-   "unrealized_plpc": -0.01379
+   "unrealized_pl": -6.33,
+   "unrealized_plpc": -0.01095
   },
   {
    "symbol": "BBY",
@@ -49,11 +49,11 @@
    "symbol": "CMG",
    "qty": 54.232,
    "avg_entry_price": 36.3157,
-   "current_price": 36.8,
-   "market_value": 1995.74,
+   "current_price": 37.0,
+   "market_value": 2006.58,
    "cost_basis": 1969.47,
-   "unrealized_pl": 26.26,
-   "unrealized_plpc": 0.01334
+   "unrealized_pl": 37.11,
+   "unrealized_plpc": 0.01884
   },
   {
    "symbol": "COST",
@@ -89,11 +89,11 @@
    "symbol": "DIS",
    "qty": 14.967,
    "avg_entry_price": 131.8497,
-   "current_price": 132.15,
-   "market_value": 1977.89,
+   "current_price": 132.18,
+   "market_value": 1978.34,
    "cost_basis": 1973.39,
-   "unrealized_pl": 4.49,
-   "unrealized_plpc": 0.00228
+   "unrealized_pl": 4.94,
+   "unrealized_plpc": 0.0025
   },
   {
    "symbol": "HAS",
@@ -109,11 +109,11 @@
    "symbol": "HD",
    "qty": 3.81,
    "avg_entry_price": 330.0,
-   "current_price": 330.44,
-   "market_value": 1258.98,
+   "current_price": 330.42,
+   "market_value": 1258.9,
    "cost_basis": 1257.3,
-   "unrealized_pl": 1.68,
-   "unrealized_plpc": 0.00133
+   "unrealized_pl": 1.6,
+   "unrealized_plpc": 0.00127
   },
   {
    "symbol": "HLT",
@@ -139,11 +139,11 @@
    "symbol": "JNJ",
    "qty": 2.231,
    "avg_entry_price": 257.99,
-   "current_price": 254.41,
-   "market_value": 567.59,
+   "current_price": 254.7,
+   "market_value": 568.24,
    "cost_basis": 575.58,
-   "unrealized_pl": -7.99,
-   "unrealized_plpc": -0.01388
+   "unrealized_pl": -7.34,
+   "unrealized_plpc": -0.01275
   },
   {
    "symbol": "KR",
@@ -159,11 +159,11 @@
    "symbol": "LLY",
    "qty": 7.496,
    "avg_entry_price": 1336.0,
-   "current_price": 1320.6,
-   "market_value": 9899.22,
+   "current_price": 1318.6,
+   "market_value": 9884.23,
    "cost_basis": 10014.66,
-   "unrealized_pl": -115.44,
-   "unrealized_plpc": -0.01153
+   "unrealized_pl": -130.43,
+   "unrealized_plpc": -0.01302
   },
   {
    "symbol": "LYV",
@@ -189,11 +189,11 @@
    "symbol": "MCD",
    "qty": 2.016,
    "avg_entry_price": 285.5392,
-   "current_price": 283.91,
-   "market_value": 572.36,
+   "current_price": 283.46,
+   "market_value": 571.46,
    "cost_basis": 575.65,
-   "unrealized_pl": -3.28,
-   "unrealized_plpc": -0.00571
+   "unrealized_pl": -4.19,
+   "unrealized_plpc": -0.00728
   },
   {
    "symbol": "MRK",
@@ -209,21 +209,21 @@
    "symbol": "MU",
    "qty": 2.231,
    "avg_entry_price": 750.64,
-   "current_price": 779.8,
-   "market_value": 1739.73,
+   "current_price": 772.35,
+   "market_value": 1723.11,
    "cost_basis": 1674.68,
-   "unrealized_pl": 65.06,
-   "unrealized_plpc": 0.03885
+   "unrealized_pl": 48.44,
+   "unrealized_plpc": 0.02892
   },
   {
    "symbol": "RL",
    "qty": 1.492,
    "avg_entry_price": 383.93,
-   "current_price": 377.34,
-   "market_value": 562.99,
+   "current_price": 378.01,
+   "market_value": 563.99,
    "cost_basis": 572.82,
-   "unrealized_pl": -9.83,
-   "unrealized_plpc": -0.01716
+   "unrealized_pl": -8.83,
+   "unrealized_plpc": -0.01542
   },
   {
    "symbol": "SBUX",
@@ -239,21 +239,21 @@
    "symbol": "TGT",
    "qty": 3.568,
    "avg_entry_price": 160.5821,
-   "current_price": 160.75,
-   "market_value": 573.56,
+   "current_price": 160.9258,
+   "market_value": 574.18,
    "cost_basis": 572.96,
-   "unrealized_pl": 0.6,
-   "unrealized_plpc": 0.00105
+   "unrealized_pl": 1.23,
+   "unrealized_plpc": 0.00214
   },
   {
    "symbol": "TXRH",
    "qty": 3.16,
    "avg_entry_price": 182.8275,
-   "current_price": 179.19,
-   "market_value": 566.24,
+   "current_price": 179.51,
+   "market_value": 567.25,
    "cost_basis": 577.73,
-   "unrealized_pl": -11.49,
-   "unrealized_plpc": -0.0199
+   "unrealized_pl": -10.48,
+   "unrealized_plpc": -0.01815
   },
   {
    "symbol": "ULTA",
@@ -269,11 +269,11 @@
    "symbol": "WMT",
    "qty": 21.687,
    "avg_entry_price": 122.7357,
-   "current_price": 122.85,
-   "market_value": 2664.25,
+   "current_price": 122.86,
+   "market_value": 2664.46,
    "cost_basis": 2661.77,
-   "unrealized_pl": 2.48,
-   "unrealized_plpc": 0.00093
+   "unrealized_pl": 2.7,
+   "unrealized_plpc": 0.00101
   }
  ]
 }

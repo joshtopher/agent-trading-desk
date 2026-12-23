@@ -6,11 +6,11 @@
 {"date": "2026-12-21", "strategy": "idiosyncratic_lag_snapback", "paid": 351.84, "value": 349.02, "profit": -2.82}
 {"date": "2026-12-21", "strategy": "market_ten_day_low_rebound", "paid": 0.0, "value": 0.0, "profit": 0.0}
 {"date": "2026-12-21", "strategy": "fed_calm_five_day_low_rebound", "paid": 0.0, "value": 0.0, "profit": 0.0}
-{"date": "2026-12-22", "strategy": "down_streak_reversal", "paid": 10466.51, "value": 10428.82, "profit": -37.69}
-{"date": "2026-12-22", "strategy": "volume_capitulation_reversal", "paid": 11152.0, "value": 11181.48, "profit": 29.48}
-{"date": "2026-12-22", "strategy": "gap_down_uptrend_reversal", "paid": 11869.04, "value": 11927.87, "profit": 58.83}
-{"date": "2026-12-22", "strategy": "vol_scaled_weekly_drop_reversal", "paid": 12137.43, "value": 12109.23, "profit": -28.21}
-{"date": "2026-12-22", "strategy": "bollinger_lower_band_uptrend_snapback", "paid": 12180.74, "value": 12086.1, "profit": -94.65}
-{"date": "2026-12-22", "strategy": "idiosyncratic_lag_snapback", "paid": 12433.93, "value": 12362.46, "profit": -71.45}
+{"date": "2026-12-22", "strategy": "down_streak_reversal", "paid": 12412.26, "value": 12351.4, "profit": -60.86}
+{"date": "2026-12-22", "strategy": "volume_capitulation_reversal", "paid": 13089.21, "value": 13144.46, "profit": 55.25}
+{"date": "2026-12-22", "strategy": "vol_scaled_weekly_drop_reversal", "paid": 12257.26, "value": 12238.23, "profit": -19.04}
+{"date": "2026-12-22", "strategy": "bollinger_lower_band_uptrend_snapback", "paid": 15611.31, "value": 15466.89, "profit": -144.42}
+{"date": "2026-12-22", "strategy": "idiosyncratic_lag_snapback", "paid": 13394.41, "value": 13320.81, "profit": -73.58}
 {"date": "2026-12-22", "strategy": "market_ten_day_low_rebound", "paid": 0.0, "value": 0.0, "profit": 0.0}
 {"date": "2026-12-22", "strategy": "fed_calm_five_day_low_rebound", "paid": 0.0, "value": 0.0, "profit": 0.0}
+{"date": "2026-12-22", "strategy": "flat_price_volume_shock_premium", "paid": 0.0, "value": 0.0, "profit": 0.0}
