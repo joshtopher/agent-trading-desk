@@ -57,6 +57,10 @@ Strategies trade a fixed list of 100 US stocks (`trading/stocks/engine/data.py`)
 - **Easy to trade:** all are heavily traded on US exchanges, so prices are real and orders fill.
 - **SPY included:** a fund holding the 500 biggest US companies, used as "the market".
 
+A company that stops trading is left out of new orders at once, then replaced under the same rules,
+so there are always 100. Garmin replaced Roku, another consumer electronics company, after Fox
+bought Roku on Nov 6, 2026.
+
 ## Results
 
 Strategies still in play (trading or on the bench), against buy and hold.

@@ -65,7 +65,7 @@ DEFAULT_SYMBOLS = (
     "SBUX",
     "PYPL",
     "ETSY",
-    "ROKU",
+    "GRMN",
     "LULU",
     "CMG",
     "F",

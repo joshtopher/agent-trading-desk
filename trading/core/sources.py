@@ -66,7 +66,7 @@ ARTICLES = {
     "SBUX": "Starbucks",
     "PYPL": "PayPal",
     "ETSY": "Etsy",
-    "ROKU": "Roku,_Inc.",
+    "GRMN": "Garmin",
     "LULU": "Lululemon_Athletica",
     "CMG": "Chipotle_Mexican_Grill",
     "F": "Ford_Motor_Company",
