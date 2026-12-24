@@ -81,7 +81,7 @@ def main(argv=None) -> int:
 
     client = None
     avg_cost = {}
-    fractionable = None
+    tradable = fractionable = None
     if args.synthetic:
         bars = synthetic_universe()
         equity, last_equity, positions = args.equity, args.equity, {}
@@ -89,9 +89,9 @@ def main(argv=None) -> int:
     else:
         from trading.core.alpaca_paper import (
             account_snapshot,
-            fractionable_symbols,
             paper_client,
             read_account,
+            tradable_symbols,
         )
 
         bars = load_bars(DEFAULT_SYMBOLS, refresh=True)
@@ -101,10 +101,10 @@ def main(argv=None) -> int:
         avg_cost = account.avg_cost
         print(f"Paper account: equity ${equity:,.2f}, {len(positions)} open positions")
         try:
-            fractionable = fractionable_symbols(client, bars)
+            tradable, fractionable = tradable_symbols(client, bars)
             print(f"{len(fractionable)} of {len(bars)} stocks can be bought in fractions")
         except Exception as exc:  # whole shares only if the broker can't say
-            print(f"Couldn't read which stocks allow fractions ({exc}); whole shares only")
+            print(f"Couldn't read which stocks the broker trades ({exc}); whole shares only")
         if args.log_equity:
             EQUITY_LOG.parent.mkdir(parents=True, exist_ok=True)
             with EQUITY_LOG.open("a", encoding="utf-8") as f:
@@ -124,7 +124,7 @@ def main(argv=None) -> int:
 
     symbols = sorted(bars)
     limits = RiskLimits()
-    signals, notes = latest_signals(Path(args.approved), bars)
+    signals, notes = latest_signals(Path(args.approved), bars, tradable or None)
     strategy_weights = None
     if args.allocation:
         strategy_weights = json.loads(Path(args.allocation).read_text(encoding="utf-8"))["weights"]

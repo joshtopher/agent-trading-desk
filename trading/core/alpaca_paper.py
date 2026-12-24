@@ -54,8 +54,8 @@ def read_account(client) -> Account:
     return Account(float(account.equity), float(account.last_equity), positions, avg_cost)
 
 
-def fractionable_symbols(client, symbols) -> set[str]:
-    """The symbols the broker lets us buy in fractions of a share."""
+def tradable_symbols(client, symbols) -> tuple[set[str], set[str]]:
+    """(the symbols the broker trades, the ones of those it sells in fractions of a share)."""
     from alpaca.trading.enums import AssetClass, AssetStatus
     from alpaca.trading.requests import GetAssetsRequest
 
@@ -63,7 +63,8 @@ def fractionable_symbols(client, symbols) -> set[str]:
     assets = client.get_all_assets(
         GetAssetsRequest(status=AssetStatus.ACTIVE, asset_class=AssetClass.US_EQUITY)
     )
-    return {a.symbol for a in assets if a.symbol in wanted and a.fractionable and a.tradable}
+    found = [a for a in assets if a.symbol in wanted and a.tradable]
+    return {a.symbol for a in found}, {a.symbol for a in found if a.fractionable}
 
 
 def _num(x, n=4):

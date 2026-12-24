@@ -198,6 +198,21 @@ def real_prices(symbols, now: datetime | None = None) -> dict[str, float]:
     return {s: float(p) for s, p in closes.items()}
 
 
+STOPPED_DAYS = 3  # trading days with no price before a stock counts as gone, not just paused
+
+
+def stopped(bars: dict[str, pd.DataFrame]) -> dict[str, str]:
+    """{stock: its last day with a price}, for stocks that no longer trade, such as a company that
+    was bought. A strategy's last signal for one would otherwise stand forever."""
+    days = sorted(set().union(*(df.index[-STOPPED_DAYS - 1 :] for df in bars.values())))
+    if len(days) <= STOPPED_DAYS:
+        return {}
+    cutoff = days[-STOPPED_DAYS]
+    return {
+        s: f"{df.index[-1]:%Y-%m-%d}" for s, df in sorted(bars.items()) if df.index[-1] < cutoff
+    }
+
+
 def _fresh(path: Path) -> bool:
     """Whether a saved file is from today. An older one can't be reused or added to: every split
     or dividend since then changes all the prices before it."""

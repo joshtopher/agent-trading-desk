@@ -1,6 +1,8 @@
+import pandas as pd
 import pytest
 
-from trading.stocks.engine.data import synthetic_universe
+from trading.stocks.desk import holdings
+from trading.stocks.engine.data import stopped, synthetic_universe
 from trading.stocks.planner import plan_orders, target_weights
 from trading.stocks.risk import RiskLimits, daily_loss_hit
 from trading.stocks.signals import latest_signals
@@ -100,6 +102,27 @@ def test_latest_signals_skips_strategies_that_now_fail(tmp_path):
     signals, notes = latest_signals(tmp_path, synthetic_universe(("AAA", "BBB"), n=300))
     assert signals == {"good": {"AAA": 1.0, "BBB": 1.0}}
     assert "bad" in notes[0]
+
+
+def test_a_stock_that_no_longer_trades_takes_no_money(tmp_path):
+    """A company that was bought keeps its last signal forever, so it has to be left out."""
+    (tmp_path / "hold.py").write_text(
+        "import pandas as pd\n\ndef generate_signals(bars):\n"
+        "    return pd.Series(1.0, index=bars.index)\n"
+    )
+    bars = synthetic_universe(("AAA", "GONE", "HALTED", "REFUSED"), n=300)
+    bars["GONE"] = bars["GONE"].iloc[:-30]
+    bars["HALTED"] = bars["HALTED"].iloc[:-1]  # one day without a price is only a pause
+    assert list(stopped(bars)) == ["GONE"]
+
+    signals, notes = latest_signals(tmp_path, bars, tradable={"AAA", "GONE", "HALTED"})
+    assert signals == {"hold": {"AAA": 1.0, "HALTED": 1.0}}
+    assert "GONE: left out, no prices since" in notes[0] and "REFUSED: left out" in notes[1]
+    weights = target_weights(signals, sorted(bars), RiskLimits(max_position_pct=1.0))
+    assert weights == {"AAA": 0.5, "HALTED": 0.5, "GONE": 0.0, "REFUSED": 0.0}
+
+    positions = {s: pd.Series(1.0, index=df.index) for s, df in bars.items()}
+    assert {h["symbol"] for h in holdings(positions, bars, 300.0)} == set(bars) - {"GONE"}
 
 
 def test_each_strategy_invests_its_whole_share():

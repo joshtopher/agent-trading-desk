@@ -10,6 +10,7 @@ from trading.core.desk import Desk
 from trading.core.history import _round
 from trading.core.metrics import BacktestResult
 from trading.stocks.engine import backtest, evaluate
+from trading.stocks.engine.data import stopped
 from trading.stocks.strategies.baselines import buy_and_hold
 
 
@@ -21,7 +22,7 @@ def holdings(positions: dict[str, pd.Series], bars: dict[str, pd.DataFrame], dol
     account's real positions between strategies. "since" is the first day of its current run
     in the stock, and "entry_price" that day's close.
     """
-    symbols = sorted(positions)
+    symbols = sorted(set(positions) - set(stopped(bars)))
     latest = {
         s: float(positions[s].reindex(bars[s]["close"].index).fillna(0.0).iloc[-1]) for s in symbols
     }

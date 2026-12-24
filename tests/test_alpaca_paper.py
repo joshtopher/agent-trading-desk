@@ -55,7 +55,7 @@ def test_fractional_order_request(tmp_path):
 
 
 def test_account_snapshot_and_fractionable():
-    from trading.core.alpaca_paper import account_snapshot, fractionable_symbols
+    from trading.core.alpaca_paper import account_snapshot, tradable_symbols
 
     class Client(FakeClient):
         def get_account(self):
@@ -85,4 +85,4 @@ def test_account_snapshot_and_fractionable():
     snap = account_snapshot(Client())
     assert snap["cash"] == 97800.5 and snap["positions"][0]["unrealized_pl"] == 4
     assert "id" not in snap and "account_number" not in snap
-    assert fractionable_symbols(Client(), ["CMG", "XYZ"]) == {"CMG"}
+    assert tradable_symbols(Client(), ["CMG", "XYZ", "GONE"]) == ({"CMG", "XYZ"}, {"CMG"})
