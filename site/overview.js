@@ -323,15 +323,15 @@ export function outcome(row) {
 }
 
 // One mark per idea, in a row for each outcome. `href(outcome)` links a row to its ideas.
-export function ideaField(rows, href) {
+export function ideaField(rows, href, note = "It has to pass every check to trade.") {
   const n = {};
   for (const r of rows) n[outcome(r)] = (n[outcome(r)] || 0) + 1;
   const trading = n.trading || 0;
   return h(
     "section",
     { class: "field-box", "aria-label": "Every idea so far" },
-    h("h2", {}, `${rows.length} ideas, ${trading || "none"} trading`),
-    h("p", { class: "small" }, "Each mark is one idea an AI agent had. It has to pass every check to trade."),
+    h("h2", {}, `${rows.length} ideas, ${trading ? `${trading} trading` : "none passed"}`),
+    h("p", { class: "small" }, `Each mark is one idea an AI agent had. ${note}`),
     h(
       "ul",
       { class: "marks" },

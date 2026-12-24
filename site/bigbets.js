@@ -118,7 +118,7 @@ export function bigBets(roster, ideas, status) {
       " that only pay if a stock moves a lot, fast. Most bets lose everything they cost, and a rare one pays many times over. Test results start with $12,500 and cover the last 6 months.",
     ),
     roster?.strategies?.length ? trading(roster, ideas, live) : null,
-    madeBets(live),
+    ...(madeBets(live) || []),
     allIdeas(ideas),
   ];
 }

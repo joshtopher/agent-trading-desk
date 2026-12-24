@@ -258,8 +258,9 @@ function openContracts(status) {
   ];
 }
 
-function ideas(data) {
-  const off = data.strategies.filter((r) => !isOnRoster(r)).sort((a, b) => (b.tested || "").localeCompare(a.tested || ""));
+function ideas(data, trials) {
+  const trying = new Set((trials?.strategies || []).map((t) => t.name));
+  const off = data.strategies.filter((r) => !isOnRoster(r) && !trying.has(r.name)).sort((a, b) => (b.tested || "").localeCompare(a.tested || ""));
   if (!off.length) return null;
   return [
     h("h2", {}, "Ideas that aren't trading"),
@@ -311,7 +312,7 @@ export function optionsPage() {
           "div",
           { class: "hero-cols" },
           h("div", {}, accountOverview("The options practice account", () => ({ acct, history, saved: data })), h("p", { class: "small" }, tradingLine(status))),
-          data ? ideaField(data.strategies) : null,
+          data ? ideaField(data.strategies, null, "It has to pass every check, or be picked for a trial, to trade.") : null,
         ),
         "Loading the latest results.",
       ),
@@ -320,7 +321,7 @@ export function optionsPage() {
     h("section", {}, later((data, status, acct, history, extra) => onTrial(data, status, extra.trials))),
     h("section", {}, later((_, status) => openContracts(status))),
     h("section", {}, later((data, status, acct, history, extra) => bigBets(extra.roster, extra.big, status))),
-    h("section", {}, later((data) => (data ? ideas(data) : null))),
+    h("section", {}, later((data, status, acct, history, extra) => (data ? ideas(data, extra.trials) : null))),
     h(
       "details",
       { class: "plain-words" },
