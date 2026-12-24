@@ -28,7 +28,8 @@ minute, when to hold it. The desk picks the real contracts.
 
 - 21 stocks: 20 big ones whose options trade heavily, plus SPY.
 - Real option prices since February 2024, the oldest Alpaca has. Stock prices by the minute.
-- A strategy decides on one minute's prices and trades at the next minute's.
+- A strategy decides on one minute's prices and trades at the next minute's, using only contracts
+  that traded the day before.
 - It buys above and sells below the last trade, and pays fees, so results aren't too rosy.
 - The last 6 months are kept unseen, and a strategy has to beat just owning the stocks there.
 - After a position loses money, that stock is off limits for 30 days (the wash sale rule).

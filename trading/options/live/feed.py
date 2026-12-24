@@ -121,7 +121,7 @@ class Feed:
                 OPTION_QUOTES, symbols=",".join(contracts[i : i + 100]), feed="indicative"
             )
             for name, q in (page.get("quotes") or {}).items():
-                age = (now - pd.Timestamp(q["t"]).to_pydatetime()).total_seconds()
+                age = (pd.Timestamp(now) - pd.Timestamp(q["t"])).total_seconds()
                 if age <= MAX_QUOTE_AGE_S and q["ap"] > 0:
                     out[name] = (float(q["bp"]), float(q["ap"]))
         return out
