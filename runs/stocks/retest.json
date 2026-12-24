@@ -1,11 +1,11 @@
 {
- "ts": "2026-12-24T20:54:18+00:00",
+ "ts": "2026-12-24T21:59:55+00:00",
  "stocks": 100,
  "baseline": {
-  "total_return": 0.009,
-  "sharpe": 0.1887,
-  "max_drawdown": 0.0962,
-  "trades": 1,
+  "total_return": 0.016,
+  "sharpe": 0.2625,
+  "max_drawdown": 0.0966,
+  "trades": 0,
   "days": 126
  },
  "results": [
@@ -21,18 +21,18 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": 0.0101,
-    "sharpe": 1.1596,
-    "max_drawdown": 0.0071,
-    "trades": 206,
+    "total_return": 0.01,
+    "sharpe": 1.1404,
+    "max_drawdown": 0.0072,
+    "trades": 207,
     "days": 126
    },
    "train": {
-    "total_return": 0.1174,
-    "sharpe": 0.6825,
-    "max_drawdown": 0.0238,
-    "trades": 3105,
-    "days": 2131
+    "total_return": 0.1171,
+    "sharpe": 0.6817,
+    "max_drawdown": 0.0233,
+    "trades": 3115,
+    "days": 2132
    }
   },
   {
@@ -47,18 +47,18 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": 0.0103,
-    "sharpe": 1.2636,
+    "total_return": 0.0108,
+    "sharpe": 1.3204,
     "max_drawdown": 0.006,
-    "trades": 544,
+    "trades": 552,
     "days": 126
    },
    "train": {
-    "total_return": 0.0548,
-    "sharpe": 0.4199,
-    "max_drawdown": 0.032,
-    "trades": 6963,
-    "days": 2131
+    "total_return": 0.0591,
+    "sharpe": 0.4483,
+    "max_drawdown": 0.0341,
+    "trades": 6981,
+    "days": 2132
    }
   },
   {
@@ -73,18 +73,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": 0.0063,
-    "sharpe": 0.878,
-    "max_drawdown": 0.0046,
-    "trades": 184,
+    "total_return": 0.0064,
+    "sharpe": 0.8839,
+    "max_drawdown": 0.0043,
+    "trades": 187,
     "days": 126
    },
    "train": {
-    "total_return": 0.0154,
-    "sharpe": 0.1166,
-    "max_drawdown": 0.0451,
-    "trades": 4346,
-    "days": 2131
+    "total_return": 0.0117,
+    "sharpe": 0.091,
+    "max_drawdown": 0.0455,
+    "trades": 4356,
+    "days": 2132
    }
   },
   {
@@ -99,18 +99,18 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": 0.0002,
-    "sharpe": 0.0267,
-    "max_drawdown": 0.0207,
-    "trades": 396,
+    "total_return": 0.0039,
+    "sharpe": 0.2256,
+    "max_drawdown": 0.021,
+    "trades": 401,
     "days": 126
    },
    "train": {
-    "total_return": 0.1446,
-    "sharpe": 0.3067,
-    "max_drawdown": 0.1313,
-    "trades": 6414,
-    "days": 2131
+    "total_return": 0.1385,
+    "sharpe": 0.2964,
+    "max_drawdown": 0.1306,
+    "trades": 6450,
+    "days": 2132
    }
   },
   {
@@ -125,18 +125,18 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": 0.0076,
-    "sharpe": 1.4682,
-    "max_drawdown": 0.0066,
-    "trades": 230,
+    "total_return": 0.0098,
+    "sharpe": 1.8346,
+    "max_drawdown": 0.0059,
+    "trades": 238,
     "days": 126
    },
    "train": {
-    "total_return": 0.0613,
-    "sharpe": 0.5615,
+    "total_return": 0.0592,
+    "sharpe": 0.5457,
     "max_drawdown": 0.0144,
-    "trades": 4126,
-    "days": 2131
+    "trades": 4120,
+    "days": 2132
    }
   },
   {
@@ -151,18 +151,18 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": 0.0293,
-    "sharpe": 1.8112,
+    "total_return": 0.0277,
+    "sharpe": 1.7213,
     "max_drawdown": 0.0102,
-    "trades": 921,
+    "trades": 868,
     "days": 126
    },
    "train": {
-    "total_return": 0.2653,
-    "sharpe": 0.7474,
-    "max_drawdown": 0.0428,
-    "trades": 7868,
-    "days": 2131
+    "total_return": 0.2652,
+    "sharpe": 0.7481,
+    "max_drawdown": 0.0461,
+    "trades": 7946,
+    "days": 2132
    }
   },
   {
@@ -177,18 +177,18 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": 0.0095,
-    "sharpe": 1.2284,
+    "total_return": 0.0097,
+    "sharpe": 1.2483,
     "max_drawdown": 0.0072,
-    "trades": 215,
+    "trades": 214,
     "days": 126
    },
    "train": {
-    "total_return": 0.0551,
-    "sharpe": 0.3428,
-    "max_drawdown": 0.0341,
-    "trades": 3177,
-    "days": 2131
+    "total_return": 0.0579,
+    "sharpe": 0.3594,
+    "max_drawdown": 0.0346,
+    "trades": 3202,
+    "days": 2132
    }
   },
   {
@@ -203,18 +203,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": 0.0068,
-    "sharpe": 0.9419,
+    "total_return": 0.0057,
+    "sharpe": 0.7997,
     "max_drawdown": 0.0053,
-    "trades": 306,
+    "trades": 300,
     "days": 126
    },
    "train": {
-    "total_return": 0.0324,
-    "sharpe": 0.2164,
-    "max_drawdown": 0.0369,
-    "trades": 5012,
-    "days": 2131
+    "total_return": 0.0249,
+    "sharpe": 0.1694,
+    "max_drawdown": 0.0414,
+    "trades": 5025,
+    "days": 2132
    }
   },
   {
@@ -229,18 +229,18 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": 0.0094,
-    "sharpe": 0.8263,
-    "max_drawdown": 0.0144,
-    "trades": 540,
+    "total_return": 0.0109,
+    "sharpe": 0.9368,
+    "max_drawdown": 0.0134,
+    "trades": 550,
     "days": 126
    },
    "train": {
-    "total_return": 0.0581,
-    "sharpe": 0.2946,
-    "max_drawdown": 0.0398,
-    "trades": 6504,
-    "days": 2131
+    "total_return": 0.0554,
+    "sharpe": 0.2828,
+    "max_drawdown": 0.0394,
+    "trades": 6528,
+    "days": 2132
    }
   },
   {
@@ -255,18 +255,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": 0.0118,
-    "sharpe": 0.9407,
-    "max_drawdown": 0.0085,
-    "trades": 877,
+    "total_return": 0.0103,
+    "sharpe": 0.8092,
+    "max_drawdown": 0.009,
+    "trades": 879,
     "days": 126
    },
    "train": {
-    "total_return": 0.1539,
-    "sharpe": 0.6432,
-    "max_drawdown": 0.0307,
-    "trades": 11094,
-    "days": 2131
+    "total_return": 0.1488,
+    "sharpe": 0.6227,
+    "max_drawdown": 0.0309,
+    "trades": 11133,
+    "days": 2132
    }
   },
   {
@@ -281,18 +281,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": 0.0079,
-    "sharpe": 0.8249,
-    "max_drawdown": 0.0056,
-    "trades": 617,
+    "total_return": 0.0078,
+    "sharpe": 0.8057,
+    "max_drawdown": 0.0057,
+    "trades": 615,
     "days": 126
    },
    "train": {
-    "total_return": 0.0787,
-    "sharpe": 0.5314,
-    "max_drawdown": 0.0357,
-    "trades": 8754,
-    "days": 2131
+    "total_return": 0.0737,
+    "sharpe": 0.5037,
+    "max_drawdown": 0.0356,
+    "trades": 8776,
+    "days": 2132
    }
   },
   {
@@ -307,18 +307,18 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": 0.017,
-    "sharpe": 0.5833,
-    "max_drawdown": 0.0318,
+    "total_return": 0.0175,
+    "sharpe": 0.5934,
+    "max_drawdown": 0.0317,
     "trades": 394,
     "days": 126
    },
    "train": {
-    "total_return": 0.1934,
-    "sharpe": 0.6847,
-    "max_drawdown": 0.0494,
-    "trades": 2956,
-    "days": 2131
+    "total_return": 0.1884,
+    "sharpe": 0.6715,
+    "max_drawdown": 0.0497,
+    "trades": 2962,
+    "days": 2132
    }
   },
   {
@@ -333,18 +333,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": 0.0104,
-    "sharpe": 0.6303,
-    "max_drawdown": 0.0119,
-    "trades": 1041,
+    "total_return": 0.0088,
+    "sharpe": 0.5331,
+    "max_drawdown": 0.0122,
+    "trades": 1029,
     "days": 126
    },
    "train": {
-    "total_return": 0.1164,
-    "sharpe": 0.4258,
-    "max_drawdown": 0.0549,
-    "trades": 15673,
-    "days": 2131
+    "total_return": 0.119,
+    "sharpe": 0.4352,
+    "max_drawdown": 0.0541,
+    "trades": 15749,
+    "days": 2132
    }
   },
   {
@@ -360,17 +360,17 @@
    "stage_before": "review",
    "after": {
     "total_return": 0.0058,
-    "sharpe": 0.4569,
-    "max_drawdown": 0.0151,
-    "trades": 604,
+    "sharpe": 0.4508,
+    "max_drawdown": 0.0155,
+    "trades": 610,
     "days": 126
    },
    "train": {
-    "total_return": 0.1506,
-    "sharpe": 0.5799,
-    "max_drawdown": 0.0478,
-    "trades": 8574,
-    "days": 2131
+    "total_return": 0.1498,
+    "sharpe": 0.5793,
+    "max_drawdown": 0.0455,
+    "trades": 8593,
+    "days": 2132
    }
   },
   {
@@ -385,18 +385,18 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": 0.0161,
-    "sharpe": 0.7843,
-    "max_drawdown": 0.0127,
-    "trades": 620,
+    "total_return": 0.018,
+    "sharpe": 0.8618,
+    "max_drawdown": 0.0132,
+    "trades": 577,
     "days": 126
    },
    "train": {
-    "total_return": -0.0055,
-    "sharpe": 0.001,
-    "max_drawdown": 0.1048,
-    "trades": 8824,
-    "days": 2131
+    "total_return": -0.0051,
+    "sharpe": 0.0019,
+    "max_drawdown": 0.1055,
+    "trades": 8842,
+    "days": 2132
    }
   },
   {
@@ -411,18 +411,18 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": -0.0038,
-    "sharpe": -0.4521,
-    "max_drawdown": 0.0094,
-    "trades": 633,
+    "total_return": -0.0046,
+    "sharpe": -0.5461,
+    "max_drawdown": 0.01,
+    "trades": 630,
     "days": 126
    },
    "train": {
-    "total_return": 0.0808,
-    "sharpe": 0.4332,
-    "max_drawdown": 0.0537,
-    "trades": 9865,
-    "days": 2131
+    "total_return": 0.0807,
+    "sharpe": 0.4335,
+    "max_drawdown": 0.0525,
+    "trades": 9897,
+    "days": 2132
    }
   },
   {
@@ -437,18 +437,18 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": -0.0054,
-    "sharpe": -0.4296,
-    "max_drawdown": 0.018,
-    "trades": 530,
+    "total_return": -0.0053,
+    "sharpe": -0.4179,
+    "max_drawdown": 0.0191,
+    "trades": 534,
     "days": 126
    },
    "train": {
-    "total_return": 0.132,
-    "sharpe": 0.6062,
+    "total_return": 0.1248,
+    "sharpe": 0.583,
     "max_drawdown": 0.0279,
-    "trades": 7597,
-    "days": 2131
+    "trades": 7614,
+    "days": 2132
    }
   },
   {
@@ -463,18 +463,18 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": 0.01,
-    "sharpe": 1.028,
+    "total_return": 0.0107,
+    "sharpe": 1.0887,
     "max_drawdown": 0.006,
-    "trades": 266,
+    "trades": 271,
     "days": 126
    },
    "train": {
-    "total_return": 0.0479,
-    "sharpe": 0.3,
-    "max_drawdown": 0.0471,
-    "trades": 5121,
-    "days": 2131
+    "total_return": 0.0447,
+    "sharpe": 0.2806,
+    "max_drawdown": 0.0485,
+    "trades": 5143,
+    "days": 2132
    }
   },
   {
@@ -489,18 +489,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": 0.0001,
-    "sharpe": 0.0225,
-    "max_drawdown": 0.0151,
-    "trades": 260,
+    "total_return": 0.0003,
+    "sharpe": 0.0444,
+    "max_drawdown": 0.0154,
+    "trades": 266,
     "days": 126
    },
    "train": {
-    "total_return": 0.0919,
-    "sharpe": 0.4333,
-    "max_drawdown": 0.0345,
-    "trades": 3609,
-    "days": 2131
+    "total_return": 0.0898,
+    "sharpe": 0.4243,
+    "max_drawdown": 0.0349,
+    "trades": 3625,
+    "days": 2132
    }
   },
   {
@@ -515,18 +515,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0041,
-    "sharpe": -1.24,
+    "total_return": -0.0044,
+    "sharpe": -1.3515,
     "max_drawdown": 0.0066,
-    "trades": 63,
+    "trades": 64,
     "days": 126
    },
    "train": {
-    "total_return": 0.0075,
-    "sharpe": 0.1321,
-    "max_drawdown": 0.0166,
-    "trades": 911,
-    "days": 2131
+    "total_return": 0.0111,
+    "sharpe": 0.1966,
+    "max_drawdown": 0.0158,
+    "trades": 905,
+    "days": 2132
    }
   },
   {
@@ -541,18 +541,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0354,
-    "sharpe": -0.7792,
-    "max_drawdown": 0.055,
-    "trades": 306,
+    "total_return": -0.0339,
+    "sharpe": -0.7338,
+    "max_drawdown": 0.0554,
+    "trades": 304,
     "days": 126
    },
    "train": {
-    "total_return": 0.6442,
-    "sharpe": 0.7333,
-    "max_drawdown": 0.1212,
-    "trades": 4227,
-    "days": 2131
+    "total_return": 0.6526,
+    "sharpe": 0.7433,
+    "max_drawdown": 0.1208,
+    "trades": 4218,
+    "days": 2132
    }
   },
   {
@@ -567,18 +567,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": 0.0005,
-    "sharpe": 0.047,
-    "max_drawdown": 0.0268,
-    "trades": 348,
+    "total_return": -0.0022,
+    "sharpe": -0.0312,
+    "max_drawdown": 0.0284,
+    "trades": 350,
     "days": 126
    },
    "train": {
-    "total_return": 0.6271,
-    "sharpe": 0.8848,
-    "max_drawdown": 0.0915,
+    "total_return": 0.6301,
+    "sharpe": 0.8947,
+    "max_drawdown": 0.0901,
     "trades": 5968,
-    "days": 2131
+    "days": 2132
    }
   },
   {
@@ -593,18 +593,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0161,
-    "sharpe": -2.0625,
+    "total_return": -0.0157,
+    "sharpe": -1.9974,
     "max_drawdown": 0.0213,
-    "trades": 93,
+    "trades": 95,
     "days": 126
    },
    "train": {
-    "total_return": 0.1408,
-    "sharpe": 0.9313,
+    "total_return": 0.14,
+    "sharpe": 0.9298,
     "max_drawdown": 0.021,
-    "trades": 1261,
-    "days": 2131
+    "trades": 1259,
+    "days": 2132
    }
   },
   {
@@ -619,18 +619,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": 0.0004,
-    "sharpe": 0.1614,
+    "total_return": 0.0009,
+    "sharpe": 0.3433,
     "max_drawdown": 0.0038,
-    "trades": 75,
+    "trades": 78,
     "days": 126
    },
    "train": {
-    "total_return": 0.0041,
-    "sharpe": 0.1063,
+    "total_return": 0.0038,
+    "sharpe": 0.0981,
     "max_drawdown": 0.0082,
-    "trades": 1128,
-    "days": 2131
+    "trades": 1126,
+    "days": 2132
    }
   },
   {
@@ -645,18 +645,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0001,
-    "sharpe": -0.0265,
+    "total_return": -0.0,
+    "sharpe": -0.0091,
     "max_drawdown": 0.0049,
-    "trades": 42,
+    "trades": 41,
     "days": 126
    },
    "train": {
-    "total_return": 0.0216,
-    "sharpe": 0.682,
+    "total_return": 0.0211,
+    "sharpe": 0.6839,
     "max_drawdown": 0.005,
-    "trades": 740,
-    "days": 2131
+    "trades": 744,
+    "days": 2132
    }
   },
   {
@@ -671,18 +671,18 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": -0.0076,
-    "sharpe": -0.5367,
-    "max_drawdown": 0.0163,
-    "trades": 781,
+    "total_return": -0.0084,
+    "sharpe": -0.588,
+    "max_drawdown": 0.0174,
+    "trades": 780,
     "days": 126
    },
    "train": {
-    "total_return": 0.0937,
-    "sharpe": 0.3707,
-    "max_drawdown": 0.0473,
-    "trades": 11911,
-    "days": 2131
+    "total_return": 0.0942,
+    "sharpe": 0.3726,
+    "max_drawdown": 0.0464,
+    "trades": 11948,
+    "days": 2132
    }
   },
   {
@@ -697,18 +697,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": 0.0029,
-    "sharpe": 0.2062,
-    "max_drawdown": 0.0203,
-    "trades": 542,
+    "total_return": 0.0034,
+    "sharpe": 0.2351,
+    "max_drawdown": 0.0201,
+    "trades": 548,
     "days": 126
    },
    "train": {
-    "total_return": 0.1033,
-    "sharpe": 0.3899,
-    "max_drawdown": 0.0507,
-    "trades": 7268,
-    "days": 2131
+    "total_return": 0.0865,
+    "sharpe": 0.3344,
+    "max_drawdown": 0.0556,
+    "trades": 7259,
+    "days": 2132
    }
   },
   {
@@ -723,18 +723,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0133,
-    "sharpe": -0.8806,
-    "max_drawdown": 0.0258,
-    "trades": 283,
+    "total_return": -0.0131,
+    "sharpe": -0.8548,
+    "max_drawdown": 0.0252,
+    "trades": 286,
     "days": 126
    },
    "train": {
-    "total_return": 0.1059,
-    "sharpe": 0.3828,
-    "max_drawdown": 0.049,
-    "trades": 3618,
-    "days": 2131
+    "total_return": 0.0988,
+    "sharpe": 0.3627,
+    "max_drawdown": 0.0504,
+    "trades": 3585,
+    "days": 2132
    }
   },
   {
@@ -749,18 +749,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0597,
-    "sharpe": -2.1645,
-    "max_drawdown": 0.0631,
-    "trades": 255,
+    "total_return": -0.0588,
+    "sharpe": -2.1328,
+    "max_drawdown": 0.0626,
+    "trades": 256,
     "days": 126
    },
    "train": {
-    "total_return": 0.3112,
-    "sharpe": 0.6488,
-    "max_drawdown": 0.1088,
-    "trades": 3460,
-    "days": 2131
+    "total_return": 0.3103,
+    "sharpe": 0.6491,
+    "max_drawdown": 0.1078,
+    "trades": 3470,
+    "days": 2132
    }
   },
   {
@@ -775,18 +775,18 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": -0.0016,
-    "sharpe": -0.2072,
-    "max_drawdown": 0.0131,
-    "trades": 247,
+    "total_return": -0.0018,
+    "sharpe": -0.2266,
+    "max_drawdown": 0.0134,
+    "trades": 252,
     "days": 126
    },
    "train": {
-    "total_return": 0.0377,
-    "sharpe": 0.4566,
-    "max_drawdown": 0.0185,
-    "trades": 2640,
-    "days": 2131
+    "total_return": 0.0332,
+    "sharpe": 0.4134,
+    "max_drawdown": 0.0186,
+    "trades": 2624,
+    "days": 2132
    }
   },
   {
@@ -801,18 +801,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0061,
-    "sharpe": -0.7054,
-    "max_drawdown": 0.0158,
+    "total_return": -0.0058,
+    "sharpe": -0.6696,
+    "max_drawdown": 0.016,
     "trades": 292,
     "days": 126
    },
    "train": {
-    "total_return": 0.0404,
-    "sharpe": 0.2971,
-    "max_drawdown": 0.0308,
-    "trades": 3827,
-    "days": 2131
+    "total_return": 0.0433,
+    "sharpe": 0.3204,
+    "max_drawdown": 0.0278,
+    "trades": 3844,
+    "days": 2132
    }
   },
   {
@@ -827,18 +827,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0081,
-    "sharpe": -1.713,
+    "total_return": -0.0078,
+    "sharpe": -1.6532,
     "max_drawdown": 0.0094,
     "trades": 362,
     "days": 126
    },
    "train": {
-    "total_return": 0.0501,
-    "sharpe": 0.2969,
-    "max_drawdown": 0.0427,
-    "trades": 10650,
-    "days": 2131
+    "total_return": 0.0445,
+    "sharpe": 0.2659,
+    "max_drawdown": 0.0426,
+    "trades": 10614,
+    "days": 2132
    }
   },
   {
@@ -860,11 +860,11 @@
     "days": 126
    },
    "train": {
-    "total_return": 0.1168,
-    "sharpe": 0.5137,
-    "max_drawdown": 0.0342,
-    "trades": 4076,
-    "days": 2131
+    "total_return": 0.1171,
+    "sharpe": 0.5181,
+    "max_drawdown": 0.0326,
+    "trades": 4096,
+    "days": 2132
    }
   },
   {
@@ -879,18 +879,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0046,
-    "sharpe": -0.3274,
-    "max_drawdown": 0.016,
-    "trades": 318,
+    "total_return": -0.0053,
+    "sharpe": -0.3719,
+    "max_drawdown": 0.0158,
+    "trades": 378,
     "days": 126
    },
    "train": {
-    "total_return": 0.4687,
-    "sharpe": 0.6184,
-    "max_drawdown": 0.1424,
-    "trades": 4766,
-    "days": 2131
+    "total_return": 0.4717,
+    "sharpe": 0.6231,
+    "max_drawdown": 0.1397,
+    "trades": 4762,
+    "days": 2132
    }
   },
   {
@@ -905,18 +905,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": 0.013,
-    "sharpe": 1.055,
-    "max_drawdown": 0.0081,
+    "total_return": 0.0126,
+    "sharpe": 1.0156,
+    "max_drawdown": 0.0082,
     "trades": 280,
     "days": 126
    },
    "train": {
-    "total_return": 0.42,
-    "sharpe": 0.6003,
-    "max_drawdown": 0.1334,
-    "trades": 4456,
-    "days": 2131
+    "total_return": 0.4192,
+    "sharpe": 0.6025,
+    "max_drawdown": 0.1316,
+    "trades": 4460,
+    "days": 2132
    }
   },
   {
@@ -931,18 +931,18 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": -0.013,
-    "sharpe": -0.6348,
-    "max_drawdown": 0.0198,
+    "total_return": -0.0098,
+    "sharpe": -0.4746,
+    "max_drawdown": 0.0197,
     "trades": 924,
     "days": 126
    },
    "train": {
-    "total_return": 0.5303,
-    "sharpe": 0.7421,
-    "max_drawdown": 0.1032,
-    "trades": 8435,
-    "days": 2131
+    "total_return": 0.5263,
+    "sharpe": 0.7423,
+    "max_drawdown": 0.1029,
+    "trades": 8467,
+    "days": 2132
    }
   },
   {
@@ -957,18 +957,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0035,
-    "sharpe": -0.2342,
-    "max_drawdown": 0.0164,
+    "total_return": -0.0011,
+    "sharpe": -0.0632,
+    "max_drawdown": 0.0163,
     "trades": 176,
     "days": 126
    },
    "train": {
-    "total_return": 0.0939,
-    "sharpe": 0.3703,
-    "max_drawdown": 0.1071,
-    "trades": 2714,
-    "days": 2131
+    "total_return": 0.0886,
+    "sharpe": 0.3506,
+    "max_drawdown": 0.1064,
+    "trades": 2717,
+    "days": 2132
    }
   },
   {
@@ -983,18 +983,18 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": 0.0018,
-    "sharpe": 0.2449,
-    "max_drawdown": 0.0078,
-    "trades": 113,
+    "total_return": 0.0007,
+    "sharpe": 0.0993,
+    "max_drawdown": 0.0084,
+    "trades": 116,
     "days": 126
    },
    "train": {
-    "total_return": -0.0371,
-    "sharpe": -0.21,
+    "total_return": -0.0341,
+    "sharpe": -0.1927,
     "max_drawdown": 0.0963,
-    "trades": 1797,
-    "days": 2131
+    "trades": 1794,
+    "days": 2132
    }
   },
   {
@@ -1009,18 +1009,18 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": -0.003,
-    "sharpe": -0.621,
-    "max_drawdown": 0.0062,
-    "trades": 1028,
+    "total_return": -0.0036,
+    "sharpe": -0.735,
+    "max_drawdown": 0.0066,
+    "trades": 1026,
     "days": 126
    },
    "train": {
-    "total_return": 0.0148,
-    "sharpe": 0.1814,
-    "max_drawdown": 0.0284,
-    "trades": 14931,
-    "days": 2131
+    "total_return": 0.0117,
+    "sharpe": 0.1448,
+    "max_drawdown": 0.0281,
+    "trades": 14974,
+    "days": 2132
    }
   },
   {
@@ -1035,18 +1035,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0333,
-    "sharpe": -0.8544,
-    "max_drawdown": 0.0606,
-    "trades": 148,
+    "total_return": -0.031,
+    "sharpe": -0.7795,
+    "max_drawdown": 0.061,
+    "trades": 147,
     "days": 126
    },
    "train": {
-    "total_return": 0.3867,
-    "sharpe": 0.6125,
-    "max_drawdown": 0.1207,
-    "trades": 2808,
-    "days": 2131
+    "total_return": 0.3982,
+    "sharpe": 0.629,
+    "max_drawdown": 0.1191,
+    "trades": 2798,
+    "days": 2132
    }
   },
   {
@@ -1061,18 +1061,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0119,
-    "sharpe": -0.7678,
-    "max_drawdown": 0.0174,
-    "trades": 1120,
+    "total_return": -0.0125,
+    "sharpe": -0.8014,
+    "max_drawdown": 0.0172,
+    "trades": 1121,
     "days": 126
    },
    "train": {
-    "total_return": 0.1438,
-    "sharpe": 0.6815,
-    "max_drawdown": 0.03,
-    "trades": 16791,
-    "days": 2131
+    "total_return": 0.1421,
+    "sharpe": 0.6768,
+    "max_drawdown": 0.0343,
+    "trades": 16830,
+    "days": 2132
    }
   },
   {
@@ -1087,18 +1087,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0161,
-    "sharpe": -1.0465,
-    "max_drawdown": 0.0219,
-    "trades": 1032,
+    "total_return": -0.017,
+    "sharpe": -1.0932,
+    "max_drawdown": 0.0217,
+    "trades": 1036,
     "days": 126
    },
    "train": {
-    "total_return": 0.1695,
-    "sharpe": 0.7769,
-    "max_drawdown": 0.0292,
-    "trades": 15534,
-    "days": 2131
+    "total_return": 0.1617,
+    "sharpe": 0.7487,
+    "max_drawdown": 0.0294,
+    "trades": 15551,
+    "days": 2132
    }
   },
   {
@@ -1114,17 +1114,17 @@
    "stage_before": "review",
    "after": {
     "total_return": 0.0126,
-    "sharpe": 1.3959,
-    "max_drawdown": 0.0085,
-    "trades": 145,
+    "sharpe": 1.4454,
+    "max_drawdown": 0.0084,
+    "trades": 143,
     "days": 126
    },
    "train": {
-    "total_return": -0.0188,
-    "sharpe": -0.1564,
-    "max_drawdown": 0.0354,
-    "trades": 2125,
-    "days": 2131
+    "total_return": -0.0251,
+    "sharpe": -0.2154,
+    "max_drawdown": 0.0397,
+    "trades": 2152,
+    "days": 2132
    }
   },
   {
@@ -1139,18 +1139,18 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": -0.0018,
-    "sharpe": -0.1321,
-    "max_drawdown": 0.0137,
-    "trades": 602,
+    "total_return": -0.0029,
+    "sharpe": -0.2078,
+    "max_drawdown": 0.0146,
+    "trades": 600,
     "days": 126
    },
    "train": {
-    "total_return": 0.1335,
-    "sharpe": 0.5672,
-    "max_drawdown": 0.0402,
-    "trades": 8489,
-    "days": 2131
+    "total_return": 0.1315,
+    "sharpe": 0.5607,
+    "max_drawdown": 0.0389,
+    "trades": 8503,
+    "days": 2132
    }
   },
   {
@@ -1165,18 +1165,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": 0.0051,
-    "sharpe": 0.4676,
-    "max_drawdown": 0.0139,
-    "trades": 184,
+    "total_return": 0.0023,
+    "sharpe": 0.2121,
+    "max_drawdown": 0.0165,
+    "trades": 180,
     "days": 126
    },
    "train": {
-    "total_return": 0.0967,
-    "sharpe": 0.6853,
-    "max_drawdown": 0.0276,
-    "trades": 2420,
-    "days": 2131
+    "total_return": 0.092,
+    "sharpe": 0.665,
+    "max_drawdown": 0.0285,
+    "trades": 2410,
+    "days": 2132
    }
   },
   {
@@ -1192,17 +1192,17 @@
    "stage_before": "bar",
    "after": {
     "total_return": 0.0115,
-    "sharpe": 1.9237,
+    "sharpe": 1.923,
     "max_drawdown": 0.0056,
-    "trades": 87,
+    "trades": 88,
     "days": 126
    },
    "train": {
-    "total_return": 0.0597,
-    "sharpe": 0.3644,
-    "max_drawdown": 0.0426,
-    "trades": 1220,
-    "days": 2131
+    "total_return": 0.0616,
+    "sharpe": 0.3721,
+    "max_drawdown": 0.044,
+    "trades": 1227,
+    "days": 2132
    }
   },
   {
@@ -1217,18 +1217,18 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": 0.0247,
-    "sharpe": 0.6958,
-    "max_drawdown": 0.0311,
-    "trades": 261,
+    "total_return": 0.0285,
+    "sharpe": 0.7926,
+    "max_drawdown": 0.0315,
+    "trades": 273,
     "days": 126
    },
    "train": {
-    "total_return": 0.9366,
-    "sharpe": 0.9286,
-    "max_drawdown": 0.1142,
-    "trades": 3486,
-    "days": 2131
+    "total_return": 0.932,
+    "sharpe": 0.9308,
+    "max_drawdown": 0.111,
+    "trades": 3472,
+    "days": 2132
    }
   },
   {
@@ -1243,18 +1243,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0356,
-    "sharpe": -0.88,
-    "max_drawdown": 0.0426,
-    "trades": 423,
+    "total_return": -0.0336,
+    "sharpe": -0.8173,
+    "max_drawdown": 0.0429,
+    "trades": 427,
     "days": 126
    },
    "train": {
-    "total_return": 0.6297,
-    "sharpe": 0.7615,
-    "max_drawdown": 0.1144,
-    "trades": 4845,
-    "days": 2131
+    "total_return": 0.6348,
+    "sharpe": 0.7712,
+    "max_drawdown": 0.1139,
+    "trades": 4848,
+    "days": 2132
    }
   },
   {
@@ -1269,18 +1269,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": 0.0088,
-    "sharpe": 0.7607,
+    "total_return": 0.008,
+    "sharpe": 0.6965,
     "max_drawdown": 0.0072,
     "trades": 490,
     "days": 126
    },
    "train": {
-    "total_return": 0.1005,
-    "sharpe": 0.4095,
-    "max_drawdown": 0.0564,
-    "trades": 9552,
-    "days": 2131
+    "total_return": 0.1009,
+    "sharpe": 0.4107,
+    "max_drawdown": 0.0563,
+    "trades": 9580,
+    "days": 2132
    }
   },
   {
@@ -1296,17 +1296,17 @@
    "stage_before": "bar",
    "after": {
     "total_return": 0.0017,
-    "sharpe": 0.0842,
-    "max_drawdown": 0.0554,
-    "trades": 324,
+    "sharpe": 0.0839,
+    "max_drawdown": 0.0559,
+    "trades": 326,
     "days": 126
    },
    "train": {
-    "total_return": 0.5271,
-    "sharpe": 0.8346,
-    "max_drawdown": 0.0753,
-    "trades": 7362,
-    "days": 2131
+    "total_return": 0.5112,
+    "sharpe": 0.8201,
+    "max_drawdown": 0.0725,
+    "trades": 7370,
+    "days": 2132
    }
   },
   {
@@ -1321,18 +1321,18 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": -0.0211,
-    "sharpe": -1.782,
-    "max_drawdown": 0.0264,
-    "trades": 197,
+    "total_return": -0.0212,
+    "sharpe": -1.7883,
+    "max_drawdown": 0.0267,
+    "trades": 208,
     "days": 126
    },
    "train": {
-    "total_return": 0.0825,
-    "sharpe": 0.3268,
-    "max_drawdown": 0.0549,
-    "trades": 3166,
-    "days": 2131
+    "total_return": 0.0735,
+    "sharpe": 0.2955,
+    "max_drawdown": 0.0541,
+    "trades": 3223,
+    "days": 2132
    }
   },
   {
@@ -1347,18 +1347,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": 0.0045,
-    "sharpe": 0.3713,
-    "max_drawdown": 0.0124,
-    "trades": 811,
+    "total_return": 0.0035,
+    "sharpe": 0.2916,
+    "max_drawdown": 0.013,
+    "trades": 806,
     "days": 126
    },
    "train": {
-    "total_return": 0.1127,
-    "sharpe": 0.5428,
-    "max_drawdown": 0.0451,
-    "trades": 10996,
-    "days": 2131
+    "total_return": 0.1107,
+    "sharpe": 0.5332,
+    "max_drawdown": 0.0463,
+    "trades": 11025,
+    "days": 2132
    }
   },
   {
@@ -1373,18 +1373,18 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": 0.0018,
-    "sharpe": 0.191,
-    "max_drawdown": 0.0116,
-    "trades": 302,
+    "total_return": 0.0019,
+    "sharpe": 0.2043,
+    "max_drawdown": 0.0113,
+    "trades": 301,
     "days": 126
    },
    "train": {
-    "total_return": 0.0395,
-    "sharpe": 0.3933,
-    "max_drawdown": 0.0199,
-    "trades": 4743,
-    "days": 2131
+    "total_return": 0.0377,
+    "sharpe": 0.3813,
+    "max_drawdown": 0.0229,
+    "trades": 4760,
+    "days": 2132
    }
   },
   {
@@ -1399,18 +1399,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0219,
-    "sharpe": -0.378,
-    "max_drawdown": 0.0633,
-    "trades": 166,
+    "total_return": -0.0177,
+    "sharpe": -0.2928,
+    "max_drawdown": 0.0637,
+    "trades": 167,
     "days": 126
    },
    "train": {
-    "total_return": 0.8407,
-    "sharpe": 0.728,
-    "max_drawdown": 0.1852,
-    "trades": 2400,
-    "days": 2131
+    "total_return": 0.8247,
+    "sharpe": 0.7219,
+    "max_drawdown": 0.1861,
+    "trades": 2405,
+    "days": 2132
    }
   },
   {
@@ -1425,18 +1425,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0287,
-    "sharpe": -1.203,
-    "max_drawdown": 0.0345,
-    "trades": 187,
+    "total_return": -0.0313,
+    "sharpe": -1.3213,
+    "max_drawdown": 0.0373,
+    "trades": 193,
     "days": 126
    },
    "train": {
-    "total_return": 0.3708,
-    "sharpe": 0.7609,
-    "max_drawdown": 0.0703,
-    "trades": 3137,
-    "days": 2131
+    "total_return": 0.3841,
+    "sharpe": 0.7798,
+    "max_drawdown": 0.0691,
+    "trades": 3138,
+    "days": 2132
    }
   },
   {
@@ -1451,18 +1451,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.016,
-    "sharpe": -1.496,
-    "max_drawdown": 0.0183,
-    "trades": 686,
+    "total_return": -0.015,
+    "sharpe": -1.3949,
+    "max_drawdown": 0.018,
+    "trades": 685,
     "days": 126
    },
    "train": {
-    "total_return": 0.0478,
-    "sharpe": 0.2895,
+    "total_return": 0.0465,
+    "sharpe": 0.283,
     "max_drawdown": 0.041,
-    "trades": 10979,
-    "days": 2131
+    "trades": 11020,
+    "days": 2132
    }
   },
   {
@@ -1477,18 +1477,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0343,
-    "sharpe": -1.1577,
-    "max_drawdown": 0.0382,
-    "trades": 317,
+    "total_return": -0.0321,
+    "sharpe": -1.0738,
+    "max_drawdown": 0.0372,
+    "trades": 313,
     "days": 126
    },
    "train": {
-    "total_return": 0.4582,
-    "sharpe": 0.8212,
-    "max_drawdown": 0.1104,
-    "trades": 4770,
-    "days": 2131
+    "total_return": 0.4458,
+    "sharpe": 0.8097,
+    "max_drawdown": 0.1106,
+    "trades": 4779,
+    "days": 2132
    }
   },
   {
@@ -1503,18 +1503,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0617,
-    "sharpe": -2.9735,
-    "max_drawdown": 0.0646,
-    "trades": 540,
+    "total_return": -0.0622,
+    "sharpe": -2.9628,
+    "max_drawdown": 0.0651,
+    "trades": 542,
     "days": 126
    },
    "train": {
-    "total_return": -0.0253,
-    "sharpe": -0.0752,
-    "max_drawdown": 0.1173,
-    "trades": 9506,
-    "days": 2131
+    "total_return": -0.0199,
+    "sharpe": -0.0564,
+    "max_drawdown": 0.1161,
+    "trades": 9510,
+    "days": 2132
    }
   },
   {
@@ -1529,18 +1529,18 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": 0.0121,
-    "sharpe": 0.6035,
-    "max_drawdown": 0.0176,
-    "trades": 336,
+    "total_return": 0.0122,
+    "sharpe": 0.6133,
+    "max_drawdown": 0.0174,
+    "trades": 329,
     "days": 126
    },
    "train": {
-    "total_return": 0.0319,
-    "sharpe": 0.0914,
-    "max_drawdown": 0.1452,
-    "trades": 6840,
-    "days": 2131
+    "total_return": 0.0295,
+    "sharpe": 0.087,
+    "max_drawdown": 0.1414,
+    "trades": 6846,
+    "days": 2132
    }
   },
   {
@@ -1555,18 +1555,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0128,
-    "sharpe": -1.3227,
-    "max_drawdown": 0.0166,
-    "trades": 173,
+    "total_return": -0.0132,
+    "sharpe": -1.3171,
+    "max_drawdown": 0.0161,
+    "trades": 175,
     "days": 126
    },
    "train": {
-    "total_return": -0.0237,
-    "sharpe": -0.1502,
-    "max_drawdown": 0.0503,
-    "trades": 2689,
-    "days": 2131
+    "total_return": -0.0261,
+    "sharpe": -0.1657,
+    "max_drawdown": 0.0511,
+    "trades": 2707,
+    "days": 2132
    }
   },
   {
@@ -1581,18 +1581,18 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": 0.0025,
-    "sharpe": 0.5551,
-    "max_drawdown": 0.0029,
-    "trades": 200,
+    "total_return": 0.0026,
+    "sharpe": 0.5812,
+    "max_drawdown": 0.0027,
+    "trades": 161,
     "days": 126
    },
    "train": {
-    "total_return": 0.1885,
-    "sharpe": 0.8159,
-    "max_drawdown": 0.0288,
-    "trades": 7518,
-    "days": 2131
+    "total_return": 0.1862,
+    "sharpe": 0.8104,
+    "max_drawdown": 0.0303,
+    "trades": 7530,
+    "days": 2132
    }
   },
   {
@@ -1607,18 +1607,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0088,
-    "sharpe": -1.4443,
-    "max_drawdown": 0.011,
-    "trades": 290,
+    "total_return": -0.0091,
+    "sharpe": -1.5018,
+    "max_drawdown": 0.0109,
+    "trades": 297,
     "days": 126
    },
    "train": {
-    "total_return": 0.052,
-    "sharpe": 0.4349,
-    "max_drawdown": 0.025,
-    "trades": 4599,
-    "days": 2131
+    "total_return": 0.0611,
+    "sharpe": 0.5166,
+    "max_drawdown": 0.0236,
+    "trades": 4606,
+    "days": 2132
    }
   },
   {
@@ -1633,18 +1633,18 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": 0.0127,
-    "sharpe": 1.6247,
+    "total_return": 0.0135,
+    "sharpe": 1.6928,
     "max_drawdown": 0.0051,
-    "trades": 209,
+    "trades": 211,
     "days": 126
    },
    "train": {
-    "total_return": 0.0201,
-    "sharpe": 0.1763,
-    "max_drawdown": 0.0301,
-    "trades": 2483,
-    "days": 2131
+    "total_return": 0.0238,
+    "sharpe": 0.2069,
+    "max_drawdown": 0.0305,
+    "trades": 2504,
+    "days": 2132
    }
   },
   {
@@ -1659,18 +1659,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0267,
-    "sharpe": -1.5842,
-    "max_drawdown": 0.0302,
-    "trades": 568,
+    "total_return": -0.0257,
+    "sharpe": -1.5118,
+    "max_drawdown": 0.0305,
+    "trades": 571,
     "days": 126
    },
    "train": {
-    "total_return": 0.0982,
-    "sharpe": 0.4085,
-    "max_drawdown": 0.0527,
-    "trades": 8156,
-    "days": 2131
+    "total_return": 0.0988,
+    "sharpe": 0.4113,
+    "max_drawdown": 0.0529,
+    "trades": 8194,
+    "days": 2132
    }
   },
   {
@@ -1685,18 +1685,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0007,
-    "sharpe": -0.0737,
-    "max_drawdown": 0.0138,
-    "trades": 467,
+    "total_return": -0.0005,
+    "sharpe": -0.0463,
+    "max_drawdown": 0.0141,
+    "trades": 472,
     "days": 126
    },
    "train": {
-    "total_return": 0.0486,
-    "sharpe": 0.3033,
-    "max_drawdown": 0.0297,
-    "trades": 5410,
-    "days": 2131
+    "total_return": 0.0437,
+    "sharpe": 0.2777,
+    "max_drawdown": 0.0312,
+    "trades": 5366,
+    "days": 2132
    }
   },
   {
@@ -1711,18 +1711,18 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": -0.0161,
-    "sharpe": -1.2134,
-    "max_drawdown": 0.0205,
-    "trades": 605,
+    "total_return": -0.0169,
+    "sharpe": -1.2674,
+    "max_drawdown": 0.0213,
+    "trades": 615,
     "days": 126
    },
    "train": {
-    "total_return": 0.0933,
-    "sharpe": 0.5595,
-    "max_drawdown": 0.0246,
-    "trades": 7606,
-    "days": 2131
+    "total_return": 0.095,
+    "sharpe": 0.5752,
+    "max_drawdown": 0.0237,
+    "trades": 7588,
+    "days": 2132
    }
   },
   {
@@ -1737,18 +1737,18 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": -0.0045,
-    "sharpe": -0.4838,
-    "max_drawdown": 0.0132,
-    "trades": 579,
+    "total_return": -0.0047,
+    "sharpe": -0.5038,
+    "max_drawdown": 0.0138,
+    "trades": 581,
     "days": 126
    },
    "train": {
-    "total_return": 0.061,
-    "sharpe": 0.3126,
-    "max_drawdown": 0.0346,
-    "trades": 8999,
-    "days": 2131
+    "total_return": 0.054,
+    "sharpe": 0.2834,
+    "max_drawdown": 0.0349,
+    "trades": 9023,
+    "days": 2132
    }
   },
   {
@@ -1763,18 +1763,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0337,
-    "sharpe": -1.7052,
-    "max_drawdown": 0.0352,
-    "trades": 494,
+    "total_return": -0.0377,
+    "sharpe": -1.9221,
+    "max_drawdown": 0.0377,
+    "trades": 495,
     "days": 126
    },
    "train": {
-    "total_return": 0.3548,
-    "sharpe": 0.7972,
-    "max_drawdown": 0.0678,
-    "trades": 6853,
-    "days": 2131
+    "total_return": 0.3727,
+    "sharpe": 0.8362,
+    "max_drawdown": 0.0672,
+    "trades": 6865,
+    "days": 2132
    }
   },
   {
@@ -1789,18 +1789,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0045,
-    "sharpe": -0.6576,
-    "max_drawdown": 0.0124,
-    "trades": 316,
+    "total_return": -0.0037,
+    "sharpe": -0.5391,
+    "max_drawdown": 0.0122,
+    "trades": 321,
     "days": 126
    },
    "train": {
-    "total_return": 0.0299,
-    "sharpe": 0.2983,
-    "max_drawdown": 0.0366,
-    "trades": 4056,
-    "days": 2131
+    "total_return": 0.0244,
+    "sharpe": 0.2475,
+    "max_drawdown": 0.0352,
+    "trades": 4060,
+    "days": 2132
    }
   },
   {
@@ -1815,18 +1815,18 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": 0.0207,
-    "sharpe": 1.128,
+    "total_return": 0.0229,
+    "sharpe": 1.248,
     "max_drawdown": 0.0251,
-    "trades": 151,
+    "trades": 152,
     "days": 126
    },
    "train": {
-    "total_return": 0.2988,
-    "sharpe": 0.5621,
-    "max_drawdown": 0.1383,
-    "trades": 2471,
-    "days": 2131
+    "total_return": 0.2918,
+    "sharpe": 0.5528,
+    "max_drawdown": 0.1387,
+    "trades": 2476,
+    "days": 2132
    }
   },
   {
@@ -1841,18 +1841,18 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": 0.0044,
-    "sharpe": 0.3784,
-    "max_drawdown": 0.0099,
-    "trades": 387,
+    "total_return": 0.0057,
+    "sharpe": 0.4887,
+    "max_drawdown": 0.0102,
+    "trades": 386,
     "days": 126
    },
    "train": {
-    "total_return": 0.044,
-    "sharpe": 0.3442,
-    "max_drawdown": 0.0429,
-    "trades": 3489,
-    "days": 2131
+    "total_return": 0.0352,
+    "sharpe": 0.281,
+    "max_drawdown": 0.041,
+    "trades": 3484,
+    "days": 2132
    }
   },
   {
@@ -1867,18 +1867,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0026,
-    "sharpe": -0.516,
-    "max_drawdown": 0.006,
-    "trades": 146,
+    "total_return": -0.0015,
+    "sharpe": -0.2806,
+    "max_drawdown": 0.0055,
+    "trades": 151,
     "days": 126
    },
    "train": {
-    "total_return": 0.1105,
-    "sharpe": 0.5588,
-    "max_drawdown": 0.0488,
-    "trades": 5295,
-    "days": 2131
+    "total_return": 0.1108,
+    "sharpe": 0.5636,
+    "max_drawdown": 0.0497,
+    "trades": 5258,
+    "days": 2132
    }
   },
   {
@@ -1893,18 +1893,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0339,
-    "sharpe": -0.9217,
-    "max_drawdown": 0.0407,
-    "trades": 386,
+    "total_return": -0.0321,
+    "sharpe": -0.8618,
+    "max_drawdown": 0.0411,
+    "trades": 388,
     "days": 126
    },
    "train": {
-    "total_return": 0.5305,
-    "sharpe": 0.7356,
-    "max_drawdown": 0.1133,
-    "trades": 5750,
-    "days": 2131
+    "total_return": 0.5477,
+    "sharpe": 0.7574,
+    "max_drawdown": 0.1129,
+    "trades": 5747,
+    "days": 2132
    }
   },
   {
@@ -1919,18 +1919,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0097,
-    "sharpe": -1.3732,
-    "max_drawdown": 0.0112,
-    "trades": 87,
+    "total_return": -0.0087,
+    "sharpe": -1.283,
+    "max_drawdown": 0.0118,
+    "trades": 84,
     "days": 126
    },
    "train": {
-    "total_return": 0.0972,
-    "sharpe": 0.4209,
-    "max_drawdown": 0.0475,
-    "trades": 1706,
-    "days": 2131
+    "total_return": 0.092,
+    "sharpe": 0.3979,
+    "max_drawdown": 0.0486,
+    "trades": 1721,
+    "days": 2132
    }
   },
   {
@@ -1945,18 +1945,18 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": 0.0058,
-    "sharpe": 0.4415,
-    "max_drawdown": 0.0168,
-    "trades": 412,
+    "total_return": 0.0075,
+    "sharpe": 0.5579,
+    "max_drawdown": 0.0175,
+    "trades": 418,
     "days": 126
    },
    "train": {
-    "total_return": 0.1777,
-    "sharpe": 0.6865,
-    "max_drawdown": 0.029,
-    "trades": 4826,
-    "days": 2131
+    "total_return": 0.172,
+    "sharpe": 0.6688,
+    "max_drawdown": 0.0302,
+    "trades": 4830,
+    "days": 2132
    }
   },
   {
@@ -1971,18 +1971,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0165,
-    "sharpe": -0.5886,
-    "max_drawdown": 0.0361,
-    "trades": 428,
+    "total_return": -0.0153,
+    "sharpe": -0.5437,
+    "max_drawdown": 0.0362,
+    "trades": 432,
     "days": 126
    },
    "train": {
-    "total_return": 0.4048,
-    "sharpe": 0.7546,
-    "max_drawdown": 0.0791,
-    "trades": 6321,
-    "days": 2131
+    "total_return": 0.4179,
+    "sharpe": 0.7727,
+    "max_drawdown": 0.0789,
+    "trades": 6354,
+    "days": 2132
    }
   },
   {
@@ -1997,18 +1997,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": 0.0014,
-    "sharpe": 0.1612,
-    "max_drawdown": 0.0122,
-    "trades": 555,
+    "total_return": 0.0026,
+    "sharpe": 0.2869,
+    "max_drawdown": 0.0123,
+    "trades": 551,
     "days": 126
    },
    "train": {
-    "total_return": 0.1167,
-    "sharpe": 0.6031,
-    "max_drawdown": 0.0304,
-    "trades": 9992,
-    "days": 2131
+    "total_return": 0.1231,
+    "sharpe": 0.6256,
+    "max_drawdown": 0.0305,
+    "trades": 10075,
+    "days": 2132
    }
   },
   {
@@ -2023,18 +2023,18 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": -0.0102,
-    "sharpe": -0.4373,
-    "max_drawdown": 0.0222,
-    "trades": 678,
+    "total_return": -0.0077,
+    "sharpe": -0.3227,
+    "max_drawdown": 0.0216,
+    "trades": 643,
     "days": 126
    },
    "train": {
-    "total_return": 0.0816,
-    "sharpe": 0.2505,
-    "max_drawdown": 0.0744,
-    "trades": 9608,
-    "days": 2131
+    "total_return": 0.0829,
+    "sharpe": 0.2549,
+    "max_drawdown": 0.0725,
+    "trades": 9626,
+    "days": 2132
    }
   },
   {
@@ -2049,18 +2049,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0082,
-    "sharpe": -0.582,
-    "max_drawdown": 0.0143,
-    "trades": 502,
+    "total_return": -0.0089,
+    "sharpe": -0.6398,
+    "max_drawdown": 0.014,
+    "trades": 497,
     "days": 126
    },
    "train": {
-    "total_return": 0.0763,
-    "sharpe": 0.3555,
-    "max_drawdown": 0.0498,
-    "trades": 9269,
-    "days": 2131
+    "total_return": 0.0857,
+    "sharpe": 0.3982,
+    "max_drawdown": 0.0484,
+    "trades": 9293,
+    "days": 2132
    }
   },
   {
@@ -2075,18 +2075,18 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": -0.0136,
-    "sharpe": -1.2173,
-    "max_drawdown": 0.0159,
-    "trades": 450,
+    "total_return": -0.0126,
+    "sharpe": -1.1327,
+    "max_drawdown": 0.0161,
+    "trades": 451,
     "days": 126
    },
    "train": {
-    "total_return": 0.2191,
-    "sharpe": 0.7518,
+    "total_return": 0.2273,
+    "sharpe": 0.7751,
     "max_drawdown": 0.0561,
-    "trades": 6689,
-    "days": 2131
+    "trades": 6696,
+    "days": 2132
    }
   },
   {
@@ -2101,18 +2101,18 @@
    },
    "stage_before": "review",
    "after": {
-    "total_return": -0.0044,
-    "sharpe": -0.4535,
-    "max_drawdown": 0.0075,
-    "trades": 812,
+    "total_return": -0.0047,
+    "sharpe": -0.4817,
+    "max_drawdown": 0.0078,
+    "trades": 808,
     "days": 126
    },
    "train": {
-    "total_return": 0.0395,
-    "sharpe": 0.2185,
-    "max_drawdown": 0.0431,
-    "trades": 11764,
-    "days": 2131
+    "total_return": 0.0289,
+    "sharpe": 0.1641,
+    "max_drawdown": 0.0452,
+    "trades": 11774,
+    "days": 2132
    }
   },
   {
@@ -2127,18 +2127,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0056,
-    "sharpe": -1.5496,
-    "max_drawdown": 0.0086,
-    "trades": 92,
+    "total_return": -0.0055,
+    "sharpe": -1.5016,
+    "max_drawdown": 0.0069,
+    "trades": 91,
     "days": 126
    },
    "train": {
-    "total_return": 0.033,
-    "sharpe": 0.4001,
-    "max_drawdown": 0.0172,
-    "trades": 1989,
-    "days": 2131
+    "total_return": 0.0306,
+    "sharpe": 0.3785,
+    "max_drawdown": 0.0163,
+    "trades": 1977,
+    "days": 2132
    }
   },
   {
@@ -2153,18 +2153,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0028,
-    "sharpe": -0.681,
-    "max_drawdown": 0.0056,
-    "trades": 143,
+    "total_return": -0.0019,
+    "sharpe": -0.4529,
+    "max_drawdown": 0.0052,
+    "trades": 148,
     "days": 126
    },
    "train": {
-    "total_return": 0.0306,
-    "sharpe": 0.4667,
-    "max_drawdown": 0.0145,
-    "trades": 2245,
-    "days": 2131
+    "total_return": 0.0349,
+    "sharpe": 0.5337,
+    "max_drawdown": 0.0138,
+    "trades": 2243,
+    "days": 2132
    }
   },
   {
@@ -2179,18 +2179,18 @@
    },
    "stage_before": "bar",
    "after": {
-    "total_return": -0.0181,
-    "sharpe": -0.6979,
-    "max_drawdown": 0.0285,
-    "trades": 352,
+    "total_return": -0.0213,
+    "sharpe": -0.8039,
+    "max_drawdown": 0.0298,
+    "trades": 349,
     "days": 126
    },
    "train": {
-    "total_return": 0.4584,
-    "sharpe": 0.8437,
-    "max_drawdown": 0.0662,
-    "trades": 3697,
-    "days": 2131
+    "total_return": 0.4621,
+    "sharpe": 0.8547,
+    "max_drawdown": 0.0664,
+    "trades": 3680,
+    "days": 2132
    }
   }
  ]
