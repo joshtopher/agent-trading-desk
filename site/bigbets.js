@@ -1,7 +1,7 @@
 // Big bets on the options page: which long shots are trading, every bet they made, and every idea
 // tested, with how much of its result came from one lucky win.
 
-import { COMPANY, day, h, signedUsd, term, title, tone, usd } from "./shared.js?v=20261224p";
+import { COMPANY, day, h, signedUsd, term, title, tone, usd } from "./shared.js?v=20261224q";
 
 const times = (n) => `${n >= 10 ? Math.round(n) : n} times its cost`;
 
@@ -54,7 +54,7 @@ function trading(roster, ideas, live) {
         "tr",
         {},
         h("th", { scope: "row" }, h("strong", {}, title(r.name)), h("span", { class: "sub" }, `${passedWord(r.passed)}. ${r.about}`)),
-        h("td", {}, usd(now[r.name]?.cash ?? r.money), h("span", { class: "sub" }, now[r.name] ? `Not in a bet. Began with ${usd(r.money)}` : `Starts ${day(r.since)}`)),
+        h("td", {}, usd(now[r.name]?.cash ?? r.money), h("span", { class: "sub" }, now[r.name] ? `Not in a bet. Began with ${usd(r.money)}` : `Starts ${day(r.since).replace(/, \d+$/, "")}`)),
         ...(tested[r.name] ? resultCells(tested[r.name].unseen) : [h("td"), h("td"), h("td")]),
       ),
     ),

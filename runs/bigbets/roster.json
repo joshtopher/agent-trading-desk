@@ -8,6 +8,13 @@
    "passed": false
   },
   {
+   "name": "coiled_spring_breakout_calls",
+   "about": "Bets that a stock stuck in a tight range that breaks above it one morning keeps going up. A fifth of its money per bet.",
+   "money": 12500,
+   "since": "2026-12-28",
+   "passed": false
+  },
+  {
    "name": "quiet_storm",
    "about": "Bets on a big move either way when a stock's options are unusually cheap. A quarter of its money per bet.",
    "money": 12500,
