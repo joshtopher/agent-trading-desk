@@ -1,37 +1,24 @@
-"""Place Big bets in the options PAPER account. Runs free on GitHub Actions.
-
-uv run python -m trading.options.bigbets.live            # practice: decides, sends nothing
-uv run python -m trading.options.bigbets.live --send     # sends orders to the paper account
+"""Place Big bets in the options PAPER account. trading/options/live/free_run.py runs this once a
+minute while the market is open.
 
 Each strategy in runs/bigbets/roster.json makes at most one bet a day, picked with what was known
 at 10:00 AM. Between 10:00 AM and 2 PM the first look that can place it, does. A bet waits at the
 broker with an offer to sell at its target price, renewed each morning, and is sold at 2:45 PM on
 its last day.
 
-GitHub can start a run hours late, twice, or never, so nothing is remembered between runs. The
-broker's own list of orders is the memory: every order carries a name made from the strategy, the
-day and its purpose, and the broker refuses a second order with the same name.
-
-It can only buy options and sell what it bought, so a bet can't lose more than it cost. The kill
-switch (runs/KILL_SWITCH in the repo, or the repo variable TRADING_KILL_SWITCH=1) stops it.
+It can only buy options and sell what it bought, so a bet can't lose more than it cost.
+trading/options/live/orders.py explains why no bet is ever sent twice.
 """
 
 from __future__ import annotations
 
-import argparse
 import json
-import os
-import sys
-import time
-import urllib.error
 from dataclasses import dataclass
-from datetime import UTC, datetime, timedelta
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import pandas as pd
 
-from trading.core import alpaca_paper
-from trading.core.kill_switch import KILL_SWITCH_FILE, kill_switch_on
 from trading.core.paths import Paths
 from trading.options.bigbets.days import day_tables, run_scores
 from trading.options.bigbets.engine import (
@@ -48,94 +35,18 @@ from trading.options.engine.alpaca_data import (
     STOCK_BARS,
     AlpacaData,
 )
-from trading.options.engine.backtest import FEE, WASH_DAYS
+from trading.options.engine.backtest import FEE
 from trading.options.engine.market import MARKET, SYMBOLS, to_frame
 from trading.options.live.feed import _new_york
-from trading.options.live.github import GitHub, NoGitHub
+from trading.options.live.orders import Order, busy_stocks, name_of, next_try, tick
 from trading.options.structures import CONTRACT, Contract, pick_contracts
 
-REPO = "joshtopher/agent-trading-desk"
-STATUS_FILE = "bigbets.json"
-PREFIX = "bigbet"
+GROUP = "bigbet"
 STRATEGIES = Path("trading/options/bigbets/strategies/trading")
 LAST_ENTRY = pd.Timedelta(hours=14)
 QUOTE_AGE_S = 120  # quiet options go a while without a new price
 TRIES = 3  # orders for one bet that can end without buying anything before giving up for the day
 MOST_CONTRACTS = 500
-FILL_WAIT_S = 30
-LOOK_EVERY_S = 60
-WAIT_FOR_OPEN = timedelta(hours=5, minutes=20)  # GitHub ends a job after 6 hours
-SHIFT = timedelta(minutes=45)  # then a new run takes over and reads the switches afresh
-OVER = {"filled", "canceled", "expired", "rejected", "replaced", "done_for_day"}
-
-
-# ---------- names and memory ----------
-
-
-def order_name(strategy: str, day: pd.Timestamp, what: str) -> str:
-    return f"{PREFIX}.{strategy}.{day:%Y%m%d}.{what}"
-
-
-@dataclass
-class Order:
-    """One of our orders at the broker."""
-
-    id: str
-    strategy: str
-    day: pd.Timestamp
-    what: str  # buy1C, target20261228, sell1445...
-    contract: str
-    side: str
-    qty: int
-    filled: int
-    price: float
-    status: str
-    at: str
-
-    @property
-    def over(self) -> bool:
-        return self.status in OVER
-
-
-def read_orders(client) -> list[Order]:
-    """Every order this program ever sent, oldest first, from the broker."""
-    from alpaca.common.enums import Sort
-    from alpaca.trading.enums import QueryOrderStatus
-    from alpaca.trading.requests import GetOrdersRequest
-
-    out, after = [], None
-    while True:
-        page = client.get_orders(
-            GetOrdersRequest(
-                status=QueryOrderStatus.ALL, limit=500, direction=Sort.ASC, after=after
-            )
-        )
-        for o in page:
-            parts = str(o.client_order_id or "").split(".")
-            if len(parts) != 4 or parts[0] != PREFIX:
-                continue
-            out.append(
-                Order(
-                    str(o.id),
-                    parts[1],
-                    pd.Timestamp(parts[2]),
-                    parts[3],
-                    o.symbol,
-                    _value(o.side),
-                    int(float(o.qty or 0)),
-                    int(float(o.filled_qty or 0)),
-                    float(o.filled_avg_price or 0),
-                    _value(o.status),
-                    _new_york(o.submitted_at).strftime("%Y-%m-%d %H:%M"),
-                )
-            )
-        if len(page) < 500:
-            return out
-        after = page[-1].submitted_at
-
-
-def _value(x) -> str:
-    return str(getattr(x, "value", x))
 
 
 @dataclass
@@ -156,10 +67,6 @@ class Bet:
         return 0 if self.over else self.bought - self.sold
 
     @property
-    def symbol(self) -> str:
-        return Contract.parse(self.contract).stock
-
-    @property
     def expiry(self) -> pd.Timestamp:
         return pd.Timestamp(Contract.parse(self.contract).expiry)
 
@@ -167,16 +74,18 @@ class Bet:
 def rebuild_bets(orders: list[Order], today: pd.Timestamp) -> list[Bet]:
     bets: dict[tuple, Bet] = {}
     for o in orders:
-        key = (o.strategy, o.day, o.contract)
-        if o.filled < 1:
+        if o.group != GROUP or o.filled < 1:
             continue
-        bet = bets.setdefault(key, Bet(o.strategy, o.day, o.contract, 0, 0.0, 0, 0.0))
+        day = pd.Timestamp(o.key)
+        bet = bets.setdefault(
+            (o.strategy, day, o.symbol), Bet(o.strategy, day, o.symbol, 0, 0.0, 0, 0.0)
+        )
         if o.side == "buy":
             bet.bought += o.filled
-            bet.paid += o.filled * (o.price * CONTRACT + FEE)
+            bet.paid -= o.cash
         else:
             bet.sold += o.filled
-            bet.received += o.filled * (o.price * CONTRACT - FEE)
+            bet.received += o.cash
     for bet in bets.values():
         bet.over = bet.sold >= bet.bought or bet.expiry < today
     return list(bets.values())
@@ -260,65 +169,6 @@ class Prices:
         return out
 
 
-# ---------- the broker ----------
-
-
-class Broker:
-    """Sends to the options paper account. In practice mode it only says what it would send."""
-
-    def __init__(self, client, *, send: bool, sleep=time.sleep):
-        self.client = client
-        self.send = send
-        self._sleep = sleep
-
-    def order(self, name: str, contract: str, side: str, qty: int, price: float) -> bool:
-        """One limit order, good for today. False if the broker already has one by this name, or
-        refuses it."""
-        from alpaca.trading.enums import PositionIntent, TimeInForce
-        from alpaca.trading.requests import LimitOrderRequest
-
-        if not self.send:
-            return True
-        intent = PositionIntent.BUY_TO_OPEN if side == "buy" else PositionIntent.SELL_TO_CLOSE
-        request = LimitOrderRequest(
-            symbol=contract,
-            qty=qty,
-            side=side,
-            position_intent=intent,
-            time_in_force=TimeInForce.DAY,
-            limit_price=price,
-            client_order_id=name,
-        )
-        try:
-            self.client.submit_order(request)
-        except Exception as exc:
-            print(f"The broker refused {name}: {str(exc)[:200]}")
-            return False
-        return True
-
-    def cancel(self, order: Order) -> None:
-        if not self.send:
-            return
-        try:
-            self.client.cancel_order_by_id(order.id)
-        except Exception as exc:
-            print(f"Couldn't cancel {order.strategy} {order.what}: {str(exc)[:120]}")
-
-    def dont_exercise(self, contract: str) -> None:
-        """Tell the broker not to turn this option into shares when it ends. Shares could lose
-        more than the bet cost."""
-        if not self.send:
-            return
-        try:
-            self.client.post(f"/positions/{contract}/do-not-exercise")
-        except Exception as exc:
-            print(f"Couldn't set {contract} to not be exercised: {str(exc)[:120]}")
-
-    def wait(self, seconds: float) -> None:
-        if self.send:
-            self._sleep(seconds)
-
-
 # ---------- one look at the market ----------
 
 
@@ -397,13 +247,13 @@ class Desk:
         mine = [
             o
             for o in orders
-            if (o.strategy, o.day, o.contract) == (bet.strategy, bet.day, bet.contract)
+            if (o.group, o.strategy, o.key, o.symbol)
+            == (GROUP, bet.strategy, f"{bet.day:%Y%m%d}", bet.contract)
             and o.side == "sell"
         ]
-        waiting = [o for o in mine if not o.over]
         # A strategy that left the roster sells at once.
         if settings is None or clock >= self.last_moment(bet, settings):
-            return self._sell_now(bet, mine, waiting, now)
+            return self._sell_now(bet, mine, now)
         if bet.expiry == today:
             self.broker.dont_exercise(bet.contract)
         if settings.sell_at is None:
@@ -413,30 +263,37 @@ class Desk:
             quotes = self.prices.quotes([b.contract for b in pair if b.left > 0], now)
             worth = sum(quotes.get(b.contract, (0, 0))[0] * CONTRACT * b.left for b in pair)
             if worth >= settings.sell_at * sum(b.paid for b in pair):
-                self._sell_now(bet, mine, waiting, now)
+                self._sell_now(bet, mine, now)
             return
-        name = order_name(bet.strategy, bet.day, f"target{today:%Y%m%d}")
-        if waiting or any(o.what == f"target{today:%Y%m%d}" for o in mine):
+        step = f"target{today:%Y%m%d}"
+        if any(not o.over or o.step == step for o in mine):
             return
         price = tick(settings.sell_at * bet.paid / bet.bought / CONTRACT)
-        if self.broker.order(name, bet.contract, "sell", bet.left, price):
+        if self._send(bet.strategy, bet.day, step, bet.contract, "sell", bet.left, price):
             self._say(f"{bet.strategy}: offer to sell {bet.left} {bet.contract} at ${price:.2f}")
 
-    def _sell_now(self, bet, mine, waiting, now) -> None:
+    def _sell_now(self, bet, mine, now) -> None:
         """Sell at the going price. Each look tries again at the new price until it's gone."""
-        clock = _new_york(now)
+        waiting = [o for o in mine if not o.over]
+        for o in waiting:
+            self.broker.cancel(o)
         if waiting:
-            for o in waiting:
-                self.broker.cancel(o)
             return  # the next look sells, once the broker says the old offer is gone
         quote = self.prices.quotes([bet.contract], now).get(bet.contract)
         if quote is None or quote[0] < 0.01:
-            if bet.expiry == clock.normalize():
+            if bet.expiry == _new_york(now).normalize():
                 self.broker.dont_exercise(bet.contract)
             return self._say(f"{bet.strategy}: nobody wants {bet.contract} right now")
-        name = order_name(bet.strategy, bet.day, f"sell{clock:%m%d%H%M}")
-        if self.broker.order(name, bet.contract, "sell", bet.left, tick(quote[0], down=True)):
-            self._say(f"{bet.strategy}: selling {bet.left} {bet.contract} at ${quote[0]:.2f}")
+        kind = Contract.parse(bet.contract).kind
+        number, _ = next_try(mine, f"sell{kind}")
+        price = tick(quote[0], down=True)
+        step = f"sell{kind}{number}"
+        if self._send(bet.strategy, bet.day, step, bet.contract, "sell", bet.left, price):
+            self._say(f"{bet.strategy}: selling {bet.left} {bet.contract} at ${price:.2f}")
+
+    def _send(self, strategy, day, step, contract, side, qty, price) -> bool:
+        name = name_of(GROUP, strategy, f"{day:%Y%m%d}", step)
+        return self.broker.order(name, contract, side, qty, price, opening=side == "buy")
 
     def money(self, player: Player, bets: list[Bet]) -> tuple[float, float]:
         """(cash, cash plus what open bets cost) of one strategy."""
@@ -451,32 +308,31 @@ class Desk:
         sent = [
             o
             for o in orders
-            if o.strategy == player.name and o.day == today and o.what.startswith("buy")
+            if (o.group, o.strategy, o.key) == (GROUP, player.name, f"{today:%Y%m%d}")
+            and o.side == "buy"
         ]
+        for o in sent:
+            if not o.over:
+                self.broker.cancel(o)  # nobody sold to us within a minute
         if any(o.filled or not o.over for o in sent):
-            return  # today's bet is made, or waiting to fill
-        tries = max((int(o.what[3]) for o in sent), default=0)
-        if tries >= TRIES:
+            return  # today's bet is made, or still being settled
+        number = max((int(o.step[4:]) for o in sent), default=0) + 1
+        if number > TRIES:
             return
-        bets = rebuild_bets(orders, today)
-        choice = self._choose(player, bets, now)
+        choice = self._choose(player, orders, now)
         if choice is None:
             return
         contracts, asks, qty = choice
         for contract, ask in zip(contracts, asks, strict=True):
-            name = order_name(player.name, today, f"buy{tries + 1}{Contract.parse(contract).kind}")
-            if self.broker.order(name, contract, "buy", qty, ask):
+            step = f"buy{Contract.parse(contract).kind}{number}"
+            if self._send(player.name, today, step, contract, "buy", qty, ask):
                 cost = qty * (ask * CONTRACT + FEE)
                 self._say(
                     f"{player.name}: buying {qty} {contract} at up to ${ask:.2f}. The most this "
                     f"can lose is ${cost:,.0f}"
                 )
-        self.broker.wait(FILL_WAIT_S)
-        for o in self.read():
-            if o.strategy == player.name and o.day == today and o.side == "buy" and not o.over:
-                self.broker.cancel(o)
 
-    def _choose(self, player: Player, bets: list[Bet], now):
+    def _choose(self, player: Player, orders: list[Order], now):
         """(contracts, prices, how many of each) for today's bet, or None."""
         today = _new_york(now).normalize()
         tables = self.prices.tables(now)
@@ -492,16 +348,12 @@ class Desk:
         )
         if not ranked:
             return self._say(f"{player.name}: no stock fits its rule today")
-        resting = {
-            b.symbol
-            for b in bets
-            if b.left > 0 or (b.received < b.paid and today < _ended(b, today) + WASH_DAYS)
-        }
+        busy = busy_stocks(orders, today)
         stocks = self.prices.stocks(now)
-        cash, worth = self.money(player, bets)
+        cash, worth = self.money(player, rebuild_bets(orders, today))
         settings = player.settings
         for _, symbol in ranked[:3]:
-            if symbol in resting:
+            if symbol in busy:
                 self._say(f"{player.name}: {symbol} is already bet on, or lost in the last 30 days")
                 continue
             found = self.prices.listed(symbol, today + pd.Timedelta(days=settings.days_to_expiry))
@@ -540,20 +392,7 @@ class Desk:
         print(text, flush=True)
 
 
-def _ended(bet: Bet, today: pd.Timestamp) -> pd.Timestamp:
-    """The latest a finished bet can have ended: the wash sale rule counts from there."""
-    return min(bet.expiry, today)
-
-
-def tick(price: float, *, down: bool = False) -> float:
-    """A price the exchange accepts: whole cents under $3, else steps of 5 cents."""
-    step = 1 if price < 3 else 5
-    cents = price * 100 / step
-    cents = int(cents + 1e-6) if down else -int(-(cents - 1e-6) // 1)
-    return round(max(cents, 1) * step / 100, 2)
-
-
-def status(desk: Desk, now: datetime, *, mode: str) -> dict:
+def status(desk: Desk, now: datetime) -> dict:
     """For the dashboard. Nothing secret in here."""
     today = _new_york(now).normalize()
     bets = rebuild_bets(desk.read(), today)
@@ -576,8 +415,6 @@ def status(desk: Desk, now: datetime, *, mode: str) -> dict:
             }
         )
     return {
-        "updated": now.isoformat(timespec="seconds"),
-        "mode": mode,
         "strategies": [
             {
                 "name": p.name,
@@ -591,143 +428,3 @@ def status(desk: Desk, now: datetime, *, mode: str) -> dict:
         "bets": rows,
         "log": desk.log[-20:],
     }
-
-
-# ---------- running ----------
-
-
-def stopped(github) -> bool:
-    """The kill switch, read afresh: this run may be older than the switch."""
-    if kill_switch_on():
-        return True
-    if isinstance(github, NoGitHub):
-        return False
-    try:
-        github._call("GET", f"contents/{KILL_SWITCH_FILE}")
-        return True
-    except urllib.error.HTTPError as err:
-        if err.code != 404:
-            print(f"Couldn't check the kill switch ({err.code}), so nothing is sent this minute.")
-        return err.code != 404
-    except OSError:
-        print("Couldn't check the kill switch, so nothing is sent this minute.")
-        return True
-
-
-def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(
-        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
-    )
-    parser.add_argument("--send", action="store_true", help="send orders to the paper account")
-    parser.add_argument("--pretend", default="", help="practice as if it were this moment (UTC)")
-    args = parser.parse_args(argv)
-    if args.pretend and args.send:
-        parser.error("--pretend never sends orders")
-
-    paths = Paths(desk="bigbets")
-    players = load_roster(paths)
-    print(f"Big bets: {', '.join(p.name for p in players) or 'no strategy yet'}")
-    if not players:
-        return 0
-    client = alpaca_paper.paper_client("options")
-    began = datetime.now(UTC)
-    now = datetime.fromisoformat(args.pretend) if args.pretend else began
-    today = _new_york(now).normalize()
-    calendar = _calendar(client, today)
-    day = next((d for d in calendar if pd.Timestamp(d.date) == today), None)
-    if day is None:
-        print("The market is closed today.")
-        return 0
-    open_at, close_at = pd.Timestamp(day.open), pd.Timestamp(day.close)
-    iv = pd.read_csv(Path("runs/options/iv.csv"), index_col="date", parse_dates=True)
-    data = AlpacaData(*alpaca_paper.require_keys("options"))
-    desk = Desk(
-        players,
-        Prices(data, iv[iv.index < today], float("inf") if args.pretend else QUOTE_AGE_S),
-        Broker(client, send=args.send),
-        lambda: read_orders(client),
-        open_at,
-        close_at,
-        [pd.Timestamp(d.date) for d in calendar],
-    )
-    token = os.getenv("TRADER_GITHUB_TOKEN")
-    github = GitHub(os.getenv("GITHUB_REPOSITORY", REPO), token) if token else NoGitHub()
-    github.file = STATUS_FILE
-    if args.pretend:
-        desk.look(now)
-        print(json.dumps(status(desk, now, mode="practice"), indent=1))
-        return 0
-    return _shift(desk, github, client, began, open_at, close_at, send=args.send)
-
-
-def _shift(desk, github, client, began, open_at, close_at, *, send) -> int:
-    """Look once a minute until this run's time is up. Returns 0, and writes "again" for the
-    workflow when another run should take over."""
-    now = datetime.now(UTC)
-    wait = open_at - _new_york(now)
-    if wait > WAIT_FOR_OPEN:
-        print("Too early: a later run will catch the open.")
-        return 0
-    if wait > pd.Timedelta(0):
-        print(f"Waiting for the open at {open_at:%H:%M}.", flush=True)
-        time.sleep(wait.total_seconds())
-    until = datetime.now(UTC) + SHIFT
-    saved, failures = 0.0, 0
-    while True:
-        now = datetime.now(UTC)
-        if _new_york(now) >= close_at:
-            print("The market closed.")
-            break
-        if now >= until:
-            _again()
-            break
-        try:
-            halted = stopped(github)
-            if halted:
-                for o in read_orders(client):
-                    if not o.over:
-                        desk.broker.cancel(o)
-            else:
-                desk.look(now)
-            failures = 0
-            if time.time() - saved > 600:
-                mode = "stopped" if halted else ("paper" if send else "practice")
-                _save(github, status(desk, now, mode=mode))
-                saved = time.time()
-        except Exception as exc:  # one bad minute shouldn't end the day
-            failures += 1
-            print(f"{_new_york(now):%H:%M} problem: {type(exc).__name__}: {str(exc)[:200]}")
-            if failures >= 15:
-                raise
-        time.sleep(LOOK_EVERY_S)
-    _save(github, status(desk, datetime.now(UTC), mode="paper" if send else "practice"))
-    return 0
-
-
-def _again() -> None:
-    print("Handing over to a new run.")
-    out = os.getenv("GITHUB_OUTPUT")
-    if out:
-        with open(out, "a", encoding="utf-8") as f:
-            f.write("again=true\n")
-
-
-def _save(github, body: dict) -> None:
-    try:
-        github.save_status(body)
-    except Exception as exc:
-        print(f"Couldn't save the status: {type(exc).__name__}")
-
-
-def _calendar(client, today):
-    from alpaca.trading.requests import GetCalendarRequest
-
-    return client.get_calendar(
-        GetCalendarRequest(
-            start=(today - pd.Timedelta(days=60)).date(), end=(today + pd.Timedelta(days=45)).date()
-        )
-    )
-
-
-if __name__ == "__main__":
-    sys.exit(main())

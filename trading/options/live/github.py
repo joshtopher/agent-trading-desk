@@ -16,7 +16,6 @@ STATUS_FILE = "status.json"
 class GitHub:
     def __init__(self, repo: str, token: str):
         self.repo = repo
-        self.file = STATUS_FILE
         self._token = token
         self._last = {}  # the last value read of each switch, for when GitHub is unreachable
         self._sha = None
@@ -48,7 +47,7 @@ class GitHub:
         return self._last.get(name, "")
 
     def save_status(self, status: dict) -> None:
-        path = f"contents/{self.file}"
+        path = f"contents/{STATUS_FILE}"
         if self._sha is None:
             try:
                 self._sha = self._call("GET", f"{path}?ref={STATUS_BRANCH}")["sha"]

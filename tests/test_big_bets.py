@@ -1,6 +1,7 @@
 """Big bets: honest tests on past prices, and a program that can't send a bet twice."""
 
 from datetime import UTC, datetime
+from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
@@ -18,6 +19,7 @@ from trading.options.bigbets.strategies.interface import (
 )
 from trading.options.bigbets.synthetic import SyntheticBetPrices
 from trading.options.engine.synthetic import synthetic_market
+from trading.options.live import free_run, orders
 from trading.options.structures import Contract
 
 IDEA = """
@@ -219,9 +221,7 @@ class FakePrices:
     def __init__(self, today, bid=0.45, ask=0.5):
         self.bid, self.ask = bid, ask
         index = pd.bdate_range(end=today, periods=5, name="date")
-        table = pd.DataFrame(
-            1.0, index=index, columns=list(live.day_tables.__globals__["DAY_COLUMNS"])
-        )
+        table = pd.DataFrame(1.0, index=index, columns=list(DAY_COLUMNS))
         self._tables = {
             s: table.assign(price=1 + i / 10) for i, s in enumerate(("SPY", "AAA", "BBB"))
         }
@@ -243,7 +243,7 @@ class FakePrices:
         return dict.fromkeys(contracts, (self.bid, self.ask))
 
 
-DAYS = [d for d in pd.bdate_range("2026-12-01", "2027-01-29") if d != pd.Timestamp("2026-12-25")]
+DAYS = [d for d in pd.bdate_range("2026-12-01", "2027-02-26") if d != pd.Timestamp("2026-12-25")]
 
 
 def at(text):
@@ -258,8 +258,8 @@ def desk(account, moment, *, send=True, code=IDEA, prices=None):
     made = live.Desk(
         [player],
         prices or FakePrices(today),
-        live.Broker(account, send=send, sleep=lambda s: None),
-        lambda: live.read_orders(account),
+        orders.Broker(account, send=send),
+        lambda: orders.read_orders(account),
         today + pd.Timedelta(hours=9.5),
         today + pd.Timedelta(hours=16),
         DAYS,
@@ -282,7 +282,7 @@ def test_it_bets_on_the_best_stock_with_the_right_share_of_its_money():
     look(account, "2026-12-28 10:05")
     [order] = buys(account)
     assert Contract.parse(order.symbol).stock == "BBB"
-    assert order.client_order_id == "bigbet.idea.20261228.buy1C"
+    assert order.client_order_id == "bigbet.idea.20261228.buyC1"
     assert order.qty == 49  # a quarter of $10,000 at $50.04 each
     assert order.qty * order.limit_price * 100 <= 2_500
 
@@ -299,7 +299,7 @@ def test_a_run_that_restarts_or_starts_late_never_bets_twice():
 def test_two_runs_at_the_same_moment_send_one_bet():
     account = FakeBroker()
     first, second = desk(account, "2026-12-28 10:05"), desk(account, "2026-12-28 10:05")
-    nothing_yet = live.read_orders(account)
+    nothing_yet = orders.read_orders(account)
     first.look(at("2026-12-28 10:05"))
     second.read = lambda: nothing_yet  # it looked before the first one's order arrived
     second.look(at("2026-12-28 10:05"))
@@ -309,7 +309,7 @@ def test_two_runs_at_the_same_moment_send_one_bet():
 def test_a_crash_right_after_sending_is_safe():
     account = FakeBroker()
     broken = desk(account, "2026-12-28 10:05")
-    broken.broker.wait = lambda s: (_ for _ in ()).throw(RuntimeError("the run died"))
+    broken._say = lambda text: (_ for _ in ()).throw(RuntimeError("the run died"))
     with pytest.raises(RuntimeError):
         broken.look(at("2026-12-28 10:05"))
     look(account, "2026-12-28 10:20")
@@ -366,7 +366,7 @@ def test_it_sells_on_the_last_afternoon():
 def test_a_lost_bet_blocks_the_stock_for_30_days():
     account = FakeBroker()
     look(account, "2026-12-28 10:05")
-    bets = live.rebuild_bets(live.read_orders(account), pd.Timestamp("2027-01-11"))
+    bets = live.rebuild_bets(orders.read_orders(account), pd.Timestamp("2027-01-11"))
     assert bets[0].left == 0 and bets[0].received == 0  # it expired worth nothing
     look(account, "2027-01-11 10:05")
     assert [Contract.parse(o.symbol).stock for o in buys(account)] == ["BBB", "AAA"]
@@ -384,9 +384,9 @@ def test_the_kill_switch_stops_it(monkeypatch, tmp_path):
     from trading.options.live.github import NoGitHub
 
     monkeypatch.chdir(tmp_path)
-    assert not live.stopped(NoGitHub())
+    assert not free_run.stopped(NoGitHub())
     monkeypatch.setenv("TRADING_KILL_SWITCH", "1")
-    assert live.stopped(NoGitHub())
+    assert free_run.stopped(NoGitHub())
     monkeypatch.delenv("TRADING_KILL_SWITCH")
 
     class File:  # someone added runs/KILL_SWITCH after this run started
@@ -394,27 +394,27 @@ def test_the_kill_switch_stops_it(monkeypatch, tmp_path):
             assert path == "contents/runs/KILL_SWITCH"
             return {}
 
-    assert live.stopped(File())
+    assert free_run.stopped(File())
 
     class Down:
         def _call(self, method, path):
             raise OSError
 
-    assert live.stopped(Down())  # can't tell, so it waits
+    assert free_run.stopped(Down())  # can't tell, so it waits
 
 
 def test_only_the_options_paper_account_is_used():
-    from pathlib import Path
-
-    text = Path(live.__file__).read_text("utf-8")
+    text = Path(free_run.__file__).read_text("utf-8")
     assert text.count("paper_client(") == 1 and 'paper_client("options")' in text
-    assert 'require_keys("options")' in text and "stocks" not in text.split("def main")[1]
+    assert 'require_keys("options")' in text
+    flow = Path(".github/workflows/options-paper.yml").read_text("utf-8")
+    assert "ALPACA_OPTIONS_API_KEY" in flow and "ALPACA_API_KEY" not in flow
 
 
 def test_prices_follow_the_exchanges_steps():
-    assert live.tick(0.501) == 0.51 and live.tick(0.509, down=True) == 0.5
-    assert live.tick(4.01) == 4.05 and live.tick(4.04, down=True) == 4.0
-    assert np.isclose(live.tick(0.001, down=True), 0.01)
+    assert orders.tick(0.501) == 0.51 and orders.tick(0.509, down=True) == 0.5
+    assert orders.tick(4.01) == 4.05 and orders.tick(4.04, down=True) == 4.0
+    assert np.isclose(orders.tick(0.001, down=True), 0.01)
 
 
 def test_the_clock_is_new_yorks():

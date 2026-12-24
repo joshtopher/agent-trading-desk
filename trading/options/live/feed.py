@@ -35,6 +35,7 @@ class Feed:
         self.iv = iv
         self.symbols = tuple(symbols)
         self.day_minutes = FULL_DAY
+        self.max_quote_age = MAX_QUOTE_AGE_S
         self._bars: dict[str, pd.DataFrame] = {}
         self._expiries: dict[str, dict[str, list[float]]] = {}
 
@@ -122,7 +123,7 @@ class Feed:
             )
             for name, q in (page.get("quotes") or {}).items():
                 age = (pd.Timestamp(now) - pd.Timestamp(q["t"])).total_seconds()
-                if age <= MAX_QUOTE_AGE_S and q["ap"] > 0:
+                if age <= self.max_quote_age and q["ap"] > 0:
                     out[name] = (float(q["bp"]), float(q["ap"]))
         return out
 
