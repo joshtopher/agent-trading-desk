@@ -11,9 +11,9 @@ let dataBase = LOCAL_DATA;
 // GitHub caches these files for a few minutes; a per-minute query string keeps it short.
 const fresh = () => `?t=${Math.floor(Date.now() / 60000)}`;
 // The paper account with live prices, from a small Cloudflare Worker that keeps the broker
-// keys as its secrets (live-prices/worker.js). Empty: prices from the last daily run
-// (data/account.json) instead.
-const LIVE_ACCOUNT_URL = "";
+// keys as its secrets (live-prices/worker.js). The "live prices" workflow puts its address in
+// data/live.json. With no address: prices from the last daily run (data/account.json).
+let liveAccountUrl = "";
 const LIVE_EVERY_MS = 30_000;
 
 const STATUS = {
@@ -1783,29 +1783,32 @@ async function start() {
 // The account's real positions: live from the Worker if it's set up and answering, else the
 // last daily run's copy.
 async function loadAccount() {
-  if (LIVE_ACCOUNT_URL) {
-    try {
-      acct = await getJSON(LIVE_ACCOUNT_URL);
-      return;
-    } catch {
-      // fall back to the daily copy
-    }
-  }
   if (!data) return;
   const q = dataBase === LIVE_DATA ? fresh() : "";
-  [acct, stockOwners] = await Promise.all([
-    getJSON(`${dataBase}account.json${q}`).catch(() => null),
-    getJSON(`${dataBase}owners.json${q}`).catch(() => null),
+  const daily = (file) => getJSON(`${dataBase}${file}${q}`).catch(() => null);
+  const [saved, owners, live] = await Promise.all([
+    daily("account.json"),
+    daily("owners.json"),
+    daily("live.json"),
   ]);
+  acct = saved;
+  stockOwners = owners;
+  if (!live?.url?.startsWith("https://")) return;
+  liveAccountUrl = `${live.url}/account`;
+  try {
+    acct = await getJSON(liveAccountUrl);
+  } catch {
+    // keep the daily copy
+  }
 }
 
 // While the page is open and visible, ask for live prices every 30 seconds.
 function pollLive() {
-  if (!LIVE_ACCOUNT_URL || !data) return;
+  if (!liveAccountUrl || !data) return;
   setInterval(async () => {
     if (document.hidden) return;
     try {
-      const next = await getJSON(LIVE_ACCOUNT_URL);
+      const next = await getJSON(liveAccountUrl);
       acct = next;
       refreshLiveBlocks();
       refreshTotal();

@@ -1,0 +1,69 @@
+"""The price service (live-prices/): it only reads, keeps each desk's keys apart, and the
+dashboard finds it through site/data/live.json."""
+
+import json
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+WORKER = ROOT / "live-prices/worker.js"
+
+HARNESS = """
+const calls = [];
+globalThis.fetch = async (url, opts) => {
+  calls.push({ url, method: opts.method, key: opts.headers["APCA-API-KEY-ID"] });
+  const body = url.endsWith("/account")
+    ? { equity: "100", last_equity: "99", cash: "10" }
+    : [{ symbol: "SPY", qty: "1", avg_entry_price: "5", current_price: "6",
+         market_value: "6", cost_basis: "5", unrealized_pl: "1", unrealized_plpc: "0.2" }];
+  return { ok: true, json: async () => body };
+};
+const worker = (await import(process.argv[1])).default;
+const env = { ALPACA_API_KEY: "stock-key", ALPACA_SECRET_KEY: "s" };
+const ask = async (path, env, method = "GET") => {
+  const res = await worker.fetch(new Request("https://x.dev" + path, { method }), env);
+  return { status: res.status, body: await res.text() };
+};
+const out = {
+  stocks: await ask("/account", env),
+  noKeys: await ask("/account?desk=options", env),
+  options: await ask("/account?desk=options",
+    { ...env, ALPACA_OPTIONS_API_KEY: "option-key", ALPACA_OPTIONS_SECRET_KEY: "s" }),
+  badDesk: await ask("/account?desk=toString", env),
+  post: await ask("/account", env, "POST"),
+  calls,
+};
+console.log(JSON.stringify(out));
+"""
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs Node")
+def test_worker_only_reads_and_keeps_desks_apart(tmp_path):
+    module = tmp_path / "worker.mjs"
+    shutil.copy(WORKER, module)
+    run = subprocess.run(
+        ["node", "--input-type=module", "-e", HARNESS, module.as_uri()],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    out = json.loads(run.stdout)
+    assert out["stocks"]["status"] == 200
+    assert json.loads(out["stocks"]["body"])["positions"][0]["current_price"] == 6
+    assert "key" not in out["stocks"]["body"]
+    assert out["noKeys"]["status"] == 503
+    assert out["options"]["status"] == 200
+    assert out["badDesk"]["status"] == 404 and out["post"]["status"] == 405
+    assert {c["method"] for c in out["calls"]} == {"GET"}
+    assert [c["key"] for c in out["calls"]] == ["stock-key"] * 2 + ["option-key"] * 2
+    assert all(c["url"].startswith("https://paper-api.alpaca.markets/v2/") for c in out["calls"])
+
+
+def test_dashboard_reads_the_address_the_deploy_writes():
+    app = (ROOT / "site/app.js").read_text(encoding="utf-8")
+    deploy = (ROOT / "live-prices/deploy.py").read_text(encoding="utf-8")
+    assert 'daily("live.json")' in app and "live.url" in app
+    assert "site/data/live.json" in deploy and '{"url": base}' in deploy

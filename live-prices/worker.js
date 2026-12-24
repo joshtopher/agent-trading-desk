@@ -1,40 +1,47 @@
-// Live prices for the dashboard: a Cloudflare Worker that reads the Alpaca PAPER account.
+// Live prices for the dashboard: a Cloudflare Worker that reads the Alpaca PAPER accounts.
 //
-// The Alpaca keys live here as the Worker's secrets (ALPACA_API_KEY, ALPACA_SECRET_KEY), so
-// they never reach the public page. This code only ever sends GET /v2/account and
-// GET /v2/positions to the paper API: it can't place, change or cancel orders.
+// The Alpaca keys live here as the Worker's secrets, so they never reach the public page. This
+// code only ever sends GET /v2/account and GET /v2/positions to the paper API: it can't place,
+// change or cancel orders.
 //
-// GET /account answers with the same shape as site/data/account.json (no keys, no account
-// number), with prices that are seconds old. Answers are reused for 15 seconds, so a busy
-// page can't hit Alpaca's rate limit.
+// GET /account answers for the stock desk, GET /account?desk=options for the options desk (its
+// own paper account and keys). The answer has the same shape as site/data/account.json (no
+// keys, no account number), with prices that are seconds old. Answers are reused for 15
+// seconds, so a busy page can't hit Alpaca's rate limit.
 
 const ALPACA = "https://paper-api.alpaca.markets";
 const ALLOWED_ORIGINS = ["https://joshtopher.github.io", "http://localhost:8000"];
 const REUSE_MS = 15_000;
 
-let last = { at: 0, body: null };
+// Each desk's secrets: [key, secret].
+const DESKS = {
+  stocks: ["ALPACA_API_KEY", "ALPACA_SECRET_KEY"],
+  options: ["ALPACA_OPTIONS_API_KEY", "ALPACA_OPTIONS_SECRET_KEY"],
+};
+
+const last = {}; // desk -> { at, body }
 
 const num = (x, n = 4) => {
   const v = Number.parseFloat(x);
   return Number.isFinite(v) ? Number(v.toFixed(n)) : null;
 };
 
-async function alpaca(env, path) {
+async function alpaca(keys, path) {
   const res = await fetch(`${ALPACA}${path}`, {
     method: "GET",
     headers: {
-      "APCA-API-KEY-ID": env.ALPACA_API_KEY,
-      "APCA-API-SECRET-KEY": env.ALPACA_SECRET_KEY,
+      "APCA-API-KEY-ID": keys.key,
+      "APCA-API-SECRET-KEY": keys.secret,
     },
   });
   if (!res.ok) throw new Error(`Alpaca answered ${res.status} for ${path}`);
   return res.json();
 }
 
-async function snapshot(env) {
+async function snapshot(keys) {
   const [account, positions] = await Promise.all([
-    alpaca(env, "/v2/account"),
-    alpaca(env, "/v2/positions"),
+    alpaca(keys, "/v2/account"),
+    alpaca(keys, "/v2/positions"),
   ]);
   return {
     updated: new Date().toISOString().replace(/\.\d+Z$/, "+00:00"),
@@ -67,17 +74,21 @@ export default {
     };
     if (request.method === "OPTIONS") return new Response(null, { headers });
     if (request.method !== "GET") return new Response("Only GET.", { status: 405, headers });
-    if (new URL(request.url).pathname !== "/account") {
+    const url = new URL(request.url);
+    const desk = url.searchParams.get("desk") || "stocks";
+    if (url.pathname !== "/account" || !Object.hasOwn(DESKS, desk)) {
       return new Response("Not found. Try /account.", { status: 404, headers });
     }
-    if (!env.ALPACA_API_KEY || !env.ALPACA_SECRET_KEY) {
-      return new Response("Add the ALPACA_API_KEY and ALPACA_SECRET_KEY secrets.", { status: 500, headers });
+    const [keyName, secretName] = DESKS[desk];
+    const keys = { key: env[keyName], secret: env[secretName] };
+    if (!keys.key || !keys.secret) {
+      return new Response(`Add the ${keyName} and ${secretName} secrets.`, { status: 503, headers });
     }
     try {
-      if (!last.body || Date.now() - last.at > REUSE_MS) {
-        last = { at: Date.now(), body: JSON.stringify(await snapshot(env)) };
+      if (!last[desk] || Date.now() - last[desk].at > REUSE_MS) {
+        last[desk] = { at: Date.now(), body: JSON.stringify(await snapshot(keys)) };
       }
-      return new Response(last.body, {
+      return new Response(last[desk].body, {
         headers: { ...headers, "Content-Type": "application/json", "Cache-Control": "no-store" },
       });
     } catch (err) {
