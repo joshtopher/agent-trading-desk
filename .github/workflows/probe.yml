@@ -7,23 +7,7 @@ permissions:
 jobs:
   trial:
     runs-on: ubuntu-latest
-    env:
-      K: ${{ secrets.ALPACA_API_KEY }}
-      S: ${{ secrets.ALPACA_SECRET_KEY }}
-      OK: ${{ secrets.ALPACA_OPTIONS_API_KEY }}
-      OS: ${{ secrets.ALPACA_OPTIONS_SECRET_KEY }}
     steps:
       - run: |
-          g() { echo "== $1"; curl -s -H "APCA-API-KEY-ID: $K" -H "APCA-API-SECRET-KEY: $S" "$1" | head -c 2500; echo; }
-          H=https://paper-api.alpaca.markets/v2/account/portfolio/history
-          g "$H?period=1D&timeframe=5Min&intraday_reporting=market_hours"
-          g "$H?period=1W&timeframe=1H&intraday_reporting=market_hours&pnl_reset=no_reset"
-          g "$H?period=7D&timeframe=15Min&intraday_reporting=market_hours&pnl_reset=no_reset"
-          g "$H?period=1A&timeframe=1D"
-          g "$H?start=2026-12-18T00:00:00Z&timeframe=1D"
-          D=https://data.alpaca.markets/v2/stocks/bars
-          g "$D?symbols=SPY,QQQ&timeframe=1Hour&start=2026-12-18&feed=iex&limit=1000"
-          g "$D?symbols=SPY&timeframe=1Day&start=2026-12-17&end=$(date -u -d '-16 min' +%Y-%m-%dT%H:%M:%SZ)&feed=sip&adjustment=all&limit=1000"
-          g "$D?symbols=SPY&timeframe=5Min&start=2026-12-24T14:30:00Z&feed=iex&limit=1000"
-          g "https://paper-api.alpaca.markets/v2/clock"
-          K=$OK S=$OS; g "$H?period=1A&timeframe=1D"
+          B=https://trading-desk-prices.trading-desk-bf882f09.workers.dev
+          for d in stocks options; do for k in account history; do echo "FILE $d.$k $(curl -s "$B/$k?desk=$d")"; done; done
