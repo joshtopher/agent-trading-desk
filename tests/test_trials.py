@@ -21,6 +21,9 @@ def generate_signals(bars):
 BUYWRITE = PUT.replace("long_put", "covered_call")
 
 
+HALF_DAY = pd.Timestamp("2026-12-24")
+
+
 class Account(FakeBroker):
     """Fills what the test says, like the paper account."""
 
@@ -111,7 +114,7 @@ def look(account, moment, drop="2026-12-28 10:00", *, code=PUT, stop=0.5, shares
         orders.Broker(account, send=True),
         lambda: orders.read_orders(account),
         lambda: shares or {},
-        DAYS,
+        [d + pd.Timedelta(hours=13 if d == HALF_DAY else 16) for d in DAYS],
     )
     desk.look(at(moment))
     return desk
@@ -129,7 +132,7 @@ def test_an_old_signal_opens_nothing():
     account = Account()
     look(account, "2026-12-28 10:05", drop="2026-12-23 12:00")
     assert not account.orders
-    look(account, "2026-12-28 09:40", drop="2026-12-24 15:40")  # in the last hour of the day before
+    look(account, "2026-12-28 09:40", drop="2026-12-24 12:30")  # in the last hour of a half day
     assert len(account.orders) == 1
 
 

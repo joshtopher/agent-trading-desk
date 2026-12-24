@@ -124,13 +124,13 @@ def load_trials(paths: Paths) -> list[Player]:
 
 
 class TrialDesk:
-    def __init__(self, players, feed, broker: Broker, read, shares, days):
+    def __init__(self, players, feed, broker: Broker, read, shares, closes):
         self.players = players
         self.feed = feed
         self.broker = broker
         self.read = read  # () -> every order of ours at the broker
         self.shares = shares  # () -> {stock: shares in the account}
-        self.days = days  # trading days
+        self.closes = closes  # when each trading day ended, half days included
         self.log: list[str] = []
 
     # ---------- what's there ----------
@@ -254,9 +254,8 @@ class TrialDesk:
         return signal.index[0] if off.empty else signal[signal.index > off.index[-1]].index[0]
 
     def fresh(self, since: pd.Timestamp, today: pd.Timestamp) -> bool:
-        before = [d for d in self.days if d < today]
-        last_hour = before[-1] + pd.Timedelta(hours=16) - LATE if before else today
-        return since >= last_hour
+        before = [c for c in self.closes if c < today]
+        return since >= (before[-1] - LATE if before else today)
 
     def _start(self, player, symbol, signal, mine, stocks, now) -> None:
         clock = _new_york(now)

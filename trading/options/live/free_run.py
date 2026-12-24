@@ -68,6 +68,7 @@ class Run:
         today = _new_york(now).normalize()
         calendar = _calendar(client, today)
         self.days = [pd.Timestamp(d.date) for d in calendar]
+        self.closes = [pd.Timestamp(d.close) for d in calendar]
         day = next((d for d in calendar if pd.Timestamp(d.date) == today), None)
         self.open_at = pd.Timestamp(day.open) if day else None
         self.close_at = pd.Timestamp(day.close) if day else None
@@ -108,7 +109,7 @@ class Run:
                 feed.max_quote_age = float("inf")
             minutes = int((self.close_at - self.open_at).total_seconds() // 60)
             feed.start_day(now, minutes)
-            self.desks["trials"] = trial.TrialDesk(trials, feed, broker, read, shares, self.days)
+            self.desks["trials"] = trial.TrialDesk(trials, feed, broker, read, shares, self.closes)
 
     def look(self, now: datetime) -> list[str]:
         """One look for each group. Returns what went wrong, if anything."""
