@@ -89,17 +89,23 @@ def test_scores_saved_by_earlier_runs_stay_hidden(desk):
     """The same check on the real logs: each idea comes with its own training results only."""
     paths = Paths(ROOT, desk=desk)
     rejected = [json.loads(x) for x in paths.rejections.read_text("utf-8").splitlines()]
+    results = (
+        json.loads(paths.retest.read_text("utf-8"))["results"] if paths.retest.exists() else []
+    )
+    rescored = {r["name"]: r["train"] for r in results if r.get("train")}
+    assert all(r["train"] != r["after"] for r in results if r.get("train"))
     told = pipeline.recent_rejections(paths)
     assert len(told) == len(rejected) > 0
     for record, seen in zip(rejected, told, strict=True):
         if record["stage"] in ("bar", "review"):
             assert set(seen) == {"name", "stage", "reason", "train"}
-            assert seen["train"] == record["train"] != record["holdout"]
+            train = rescored.get(record["name"], record["train"])
+            assert seen["train"] == train != record["holdout"]
             assert not re.search(r"\d", seen["stage"] + seen["reason"])
     passed = {r["name"]: r for r in map(json.loads, paths.rounds.read_text("utf-8").splitlines())}
     for seen in pipeline.leaderboard(paths):
         assert set(seen) == {"name", "thesis", "train"}
-        assert seen["train"] == passed[seen["name"]]["train"]
+        assert seen["train"] == rescored.get(seen["name"], passed[seen["name"]]["train"])
     everything = json.dumps(told) + "\n".join(pipeline.idea_history(paths))
     assert not re.search(r"held.?out|not above|baseline", everything, re.I)
 
