@@ -25,10 +25,14 @@ class OptionsDesk(Desk):
         return {"structure": positions.structure, "days_to_expiry": positions.days_to_expiry}
 
     def simulate(self, positions, data) -> backtest.Simulation:
-        """The backtest, run once per strategy and market."""
+        """The backtest, run once per strategy and market. The unseen months start with fresh
+        money: a strategy that lost nearly everything before them would otherwise be scored on
+        what little it had left."""
         done = getattr(positions, "simulation", None)
         if done is None or done[0] is not data:
-            done = (data, backtest.simulate(positions, data))
+            unseen = self.split(data)[1]
+            sim = backtest.simulate(positions, data, restart=unseen[0])
+            done = (data, sim)
             positions.simulation = done
         return done[1]
 
@@ -40,7 +44,10 @@ class OptionsDesk(Desk):
 
     def benchmark(self, data, period):
         """Buy every stock once and keep it, no options."""
-        daily = data.closes().pct_change().mean(axis=1).fillna(0.0)
+        gains = data.closes().pct_change()
+        for symbol, first in data.first.items():
+            gains.loc[:first, symbol] = float("nan")  # leave out stock splits, as strategies do
+        daily = gains.mean(axis=1).fillna(0.0)
         return backtest.run_backtest(backtest.Simulation(daily, [], {}), period)
 
     def daily_positions(self, positions, data):

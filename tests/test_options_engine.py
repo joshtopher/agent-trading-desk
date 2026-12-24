@@ -7,6 +7,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from trading.options.desk import DESK
 from trading.options.engine import backtest, black_scholes, market
 from trading.options.engine.alpaca_data import before_the_delay
 from trading.options.engine.evaluate import evaluate_candidate
@@ -268,6 +269,32 @@ def test_a_winning_call_adds_up():
     assert t.qty == int(12_500 * 0.2 // (paid * 100))
     profit = ((got - paid) * 100 - 2 * backtest.FEE) * t.qty
     assert (1 + sim.daily).prod() * 12_500 == pytest.approx(12_500 + profit)
+
+
+def test_the_unseen_months_start_with_fresh_money():
+    m = _tiny({"2024-03-04 09:30": 2.0, "2024-03-05 10:00": 0.0, "2024-03-06 10:00": 2.0}, days=6)
+    m.expiries["SPY"]["2024-04-19"] = [100.0]
+    m.minutes["AAPL"] = m.minutes["SPY"]
+    m.expiries["AAPL"] = m.expiries["SPY"]
+    lost = _signal(m, ("2024-03-04 10:00", "2024-03-05 11:00"))
+    later = _signal(m, ("2024-03-07 10:00", "2024-03-07 12:00"))
+    signals = Signals({"SPY": lost, "AAPL": later}, "long_call", 7)
+    carried = backtest.simulate(signals, m)
+    fresh = backtest.simulate(signals, m, restart=pd.Timestamp("2024-03-07"))
+    paid = 2.0 * 1.01 * 100
+    left = 12_500 * (1 + carried.daily.loc[:"2024-03-06"]).prod()
+    assert left < 10_100
+    assert carried.trades[1].qty == int(left * 0.2 // paid)
+    assert fresh.trades[1].qty == int(12_500 * 0.2 // paid)
+
+
+def test_the_benchmark_leaves_out_stock_splits():
+    m = _tiny({}, days=4)
+    split = m.minutes["SPY"].copy()
+    split.loc["2024-03-06":] = 10.0  # each share became ten
+    m.minutes["NVDA"] = split
+    m.first["NVDA"] = pd.Timestamp("2024-03-06")
+    assert DESK.benchmark(m, m.days()).total_return == 0
 
 
 def test_after_a_loss_the_stock_is_off_limits_for_30_days():
