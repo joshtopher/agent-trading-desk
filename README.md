@@ -218,10 +218,30 @@ desk uses the same agents, checks and roster to trade them, in its own paper acc
 - **Practice first:** it sends no orders until it's switched on.
 
 <!-- options-results:start -->
-No rounds yet.
+3 ideas tried, about $0.17 of Claude usage.
+
+| Strategy | Return | Sharpe | Worst drop | Trades |
+| --- | --- | --- | --- | --- |
+
+**Latest rejections**
+
+| Strategy | Stopped at | Why |
+| --- | --- | --- |
+| panic_dip_put_spread | bar | no_edge |
+| gap_hold_drift_spread | bar | no_edge |
+| red_tape_leaders_spread | bar | no_edge |
 <!-- options-results:end -->
 
 <!-- options-live:start -->
+Last run: 2026-12-24 16:51 UTC.
+
+0 strategies trading, 0 on the bench. Gain is each sleeve's own return since it opened.
+
+| Strategy | Status | Sleeve | Share | Gain | Sharpe today |
+| --- | --- | --- | --- | --- | --- |
+| Unused cash | | $100,000 | 100% | | |
+
+No live strategies right now, so the account stays in cash.
 <!-- options-live:end -->
 
 ## Data beyond prices

@@ -1,0 +1,95 @@
+{
+ "updated": "2026-12-24T16:51:47+00:00",
+ "roster_cap": 8,
+ "reserve_usd": 100000.0,
+ "account": [],
+ "strategies": [
+  {
+   "name": "panic_dip_put_spread",
+   "description": "After an orderly multi-day sell-off with elevated IV, fear is overpriced: sell a put spread while the market is not breaking down.\nSkip news crashes; leave on a bounce, a further slide, or after 7 days.",
+   "family": "sell_premium",
+   "tested": "2026-12-24",
+   "backtest_gain_pct": -0.105,
+   "backtest_sharpe": -0.86,
+   "source": null,
+   "structure": "bull_put_spread",
+   "days_to_expiry": 30,
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "no_edge",
+   "notes": "no_edge: held-out Sharpe -0.86 is not above buy-and-hold's 0.27; too_risky: max drawdown 22% is over 20%; too_few_trades: 12 trades, needs 20",
+   "start": "2026-12-24",
+   "end": "2026-12-24",
+   "weight": 0.0,
+   "gain_pct": -0.105,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-24",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "gap_hold_drift_spread",
+   "description": "A large stock-specific gap up that still holds into the close signals news the market is slow to price in.\nRide the drift for up to 10 days with a call spread, and leave early if half the gap is given back.",
+   "family": "gap",
+   "tested": "2026-12-24",
+   "backtest_gain_pct": -0.346,
+   "backtest_sharpe": -2.58,
+   "source": null,
+   "structure": "bull_call_spread",
+   "days_to_expiry": 30,
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "no_edge",
+   "notes": "no_edge: held-out Sharpe -2.58 is not above buy-and-hold's 0.27; too_risky: max drawdown 35% is over 20%; too_few_trades: 5 trades, needs 20",
+   "start": "2026-12-24",
+   "end": "2026-12-24",
+   "weight": 0.0,
+   "gain_pct": -0.346,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-24",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "red_tape_leaders_spread",
+   "description": "A stock that stays green while SPY sells off hard, and already leads it over 10 days, is being accumulated.\nBuy a call spread near that close and hold about 6 days for the leader to run as market pressure lifts.",
+   "family": "relative_strength",
+   "tested": "2026-12-24",
+   "backtest_gain_pct": -0.1796,
+   "backtest_sharpe": -0.92,
+   "source": null,
+   "structure": "bull_call_spread",
+   "days_to_expiry": 21,
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "no_edge",
+   "notes": "no_edge: held-out Sharpe -0.92 is not above buy-and-hold's 0.27; too_risky: max drawdown 32% is over 20%; too_few_trades: 5 trades, needs 20",
+   "start": "2026-12-24",
+   "end": "2026-12-24",
+   "weight": 0.0,
+   "gain_pct": -0.1796,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-24",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  }
+ ]
+}
