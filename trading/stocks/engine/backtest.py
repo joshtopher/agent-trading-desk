@@ -17,7 +17,22 @@ def daily_returns(
     slippage_bps: float = 5.0,
     wash_rule: bool = True,
 ) -> tuple[pd.Series, pd.DataFrame]:
-    """Return (daily strategy returns, positions table) over the whole history.
+    """Return (daily strategy returns, positions table) over the whole history."""
+    gains, costs, pos = gains_and_costs(
+        positions, bars, fee_bps=fee_bps, slippage_bps=slippage_bps, wash_rule=wash_rule
+    )
+    return gains - costs, pos
+
+
+def gains_and_costs(
+    positions: dict[str, pd.Series],
+    bars: dict[str, pd.DataFrame],
+    *,
+    fee_bps: float = 1.0,
+    slippage_bps: float = 5.0,
+    wash_rule: bool = True,
+) -> tuple[pd.Series, pd.Series, pd.DataFrame]:
+    """Return (daily gains before costs, daily costs, positions table).
 
     Signal on day t earns the close-to-close return from t to t+1. Each symbol gets an equal
     share of capital; the cost of every change in position is (fee + slippage) basis points
@@ -32,8 +47,7 @@ def daily_returns(
     next_return = closes.pct_change().shift(-1).fillna(0.0)
     weight = 1.0 / len(symbols)
     cost = pos.diff().abs().fillna(pos.abs()) * (fee_bps + slippage_bps) / 10_000
-    daily = ((pos * next_return) - cost).sum(axis=1) * weight
-    return daily, pos
+    return (pos * next_return).sum(axis=1) * weight, cost.sum(axis=1) * weight, pos
 
 
 def run_backtest(
