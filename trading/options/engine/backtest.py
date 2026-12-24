@@ -129,14 +129,21 @@ def sell_price(low: float) -> float:
     return max(low - max(low * HALF_SPREAD, 0.01), 0.0)
 
 
-def simulate(signals: Signals, market: OptionsMarket, money: float = START_MONEY) -> Simulation:
+def simulate(
+    signals: Signals,
+    market: OptionsMarket,
+    money: float = START_MONEY,
+    restart: pd.Timestamp | None = None,
+) -> Simulation:
+    """Replay every day. On the `restart` day the strategy starts over with fresh money, so its
+    score from there on doesn't depend on what it won or lost before."""
     structure = STRUCTURES[signals.structure]
     trades, skipped = plan_trades(signals, market)
     wanted = [(c.symbol, t.opened) for t in trades for c in t.contracts]
     wanted += [(c.symbol, t.closed) for t in trades if not t.still_open for c in t.contracts]
     fills = market.quotes.fills(wanted)
 
-    index, days = market.index, market.days()
+    index = market.index
     rows = pd.Series(np.arange(len(index)), index=index)
     priced = []
     for t in trades:
@@ -167,8 +174,12 @@ def simulate(signals: Signals, market: OptionsMarket, money: float = START_MONEY
     cash, held, done, at = money, [], [], 0
     worth = money  # the whole strategy at the last close
     blocked: dict[str, pd.Timestamp] = {}  # stock -> when its wash sale block ends
-    equity = {}
-    for day in days:
+    daily = {}
+    for day in market.days():
+        if day == restart:
+            for t in held:
+                t.still_open = False
+            cash, worth, held = money, money, []
         while at < len(events) and events[at][0] < day + pd.Timedelta(days=1):
             _, opening, _, t = events[at]
             at += 1
@@ -184,19 +195,16 @@ def simulate(signals: Signals, market: OptionsMarket, money: float = START_MONEY
                 cash -= _cash(structure, t, t.fills_in, t.stock_in, opening=True)
                 held.append(t)
                 done.append(t)
-            elif t.qty:
+            elif t in held:
                 back = _cash(structure, t, t.fills_out, t.stock_out, opening=False)
                 if back < _cash(structure, t, t.fills_in, t.stock_in, opening=True):
                     blocked[t.symbol] = t.closed + WASH_DAYS
                 cash += back
                 held.remove(t)
+        before = worth
         worth = cash + sum(_value(t, structure, marks, closes, day) for t in held)
-        equity[day] = worth
-    equity = pd.Series(equity)
-    before = equity.shift(1)
-    before.iloc[0] = money
-    daily = (equity / before.where(before > 0) - 1).fillna(0.0).clip(lower=-1.0)
-    return Simulation(daily, done, skipped)
+        daily[day] = max(worth / before - 1, -1.0) if before > 0 else 0.0
+    return Simulation(pd.Series(daily), done, skipped)
 
 
 def how_many(needed: float, worth: float, free: float) -> int:
