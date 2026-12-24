@@ -1,9 +1,9 @@
 import pandas as pd
 import pytest
 
-from trading.engine.data import synthetic_bars
-from trading.strategies.baselines import buy_and_hold, ma_cross
-from trading.strategies.interface import ContractError, validate_positions
+from trading.stocks.engine.data import synthetic_bars
+from trading.stocks.strategies.baselines import buy_and_hold, ma_cross
+from trading.stocks.strategies.interface import ContractError, validate_positions
 
 
 @pytest.mark.parametrize("strategy", [buy_and_hold, ma_cross])

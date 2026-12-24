@@ -2,8 +2,8 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from send_orders import refusal
-from trading.broker.planner import Order, OrderPlan
+from trading.stocks.planner import Order, OrderPlan
+from trading.stocks.send_orders import refusal
 
 NOW = datetime(2026, 12, 21, 21, 45, tzinfo=UTC)
 
@@ -67,8 +67,7 @@ def test_plan_round_trips():
 def test_owners_come_from_the_last_sent_plan(tmp_path, monkeypatch):
     import json
 
-    import plan_orders
-    import send_orders
+    from trading.stocks import plan_orders, send_orders
 
     plan = tmp_path / "order_plan.json"
     plan.write_text(

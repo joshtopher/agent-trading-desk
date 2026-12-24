@@ -2,9 +2,9 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from trading.live.recheck import Check, load_state
-from trading.live.roster import GRANDFATHERED, update_roster
-from trading.pipeline import Paths
+from trading.core.paths import Paths
+from trading.core.recheck import Check, load_state
+from trading.core.roster import GRANDFATHERED, update_roster
 
 DAY1 = datetime(2026, 12, 21, 21, 30, tzinfo=UTC)
 

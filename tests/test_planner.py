@@ -1,11 +1,11 @@
 import pytest
 
-from trading.broker.planner import plan_orders, target_weights
-from trading.broker.risk import RiskLimits, daily_loss_hit
-from trading.broker.signals import latest_signals
-from trading.engine.data import synthetic_universe
+from trading.stocks.engine.data import synthetic_universe
+from trading.stocks.planner import plan_orders, target_weights
+from trading.stocks.risk import RiskLimits, daily_loss_hit
+from trading.stocks.signals import latest_signals
 
-LIMITS = RiskLimits(kill_switch_file="KILL")
+LIMITS = RiskLimits()
 
 
 def test_weights_average_and_cap():
@@ -77,7 +77,8 @@ def test_daily_loss_stop_allows_only_sells(tmp_path):
 
 
 def test_kill_switch_blocks_everything(tmp_path):
-    (tmp_path / "KILL").write_text("")
+    (tmp_path / "runs").mkdir()
+    (tmp_path / "runs/KILL_SWITCH").write_text("")
     plan = plan_orders(
         equity=100_000,
         last_equity=100_000,
@@ -117,7 +118,7 @@ def test_half_signal_keeps_half_in_cash():
 
 
 def test_capped_slices_add_up_to_the_capped_target():
-    from trading.broker.planner import capped_strategy_targets
+    from trading.stocks.planner import capped_strategy_targets
 
     signals = {"a": {"X": 1.0}, "b": {"X": 1.0, "Y": 1.0}}
     limits = RiskLimits(max_position_pct=0.3)

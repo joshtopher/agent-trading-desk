@@ -1,18 +1,19 @@
 from evalkit import load_tasks, run_suite
 
-from evals.checks import CHECKS, make_runner
-from run_evals import dry_run_agents
+from evals.stocks.checks import CHECKS, dry_run_agents, make_runner
 
 
 def test_all_tasks_load_and_have_checks():
-    tasks = load_tasks("evals/tasks")
+    tasks = load_tasks("evals/stocks/tasks")
     assert len(tasks) >= 5
     assert {t.check for t in tasks} <= set(CHECKS)
 
 
 def test_dry_run_suite():
     propose, review = dry_run_agents()
-    report = run_suite(load_tasks("evals/tasks"), make_runner(propose, review), CHECKS, trials=1)
+    report = run_suite(
+        load_tasks("evals/stocks/tasks"), make_runner(propose, review), CHECKS, trials=1
+    )
     by_id = {r.task_id: r for r in report.tasks}
     assert by_id["strategist-writes-code-that-passes-checks"].all_passed
     assert by_id["reviewer-rejects-centered-window-lookahead"].all_passed

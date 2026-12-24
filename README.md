@@ -46,7 +46,7 @@ strategist (Claude) writes a strategy
 
 ## Which stocks
 
-Strategies trade a fixed list of 100 US stocks (`trading/engine/data.py`), picked by these rules:
+Strategies trade a fixed list of 100 US stocks (`trading/stocks/engine/data.py`), picked by these rules:
 
 - **Half big, half mid-size:** about 50 of the biggest, most-watched companies, and about 50
   mid-size consumer, travel and retail companies that get less attention.
@@ -103,7 +103,7 @@ Numbers from the newest recheck, on the unseen months, with the wash sale rule.
 
 Each agent task runs 3 times and is graded with
 [`evalkit`](https://github.com/joshtopher/agent-toolkit/tree/main/packages/evalkit). Tasks are in
-`evals/tasks/`.
+`evals/stocks/tasks/`.
 
 <!-- evals:start -->
 5 tasks, 100% of trials passed, 5 of 5 tasks passed every trial.
@@ -121,12 +121,12 @@ Each agent task runs 3 times and is graded with
 
 | Step | What it checks | Where |
 | --- | --- | --- |
-| Strategist | Claude writes one strategy file to a fixed format | `trading/strategist/` |
+| Strategist | Claude writes one strategy file to a fixed format | `trading/stocks/strategist.py` |
 | Sandbox | The code can't touch files, the network or other programs | [`jf-sandbox`](https://github.com/joshtopher/agent-toolkit/tree/main/packages/sandbox) |
-| Peeking test | Changes future prices; if any past decision changes, it was peeking | `trading/engine/evaluate.py` |
-| Copy check | Rejects a strategy that trades just like one already tried | `trading/engine/duplicates.py` |
-| Backtest | Past prices, with trading fees and the wash sale rule | `trading/engine/backtest.py`, `wash_rule.py` |
-| The bar | Steadier than buy and hold (higher Sharpe), worst drop under 20%, 20+ trades | `trading/engine/gate.py` |
+| Peeking test | Changes future prices; if any past decision changes, it was peeking | `trading/stocks/engine/evaluate.py` |
+| Copy check | Rejects a strategy that trades just like one already tried | `trading/core/duplicates.py` |
+| Backtest | Past prices, with trading fees and the wash sale rule | `trading/stocks/engine/` |
+| The bar | Steadier than buy and hold (higher Sharpe), worst drop under 20%, 20+ trades | `trading/core/gate.py` |
 | Reviewer | Claude looks for peeking, luck, unsafe code, no real edge or messy code | [`reviewbot`](https://github.com/joshtopher/reviewbot) |
 
 The strategist sees every past idea and its result, so it doesn't repeat itself. Each idea
@@ -141,7 +141,7 @@ a daily limit on calls.
 ## The daily loop
 
 Every weekday at 4:30 PM New York time, after the stock market closes, GitHub runs
-`live_loop.py`:
+`trading/stocks/live_loop.py`:
 
 1. **New ideas:** a few AI rounds.
 2. **Recheck:** every strategy is tested again on the newest prices. One that fails a safety
@@ -205,9 +205,10 @@ Paper account: $99,924.66 (-0.1% since the first run).
 
 ## Data beyond prices
 
-Strategies can also use outside data. A collector in `trading/sources/` downloads it each run,
-dated by the day it became public, so strategies can't see it early. A collector only runs
-once it's listed in `sources.toml`.
+Strategies can also use outside data. My
+[`signalkit`](https://github.com/joshtopher/agent-toolkit/tree/main/packages/signalkit) library
+downloads it each run, dated by the day it became public, so strategies can't see it early. A
+source only runs once it's listed in `sources.toml`.
 
 | Source | What it measures | History |
 | --- | --- | --- |
@@ -215,6 +216,20 @@ once it's listed in `sources.toml`.
 | `poly` | [Polymarket](https://polymarket.com) betting odds that the Fed cuts or raises rates at its next meeting | from late 2022 |
 | `congress` | Stock purchases and sales that House members filed in the last 30 days | from 2020 |
 | `pizza` | How busy pizza places near the Pentagon are (the "pizza index"). Built, but paused: its data feed now charges | none yet |
+
+## How the code is laid out
+
+```
+trading/core/      shared by every desk: AI rounds, checks, roster, sleeves, wash sale rule, broker
+trading/stocks/    the stock desk: daily prices, backtest, strategies, orders
+runs/stocks/       its logs and results
+evals/stocks/      its agent tests
+site/              the dashboard
+live-prices/       the small service that gives the dashboard live prices
+```
+
+`trading/core` knows nothing about any one desk, and desks can't import each other. A test
+checks both.
 
 ## Run it
 
@@ -225,8 +240,8 @@ account.
 cp .env.example .env            # paste your Alpaca paper keys into .env
 uv sync
 uv run pytest                   # all checks, no network needed
-uv run python live_loop.py --synthetic --dry-run   # the daily loop with fake data
-uv run python run_round.py --rounds 10             # 10 real AI rounds
+uv run python -m trading.stocks.live_loop --synthetic --dry-run   # the daily loop with fake data
+uv run python -m trading.stocks.run_round --rounds 10             # 10 real AI rounds
 ```
 
 ## Honest note

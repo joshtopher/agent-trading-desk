@@ -2,43 +2,49 @@
 root_packages =
     trading
 
+[importlinter:contract:desks-apart]
+name = The desks never import each other; both use trading.core
+type = independence
+modules =
+    trading.stocks
+
+[importlinter:contract:core-knows-no-desk]
+name = The shared code knows nothing about any desk
+type = forbidden
+source_modules =
+    trading.core
+forbidden_modules =
+    trading.stocks
+
 [importlinter:contract:pure-strategies]
 name = Strategies stay pure: no engine, agent or broker code
 type = forbidden
 source_modules =
-    trading.strategies
+    trading.stocks.strategies
 forbidden_modules =
-    trading.engine
-    trading.strategist
-    trading.reviewer
-    trading.pipeline
-    trading.broker
+    trading.core
+    trading.stocks.engine
+    trading.stocks.strategist
+    trading.stocks.reviewer
+    trading.stocks.planner
+    trading.stocks.orders
 
 [importlinter:contract:engine-no-agents]
-name = The engine never calls an AI agent
+name = Backtests, checks and orders never call an AI agent
 type = forbidden
 source_modules =
-    trading.engine
+    trading.core.checks
+    trading.core.recheck
+    trading.core.roster
+    trading.core.sleeves
+    trading.core.history
+    trading.core.alpaca_paper
+    trading.stocks.engine
+    trading.stocks.planner
+    trading.stocks.orders
+    trading.stocks.send_orders
 forbidden_modules =
-    trading.strategist
-    trading.reviewer
-    trading.pipeline
-
-[importlinter:contract:broker-no-agents]
-name = The order planner never calls an AI agent
-type = forbidden
-source_modules =
-    trading.broker
-forbidden_modules =
-    trading.strategist
-    trading.reviewer
-    trading.pipeline
-
-[importlinter:contract:live-no-agents]
-name = The recheck and allocator never call an AI agent
-type = forbidden
-source_modules =
-    trading.live
-forbidden_modules =
-    trading.strategist
-    trading.reviewer
+    trading.core.strategist
+    trading.core.rounds
+    trading.stocks.strategist
+    trading.stocks.reviewer

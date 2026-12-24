@@ -45,14 +45,14 @@ jobs:
       - name: Re-test every strategy
         env:
           DAILY_CAP: ${{ inputs.daily_cap }}
-        run: uv run python retest.py --daily-cap "$DAILY_CAP"
+        run: uv run python -m trading.stocks.retest --daily-cap "$DAILY_CAP"
       - name: Open fresh sleeves
-        run: uv run python live_loop.py --ai-rounds 0 --update-readme
+        run: uv run python -m trading.stocks.live_loop --ai-rounds 0 --update-readme
       - name: Save results to the repo
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for path in README.md runs trading/strategies signals site/data; do
+          for path in README.md runs/stocks trading/stocks/strategies signals site/data/stocks; do
             if [ -e "$path" ]; then git add -A "$path"; fi
           done
           if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi

@@ -1,12 +1,12 @@
 // Agent Trading Desk dashboard. Reads data/strategies.json and data/curves/*.json, which the
-// live loop writes after each daily run (trading/live/history.py). No build step, no backend.
+// live loop writes after each daily run (trading/core/history.py). No build step, no backend.
 // The data is read live from the repo's main branch, so a new commit shows up within minutes
 // without a deploy; the copy deployed with the site is the fallback.
 
 const main = document.getElementById("main");
 const tip = document.getElementById("tip");
-const LIVE_DATA = "https://raw.githubusercontent.com/joshtopher/agent-trading-desk/main/site/data/";
-const LOCAL_DATA = "data/";
+const LIVE_DATA = "https://raw.githubusercontent.com/joshtopher/agent-trading-desk/main/site/data/stocks/";
+const LOCAL_DATA = "data/stocks/";
 let dataBase = LOCAL_DATA;
 // GitHub caches these files for a few minutes; a per-minute query string keeps it short.
 const fresh = () => `?t=${Math.floor(Date.now() / 60000)}`;
@@ -1789,7 +1789,7 @@ async function loadAccount() {
   const [saved, owners, live] = await Promise.all([
     daily("account.json"),
     daily("owners.json"),
-    daily("live.json"),
+    daily("../live.json"),
   ]);
   acct = saved;
   stockOwners = owners;

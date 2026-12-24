@@ -25,7 +25,7 @@ jobs:
           path: store
       - uses: astral-sh/setup-uv@v6
       - name: Save a snapshot
-        run: uv run --python 3.12 python collect_pizza.py store/snapshots.jsonl
+        run: uv run --python 3.12 python -m trading.core.collect_pizza store/snapshots.jsonl
       - name: Push it
         working-directory: store
         run: |

@@ -65,5 +65,5 @@ def test_worker_only_reads_and_keeps_desks_apart(tmp_path):
 def test_dashboard_reads_the_address_the_deploy_writes():
     app = (ROOT / "site/app.js").read_text(encoding="utf-8")
     deploy = (ROOT / "live-prices/deploy.py").read_text(encoding="utf-8")
-    assert 'daily("live.json")' in app and "live.url" in app
+    assert 'daily("../live.json")' in app and "live.url" in app
     assert "site/data/live.json" in deploy and '{"url": base}' in deploy

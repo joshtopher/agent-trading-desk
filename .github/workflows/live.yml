@@ -64,14 +64,14 @@ jobs:
         run: uv sync --python 3.12
       - name: Live loop
         run: |
-          uv run python live_loop.py --ai-rounds "$AI_ROUNDS" --roster-cap "$ROSTER_CAP" \
+          uv run python -m trading.stocks.live_loop --ai-rounds "$AI_ROUNDS" --roster-cap "$ROSTER_CAP" \
             --daily-cap "$DAILY_CAP" $STOP_WHEN_FULL --update-readme \
             ${REQUIRE_SOURCES:+--require-sources "$REQUIRE_SOURCES"}
       - name: Save results to the repo
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for path in README.md runs trading/strategies signals site/data; do
+          for path in README.md runs/stocks trading/stocks/strategies signals site/data/stocks; do
             if [ -e "$path" ]; then git add -A "$path"; fi
           done
           if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi

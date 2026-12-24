@@ -1,8 +1,8 @@
 import pandas as pd
 import pytest
 
-from trading.live import sleeves
-from trading.live.sleeves import Ledger, mark_to_market, reconcile, rescale
+from trading.core import sleeves
+from trading.core.sleeves import Ledger, mark_to_market, reconcile, rescale
 
 
 def _open(ledger, live, probation=None, cap=8):

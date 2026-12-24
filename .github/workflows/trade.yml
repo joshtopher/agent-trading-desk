@@ -4,7 +4,7 @@ name: trade
 # - Automatically after a scheduled live loop run succeeds, once the repo variable
 #   LIVE_ORDERS is "on". A live loop run you start by hand never triggers it.
 # - By hand: Actions > trade > Run workflow.
-# send_orders.py refuses a stale plan (over 12 hours old), a plan already sent, a plan made
+# trading/stocks/send_orders.py refuses a stale plan (over 12 hours old), a plan already sent, a plan made
 # before the account changed, and anything while the kill switch is on.
 
 on:
@@ -46,12 +46,12 @@ jobs:
             echo "::warning::Add the ALPACA_API_KEY and ALPACA_SECRET_KEY secrets (paper keys)."
             exit 0
           fi
-          uv run python send_orders.py --yes
+          uv run python -m trading.stocks.send_orders --yes
       - name: Save the order log to the repo
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add runs
+          git add runs/stocks
           if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
           git commit -m "Trade: $(date -u +%Y-%m-%d)"
           # If another run pushed first, keep this run's newer files where they clash.

@@ -1,11 +1,11 @@
 import json
 import shutil
 
-import retest
-from trading.live.recheck import load_state
-from trading.pipeline import Paths
+from trading.core.paths import Paths
+from trading.core.recheck import load_state
+from trading.stocks import retest
 
-BASE = "trading/strategies/baselines"
+BASE = "trading/stocks/strategies/baselines"
 
 
 def test_retest_picks_the_roster_from_scratch(tmp_path, monkeypatch):
@@ -29,7 +29,7 @@ def test_retest_picks_the_roster_from_scratch(tmp_path, monkeypatch):
     assert (
         retest.main(["--synthetic", "--dry-run", "--roster-cap", "1", "--root", str(tmp_path)]) == 0
     )
-    out = json.loads((tmp_path / "runs/retest.json").read_text())
+    out = json.loads((tmp_path / "runs/stocks/retest.json").read_text())
     names = {r["name"] for r in out["results"]}
     assert names == {"trend", "hold"}  # the static failure is skipped
     live = {f.stem for f in p.approved.glob("*.py")}

@@ -1,0 +1,66 @@
+"""What a desk has to provide so the shared code can run it: rounds, recheck, roster, sleeves
+and the dashboard's history all work through this class."""
+
+from __future__ import annotations
+
+from abc import ABC, abstractmethod
+from typing import Any
+
+import pandas as pd
+
+from trading.core.checks import EvalResult
+from trading.core.metrics import HOLDOUT_DAYS, BacktestResult, split_index
+
+
+class Desk(ABC):
+    """One desk. `data` is whatever prices it tests on; only the desk looks inside it."""
+
+    name: str
+    # What to call the benchmark in the reviewer's report.
+    benchmark_name: str = "Buy-and-hold"
+
+    @abstractmethod
+    def symbols(self, data: Any) -> list[str]:
+        """What strategies can trade."""
+
+    @abstractmethod
+    def days(self, data: Any) -> pd.DatetimeIndex:
+        """Every trading day in the data."""
+
+    @abstractmethod
+    def evaluate(self, source: str, data: Any) -> EvalResult:
+        """Run a strategy in the sandbox and check it obeys the contract and can't peek."""
+
+    @abstractmethod
+    def daily_returns(self, positions: dict[str, pd.Series], data: Any) -> pd.Series:
+        """The strategy's return each day, with costs."""
+
+    @abstractmethod
+    def backtest(
+        self, positions: dict[str, pd.Series], data: Any, *, period: pd.DatetimeIndex | None = None
+    ) -> BacktestResult:
+        """Score a strategy, optionally over one period only."""
+
+    @abstractmethod
+    def benchmark(self, data: Any, period: pd.DatetimeIndex) -> BacktestResult:
+        """What a strategy has to beat."""
+
+    @abstractmethod
+    def daily_positions(self, positions: dict[str, pd.Series], data: Any) -> dict[str, pd.Series]:
+        """Positions with one value per day, to compare strategies with each other."""
+
+    @abstractmethod
+    def holdings(self, positions: dict[str, pd.Series], data: Any, dollars: float) -> list[dict]:
+        """What the strategy wants to own now with this much money, for the dashboard."""
+
+    def signal_columns(self, root) -> list[str]:
+        """Extra data columns to tell the strategist about."""
+        return []
+
+    def extra_scores(self, positions: dict[str, pd.Series], data: Any, period) -> dict:
+        """More numbers to save with each recheck, by field name."""
+        return {}
+
+    def split(self, data: Any) -> tuple[pd.DatetimeIndex, pd.DatetimeIndex]:
+        """(training days, unseen days)."""
+        return split_index(self.days(data), HOLDOUT_DAYS)

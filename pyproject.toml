@@ -8,12 +8,11 @@ dependencies = [
   "numpy>=1.26",
   "alpaca-py>=0.30",
   "python-dotenv>=1.0",
-  "defusedxml>=0.7.1",
   "jf-agentcall",
   "jf-sandbox",
   "jf-reviewbot",
   "jf-evalkit",
-  "pypdf>=7.4.2",
+  "jf-signalkit",
 ]
 
 [tool.uv]
@@ -25,6 +24,7 @@ package = false
 jf-agentcall = { git = "https://github.com/joshtopher/agent-toolkit", rev = "4ec8cc237572c4e3f063d6335e9ea9b2244e4ebd", subdirectory = "packages/agentcall" }
 jf-sandbox = { git = "https://github.com/joshtopher/agent-toolkit", rev = "4ec8cc237572c4e3f063d6335e9ea9b2244e4ebd", subdirectory = "packages/sandbox" }
 jf-evalkit = { git = "https://github.com/joshtopher/agent-toolkit", rev = "8c8d37a3bc63ffb1a36d38e01f557c45f41e8343", subdirectory = "packages/evalkit" }
+jf-signalkit = { git = "https://github.com/joshtopher/agent-toolkit", rev = "ff98916c80178c85fd812a3c10685a1b9be923b6", subdirectory = "packages/signalkit" }
 jf-reviewbot = { git = "https://github.com/joshtopher/reviewbot", rev = "0c6825a48fcfe199718a71840b01fb9eae17e441" }
 
 [dependency-groups]
@@ -34,17 +34,17 @@ dev = ["pytest>=8", "ruff>=0.6", "import-linter>=2.1"]
 line-length = 100
 target-version = "py311"
 extend-exclude = [
-  "trading/strategies/candidates",
-  "trading/strategies/approved",
-  "trading/strategies/benched",
-  "trading/strategies/retired",
+  "trading/stocks/strategies/candidates",
+  "trading/stocks/strategies/approved",
+  "trading/stocks/strategies/benched",
+  "trading/stocks/strategies/retired",
 ]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
 
 [tool.ruff.lint.isort]
-known-third-party = ["agentcall", "sandbox", "reviewbot", "evalkit"]
+known-third-party = ["agentcall", "sandbox", "reviewbot", "evalkit", "signalkit"]
 
 [tool.pytest.ini_options]
 addopts = "-q"

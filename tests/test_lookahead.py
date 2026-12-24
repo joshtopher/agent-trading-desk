@@ -1,13 +1,13 @@
 from pathlib import Path
 
-from trading.engine.data import synthetic_universe
-from trading.engine.evaluate import evaluate_candidate
+from trading.stocks.engine.data import synthetic_universe
+from trading.stocks.engine.evaluate import evaluate_candidate
 
 BARS = synthetic_universe(("AAA", "BBB"), n=400)
 
 
 def test_honest_baseline_passes():
-    src = Path("trading/strategies/baselines/ma_cross.py").read_text()
+    src = Path("trading/stocks/strategies/baselines/ma_cross.py").read_text()
     result = evaluate_candidate(src, BARS)
     assert result.ok, result.error
 
@@ -43,7 +43,7 @@ def test_contract_violation_caught():
 
 def test_peek_is_caught_on_many_datasets():
 
-    from trading.engine.data import synthetic_bars
+    from trading.stocks.engine.data import synthetic_bars
 
     src = (
         "import pandas as pd\n\ndef generate_signals(bars):\n"
@@ -80,7 +80,7 @@ def test_peeking_at_future_ranks_fails():
 
 
 def test_lookahead_patterns_caught_before_running():
-    from trading.engine.evaluate import lookahead_patterns
+    from trading.core.checks import lookahead_patterns
 
     src = (
         "def signals(df):\n"

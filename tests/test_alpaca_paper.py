@@ -1,8 +1,9 @@
 import json
 from types import SimpleNamespace
 
-from trading.broker.alpaca_paper import read_account, submit
-from trading.broker.planner import Order, OrderPlan
+from trading.core.alpaca_paper import read_account
+from trading.stocks.orders import submit
+from trading.stocks.planner import Order, OrderPlan
 
 
 class FakeClient:
@@ -54,7 +55,7 @@ def test_fractional_order_request(tmp_path):
 
 
 def test_account_snapshot_and_fractionable():
-    from trading.broker.alpaca_paper import account_snapshot, fractionable_symbols
+    from trading.core.alpaca_paper import account_snapshot, fractionable_symbols
 
     class Client(FakeClient):
         def get_account(self):

@@ -2,13 +2,15 @@ import json
 
 import pandas as pd
 
-from run_round import dry_run_agents
-from trading import pipeline
-from trading.engine import duplicates
-from trading.engine.data import synthetic_universe
-from trading.strategist.agent import Proposal, build_prompt
+from trading.core import duplicates, pipeline
+from trading.core.paths import Paths
+from trading.core.strategist import Proposal, build_prompt
+from trading.stocks.desk import DESK
+from trading.stocks.engine.data import synthetic_universe
+from trading.stocks.run_round import dry_run_agents
+from trading.stocks.strategist import BRIEF
 
-MA_CROSS = open("trading/strategies/baselines/ma_cross.py", encoding="utf-8").read()
+MA_CROSS = open("trading/stocks/strategies/baselines/ma_cross.py", encoding="utf-8").read()
 MA_CROSS_RENAMED = MA_CROSS.replace("fast", "quick").replace("slow", "lazy")
 MEAN_REVERSION = (
     "import pandas as pd\n\ndef generate_signals(bars):\n"
@@ -51,13 +53,15 @@ def _proposer(ideas):
 
 
 def test_renamed_copy_is_rejected_as_duplicate(tmp_path):
-    paths = pipeline.Paths(tmp_path)
+    paths = Paths(tmp_path)
     bars = synthetic_universe(("AAA", "BBB", "SPY"), n=600)
     _, review = dry_run_agents()
     propose = _proposer(
         [("trend", MA_CROSS), ("trend_again", MA_CROSS_RENAMED), ("dip", MEAN_REVERSION)]
     )
-    records = [pipeline.run_round(bars, propose=propose, review=review, paths=paths) for _ in "abc"]
+    records = [
+        pipeline.run_round(DESK, bars, propose=propose, review=review, paths=paths) for _ in "abc"
+    ]
     assert records[0].stage != "duplicate"
     assert records[1].stage == "duplicate" and "trend" in records[1].notes
     assert records[2].stage != "duplicate"
@@ -66,25 +70,25 @@ def test_renamed_copy_is_rejected_as_duplicate(tmp_path):
 
 
 def test_existing_files_get_fingerprints_once(tmp_path):
-    paths = pipeline.Paths(tmp_path)
+    paths = Paths(tmp_path)
     paths.approved.mkdir(parents=True)
     (paths.approved / "trend.py").write_text(MA_CROSS)
     (paths.approved / "broken.py").write_text("import os\n")
     bars = synthetic_universe(("AAA", "SPY"), n=500)
-    known = pipeline.known_fingerprints(bars, paths)
+    known = pipeline.known_fingerprints(DESK, bars, paths)
     assert set(known) == {"trend"}
     assert (paths.fingerprints / "broken.npz").stat().st_size == 0
 
 
 def test_strategist_sees_every_past_idea(tmp_path):
-    paths = pipeline.Paths(tmp_path)
+    paths = Paths(tmp_path)
     bars = synthetic_universe(("AAA", "SPY"), n=500)
     _, review = dry_run_agents()
     propose = _proposer([("trend", MA_CROSS), ("trend_again", MA_CROSS_RENAMED)])
     for _ in range(2):
-        pipeline.run_round(bars, propose=propose, review=review, paths=paths)
+        pipeline.run_round(DESK, bars, propose=propose, review=review, paths=paths)
     history = pipeline.idea_history(paths)
     assert history[0].startswith("trend (rejected at bar)")
     assert history[1].startswith("trend_again (rejected at duplicate)")
-    prompt = build_prompt([], [], ["AAA"], history)
+    prompt = build_prompt(BRIEF, [], [], ["AAA"], history)
     assert "trend_again (rejected at duplicate)" in prompt

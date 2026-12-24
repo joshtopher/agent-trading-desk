@@ -1,0 +1,343 @@
+"""One round: propose, sandbox, lookahead test, duplicate check, backtest, bar, review, file it."""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from datetime import UTC, datetime
+from typing import Any
+
+import pandas as pd
+
+from trading.core import duplicates
+from trading.core.desk import Desk
+from trading.core.gate import check_bar
+from trading.core.metrics import curve
+from trading.core.paths import Paths, append_jsonl, read_jsonl
+
+
+@dataclass
+class RoundRecord:
+    ts: str
+    name: str
+    thesis: str
+    approved: bool
+    stage: str
+    reason: str = ""
+    notes: str = ""
+    train: dict = field(default_factory=dict)
+    holdout: dict = field(default_factory=dict)
+    baseline_holdout: dict = field(default_factory=dict)
+    cost_usd: float = 0.0
+    family: str = ""
+    fixed: str = ""  # the code error the strategist fixed on its one retry, if any
+    source: str = ""  # the signal source this round was asked to use, if any
+
+
+def leaderboard(paths: Paths) -> list[dict]:
+    live = {p.stem for p in paths.approved.glob("*.py")}
+    approved = [r for r in read_jsonl(paths.rounds) if r["approved"] and r["name"] in live]
+    approved.sort(key=lambda r: r["train"].get("sharpe", 0), reverse=True)
+    # Only training-period numbers go back to the strategist.
+    return [{"name": r["name"], "thesis": r["thesis"], "train": r["train"]} for r in approved]
+
+
+HISTORY_LIMIT = 200  # newest ideas kept in the strategist's prompt
+THESIS_CHARS = 140
+
+
+def idea_history(paths: Paths) -> list[str]:
+    """One short line per strategy ever tried, newest last: name, outcome, thesis."""
+    live = {p.stem for p in paths.approved.glob("*.py")}
+    retired = {p.stem for p in paths.retired.glob("*.py")}
+    benched = {p.stem for p in paths.benched.glob("*.py")}
+    lines = []
+    for r in read_jsonl(paths.rounds):
+        if r["name"] in retired:
+            outcome = "retired"
+        elif r["name"] in benched:
+            outcome = "benched"
+        elif r["approved"] and r["name"] in live:
+            outcome = "approved"
+        else:
+            outcome = f"rejected at {r['stage']}"
+        thesis = " ".join(r.get("thesis", "").split())[:THESIS_CHARS]
+        lines.append(f"{r['name']} ({outcome}): {thesis}")
+    return lines[-HISTORY_LIMIT:]
+
+
+RECENT_ROUNDS = 20  # the window for "used too much lately"
+OVERUSED = 6  # a family with this many of the last RECENT_ROUNDS ideas is blocked
+
+_FAMILY_WORDS = [
+    ("calendar", ("turn of month", "turn-of-month", "monday", "halloween", "season", "weekday")),
+    ("breakout", ("breakout", "donchian", "new high", "squeeze", "nr7", "range break")),
+    (
+        "dip_buying",
+        (
+            "dip",
+            "pullback",
+            "oversold",
+            "reversal",
+            "rebound",
+            "snapback",
+            "washout",
+            "bounce",
+            "down streak",
+            "sell-off",
+            "capitulation",
+            "drop",
+        ),
+    ),
+    ("volatility", ("volatility", "vol target", "vol-scaled", "atr")),
+    ("time_series_momentum", ("momentum",)),
+    ("trend_following", ("trend", "moving average", "sma")),
+    ("volume", ("volume",)),
+]
+
+
+def infer_family(thesis: str) -> str:
+    """Best guess at the family of an idea recorded before families were tracked."""
+    text = thesis.lower()
+    for family, words in _FAMILY_WORDS:
+        if any(w in text for w in words):
+            return family
+    return "other"
+
+
+def family_of(record: dict) -> str:
+    return record.get("family") or infer_family(record.get("thesis", ""))
+
+
+def family_counts(paths: Paths) -> tuple[dict[str, int], list[str]]:
+    """(how often each family was tried, families blocked for being used too much lately)."""
+    rounds = read_jsonl(paths.rounds)
+    counts: dict[str, int] = {}
+    for r in rounds:
+        counts[family_of(r)] = counts.get(family_of(r), 0) + 1
+    recent: dict[str, int] = {}
+    for r in rounds[-RECENT_ROUNDS:]:
+        recent[family_of(r)] = recent.get(family_of(r), 0) + 1
+    blocked = sorted(f for f, n in recent.items() if n >= OVERUSED and f != "other")
+    return counts, blocked
+
+
+def recent_rejections(paths: Paths) -> list[dict]:
+    return [
+        {"name": r["name"], "stage": r["stage"], "reason": r["reason"], "notes": r["notes"]}
+        for r in read_jsonl(paths.rejections)
+    ]
+
+
+def _unique_name(name: str, paths: Paths) -> str:
+    folders = (paths.candidates, paths.approved, paths.benched, paths.retired)
+    taken = {p.stem for folder in folders for p in folder.glob("*.py")}
+    candidate, i = name, 2
+    while candidate in taken:
+        candidate, i = f"{name}_{i}", i + 1
+    return candidate
+
+
+def _save_backtest_curve(name, returns: pd.Series, holdout, paths: Paths) -> None:
+    """Keep the held-out equity curve for the dashboard."""
+    paths.curves.mkdir(parents=True, exist_ok=True)
+    path = paths.curves / f"{name}.json"
+    path.write_text(json.dumps(curve(returns.loc[holdout])), encoding="utf-8")
+
+
+def known_fingerprints(
+    desk: Desk, data: Any, paths: Paths, *, exclude: str = ""
+) -> dict[str, duplicates.Fingerprint]:
+    """Fingerprints of every strategy file kept so far (approved, retired or rejected).
+
+    A file with no saved fingerprint yet is run once to make one. A file that fails the
+    checks gets an empty placeholder, so it isn't run again every round.
+    """
+    train_idx, _ = desk.split(data)
+    out = {}
+    for folder in (paths.approved, paths.benched, paths.retired, paths.candidates):
+        for file in sorted(folder.glob("*.py")):
+            name = file.stem
+            if name == exclude or name in out:
+                continue
+            fp_path = paths.fingerprints / f"{name}.npz"
+            if not fp_path.exists():
+                evaluation = desk.evaluate(file.read_text(encoding="utf-8"), data)
+                if evaluation.ok:
+                    daily = desk.daily_positions(evaluation.positions, data)
+                    duplicates.save(duplicates.fingerprint(daily, train_idx), fp_path)
+                else:
+                    fp_path.parent.mkdir(parents=True, exist_ok=True)
+                    fp_path.write_bytes(b"")
+            fp = duplicates.load(fp_path)
+            if fp is not None:
+                out[name] = fp
+    return out
+
+
+def run_round(
+    desk: Desk,
+    data: Any,
+    *,
+    propose: Callable,
+    review: Callable,
+    paths: Paths | None = None,
+    fix: Callable | None = None,
+    required_source: str | None = None,
+) -> RoundRecord:
+    paths = paths or Paths(desk=desk.name)
+    paths.candidates.mkdir(parents=True, exist_ok=True)
+    paths.approved.mkdir(parents=True, exist_ok=True)
+
+    counts, blocked = family_counts(paths)
+    proposal = propose(
+        leaderboard(paths),
+        recent_rejections(paths),
+        desk.symbols(data),
+        history=idea_history(paths),
+        family_counts=counts,
+        blocked_families=blocked,
+        signal_columns=desk.signal_columns(paths.root),
+        **({"required_source": required_source} if required_source else {}),
+    )
+    name = _unique_name(proposal.name, paths)
+    header = f'"""{name}: {proposal.thesis}"""\n\n'
+    code = proposal.code if proposal.code.lstrip().startswith('"""') else header + proposal.code
+    candidate_file = paths.candidates / f"{name}.py"
+    candidate_file.write_text(code, encoding="utf-8")
+
+    record = RoundRecord(
+        ts=datetime.now(UTC).isoformat(timespec="seconds"),
+        name=name,
+        thesis=proposal.thesis,
+        approved=False,
+        stage="",
+        cost_usd=proposal.cost_usd or 0.0,
+        family=getattr(proposal, "family", "") or infer_family(proposal.thesis),
+    )
+
+    record.source = required_source or ""
+    if required_source and f"sig_{required_source}_" not in code:
+        record.stage = record.reason = "ignored_source"
+        record.notes = f"was asked to use sig_{required_source}_* columns but didn't"
+        return _finish(record, paths)
+
+    if record.family in blocked:
+        record.stage = record.reason = "overused_family"
+        record.notes = f"{record.family} was used too much lately; try another family"
+        return _finish(record, paths)
+
+    evaluation = desk.evaluate(code, data)
+    if fix is not None and evaluation.stage in {"sandbox", "contract"}:
+        # One retry for a plain code bug, so a good idea isn't lost to a missing import.
+        error = evaluation.error
+        code, fix_cost = fix(name, proposal.thesis, code, error)
+        record.cost_usd += fix_cost or 0.0
+        candidate_file.write_text(code, encoding="utf-8")
+        evaluation = desk.evaluate(code, data)
+        first = error.strip().splitlines()[-1][:120] if error.strip() else evaluation.stage
+        record.fixed = first
+    if not evaluation.ok:
+        record.stage = evaluation.stage
+        record.reason = "unsafe_code" if evaluation.stage == "static" else evaluation.stage
+        detail = "; ".join(evaluation.violations) or evaluation.error
+        record.notes = f"still failing after one fix: {detail}" if record.fixed else detail
+        return _finish(record, paths)
+
+    train_idx, holdout_idx = desk.split(data)
+    fp = duplicates.fingerprint(desk.daily_positions(evaluation.positions, data), train_idx)
+    match = duplicates.find_duplicate(fp, known_fingerprints(desk, data, paths, exclude=name))
+    duplicates.save(fp, paths.fingerprints / f"{name}.npz")
+    if match:
+        record.stage = record.reason = "duplicate"
+        record.notes = f"trades like {match[0]}: {match[1]}"
+        return _finish(record, paths)
+
+    returns = desk.daily_returns(evaluation.positions, data)
+    _save_backtest_curve(name, returns, holdout_idx, paths)
+    record.train = desk.backtest(evaluation.positions, data, period=train_idx).as_dict()
+    holdout = desk.backtest(evaluation.positions, data, period=holdout_idx)
+    baseline = desk.benchmark(data, holdout_idx)
+    record.holdout, record.baseline_holdout = holdout.as_dict(), baseline.as_dict()
+
+    gate = check_bar(holdout, baseline)
+    if not gate.passed:
+        record.stage, record.reason = "bar", gate.reasons[0].split(":")[0]
+        record.notes = "; ".join(gate.reasons)
+        return _finish(record, paths)
+
+    report = (
+        f"Training period: {record.train}\nHeld-out period: {record.holdout}\n"
+        f"{desk.benchmark_name} on held-out: {record.baseline_holdout}\n"
+        "Sandbox, contract and lookahead checks passed."
+    )
+    verdict = review(code, report)
+    record.cost_usd += verdict.cost_usd or 0.0
+    record.stage = "review"
+    record.notes = verdict.notes
+    if verdict.approved:
+        record.approved = True
+        candidate_file.rename(paths.approved / candidate_file.name)
+    else:
+        record.reason = verdict.reason or "rejected"
+    return _finish(record, paths)
+
+
+def _finish(record: RoundRecord, paths: Paths) -> RoundRecord:
+    data = record.__dict__.copy()
+    append_jsonl(paths.rounds, data)
+    if not record.approved:
+        append_jsonl(paths.rejections, data)
+    return record
+
+
+def _row(label: str, h: dict) -> str:
+    return (
+        f"| {label} | {h['total_return']:.1%} | {h['sharpe']:.2f} | "
+        f"{h['max_drawdown']:.1%} | {h['trades']} |"
+    )
+
+
+def results_markdown(paths: Paths) -> str:
+    """Today's numbers for every strategy still in play (from the newest recheck), else the
+    numbers each approved idea had when it passed."""
+    rounds = read_jsonl(paths.rounds)
+    if not rounds:
+        return "No rounds yet."
+    approved = [r for r in rounds if r["approved"]]
+    lines = [
+        f"{len(rounds)} ideas tried, about "
+        f"${sum(r.get('cost_usd') or 0 for r in rounds):.2f} of Claude usage.",
+        "",
+        "| Strategy | Return | Sharpe | Worst drop | Trades |",
+        "| --- | --- | --- | --- | --- |",
+    ]
+    checks = read_jsonl(paths.roster_log)
+    latest = checks[-1] if checks else None
+    if latest and latest.get("checks"):
+        lines.insert(1, "")
+        lines.insert(
+            2,
+            "Numbers from the newest recheck, on the unseen months, with the wash sale rule.",
+        )
+        lines.append(_row("Buy and hold (benchmark)", latest["baseline_holdout"]))
+        in_play = [c for c in latest["checks"] if not c.get("retired") and c.get("holdout")]
+        for c in sorted(in_play, key=lambda c: -c["holdout"]["sharpe"]):
+            label = c["name"] if c.get("status") != "bench" else f"{c['name']} (benched)"
+            lines.append(_row(label, c["holdout"]))
+    elif approved:
+        lines.append(_row("Buy and hold (benchmark)", approved[-1]["baseline_holdout"]))
+        for r in approved:
+            lines.append(_row(r["name"], r["holdout"]))
+    rejected = [r for r in rounds if not r["approved"]][-10:]
+    if rejected:
+        lines += [
+            "",
+            "**Latest rejections**",
+            "",
+            "| Strategy | Stopped at | Why |",
+            "| --- | --- | --- |",
+        ]
+        lines += [f"| {r['name']} | {r['stage']} | {r['reason']} |" for r in rejected]
+    return "\n".join(lines)

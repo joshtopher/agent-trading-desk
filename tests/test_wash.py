@@ -3,10 +3,10 @@ from datetime import UTC, datetime, timedelta
 import pandas as pd
 import pytest
 
-from trading.broker.planner import plan_orders
-from trading.broker.risk import RiskLimits
-from trading.broker.wash import guard, wash_sale_report
-from trading.engine.wash_rule import apply_wash_rule
+from trading.core.wash import guard, wash_sale_report
+from trading.stocks.engine.wash_rule import apply_wash_rule
+from trading.stocks.planner import plan_orders
+from trading.stocks.risk import RiskLimits
 
 DAYS = pd.date_range("2025-01-01", periods=80, freq="D")
 
@@ -109,7 +109,7 @@ def test_guard_blocks_buys_after_a_loss_sale():
 
 
 def test_planner_skips_blocked_buys_and_sells_all_on_a_loss_with_recent_buys(tmp_path):
-    limits = RiskLimits(kill_switch_file="KILL", max_position_pct=1.0)
+    limits = RiskLimits(max_position_pct=1.0)
     plan = plan_orders(
         equity=100_000,
         last_equity=100_000,

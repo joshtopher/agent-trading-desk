@@ -1,9 +1,10 @@
 import pandas as pd
 import pytest
 
-from trading.engine import metrics
-from trading.engine.backtest import run_backtest, split_index
-from trading.engine.gate import check_bar
+from trading.core import metrics
+from trading.core.gate import check_bar
+from trading.core.metrics import split_index
+from trading.stocks.engine.backtest import run_backtest
 
 
 def bars_from(closes):
@@ -43,7 +44,7 @@ def test_split_keeps_last_days_out():
 
 
 def test_gate():
-    from trading.engine.backtest import BacktestResult
+    from trading.core.metrics import BacktestResult
 
     base = BacktestResult(0.1, 0.8, 0.1, 10, 126)
     good = BacktestResult(0.2, 1.2, 0.1, 40, 126)
@@ -58,7 +59,7 @@ def test_bars_reach_the_day_that_just_closed():
 
     import pandas as pd
 
-    from trading.engine.data import _bars_end, drop_unfinished_day
+    from trading.stocks.engine.data import _bars_end, drop_unfinished_day
 
     # 4:30 PM in New York, Monday Dec 21: Monday's bar must be included
     after_close = datetime(2026, 12, 21, 21, 30, tzinfo=UTC)

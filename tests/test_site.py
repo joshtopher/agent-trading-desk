@@ -6,11 +6,11 @@ import re
 import shutil
 from pathlib import Path
 
-import live_loop
-from trading.pipeline import Paths
+from trading.core.paths import Paths
+from trading.stocks import live_loop
 
 ROOT = Path(__file__).resolve().parent.parent
-BASELINES = ROOT / "trading/strategies/baselines"
+BASELINES = ROOT / "trading/stocks/strategies/baselines"
 
 ROW_FIELDS = {
     "name",
@@ -37,7 +37,7 @@ def test_site_files_point_at_the_data():
     # a ?v= on each file makes browsers fetch the new copy after a change
     assert 'src="app.js' in html and 'href="styles.css' in html
     assert "No real money" in html
-    assert "site/data/" in app and "strategies.json" in app and "curves/" in app
+    assert "site/data/stocks/" in app and "strategies.json" in app and "curves/" in app
     # Every field the site reads from a row must be one the live loop writes.
     used = set(re.findall(r"\b(?:row|r)\.([a-z_]+)", app))
     known = ROW_FIELDS | LIVE_FIELDS | {"stage", "reason", "notes", "probation_until", "positions"}
@@ -51,7 +51,7 @@ def test_live_loop_writes_what_the_site_reads(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     assert live_loop.main(["--synthetic", "--dry-run", "--ai-rounds", "2", "--root", "."]) == 0
 
-    data = json.loads((tmp_path / "site/data/strategies.json").read_text(encoding="utf-8"))
+    data = json.loads((tmp_path / "site/data/stocks/strategies.json").read_text(encoding="utf-8"))
     assert TOP_FIELDS <= set(data)
     assert data["strategies"]
     for row in data["strategies"]:
@@ -60,7 +60,7 @@ def test_live_loop_writes_what_the_site_reads(tmp_path, monkeypatch):
         assert row["status_history"][-1]["status"] == row["status"]
         for kind in row["curves"]:
             curve = json.loads(
-                (tmp_path / f"site/data/curves/{row['name']}.{kind}.json").read_text()
+                (tmp_path / f"site/data/stocks/curves/{row['name']}.{kind}.json").read_text()
             )
             assert len(curve["dates"]) == len(curve["equity"])
     live = next(r for r in data["strategies"] if r["name"] == "ma_cross")
@@ -68,7 +68,7 @@ def test_live_loop_writes_what_the_site_reads(tmp_path, monkeypatch):
 
     # A second run keeps the history and adds nothing when the status hasn't changed.
     assert live_loop.main(["--synthetic", "--dry-run", "--ai-rounds", "0", "--root", "."]) == 0
-    again = json.loads((tmp_path / "site/data/strategies.json").read_text(encoding="utf-8"))
+    again = json.loads((tmp_path / "site/data/stocks/strategies.json").read_text(encoding="utf-8"))
     row = next(r for r in again["strategies"] if r["name"] == "ma_cross")
     assert row["status_history"] == live["status_history"]
 
@@ -76,7 +76,7 @@ def test_live_loop_writes_what_the_site_reads(tmp_path, monkeypatch):
 def test_status_history_records_each_change():
     from datetime import UTC, datetime
 
-    from trading.live.history import _note_status
+    from trading.core.history import _note_status
 
     now = datetime(2026, 12, 21, tzinfo=UTC)
     row = {"status": "live", "start": "2026-12-19", "tested": "2026-12-18"}
@@ -96,7 +96,7 @@ def test_status_history_records_each_change():
 def test_holdings_lists_what_a_strategy_holds_today():
     import pandas as pd
 
-    from trading.live.history import holdings
+    from trading.stocks.desk import holdings
 
     idx = pd.date_range("2026-12-01", periods=5, freq="B")
     bars = {
@@ -117,7 +117,7 @@ def test_holdings_lists_what_a_strategy_holds_today():
 
 
 def test_real_results_split_by_who_bought_and_make_a_curve():
-    from trading.live.history import real_curves, real_results
+    from trading.core.history import real_curves, real_results
 
     account = {
         "positions": [
