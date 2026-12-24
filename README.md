@@ -144,6 +144,25 @@ Agents run as Claude Code calls (`claude -p`) through
 [`jf-agentcall`](https://github.com/joshtopher/agent-toolkit/tree/main/packages/agentcall), with
 a daily limit on calls.
 
+## Being tested: evolving the best ideas
+
+Today every new strategy is written from scratch. The trial checks whether it's better to build
+on the best ones: keep them, change or combine them, and drop the worst. The nightly run doesn't
+use any of this unless the trial wins.
+
+- **A fair race:** both ways start from the same ideas and get the same number of Claude calls.
+  Each one's best 5 are then scored on a year of prices neither has seen. It runs 5 times, and
+  evolving has to win all 5.
+- **Score:** how much steadier an idea is than buy and hold, averaged over 7 separate years. An
+  idea that did well in only one year scores low.
+- **Luck test:** try enough ideas and one will look good by chance. An idea has to beat what the
+  luckiest of that many useless ideas would score.
+- **Random price check:** the saved strategies are also run on past days put in random order,
+  where there's nothing to find. In 6 tries, today's final test alone
+  let about 1 in 5 through. With the luck test, none got through.
+
+`trading/core/evolve.py` holds the evolving part and knows nothing about trading.
+
 ## The daily loop
 
 Every weekday at 4:30 PM New York time, after the stock market closes, GitHub runs
@@ -296,6 +315,7 @@ uv sync
 uv run pytest                   # all checks, no network needed
 uv run python -m trading.stocks.live_loop --synthetic --dry-run   # the daily loop with fake data
 uv run python -m trading.stocks.run_round --rounds 10             # 10 real AI rounds
+uv run python -m trading.stocks.evolve_trial --dry-run --synthetic # the evolving trial with fake data
 ```
 
 ## Honest note
