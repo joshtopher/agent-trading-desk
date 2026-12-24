@@ -1,6 +1,7 @@
 """The options desk's daily loop, its trading program and its orders. Nothing is sent."""
 
 import json
+import re
 import shutil
 from datetime import datetime
 from pathlib import Path
@@ -17,7 +18,7 @@ from trading.options.live.book import Book
 from trading.options.live.broker import NotFilled, PaperBroker, PracticeBroker
 from trading.options.live.fast_loop import Trader
 from trading.options.strategist import BRIEF, FAMILIES
-from trading.options.structures import Contract
+from trading.options.structures import STRUCTURES, Contract
 
 NEW_YORK = ZoneInfo("America/New_York")
 AFTER_TEN = (
@@ -41,6 +42,11 @@ def test_daily_loop_dry_run(tmp_path, monkeypatch):
     site = json.loads((p.site / "strategies.json").read_text())
     condor = next(r for r in site["strategies"] if r["name"] == "calm_condor")
     assert condor["status"] == "live" and condor["sleeve_usd"] == pytest.approx(12_500)
+    morning = next(r for r in site["strategies"] if r["name"] == "dry_morning")
+    assert morning["structure"] == "long_call"
+    page = (Path(daily_loop.__file__).parents[2] / "site/options.js").read_text(encoding="utf-8")
+    assert set(re.findall(r"\b(?:row|r)\.([a-z_]+)", page)) <= set(condor) | set(morning)
+    assert all(f"  {name}: [" in page for name in STRUCTURES)
     assert (p.runs / "iv.csv").exists()
     # The stock desk's files are untouched.
     assert not (tmp_path / "runs/stocks").exists()
@@ -205,3 +211,18 @@ def test_a_partly_filled_order_keeps_what_filled():
         "long_call", [LONG], 5, [2.0], 505.0
     )
     assert done.qty == 2
+
+
+def test_heartbeat_only_worries_while_the_market_is_open():
+    from datetime import timedelta
+
+    from trading.options.live.heartbeat import problem
+
+    now = datetime(2026, 12, 28, 11, 0, tzinfo=NEW_YORK)
+    opened = now.replace(hour=9, minute=30)
+    fine = {"updated": (now - timedelta(minutes=6)).isoformat()}
+    old = {"updated": (now - timedelta(minutes=45)).isoformat()}
+    assert problem(fine, now, opened) == "" and problem(old, now, None) == ""
+    assert "45 minutes" in problem(old, now, opened)
+    assert "never" in problem(None, now, opened)
+    assert problem(None, opened + timedelta(minutes=5), opened) == ""

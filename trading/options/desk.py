@@ -21,6 +21,9 @@ class OptionsDesk(Desk):
     def evaluate(self, source, data):
         return evaluate.evaluate_candidate(source, data)
 
+    def details(self, positions):
+        return {"structure": positions.structure, "days_to_expiry": positions.days_to_expiry}
+
     def simulate(self, positions, data) -> backtest.Simulation:
         """The backtest, run once per strategy and market."""
         done = getattr(positions, "simulation", None)

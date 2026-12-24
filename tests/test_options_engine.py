@@ -1,5 +1,6 @@
 """The options desk's prices, contracts, checks and backtest, on made-up data."""
 
+from datetime import UTC, datetime
 from pathlib import Path
 
 import numpy as np
@@ -7,6 +8,7 @@ import pandas as pd
 import pytest
 
 from trading.options.engine import backtest, black_scholes, market
+from trading.options.engine.alpaca_data import before_the_delay
 from trading.options.engine.evaluate import evaluate_candidate
 from trading.options.engine.quotes import Quotes
 from trading.options.engine.synthetic import synthetic_market
@@ -150,6 +152,13 @@ def test_option_prices_are_asked_for_once(tmp_path):
     assert again.fills([(name, at), (name, late)]) == got
     with pytest.raises(RuntimeError):
         again.fills([(name, pd.Timestamp("2024-03-08 12:00"))])
+
+
+def test_requests_stay_out_of_the_last_15_minutes():
+    now = datetime(2026, 12, 24, 16, 0, tzinfo=UTC)
+    assert before_the_delay("2026-12-24", now) == "2026-12-24T15:44:00Z"
+    assert before_the_delay("2026-12-23", now) == "2026-12-23T23:59:59Z"
+    assert before_the_delay("2024-03-08T15:15:00Z", now) == "2024-03-08T15:15:00Z"
 
 
 # The checks a strategy goes through

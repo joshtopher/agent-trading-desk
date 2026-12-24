@@ -57,6 +57,10 @@ class Desk(ABC):
         """Extra data columns to tell the strategist about."""
         return []
 
+    def details(self, positions: dict[str, pd.Series]) -> dict:
+        """Facts about the strategy itself to show on the dashboard, by field name."""
+        return {}
+
     def extra_scores(self, positions: dict[str, pd.Series], data: Any, period) -> dict:
         """More numbers to save with each recheck, by field name."""
         return {}

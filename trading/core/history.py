@@ -257,6 +257,7 @@ def build_history(
             "backtest_gain_pct": _round(holdout.get("total_return", None)),
             "backtest_sharpe": _round(holdout.get("sharpe", None), 2),
             "source": r.get("source") or row.get("source"),
+            **r.get("details", {}),
         }
         joined = state.get("joined", {}).get(name)
         if name in checked:
