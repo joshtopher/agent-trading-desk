@@ -1,9 +1,9 @@
-/* Agent Trading Desk. In the old trading pits every trader wore a loud jacket so the desk could
-   find them across the floor. Each desk here has its own: yellow for stocks, blue for options.
-   The jacket is the only loud thing; everything under it is ink on white. */
+/* Agent Trading Desk. Ink on white, under one slim navy bar. Color is kept for what it says:
+   gains, losses, the graph's lines, and a small accent per desk (blue for stocks, teal for
+   options). */
 
 :root {
-  --jacket: #ffd23f;
+  --accent: #233db8;
   --ink: #14213d;
   --ink-2: #4a5570;
   --paper: #ffffff;
@@ -30,7 +30,7 @@
 
   --gutter: max(1.25rem, calc((100vw - 72rem) / 2));
 }
-body[data-desk="options"] { --jacket: #8fd6ff; }
+body[data-desk="options"] { --accent: #0b6f6a; }
 
 * { box-sizing: border-box; }
 html { background: var(--paper); color: var(--ink); scrollbar-gutter: stable; }
@@ -75,8 +75,8 @@ p { max-width: 70ch; text-wrap: pretty; }
 .masthead nav { display: flex; gap: var(--s5); }
 .masthead nav a { font-size: 0.9375rem; font-weight: 600; padding-block: var(--s1); border-bottom: 3px solid transparent; }
 .masthead nav a:hover { border-bottom-color: rgb(255 255 255 / 0.5); }
-.masthead nav a[aria-current="page"] { border-bottom-color: var(--jacket); }
-.masthead :focus-visible { outline-color: var(--jacket); }
+.masthead nav a[aria-current="page"] { border-bottom-color: #fff; }
+.masthead :focus-visible { outline-color: #fff; }
 
 main:focus-visible { outline: none; } /* it takes focus after a page change */
 main > * { padding-inline: var(--gutter); }
@@ -88,21 +88,19 @@ main > section:empty, main > section:has(> div:only-child:empty) { display: none
 
 .row-between { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s2) var(--s5); }
 
-/* ---------- the jacket: what this is, and how the account is doing ---------- */
+/* ---------- the top: what this is, and how the account is doing ---------- */
 
-.hero { background: var(--jacket); padding-block: var(--s5) var(--s5); }
+.hero { padding-block: var(--s5) var(--s6); border-bottom: 1px solid var(--rule); }
 .hero-cols { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: var(--s5) var(--s7); margin-top: var(--s5); }
-.hero .small, .hero .t-flat { color: var(--ink); }
-.hero .term { text-decoration-color: rgb(20 33 61 / 0.45); }
 
 .overview h2, .field-box h2 { font-size: 1rem; }
 .worth { font-size: clamp(3rem, 6.5vw, 4.5rem); font-weight: 800; font-stretch: 88%; line-height: 1; letter-spacing: -0.02em; margin: var(--s1) 0 var(--s2); }
 .gain-line strong { font-weight: 700; }
 
 .growth { display: block; width: 100%; height: auto; margin-top: var(--s3); }
-.growth .grid { stroke: rgb(20 33 61 / 0.14); }
-.growth .zero { stroke: rgb(20 33 61 / 0.55); stroke-dasharray: 3 4; }
-.growth .axis { font-size: 12px; fill: var(--ink); }
+.growth .grid { stroke: var(--rule); }
+.growth .zero { stroke: var(--rule-strong); stroke-dasharray: 3 4; }
+.growth .axis { font-size: 12px; fill: var(--ink-2); }
 .growth .cross { stroke: var(--ink); }
 .growth .hit { fill: transparent; cursor: crosshair; }
 .g-line { fill: none; stroke-linejoin: round; stroke-width: 1.75; }
@@ -112,12 +110,12 @@ main > section:empty, main > section:has(> div:only-child:empty) { display: none
 .g-nq { stroke: var(--nq); fill: var(--nq); }
 .g-line.g-sp, .g-line.g-nq { fill: none; }
 
-.periods { display: flex; margin-top: var(--s2); border: 1.5px solid var(--ink); width: fit-content; max-width: 100%; }
+.periods { display: flex; margin-top: var(--s2); border: 1px solid var(--rule-strong); width: fit-content; max-width: 100%; }
 .periods button { background: none; border: 0; padding: 0 0.8rem; min-height: 2.25rem; font-size: 0.875rem; font-weight: 600; white-space: nowrap; }
-.periods button + button { border-left: 1px solid rgb(20 33 61 / 0.3); }
-.periods button:hover:enabled { background: rgb(255 255 255 / 0.45); }
-.periods button[aria-pressed="true"] { background: var(--ink); color: #fff; }
-.periods button:disabled { color: rgb(20 33 61 / 0.6); font-weight: 400; cursor: default; }
+.periods button + button { border-left: 1px solid var(--rule); }
+.periods button:hover:enabled { background: var(--wash); }
+.periods button[aria-pressed="true"], .periods button[aria-pressed="true"]:hover { background: var(--accent); color: #fff; }
+.periods button:disabled { color: #66718a; font-weight: 400; cursor: default; }
 
 .compare { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s5); margin-top: var(--s3); }
 .compare p { font-weight: 600; }
@@ -134,10 +132,10 @@ main > section:empty, main > section:has(> div:only-child:empty) { display: none
 a.marks-line:hover .marks-text { text-decoration: underline; text-underline-offset: 0.18em; }
 .marks-text { display: block; font-size: 0.875rem; }
 .marks-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
-.marks-row i { width: 11px; height: 11px; border: 1.5px solid rgb(20 33 61 / 0.55); }
-.marks-trading .marks-row i { width: 22px; height: 22px; background: var(--ink); border-color: var(--ink); }
+.marks-row i { width: 11px; height: 11px; border: 1.5px solid #8b95ab; }
+.marks-trading .marks-row i { width: 22px; height: 22px; background: var(--accent); border-color: var(--accent); }
 .marks-trading .marks-text { font-size: 1rem; }
-.marks-waiting .marks-row i { background: linear-gradient(135deg, var(--ink) 50%, transparent 50%); border-color: var(--ink); }
+.marks-waiting .marks-row i { background: linear-gradient(135deg, var(--accent) 50%, transparent 50%); border-color: var(--accent); }
 
 /* ---------- trading now ---------- */
 
@@ -145,15 +143,15 @@ a.marks-line:hover .marks-text { text-decoration: underline; text-underline-offs
 .switch button { background: none; border: 0; padding: 0 0.85rem; min-height: 2.25rem; font-size: 0.875rem; font-weight: 600; }
 .switch button + button { border-left: 1px solid var(--rule); }
 .switch button:hover { background: var(--wash); }
-.switch button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.switch button[aria-pressed="true"] { background: var(--accent); color: #fff; }
 
 .trading > * + *, .trading > div > * + * { margin-top: var(--s3); }
 
-.strip { display: flex; gap: 3px; height: 8.5rem; }
+.strip { display: flex; gap: 3px; height: 9.5rem; }
 .seg { flex-basis: 0; min-width: 6.75rem; } /* wide enough to read a name, however small the share */
 .seg > a, .seg > span { display: flex; flex-direction: column; justify-content: space-between; height: 100%; padding: var(--s3) var(--s2) var(--s2) var(--s3); color: var(--ink); text-decoration: none; overflow: hidden; }
 .seg > a:hover .seg-name { text-decoration: underline; }
-.seg-name { font-weight: 600; font-size: 0.875rem; line-height: 1.2; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.seg-name { font-weight: 600; font-size: 0.875rem; line-height: 1.2; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 .seg-trial { display: block; margin-bottom: 0.2rem; font-weight: 400; font-size: 0.8125rem; font-stretch: 100%; }
 .seg-figs { font-weight: 750; font-size: 1.125rem; line-height: 1.1; font-stretch: 92%; }
 .seg-gain { display: block; margin-top: 0.15rem; font-weight: 700; font-size: 0.875rem; }
@@ -196,7 +194,7 @@ main > section > div > h2, main > section > h2 { margin-bottom: var(--s2); }
 
 .fields { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s4); margin-top: var(--s4); }
 .field { display: grid; gap: var(--s1); font-size: 0.8125rem; font-weight: 600; }
-.field select, .field input { font: 400 1rem Archivo, Arial, sans-serif; color: var(--ink); background: var(--paper); border: 1.5px solid var(--ink); border-radius: 0; min-height: 2.5rem; padding: 0 var(--s3); max-width: 100%; }
+.field select, .field input { font: 400 1rem Archivo, Arial, sans-serif; color: var(--ink); background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 0; min-height: 2.5rem; padding: 0 var(--s3); max-width: 100%; }
 
 /* ---------- one strategy ---------- */
 

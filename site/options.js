@@ -2,7 +2,7 @@
 // the trading program's status file, which that program saves every 5 minutes to the
 // options-live branch. Each page fills in once its data arrives.
 
-import { accountOverview, ideaField, OUTCOMES, outcome, readHistory, shortDay } from "./overview.js?v=20261224k";
+import { accountOverview, ideaField, OUTCOMES, outcome, readHistory, shortDay } from "./overview.js?v=20261224m";
 import {
   annotate,
   COMPANY,
@@ -23,7 +23,7 @@ import {
   tone,
   usd,
   words,
-} from "./shared.js?v=20261224k";
+} from "./shared.js?v=20261224m";
 
 const RAW = "https://raw.githubusercontent.com/joshtopher/agent-trading-desk";
 const LIVE = `${RAW}/main/site/data/options/`;

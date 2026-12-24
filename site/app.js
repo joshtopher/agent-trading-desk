@@ -29,9 +29,9 @@ import {
   tone,
   usd,
   words,
-} from "./shared.js?v=20261224k";
-import { accountOverview, ideaField, OUTCOMES, outcome, readHistory, shortDay } from "./overview.js?v=20261224k";
-import { optionsPage, optionsStrategy } from "./options.js?v=20261224k";
+} from "./shared.js?v=20261224m";
+import { accountOverview, ideaField, OUTCOMES, outcome, readHistory, shortDay } from "./overview.js?v=20261224m";
+import { optionsPage, optionsStrategy } from "./options.js?v=20261224m";
 
 const main = document.getElementById("main");
 const LIVE_DATA = "https://raw.githubusercontent.com/joshtopher/agent-trading-desk/main/site/data/stocks/";
