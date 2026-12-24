@@ -1,0 +1,31 @@
+name: options trial
+on:
+  push:
+    branches: [options-trial]
+permissions:
+  contents: read
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --python 3.12
+      - uses: actions/cache/restore@v4
+        id: c
+        with:
+          path: data/options
+          key: options-prices-${{ github.run_id }}
+          restore-keys: options-prices-
+      - run: PYTHONPATH=. uv run python trial.py
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: data/options
+          key: options-prices-${{ github.run_id }}
+      - if: always()
+        run: du -sh data/options/*
