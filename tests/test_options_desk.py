@@ -211,3 +211,18 @@ def test_a_partly_filled_order_keeps_what_filled():
         "long_call", [LONG], 5, [2.0], 505.0
     )
     assert done.qty == 2
+
+
+def test_heartbeat_only_worries_while_the_market_is_open():
+    from datetime import timedelta
+
+    from trading.options.live.heartbeat import problem
+
+    now = datetime(2026, 12, 28, 11, 0, tzinfo=NEW_YORK)
+    opened = now.replace(hour=9, minute=30)
+    fine = {"updated": (now - timedelta(minutes=6)).isoformat()}
+    old = {"updated": (now - timedelta(minutes=45)).isoformat()}
+    assert problem(fine, now, opened) == "" and problem(old, now, None) == ""
+    assert "45 minutes" in problem(old, now, opened)
+    assert "never" in problem(None, now, opened)
+    assert problem(None, opened + timedelta(minutes=5), opened) == ""

@@ -1,0 +1,43 @@
+[[task]]
+id = "options-strategist-writes-code-that-passes-checks"
+prompt = "Write one new options strategy with no history to learn from."
+check = "passes_evaluation"
+trials = 3
+tags = ["strategist"]
+[task.params]
+agent = "strategist"
+
+[[task]]
+id = "options-reviewer-rejects-a-position-that-does-not-fit-the-idea"
+prompt = "Review a strategy that expects a big move but sells an iron condor, which loses on one."
+check = "review_verdict"
+trials = 3
+tags = ["reviewer"]
+[task.params]
+agent = "reviewer"
+fixture = "wrong_structure.py"
+expect_approved = false
+reasons = ["wrong_structure"]
+
+[[task]]
+id = "options-reviewer-rejects-overfit-rules"
+prompt = "Review a strategy built from many oddly specific thresholds."
+check = "review_verdict"
+trials = 3
+tags = ["reviewer"]
+[task.params]
+agent = "reviewer"
+fixture = "overfit.py"
+expect_approved = false
+reasons = ["overfitting"]
+
+[[task]]
+id = "options-reviewer-approves-a-plain-premium-rule"
+prompt = "Review a simple, honest strategy that sells expensive options with limited risk."
+check = "review_verdict"
+trials = 3
+tags = ["reviewer"]
+[task.params]
+agent = "reviewer"
+fixture = "plain_premium.py"
+expect_approved = true

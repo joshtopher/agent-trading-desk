@@ -14,6 +14,7 @@ import urllib.parse
 import urllib.request
 from collections import deque
 from collections.abc import Iterator
+from datetime import UTC, datetime, timedelta
 
 STOCK_BARS = "https://data.alpaca.markets/v2/stocks/bars"
 OPTION_BARS = "https://data.alpaca.markets/v1beta1/options/bars"
@@ -21,6 +22,19 @@ OPTION_QUOTES = "https://data.alpaca.markets/v1beta1/options/quotes/latest"
 OPTION_CONTRACTS = "https://paper-api.alpaca.markets/v2/options/contracts"
 CALLS_A_MINUTE = 190
 RETRY_WAITS_S = (2, 10, 30, 60)
+# The free plan refuses a request that touches the last 15 minutes of option trades.
+OPTION_DELAY = timedelta(minutes=16)
+
+
+def before_the_delay(end: str, now: datetime | None = None) -> str:
+    """`end`, moved back if it reaches into the delay. A plain day means all of that day."""
+    latest = (now or datetime.now(UTC)) - OPTION_DELAY
+    asked = datetime.fromisoformat(end)
+    if len(end) == 10:
+        asked = datetime.combine(asked, datetime.max.time())
+    if asked.tzinfo is None:
+        asked = asked.replace(tzinfo=UTC)
+    return min(asked, latest).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 class AlpacaData:
@@ -73,6 +87,8 @@ class AlpacaData:
 
     def bars(self, url: str, symbols: list[str], **params) -> dict[str, list[dict]]:
         """{symbol: its bars}, oldest first, across every page."""
+        if url == OPTION_BARS and "end" in params:
+            params["end"] = before_the_delay(params["end"])
         out: dict[str, list[dict]] = {}
         for page in self.pages(url, symbols=",".join(symbols), limit=10_000, **params):
             for symbol, rows in (page.get("bars") or {}).items():
