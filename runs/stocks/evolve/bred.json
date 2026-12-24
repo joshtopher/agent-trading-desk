@@ -1,0 +1,156 @@
+[
+ {
+  "kind": "change",
+  "parents": [
+   "bollinger_lower_band_uptrend_snapback"
+  ],
+  "parent_scores": [
+   -0.6540682161891013
+  ],
+  "name": "bollinger_uptrend_dip_wider_entry",
+  "thesis": "In uptrends, a close 1.5 standard deviations below the 20d mean is a short-term dip that tends to revert. Exit at the mean or after 6 days.",
+  "change": "Loosened entry from 2.0 to 1.5 standard deviations to fix low exposure, the likely cause of the sub-2% yearly gain (untested).",
+  "code": "\"\"\"bollinger_uptrend_dip_wider_entry: In uptrends (close > 200d SMA), a close more than 1.5 standard\ndeviations below its 20d mean is a short-term dip that tends to revert.\nBuy it, exit when close returns to the 20d mean or after 6 days.\"\"\"\n\nimport numpy as np\nimport pandas as pd\n\n\ndef generate_signals(bars: pd.DataFrame) -> pd.Series:\n    close = bars[\"close\"].astype(float)\n    ma20 = close.rolling(20).mean()\n    sd20 = close.rolling(20).std()\n    z = (close - ma20) / sd20\n    sma200 = close.rolling(200).mean()\n    uptrend = close > sma200\n\n    zv = z.values\n    up = uptrend.values\n    n = len(close)\n    pos = np.zeros(n)\n    holding = False\n    age = 0\n    for i in range(n):\n        if np.isnan(zv[i]):\n            holding = False\n            age = 0\n            continue\n        if holding:\n            age += 1\n            if zv[i] >= 0 or age >= 6:\n                holding = False\n                age = 0\n        if not holding and up[i] and zv[i] < -1.5:\n            holding = True\n            age = 0\n        pos[i] = 1.0 if holding else 0.0\n    return pd.Series(pos, index=bars.index)\n",
+  "stage": "passed",
+  "error": "",
+  "result": {
+   "score": -0.9561,
+   "broken": [
+    "gained 1.6% a year (at least 2%)"
+   ],
+   "years": [
+    {
+     "year": "Jul 2018 to Jun 2019",
+     "gain": 0.008,
+     "sharpe": 0.38,
+     "hold_sharpe": 0.84,
+     "trades": 406
+    },
+    {
+     "year": "Jul 2019 to Jun 2020",
+     "gain": -0.0044,
+     "sharpe": -0.08,
+     "hold_sharpe": 0.32,
+     "trades": 604
+    },
+    {
+     "year": "Jul 2020 to Jun 2021",
+     "gain": 0.111,
+     "sharpe": 2.75,
+     "hold_sharpe": 3.13,
+     "trades": 883
+    },
+    {
+     "year": "Jul 2021 to Jun 2022",
+     "gain": -0.0001,
+     "sharpe": 0.01,
+     "hold_sharpe": -0.83,
+     "trades": 662
+    },
+    {
+     "year": "Jul 2022 to Jun 2023",
+     "gain": -0.0116,
+     "sharpe": -0.7,
+     "hold_sharpe": 1.3,
+     "trades": 445
+    },
+    {
+     "year": "Jul 2023 to Jun 2024",
+     "gain": 0.0124,
+     "sharpe": 0.64,
+     "hold_sharpe": 1.3,
+     "trades": 706
+    },
+    {
+     "year": "Jul 2024 to Jun 2025",
+     "gain": -0.0007,
+     "sharpe": -0.01,
+     "hold_sharpe": 0.72,
+     "trades": 601
+    }
+   ],
+   "gain_a_year": 0.0157,
+   "sharpe": 0.5325,
+   "max_drawdown": 0.0406,
+   "trades_a_year": 615.2857,
+   "edge": -0.5961
+  }
+ },
+ {
+  "kind": "combine",
+  "parents": [
+   "bollinger_lower_band_uptrend_snapback",
+   "down_streak_reversal"
+  ],
+  "parent_scores": [
+   -0.6540682161891013,
+   -0.9304148561996957
+  ],
+  "name": "uptrend_dip_rebound",
+  "thesis": "In a long-term uptrend, a 5-day closing low is short-term selling that tends to revert.\nHold until the rebound makes a 5-day closing high, at most 10 days, to stay invested long enough for the bounce to beat costs.",
+  "change": "Both: buy dips above the 200d average. Bollinger: wait for a real recovery. Down streak: a simple price-only dip and a time limit.",
+  "code": "\"\"\"uptrend_dip_rebound: in a long-term uptrend, buy a short-term closing low and sell the rebound.\n\nEntry: close above its 200-day average and at its lowest close of the last 5 days.\nExit: close at its highest close of the last 5 days, or after 10 days.\nThree tunable numbers: 200, 5, 10.\n\"\"\"\n\nimport numpy as np\nimport pandas as pd\n\nTREND_DAYS = 200\nSWING_DAYS = 5\nMAX_HOLD = 10\n\n\ndef generate_signals(bars: pd.DataFrame) -> pd.Series:\n    close = bars[\"close\"].astype(float)\n\n    uptrend = close > close.rolling(TREND_DAYS).mean()\n    dip = close <= close.rolling(SWING_DAYS).min()\n    rebound = close >= close.rolling(SWING_DAYS).max()\n\n    entry = (uptrend & dip).to_numpy()\n    recovered = rebound.to_numpy()\n\n    pos = np.zeros(len(close))\n    holding = False\n    age = 0\n    for i in range(len(close)):\n        if holding:\n            age += 1\n            if recovered[i] or age >= MAX_HOLD:\n                holding = False\n        if not holding and entry[i]:\n            holding = True\n            age = 0\n        pos[i] = 1.0 if holding else 0.0\n\n    return pd.Series(pos, index=bars.index)\n",
+  "stage": "passed",
+  "error": "",
+  "result": {
+   "score": -0.8444,
+   "broken": [],
+   "years": [
+    {
+     "year": "Jul 2018 to Jun 2019",
+     "gain": 0.0055,
+     "sharpe": 0.16,
+     "hold_sharpe": 0.84,
+     "trades": 1191
+    },
+    {
+     "year": "Jul 2019 to Jun 2020",
+     "gain": 0.005,
+     "sharpe": 0.11,
+     "hold_sharpe": 0.32,
+     "trades": 1747
+    },
+    {
+     "year": "Jul 2020 to Jun 2021",
+     "gain": 0.1059,
+     "sharpe": 1.57,
+     "hold_sharpe": 3.13,
+     "trades": 2326
+    },
+    {
+     "year": "Jul 2021 to Jun 2022",
+     "gain": -0.0221,
+     "sharpe": -0.47,
+     "hold_sharpe": -0.83,
+     "trades": 1570
+    },
+    {
+     "year": "Jul 2022 to Jun 2023",
+     "gain": 0.0344,
+     "sharpe": 0.95,
+     "hold_sharpe": 1.3,
+     "trades": 1484
+    },
+    {
+     "year": "Jul 2023 to Jun 2024",
+     "gain": 0.0182,
+     "sharpe": 0.51,
+     "hold_sharpe": 1.3,
+     "trades": 1910
+    },
+    {
+     "year": "Jul 2024 to Jun 2025",
+     "gain": 0.0024,
+     "sharpe": 0.08,
+     "hold_sharpe": 0.72,
+     "trades": 1658
+    }
+   ],
+   "gain_a_year": 0.0207,
+   "sharpe": 0.452,
+   "max_drawdown": 0.0613,
+   "trades_a_year": 1698.0,
+   "edge": -0.8906
+  }
+ }
+]

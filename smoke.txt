@@ -1,0 +1,86 @@
+bollinger_lower_band_uptrend_snapback passed tested in 4 s -0.65
+down_streak_reversal passed tested in 4 s -0.93
+fed_calm_five_day_low_rebound passed tested in 4 s -1.78
+flat_price_volume_shock_premium passed tested in 4 s -0.66
+[today] first quiet_relative_dip: training score -1.31
+[today] first volsized_dual_trend: keeps score -0.69
+[evolving] change relative_dip_hold: training score -1.06
+[evolving] change slow_trend_volsized: keeps score -0.53
+[evolving] new turn_of_month_tilt: training score -0.86
+[today] new sticky_rank_leaders: keeps score -0.47
+[today] new quiet_accumulation_flow: keeps score -0.63
+[today] new down_day_resilience: training score -0.96
+{
+ "pair": 9,
+ "ts": "2026-12-24T22:23:25+00:00",
+ "calls": {
+  "first ideas": 2,
+  "each side": 3,
+  "all": 10
+ },
+ "evolving": {
+  "tries": 5,
+  "keep_the_rules": 2,
+  "best_practice_score": -0.535,
+  "check_average": -0.272,
+  "best": [
+   {
+    "name": "slow_trend_volsized",
+    "practice": -0.535,
+    "check": -0.181,
+    "gain": 0.0851,
+    "rules_ok": true,
+    "beats_luck": false
+   },
+   {
+    "name": "turn_of_month_tilt",
+    "practice": -0.856,
+    "check": -0.875,
+    "gain": 0.0398,
+    "rules_ok": false,
+    "beats_luck": false
+   },
+   {
+    "name": "quiet_relative_dip",
+    "practice": -1.311,
+    "check": 0.241,
+    "gain": 0.0188,
+    "rules_ok": false,
+    "beats_luck": false
+   }
+  ]
+ },
+ "today": {
+  "tries": 5,
+  "keep_the_rules": 3,
+  "best_practice_score": -0.474,
+  "check_average": -0.541,
+  "best": [
+   {
+    "name": "sticky_rank_leaders",
+    "practice": -0.474,
+    "check": -0.337,
+    "gain": 0.0571,
+    "rules_ok": true,
+    "beats_luck": false
+   },
+   {
+    "name": "down_day_resilience",
+    "practice": -0.96,
+    "check": -1.526,
+    "gain": 0.0002,
+    "rules_ok": false,
+    "beats_luck": false
+   },
+   {
+    "name": "quiet_relative_dip",
+    "practice": -1.311,
+    "check": 0.241,
+    "gain": 0.0188,
+    "rules_ok": false,
+    "beats_luck": false
+   }
+  ]
+ },
+ "winner": "evolving"
+} [7, 11, 9, 13, 11, 14, 13, 9, 11, 14]

@@ -1,0 +1,74 @@
+{
+ "pair": 9,
+ "ts": "2026-12-24T22:23:25+00:00",
+ "calls": {
+  "first ideas": 2,
+  "each side": 3,
+  "all": 10
+ },
+ "evolving": {
+  "tries": 5,
+  "keep_the_rules": 2,
+  "best_practice_score": -0.535,
+  "check_average": -0.272,
+  "best": [
+   {
+    "name": "slow_trend_volsized",
+    "practice": -0.535,
+    "check": -0.181,
+    "gain": 0.0851,
+    "rules_ok": true,
+    "beats_luck": false
+   },
+   {
+    "name": "turn_of_month_tilt",
+    "practice": -0.856,
+    "check": -0.875,
+    "gain": 0.0398,
+    "rules_ok": false,
+    "beats_luck": false
+   },
+   {
+    "name": "quiet_relative_dip",
+    "practice": -1.311,
+    "check": 0.241,
+    "gain": 0.0188,
+    "rules_ok": false,
+    "beats_luck": false
+   }
+  ]
+ },
+ "today": {
+  "tries": 5,
+  "keep_the_rules": 3,
+  "best_practice_score": -0.474,
+  "check_average": -0.541,
+  "best": [
+   {
+    "name": "sticky_rank_leaders",
+    "practice": -0.474,
+    "check": -0.337,
+    "gain": 0.0571,
+    "rules_ok": true,
+    "beats_luck": false
+   },
+   {
+    "name": "down_day_resilience",
+    "practice": -0.96,
+    "check": -1.526,
+    "gain": 0.0002,
+    "rules_ok": false,
+    "beats_luck": false
+   },
+   {
+    "name": "quiet_relative_dip",
+    "practice": -1.311,
+    "check": 0.241,
+    "gain": 0.0188,
+    "rules_ok": false,
+    "beats_luck": false
+   }
+  ]
+ },
+ "winner": "evolving"
+}
