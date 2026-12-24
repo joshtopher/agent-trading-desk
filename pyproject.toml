@@ -35,6 +35,7 @@ line-length = 100
 target-version = "py311"
 extend-exclude = [
   "trading/stocks/strategies/candidates",
+  "trading/options/bigbets/strategies/tried",
   "trading/stocks/strategies/approved",
   "trading/stocks/strategies/benched",
   "trading/stocks/strategies/retired",
