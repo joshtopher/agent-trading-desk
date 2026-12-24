@@ -25,6 +25,7 @@ from pathlib import Path
 
 from agentcall import AgentCallError, DailyCapExceeded
 
+from trading.core import duplicates
 from trading.core.gate import check_bar
 from trading.core.paths import Paths, read_jsonl
 from trading.core.recheck import load_state, save_state
@@ -72,7 +73,7 @@ def main(argv=None) -> int:
     paths = Paths(Path(args.root))
     now = datetime.now(UTC)
     bars = synthetic_universe() if args.synthetic else load_bars(DEFAULT_SYMBOLS, refresh=True)
-    _, holdout_idx = DESK.split(bars)
+    train_idx, holdout_idx = DESK.split(bars)
     baseline = DESK.benchmark(bars, holdout_idx)
 
     if args.dry_run:
@@ -108,6 +109,12 @@ def main(argv=None) -> int:
         holdout = DESK.backtest(evaluation.positions, bars, period=holdout_idx)
         gate = check_bar(holdout, baseline)
         entry["after"] = holdout.as_dict()
+        # What the strategist reads and the copy check compares: only the training period.
+        entry["train"] = DESK.backtest(evaluation.positions, bars, period=train_idx).as_dict()
+        duplicates.save(
+            duplicates.fingerprint(evaluation.positions, train_idx),
+            paths.fingerprints / f"{name}.npz",
+        )
         if not gate.passed:
             entry["result"] = "misses the bar: " + gate.reasons[0].split(":")[0]
             results.append(entry)
@@ -184,7 +191,7 @@ def main(argv=None) -> int:
         "results": results,
     }
     paths.runs.mkdir(parents=True, exist_ok=True)
-    (paths.runs / "retest.json").write_text(json.dumps(out, indent=1) + "\n", "utf-8")
+    paths.retest.write_text(json.dumps(out, indent=1) + "\n", "utf-8")
     for e in results:
         b = e["before"].get("sharpe")
         a = e.get("after", {}).get("sharpe")

@@ -77,6 +77,10 @@ class Paths:
         return self.runs / "rejections.jsonl"
 
     @property
+    def retest(self) -> Path:
+        return self.runs / "retest.json"
+
+    @property
     def equity_log(self) -> Path:
         return self.runs / "equity.jsonl"
 

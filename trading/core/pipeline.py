@@ -65,12 +65,25 @@ def leaderboard(paths: Paths) -> list[dict]:
     of them trade now depends on the unseen months."""
     passed = {p.stem for folder in (paths.approved, paths.benched) for p in folder.glob("*.py")}
     approved = [r for r in read_jsonl(paths.rounds) if r["approved"] and r["name"] in passed]
-    approved.sort(key=lambda r: r["train"].get("sharpe", 0), reverse=True)
-    return [{"name": r["name"], "thesis": r["thesis"], "train": _training(r)} for r in approved]
+    rescored = rescored_training(paths)
+    out = [
+        {"name": r["name"], "thesis": r["thesis"], "train": _training(r, rescored)}
+        for r in approved
+    ]
+    return sorted(out, key=lambda r: r["train"].get("sharpe", 0), reverse=True)
 
 
-def _training(record: dict) -> dict:
-    train = record.get("train") or {}
+def rescored_training(paths: Paths) -> dict[str, dict]:
+    """{name: training period results} from the newest re-test. They replace the ones an idea got
+    when it was new, which may come from older prices or rules."""
+    if not paths.retest.exists():
+        return {}
+    results = json.loads(paths.retest.read_text(encoding="utf-8")).get("results", [])
+    return {r["name"]: r["train"] for r in results if r.get("train")}
+
+
+def _training(record: dict, rescored: dict[str, dict]) -> dict:
+    train = rescored.get(record["name"]) or record.get("train") or {}
     return {f.name: train[f.name] for f in fields(BacktestResult) if f.name in train}
 
 
@@ -155,14 +168,15 @@ def family_counts(paths: Paths) -> tuple[dict[str, int], list[str]]:
 def recent_rejections(paths: Paths) -> list[dict]:
     """Rejected ideas, oldest first. Past the early checks there are no notes, since those quote
     the final test's scores. The idea's training period results are given instead."""
+    rescored = rescored_training(paths)
     out = []
     for r in read_jsonl(paths.rejections):
         if r["stage"] in EARLY_STAGES:
             told = {"stage": r["stage"], "reason": r["reason"], "notes": r["notes"]}
         elif r["stage"] == "review":
-            told = {"stage": TURNED_DOWN, "reason": r["reason"], "train": _training(r)}
+            told = {"stage": TURNED_DOWN, "reason": r["reason"], "train": _training(r, rescored)}
         else:
-            told = {"stage": FAILED, "reason": "the final test", "train": _training(r)}
+            told = {"stage": FAILED, "reason": "the final test", "train": _training(r, rescored)}
         out.append({"name": r["name"], **told})
     return out
 
