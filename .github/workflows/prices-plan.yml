@@ -1,0 +1,33 @@
+name: prices plan
+# Throwaway: tonight's order plan on the old prices and on the fixed ones. Sends nothing.
+on:
+  push:
+    branches: [stock-prices-plan]
+permissions:
+  contents: write
+concurrency:
+  group: stock-prices-plan
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+      TRADING_KILL_SWITCH: ${{ vars.TRADING_KILL_SWITCH }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --python 3.12
+      - run: |
+          cp -r . "$RUNNER_TEMP/old"
+          (cd "$RUNNER_TEMP/old" && cp plan_check.py /tmp/plan_check.py && git checkout -q origin/main -- . && cp /tmp/plan_check.py . && uv sync -q --python 3.12 && uv run python plan_check.py > /tmp/old.txt 2>&1; echo "exit $?" >> /tmp/old.txt) &
+          uv run python plan_check.py > /tmp/new.txt 2>&1; echo "exit $?" >> /tmp/new.txt
+          wait
+          mkdir -p plan_out && cp /tmp/old.txt /tmp/new.txt plan_out/
+          cp runs/stocks/order_plan.json plan_out/new.json; cp "$RUNNER_TEMP/old/runs/stocks/order_plan.json" plan_out/old.json
+          cp runs/stocks/roster.json plan_out/new_roster.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add plan_out && git commit -m "Order plans, unsent" && git push
