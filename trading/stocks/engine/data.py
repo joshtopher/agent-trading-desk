@@ -1,4 +1,10 @@
-"""Daily bars from Alpaca's free IEX feed, cached to disk as CSV."""
+"""Daily prices from Alpaca, saved to disk as CSV.
+
+Past prices are adjusted for stock splits, spin-offs and dividends. In a 10-for-1 split each share
+is worth a tenth as much and owners have 10 times as many, so nobody loses money; raw prices
+would show it as a 90% crash. Adjusting only changes older prices: the newest one is the real one.
+Orders are still sized from raw prices (see real_prices).
+"""
 
 from __future__ import annotations
 
@@ -151,35 +157,64 @@ def drop_unfinished_day(df: pd.DataFrame, now: datetime | None = None) -> pd.Dat
     return df
 
 
-def fetch_bars(symbol: str, start: date, end: date | None = None) -> pd.DataFrame:
-    from alpaca.data.enums import DataFeed
+def _request_bars(symbols, start: datetime, end: datetime, adjustment: str) -> pd.DataFrame:
+    """Daily bars from all US exchanges. The free plan allows it for prices over 15 minutes old,
+    and they go back to 2016."""
+    from alpaca.data.enums import Adjustment, DataFeed
     from alpaca.data.requests import StockBarsRequest
     from alpaca.data.timeframe import TimeFrame
 
     request = StockBarsRequest(
-        symbol_or_symbols=symbol,
+        symbol_or_symbols=symbols,
         timeframe=TimeFrame.Day,
-        start=datetime.combine(start, datetime.min.time(), tzinfo=UTC),
-        end=_bars_end(end),
-        feed=DataFeed.IEX,
+        start=start,
+        end=end,
+        adjustment=Adjustment(adjustment),
+        feed=DataFeed.SIP,
     )
-    df = _client().get_stock_bars(request).df
-    if df.empty:
-        raise RuntimeError(f"no bars returned for {symbol}")
+    return _client().get_stock_bars(request).df
+
+
+def _by_date(df: pd.DataFrame) -> pd.DataFrame:
     df = df.reset_index()
     df.index = pd.DatetimeIndex(pd.to_datetime(df["timestamp"]).dt.tz_convert(None).dt.normalize())
     df.index.name = "date"
-    return drop_unfinished_day(df[COLUMNS].astype(float))
+    return drop_unfinished_day(df)
+
+
+def fetch_bars(symbol: str, start: date, end: date | None = None) -> pd.DataFrame:
+    first = datetime.combine(start, datetime.min.time(), tzinfo=UTC)
+    df = _request_bars(symbol, first, _bars_end(end), "all")
+    if df.empty:
+        raise RuntimeError(f"no bars returned for {symbol}")
+    return _by_date(df)[COLUMNS].astype(float)
+
+
+def real_prices(symbols, now: datetime | None = None) -> dict[str, float]:
+    """{symbol: its last closing price, as it really traded}. Orders are sized from these."""
+    end = _bars_end(None, now)
+    df = _request_bars(list(symbols), end - timedelta(days=10), end, "raw")
+    closes = _by_date(df).groupby("symbol")["close"].last()
+    return {s: float(p) for s, p in closes.items()}
+
+
+def _fresh(path: Path) -> bool:
+    """Whether a saved file is from today. An older one can't be reused or added to: every split
+    or dividend since then changes all the prices before it."""
+    if not path.exists():
+        return False
+    saved = datetime.fromtimestamp(path.stat().st_mtime, UTC).astimezone(NEW_YORK)
+    return saved.date() == datetime.now(UTC).astimezone(NEW_YORK).date()
 
 
 def load_bars(
     symbols=DEFAULT_SYMBOLS,
     start: date = date(2018, 1, 1),
     end: date | None = None,
-    cache_dir: str | Path = "data/bars",
+    cache_dir: str | Path = "data/adjusted_bars",
     refresh: bool = False,
 ) -> dict[str, pd.DataFrame]:
-    """Return {symbol: bars}, reading from the cache when it exists.
+    """Return {symbol: bars}, reading files saved earlier today when they exist.
 
     With no end date, bars run through the last finished trading day.
     """
@@ -188,7 +223,7 @@ def load_bars(
     out = {}
     for symbol in symbols:
         path = cache / f"{symbol}.csv"
-        if path.exists() and not refresh:
+        if not refresh and _fresh(path):
             df = pd.read_csv(path, index_col="date", parse_dates=True)
         else:
             df = fetch_bars(symbol, start, end)

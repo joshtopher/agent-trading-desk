@@ -19,7 +19,7 @@ from pathlib import Path
 from trading.core.paths import Paths
 from trading.core.realized import fetch_fills, save_targets
 from trading.core.wash import guard, read_orders
-from trading.stocks.engine.data import DEFAULT_SYMBOLS, load_bars, synthetic_universe
+from trading.stocks.engine.data import DEFAULT_SYMBOLS, load_bars, real_prices, synthetic_universe
 from trading.stocks.planner import capped_strategy_targets, plan_orders, target_weights
 from trading.stocks.risk import RiskLimits
 from trading.stocks.signals import latest_signals
@@ -131,7 +131,10 @@ def main(argv=None) -> int:
         print(f"Strategy weights: {strategy_weights or 'none (all cash)'}")
     weights = target_weights(signals, symbols, limits, strategy_weights)
     per_strategy = capped_strategy_targets(signals, symbols, limits, strategy_weights)
-    prices = {s: float(df["close"].iloc[-1]) for s, df in bars.items()}
+    if args.synthetic:
+        prices = {s: float(df["close"].iloc[-1]) for s, df in bars.items()}
+    else:
+        prices = real_prices(bars)
     wash_blocked, recent_buys = guard(read_orders(PATHS.orders))
     plan = plan_orders(
         equity=equity,

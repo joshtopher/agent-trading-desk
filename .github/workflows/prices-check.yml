@@ -1,0 +1,25 @@
+name: prices check
+# Throwaway: scores every saved stock strategy on four sets of prices. Sends nothing.
+on:
+  push:
+    branches: [stock-prices-check]
+permissions:
+  contents: write
+concurrency:
+  group: stock-prices-check
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --python 3.12
+      - run: uv run python prices_check.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prices_check.json && git commit -m "Prices check results" && git push
