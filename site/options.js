@@ -2,8 +2,8 @@
 // the trading program's status file, which that program saves every 10 minutes to the
 // options-live branch. Each page fills in once its data arrives.
 
-import { bigBets } from "./bigbets.js?v=20261224n";
-import { accountOverview, ideaField, OUTCOMES, outcome, readHistory, shortDay } from "./overview.js?v=20261224n";
+import { bigBets } from "./bigbets.js?v=20261224p";
+import { accountOverview, ideaField, OUTCOMES, outcome, readHistory, shortDay } from "./overview.js?v=20261224p";
 import {
   annotate,
   COMPANY,
@@ -24,7 +24,7 @@ import {
   tone,
   usd,
   words,
-} from "./shared.js?v=20261224n";
+} from "./shared.js?v=20261224p";
 
 const RAW = "https://raw.githubusercontent.com/joshtopher/agent-trading-desk";
 const LIVE = `${RAW}/main/site/data/options/`;
@@ -93,7 +93,8 @@ function later(build, note = null) {
 const link = (row) => h("a", { class: "name", href: `#/options/s/${encodeURIComponent(row.name)}` }, title(row.name));
 
 // What the trading program is doing, in one line.
-function tradingLine(status) {
+function tradingLine(status, starts) {
+  if (!status && starts) return `Starts trading with fake money on ${day(starts)}.`;
   if (!status) return "Not trading yet. The agents are testing ideas on real past option prices.";
   const minutes = (Date.now() - new Date(status.updated)) / 60000;
   const when = new Date(status.updated).toLocaleString("en-US", {
@@ -262,8 +263,10 @@ function ideas(data, trials) {
   const trying = new Set((trials?.strategies || []).map((t) => t.name));
   const off = data.strategies.filter((r) => !isOnRoster(r) && !trying.has(r.name)).sort((a, b) => (b.tested || "").localeCompare(a.tested || ""));
   if (!off.length) return null;
-  return [
-    h("h2", {}, "Ideas that aren't trading"),
+  return h(
+    "details",
+    { class: "plain-words" },
+    h("summary", {}, `${off.length} ideas that aren't trading`),
     h(
       "div",
       { class: "scroll" },
@@ -298,7 +301,7 @@ function ideas(data, trials) {
         ),
       ),
     ),
-  ];
+  );
 }
 
 export function optionsPage() {
@@ -307,11 +310,11 @@ export function optionsPage() {
       "div",
       { class: "hero" },
       h("h1", {}, "The same agents, trading ", term("option", "options"), " in an account of their own."),
-      later((data, status, acct, history) =>
+      later((data, status, acct, history, extra) =>
         h(
           "div",
           { class: "hero-cols" },
-          h("div", {}, accountOverview("The options practice account", () => ({ acct, history, saved: data })), h("p", { class: "small" }, tradingLine(status))),
+          h("div", {}, accountOverview("The options practice account", () => ({ acct, history, saved: data })), h("p", { class: "small" }, tradingLine(status, (extra.trials || extra.roster)?.strategies[0]?.since))),
           data ? ideaField(data.strategies, null, "It has to pass every check, or be picked for a trial, to trade.") : null,
         ),
         "Loading the latest results.",

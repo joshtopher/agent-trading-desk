@@ -1,7 +1,7 @@
 // Big bets on the options page: which long shots are trading, every bet they made, and every idea
 // tested, with how much of its result came from one lucky win.
 
-import { COMPANY, day, h, signedUsd, term, title, tone, usd } from "./shared.js?v=20261224n";
+import { COMPANY, day, h, signedUsd, term, title, tone, usd } from "./shared.js?v=20261224p";
 
 const times = (n) => `${n >= 10 ? Math.round(n) : n} times its cost`;
 

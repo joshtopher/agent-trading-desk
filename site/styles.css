@@ -115,7 +115,7 @@ main > section:empty, main > section:has(> div:only-child:empty) { display: none
 .periods button + button { border-left: 1px solid var(--rule); }
 .periods button:hover:enabled { background: var(--wash); }
 .periods button[aria-pressed="true"], .periods button[aria-pressed="true"]:hover { background: var(--accent); color: #fff; }
-.periods button:disabled { color: #66718a; font-weight: 400; cursor: default; }
+.periods button:disabled:not([aria-pressed="true"]) { color: #66718a; font-weight: 400; cursor: default; }
 
 .compare { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s5); margin-top: var(--s3); }
 .compare p { font-weight: 600; }
