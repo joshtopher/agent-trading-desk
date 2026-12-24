@@ -195,6 +195,7 @@ main > section + section { margin-top: var(--s7); }
   gap: var(--s2) var(--s5);
 }
 .account-total { font: 800 1.75rem/1 var(--display); margin: 0 0 var(--s3); }
+.account > .note { max-width: none; }
 .account-total span { font: 600 1rem var(--text); }
 
 .strip {

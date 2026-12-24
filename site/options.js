@@ -21,7 +21,7 @@ import {
   tone,
   usd,
   words,
-} from "./shared.js?v=20261224e";
+} from "./shared.js?v=20261224f";
 
 const RAW = "https://raw.githubusercontent.com/joshtopher/agent-trading-desk";
 const LIVE = `${RAW}/main/site/data/options/`;
@@ -50,17 +50,40 @@ function load() {
     const minute = `?t=${Math.floor(Date.now() / 60000)}`;
     const both = (file) =>
       getJSON(LIVE + file + minute).catch(() => getJSON(LOCAL + file).catch(() => null));
-    loaded = Promise.all([both("strategies.json"), getJSON(STATUS_URL + minute).catch(() => null)]);
+    loaded = Promise.all([
+      both("strategies.json"),
+      getJSON(STATUS_URL + minute).catch(() => null),
+      account(both).catch(() => null),
+    ]);
     setTimeout(() => (loaded = null), 60_000); // read again after a minute
   }
   return loaded;
 }
 
-// A section that shows a short note until `build(data, status)` can fill it.
+// The desk's own practice account: live from the price service, else the last daily run's copy.
+async function account(both) {
+  const { url } = (await both("../live.json")) || {};
+  if (url?.startsWith("https://")) {
+    try {
+      return await getJSON(`${url}/account?desk=options`);
+    } catch {
+      // use the daily copy
+    }
+  }
+  return both("account.json");
+}
+
+function accountLine(acct) {
+  if (!acct?.equity) return null;
+  const n = acct.positions.length;
+  return `The account holds ${usd(acct.equity)}${n ? `, with ${n} open ${n === 1 ? "contract" : "contracts"}` : ", all in cash"}.`;
+}
+
+// A section that shows a short note until `build(data, status, account)` can fill it.
 function later(build) {
   const box = h("div", {}, h("p", { class: "note" }, "Loading."));
   load()
-    .then(([data, status]) => box.replaceChildren(...[build(data, status)].flat().filter(Boolean)))
+    .then(([data, status, acct]) => box.replaceChildren(...[build(data, status, acct)].flat().filter(Boolean)))
     .catch(() => box.replaceChildren(h("p", { class: "note" }, "Couldn't load this. Refresh to try again.")));
   return box;
 }
@@ -248,7 +271,7 @@ export function optionsPage() {
           term("option", "options"),
           " instead of stocks, all day long and in their own practice account.",
         ),
-        later((_, status) => h("p", {}, tradingLine(status))),
+        later((_, status, acct) => [h("p", {}, tradingLine(status)), accountLine(acct) && h("p", {}, accountLine(acct))]),
       ),
     ),
     h("section", {}, later((data, status) => (data ? standings(data, status) : h("p", { class: "note" }, "Results show up after the first daily run.")))),
