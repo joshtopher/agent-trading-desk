@@ -4,8 +4,9 @@ The dashboard is a public page, so it can't hold the Alpaca keys. This small
 [Cloudflare Worker](https://developers.cloudflare.com/workers/) holds them as secrets and
 hands the page the paper account with prices that are seconds old.
 
-It only reads: the paper account's value, positions and recent sales, and the newest prices of two
-funds that follow the market. It can't trade. The page asks it every 30 seconds while someone has it open.
+It only reads: the paper account's value now and over time, its positions and recent sales, and
+the prices of two funds that follow the market. It can't trade. The page asks it every 30 seconds
+while someone has it open.
 Without it, the page shows prices from the last daily run.
 
 ## Set it up (free)

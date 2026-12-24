@@ -8,11 +8,16 @@
 // own paper account and keys). The answer has the same shape as site/data/account.json (no
 // keys, no account number), with prices that are seconds old. Answers are reused for 15
 // seconds, so a busy page can't hit Alpaca's rate limit.
+//
+// GET /history (same ?desk=) answers what the account and the two funds were worth over time,
+// for the growth graph: today every 5 minutes, the last 7 days every 15, and one value a day
+// for the past year. The broker keeps all of it, so nothing has to be saved here.
 
 const ALPACA = "https://paper-api.alpaca.markets";
-const MARKET = "https://data.alpaca.markets/v2/stocks/trades/latest?symbols=SPY,QQQ&feed=iex";
+const PRICES = "https://data.alpaca.markets/v2/stocks";
+const MARKET = `${PRICES}/trades/latest?symbols=SPY,QQQ&feed=iex`;
 const ALLOWED_ORIGINS = ["https://joshtopher.github.io", "http://localhost:8000"];
-const REUSE_MS = 15_000;
+const REUSE_MS = { "/account": 15_000, "/history": 60_000 };
 const SALES_DAYS = 4; // covers a long weekend between two daily runs
 
 // Each desk's secrets: [key, secret].
@@ -21,7 +26,7 @@ const DESKS = {
   options: ["ALPACA_OPTIONS_API_KEY", "ALPACA_OPTIONS_SECRET_KEY"],
 };
 
-const last = {}; // desk -> { at, body }
+const last = {}; // path and desk -> { at, body }
 
 const num = (x, n = 4) => {
   const v = Number.parseFloat(x);
@@ -77,6 +82,55 @@ async function snapshot(keys) {
   };
 }
 
+const iso = (seconds) => new Date(seconds * 1000).toISOString();
+const nyDate = (seconds) =>
+  new Date(seconds * 1000).toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+
+// One stretch of the account's value, with each fund's price at the same moments.
+async function stretch(keys, period, timeframe, bars, feed) {
+  const past = await get(
+    keys,
+    `${ALPACA}/v2/account/portfolio/history?period=${period}&timeframe=${timeframe}&intraday_reporting=market_hours&pnl_reset=no_reset`,
+  );
+  const points = past.timestamp
+    .map((t, i) => ({ t, v: past.equity[i] }))
+    .filter((p) => p.v !== null && p.v > 0);
+  const daily = timeframe === "1D";
+  const out = { t: points.map((p) => (daily ? nyDate(p.t) : p.t)), equity: points.map((p) => num(p.v, 2)) };
+  if (!points.length) return out;
+  // A few days early, so the first moment has a price even after a long weekend. The free plan
+  // refuses the last 15 minutes of full-market prices.
+  const start = iso(points[0].t - 5 * 86_400);
+  const end = feed === "sip" ? `&end=${iso(Date.now() / 1000 - 16 * 60)}` : "";
+  const prices = await get(
+    keys,
+    `${PRICES}/bars?symbols=SPY,QQQ&timeframe=${bars}&start=${start}${end}&feed=${feed}&adjustment=all&limit=10000`,
+  ).catch(() => null); // the graph works without the market
+  for (const [fund, list] of Object.entries(prices?.bars || {})) {
+    const at = list.map((b) => {
+      const t = Date.parse(b.t) / 1000;
+      return { key: daily ? nyDate(t) : t, price: b.c };
+    });
+    let i = -1;
+    out[fund] = out.t.map((key) => {
+      while (i + 1 < at.length && at[i + 1].key <= key) i += 1;
+      return i < 0 ? null : num(at[i].price);
+    });
+  }
+  return out;
+}
+
+async function history(keys) {
+  const [day, week, days] = await Promise.all([
+    stretch(keys, "1D", "5Min", "5Min", "iex"),
+    stretch(keys, "7D", "15Min", "15Min", "iex"),
+    stretch(keys, "1A", "1D", "1Day", "sip"),
+  ]);
+  return { updated: iso(Date.now() / 1000), day, week, days };
+}
+
+const ANSWERS = { "/account": snapshot, "/history": history };
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
@@ -89,8 +143,8 @@ export default {
     if (request.method !== "GET") return new Response("Only GET.", { status: 405, headers });
     const url = new URL(request.url);
     const desk = url.searchParams.get("desk") || "stocks";
-    if (url.pathname !== "/account" || !Object.hasOwn(DESKS, desk)) {
-      return new Response("Not found. Try /account.", { status: 404, headers });
+    if (!Object.hasOwn(ANSWERS, url.pathname) || !Object.hasOwn(DESKS, desk)) {
+      return new Response("Not found. Try /account or /history.", { status: 404, headers });
     }
     const [keyName, secretName] = DESKS[desk];
     const keys = { key: env[keyName], secret: env[secretName] };
@@ -98,10 +152,11 @@ export default {
       return new Response(`Add the ${keyName} and ${secretName} secrets.`, { status: 503, headers });
     }
     try {
-      if (!last[desk] || Date.now() - last[desk].at > REUSE_MS) {
-        last[desk] = { at: Date.now(), body: JSON.stringify(await snapshot(keys)) };
+      const saved = url.pathname + desk;
+      if (!last[saved] || Date.now() - last[saved].at > REUSE_MS[url.pathname]) {
+        last[saved] = { at: Date.now(), body: JSON.stringify(await ANSWERS[url.pathname](keys)) };
       }
-      return new Response(last[desk].body, {
+      return new Response(last[saved].body, {
         headers: { ...headers, "Content-Type": "application/json", "Cache-Control": "no-store" },
       });
     } catch (err) {
