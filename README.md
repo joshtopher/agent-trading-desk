@@ -12,7 +12,7 @@ code has checked it.
 - **Agents:** a strategist (Claude) writes each trading rule as Python code. A reviewer
   (Claude) looks for cheating or luck.
 - **Checks:** a sandbox, a test that catches peeking at future prices, a copy check, and a
-  backtest on recent months held out from training, all following the wash sale rule.
+  backtest on months the strategist never saw, all following the wash sale rule.
 - **Daily loop:** new ideas, a recheck of every strategy, the best 8 kept, paper orders sent.
 - **Two desks:** one trades stocks once a day. A new one tests options strategies on real past
   prices and is built to trade all day.
@@ -24,9 +24,9 @@ code has checked it.
 ```
 strategist (Claude) writes a strategy
    -> safety checks: sandbox, no peeking at the future, no copies
-   -> backtest: would it have made money on recent months held out from training?
+   -> backtest: would it have made money on past months it never saw?
    -> reviewer (Claude) looks for cheating or luck
-   -> every rejection, with its reason, goes back to the strategist
+   -> the strategist learns what was rejected, but never the scores on those months
 ```
 
 ## Words used here
@@ -34,7 +34,7 @@ strategist (Claude) writes a strategy
 - **Strategy:** a rule that says, each day, how much of a stock to own (from none to all).
 - **Paper trading:** trading with fake money at a real broker ([Alpaca](https://alpaca.markets)), so nothing real is at risk.
 - **Backtest:** running a strategy on past prices to see how it would have done.
-- **Unseen months:** the last ~6 months of prices, held out from training. The strategist isn't shown these prices, but rejection notes can tell it how earlier ideas did on them, so later ideas could still be tuned to fit them.
+- **Unseen months:** the last ~6 months of prices, kept for the final test. The strategist never sees them. It's told only whether an idea passed, not its score, so it can't shape new ideas to fit. Until Dec 24, 2026 it did see the scores of rejected ideas, so ideas from before then may look better than they are.
 - **Buy and hold:** buy every stock once and never sell. The simple benchmark to beat.
 - **Return:** how much the money grew or shrank, in %.
 - **Sharpe:** return divided by how bumpy the ride was. Higher means steadier gains.

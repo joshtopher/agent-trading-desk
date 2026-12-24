@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
+from tempfile import TemporaryDirectory
 
 from agentcall import call_agent
 
@@ -79,7 +80,9 @@ def build_prompt(
         f"{brief.bar}\n\n"
         "Approved strategies so far, with training-period results (best first):\n"
         f"{json.dumps(leaderboard[:5], indent=1) if leaderboard else 'none yet'}\n\n"
-        "Recent rejections, with the reason. Do not repeat these mistakes:\n"
+        "Recent rejections, with the reason. Do not repeat these mistakes. The final test runs on "
+        "months you never see, and you're only told whether an idea passed it, so that new ideas "
+        "aren't tuned to those months. Training-period results are shown instead:\n"
         f"{json.dumps(rejections[-8:], indent=1) if rejections else 'none yet'}\n\n"
         "Every idea tried so far (name, outcome, thesis). Do not resubmit any of these, even "
         "under a new name; a strategy whose trades match an earlier one is rejected as a "
@@ -117,6 +120,13 @@ def _rethink(rejections: list[dict]) -> str:
     )
 
 
+def _call(prompt: str, **options):
+    """Ask the strategist, with no tools and from an empty folder, so the prompt is all it sees:
+    the repo it would otherwise start in holds every idea's scores."""
+    with TemporaryDirectory() as empty:
+        return call_agent(prompt, tools=[], cwd=empty, **options)
+
+
 def propose(
     brief: Brief,
     leaderboard: list[dict],
@@ -128,10 +138,9 @@ def propose(
     model: str | None = None,
     **context,
 ) -> Proposal:
-    result = call_agent(
+    result = _call(
         build_prompt(brief, leaderboard, rejections, symbols, **context),
         schema=brief.schema,
-        tools=[],
         system_prompt=brief.system,
         model=model,
         cost_log=cost_log,
@@ -161,10 +170,9 @@ def fix(
         f"Thesis: {thesis}\n\nThe contract:\n{brief.contract}\n\n"
         f"The error:\n{error[-1500:]}\n\nThe code:\n{code}"
     )
-    result = call_agent(
+    result = _call(
         prompt,
         schema=FIX_SCHEMA,
-        tools=[],
         system_prompt=brief.system,
         model=model,
         cost_log=cost_log,
