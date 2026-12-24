@@ -117,7 +117,7 @@ class Trader:
             self._volatility(symbol),
             expiry,
             (pd.Timestamp(expiry) - clock.normalize()).days,
-            listed[expiry],
+            dict.fromkeys("CP", listed[expiry]),
         )
         if contracts is None:
             return self._note(now, name, symbol, "skipped", detail="strikes too far apart")

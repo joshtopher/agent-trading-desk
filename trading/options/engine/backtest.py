@@ -1,7 +1,7 @@
 """Replay a strategy on real option prices, minute by minute.
 
 For every time a stock's signal turns on:
-1. Pick real listed contracts from the price at that minute.
+1. Pick real contracts from the price at that minute, among those that traded the day before.
 2. Buy or sell each one at its first trade in the next minutes: bought at that minute's high,
    sold at its low, plus HALF_SPREAD on top, since the past data has trades but no quotes.
 3. Close when the signal turns off, or at 3 PM on the expiry day.
@@ -32,13 +32,16 @@ from trading.options.structures import (
     STRUCTURES,
     Contract,
     Structure,
+    expected_move,
     money_needed,
+    nearest,
     pick_contracts,
 )
 
 WASH_DAYS = pd.Timedelta(days=30)
 START_MONEY = 12_500.0  # one of 8 equal shares of a $100,000 account
 POSITION_SHARE = 0.20  # each position aims to use a fifth of the strategy's money
+STRIKES_TO_TRY = 8  # for each leg, the closest strikes to look at
 HALF_SPREAD = 0.01  # 1% of the price each way, at least a cent
 ESTIMATE_SPREAD = 0.05  # when a price had to be estimated
 FEE = 0.04  # exchange and regulator fees per contract each way
@@ -81,7 +84,7 @@ def plan_trades(signals: Signals, market: OptionsMarket) -> tuple[list[Trade], d
     structure = STRUCTURES[signals.structure]
     index = market.index
     last_row = len(index) - 1
-    trades, skipped = [], {}
+    found, trades, skipped = [], [], {}
 
     def skip(why):
         skipped[why] = skipped.get(why, 0) + 1
@@ -97,28 +100,60 @@ def plan_trades(signals: Signals, market: OptionsMarket) -> tuple[list[Trade], d
             if expiry is None:
                 skip("no expiry listed")
                 continue
-            days = (pd.Timestamp(expiry) - day).days
-            contracts = pick_contracts(
-                structure,
-                symbol,
-                float(close[on]),
-                market.volatility(symbol, day),
-                expiry,
-                days,
-                market.expiries[symbol][expiry],
-            )
-            if contracts is None:
-                skip("strikes too far apart")
-                continue
-            end_row = min(off + 1, last_row)
             forced = pd.Timestamp(expiry) + LAST_HOUR
-            still_open = off > last_row and index[last_row] < forced
-            closed = min(index[end_row], forced)
+            closed = min(index[min(off + 1, last_row)], forced)
             if closed <= opened:
                 continue
-            trades.append(Trade(symbol, contracts, opened, closed, still_open))
+            still_open = off > last_row and index[last_row] < forced
+            t = Trade(symbol, [], opened, closed, still_open)
+            days = (pd.Timestamp(expiry) - day).days
+            found.append((t, float(close[on]), market.volatility(symbol, day), expiry, days))
+
+    choices = _strikes_to_pick_from(structure, found, market)
+    for (t, price, volatility, expiry, days), strikes in zip(found, choices, strict=True):
+        t.contracts = pick_contracts(structure, t.symbol, price, volatility, expiry, days, strikes)
+        if t.contracts is None:
+            skip("strikes too far apart")
+        else:
+            trades.append(t)
     trades.sort(key=lambda t: (t.opened, t.symbol))
     return trades, skipped
+
+
+def _strikes_to_pick_from(structure: Structure, found, market: OptionsMarket) -> list[dict]:
+    """For each position, the strikes that traded the day before. Alpaca lists every strike an
+    expiry ever had, and many were added later or barely trade."""
+    days = market.days()
+    asked, spans = [], {}
+    for t, price, volatility, expiry, left in found:
+        listed = market.expiries[t.symbol][expiry]
+        at = days.get_loc(t.opened.normalize())
+        move = expected_move(price, volatility, left)
+        near = {"C": set(), "P": set()}
+        for leg in structure.legs:
+            near[leg.kind] |= set(nearest(listed, price + leg.distance * move, STRIKES_TO_TRY))
+        before = days[at - 1] if at else None  # no day before the first one
+        asked.append(
+            (
+                before,
+                near,
+                {(k, x): Contract(t.symbol, expiry, k, x).symbol for k in near for x in near[k]},
+            )
+        )
+        if before is not None:
+            for name in asked[-1][2].values():
+                a, b = spans.get(name, (before, before))
+                spans[name] = (min(a, before), max(b, before))
+    traded = market.quotes.closes(spans) if spans else {}
+    return [
+        {
+            kind: sorted(
+                x for x in near[kind] if before is None or before in traded[names[kind, x]]
+            )
+            for kind in near
+        }
+        for before, near, names in asked
+    ]
 
 
 def buy_price(high: float) -> float:

@@ -25,7 +25,7 @@ from trading.options.engine.alpaca_data import (
     STOCK_BARS,
     AlpacaData,
 )
-from trading.options.structures import Contract
+from trading.options.structures import Contract, nearest
 
 MARKET = "SPY"
 # 20 big stocks whose options trade heavily, plus SPY (a fund that holds the 500 biggest US
@@ -59,6 +59,7 @@ OPEN = pd.Timedelta(hours=9, minutes=30)
 FULL_DAY, HALF_DAY = 390, 210  # minutes in a normal day and in a day that closes at 1 PM
 FIELDS = ("open", "high", "low", "close", "volume")
 IV_DAYS = 30  # implied volatility is measured on options about this many days out
+IV_STRIKES = 6  # how many strikes to try, closest to the stock's price first
 IV_RANK_DAYS = 252
 IV_RANK_MIN = 60
 
@@ -329,7 +330,8 @@ def measure_iv(
 ) -> pd.DataFrame:
     wanted: dict[str, list[tuple[pd.Timestamp, str, Contract]]] = {}
     for symbol in closes.columns:
-        monthly = {e: k for e, k in expiries.get(symbol, {}).items() if k and _is_monthly(e)}
+        listed = expiries.get(symbol, {})
+        monthly = {e: k for e, k in listed.items() if k and _is_monthly(e, listed)}
         for day, stock in closes[symbol].items():
             if day < first.get(symbol, day):
                 continue
@@ -338,13 +340,14 @@ def measure_iv(
             if not ahead:
                 continue
             expiry = min(ahead, key=ahead.get)
-            strike = min(monthly[expiry], key=lambda k: abs(k - stock))
-            for kind in "CP":
-                c = Contract(symbol, expiry, kind, strike)
-                wanted.setdefault(expiry, []).append((day, symbol, c))
-    readings: dict[tuple[pd.Timestamp, str], list[float]] = {}
+            pairs = [
+                [Contract(symbol, expiry, kind, k) for kind in "CP"]
+                for k in nearest(monthly[expiry], stock, IV_STRIKES)
+            ]
+            wanted.setdefault(expiry, []).append((day, symbol, pairs))
+    out = pd.DataFrame(index=closes.index, columns=closes.columns, dtype=float)
     for rows in wanted.values():
-        contracts = sorted({c.symbol for _, _, c in rows})
+        contracts = sorted({c.symbol for _, _, pairs in rows for pair in pairs for c in pair})
         start = min(day for day, _, _ in rows).strftime("%Y-%m-%d")
         end = (max(day for day, _, _ in rows) + pd.Timedelta(days=1)).strftime("%Y-%m-%d")
         daily: dict[str, dict[str, float]] = {}
@@ -354,28 +357,33 @@ def measure_iv(
             )
             for name, bars in got.items():
                 daily[name] = {b["t"][:10]: float(b["c"]) for b in bars}
-        for day, symbol, c in rows:
-            last = daily.get(c.symbol, {}).get(day.strftime("%Y-%m-%d"))
-            if last is None:
-                continue
-            days = (pd.Timestamp(c.expiry) - day).days
-            iv = black_scholes.implied_volatility(
-                c.kind, last, float(closes.loc[day, symbol]), c.strike, days
+        for day, symbol, pairs in rows:
+            stock, days = (
+                float(closes.loc[day, symbol]),
+                (pd.Timestamp(pairs[0][0].expiry) - day).days,
             )
-            if iv is not None:
-                readings.setdefault((day, symbol), []).append(iv)
-    out = pd.DataFrame(index=closes.index, columns=closes.columns, dtype=float)
-    for (day, symbol), values in readings.items():
-        out.loc[day, symbol] = sum(values) / len(values)
+            name = day.strftime("%Y-%m-%d")
+            for pair in pairs:  # the closest strike that traded that day, both ways
+                prices = [daily.get(c.symbol, {}).get(name) for c in pair]
+                if None in prices:
+                    continue
+                ivs = [
+                    black_scholes.implied_volatility(c.kind, price, stock, c.strike, days)
+                    for c, price in zip(pair, prices, strict=True)
+                ]
+                if None not in ivs:
+                    out.loc[day, symbol] = sum(ivs) / len(ivs)
+                    break
     return out
 
 
-def _is_monthly(expiry: str) -> bool:
-    """Third Friday of the month (or the Thursday before a market holiday)."""
+def _is_monthly(expiry: str, listed) -> bool:
+    """The third Friday of the month, or the Thursday before it when that Friday is a holiday."""
     day = pd.Timestamp(expiry)
-    return (day.dayofweek == 4 and 15 <= day.day <= 21) or (
-        day.dayofweek == 3 and 14 <= day.day <= 20
-    )
+    if day.day_of_week == 4:
+        return 15 <= day.day <= 21
+    friday = (day + pd.Timedelta(days=1)).strftime("%Y-%m-%d")
+    return day.day_of_week == 3 and 14 <= day.day <= 20 and friday not in listed
 
 
 def load_market(client: AlpacaData | None, folder: Path = Path("data/options")) -> OptionsMarket:
