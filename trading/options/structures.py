@@ -127,22 +127,25 @@ def pick_contracts(
     volatility: float,
     expiry: str,
     days: float,
-    strikes: list[float],
+    strikes: dict[str, list[float]],
 ) -> list[Contract] | None:
-    """The listed contracts closest to the structure's strikes, or None if they don't fit
-    (two legs of one kind landing on the same strike)."""
-    if not strikes:
-        return None
+    """The contracts closest to the structure's strikes, or None if they don't fit (two legs of
+    one kind landing on the same strike). `strikes` holds the ones to pick from: {"C": calls,
+    "P": puts}."""
     move = expected_move(price, volatility, days)
     picked = []
     for leg in structure.legs:
-        want = price + leg.distance * move
-        picked.append(
-            Contract(stock, expiry, leg.kind, min(strikes, key=lambda k: (abs(k - want), k)))
-        )
+        if not strikes[leg.kind]:
+            return None
+        [strike] = nearest(strikes[leg.kind], price + leg.distance * move, 1)
+        picked.append(Contract(stock, expiry, leg.kind, strike))
     if len({c.symbol for c in picked}) < len(picked):
         return None
     return picked
+
+
+def nearest(strikes: list[float], want: float, count: int) -> list[float]:
+    return sorted(strikes, key=lambda k: (abs(k - want), k))[:count]
 
 
 def money_needed(

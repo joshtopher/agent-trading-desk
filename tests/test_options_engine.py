@@ -56,14 +56,20 @@ def test_every_sold_option_is_covered():
             assert further, s.name
 
 
+def both(strikes):
+    return {"C": strikes, "P": strikes}
+
+
 def test_strikes_follow_the_expected_move():
     strikes = [float(k) for k in range(50, 151)]
     # 30% a year over 30 days is about 8.6 on a $100 stock
-    condor = pick_contracts(STRUCTURES["iron_condor"], "X", 100, 0.30, "2024-03-15", 30, strikes)
+    condor = pick_contracts(
+        STRUCTURES["iron_condor"], "X", 100, 0.30, "2024-03-15", 30, both(strikes)
+    )
     assert [c.strike for c in condor] == [85, 91, 109, 115]
     # strikes too far apart: two legs would land on the same one
     assert pick_contracts(
-        STRUCTURES["iron_condor"], "X", 100, 0.05, "2024-03-15", 5, [90.0, 100.0, 110.0]
+        STRUCTURES["iron_condor"], "X", 100, 0.05, "2024-03-15", 5, both([90.0, 100.0, 110.0])
     ) is None  # fmt: skip
 
 
@@ -119,6 +125,23 @@ def test_iv_is_yesterdays_value():
     bars = m.bars_for("SPY")
     day = m.days()[65]
     assert bars.loc[str(day.date()), "iv"].iloc[0] == pytest.approx(m.iv["SPY"].iloc[64])
+
+
+def test_iv_uses_the_closest_strike_that_traded():
+    day = pd.Timestamp("2024-05-20")
+    closes = pd.DataFrame({"X": [100.0]}, index=[day])
+    # June 21, 2024 is the third Friday, so the Thursday before it isn't the monthly expiry.
+    expiries = {"X": {"2024-06-20": [100.0], "2024-06-21": [95.0, 100.0, 105.0]}}
+    price = {k: black_scholes.price(k, 100, 105, 32, 0.4) for k in "CP"}
+    asked = []
+
+    def bars(url, contracts, **_):
+        asked.extend(contracts)
+        return {f"X240621{k}00105000": [{"t": "2024-05-20T04:00:00Z", "c": price[k]}] for k in "CP"}
+
+    iv = market.measure_iv(bars, closes, expiries, {})
+    assert iv.at[day, "X"] == pytest.approx(0.4, abs=0.001)
+    assert all("240621" in c for c in asked)
 
 
 def test_stock_is_used_only_after_its_last_split():
@@ -231,8 +254,13 @@ class FixedQuotes:
         return out
 
     def closes(self, spans):
-        days = self.prices.groupby(self.prices.index.normalize()).last()
-        return {c: days.loc[a:b].to_dict() for c, (a, b) in spans.items()}
+        def last_price(day):
+            return self.prices.asof(day + pd.Timedelta(hours=16))
+
+        return {
+            c: {d: p for d in pd.date_range(a, b) if not pd.isna(p := last_price(d))}
+            for c, (a, b) in spans.items()
+        }
 
 
 def _tiny(prices, stock=100.0, days=3):
@@ -309,6 +337,16 @@ def test_after_a_loss_the_stock_is_off_limits_for_30_days():
     sim = backtest.simulate(Signals({"SPY": on}, "long_call", 7), m)
     assert [str(t.opened.date()) for t in sim.trades] == ["2024-03-04", "2024-04-05"]
     assert sim.skipped == {"wash sale rule": 1}
+
+
+def test_only_strikes_that_traded_the_day_before_are_picked():
+    m = _tiny({"2024-03-04 09:30": 2.0})
+    m.quotes.closes = lambda spans: {
+        c: {pd.Timestamp("2024-03-04"): 2.0} if c.endswith("00105000") else {} for c in spans
+    }
+    on = _signal(m, ("2024-03-05 10:00", "2024-03-05 11:00"))
+    trades, _ = backtest.plan_trades(Signals({"SPY": on}, "long_call", 7), m)
+    assert [t.contracts[0].strike for t in trades] == [105.0]  # 100 is closer but didn't trade
 
 
 def test_positions_close_at_3_pm_on_the_last_day():
