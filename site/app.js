@@ -30,8 +30,8 @@ import {
   tone,
   usd,
   words,
-} from "./shared.js?v=20261224d";
-import { optionsPage, optionsStrategy } from "./options.js?v=20261224d";
+} from "./shared.js?v=20261224e";
+import { optionsPage, optionsStrategy } from "./options.js?v=20261224e";
 
 const main = document.getElementById("main");
 const LIVE_DATA = "https://raw.githubusercontent.com/joshtopher/agent-trading-desk/main/site/data/stocks/";
@@ -461,6 +461,53 @@ function rosterGraph(live) {
   return section;
 }
 
+// ---------- how the account is split ----------
+
+// What a strategy's money is worth now: what it was given, plus what its real stocks have made
+// or lost. Without the account it's the daily run's own figure.
+function worth(row) {
+  const st = realStats(row);
+  return st ? st.budget + st.gain : row.sleeve_usd || 0;
+}
+const strategyMoney = (rows) => rows.reduce((t, r) => t + worth(r), 0);
+
+// One box per strategy, as wide as its share, then the cash no strategy was given. The boxes
+// add up to the account's value.
+function moneyStrip(live) {
+  const given = strategyMoney(live);
+  const reserve = acct ? acct.equity - given : data.reserve_usd || 0;
+  const total = given + Math.max(reserve, 0) || 1;
+  const strip = h("ol", { class: "strip", "aria-label": "How the account is split" });
+  for (const r of live) {
+    const gain = realGain(r);
+    strip.append(
+      h(
+        "li",
+        {
+          class: `seg seg-${tone(gain)}${r.status === "probation" ? " seg-probation" : ""}`,
+          style: `flex-grow:${worth(r) / total}`,
+        },
+        h(
+          "a",
+          { href: `#/s/${encodeURIComponent(r.name)}` },
+          h("span", { class: "seg-name" }, words(r.name)),
+          h("span", { class: "seg-figs" }, usd(worth(r)), h("span", { class: `seg-gain t-${tone(gain)}` }, pct(gain, 2))),
+        ),
+      ),
+    );
+  }
+  if (reserve > 0.5) {
+    strip.append(
+      h(
+        "li",
+        { class: "seg seg-reserve", style: `flex-grow:${reserve / total}` },
+        h("span", {}, h("span", { class: "seg-name" }, "Cash reserve"), h("span", { class: "seg-figs" }, usd(reserve))),
+      ),
+    );
+  }
+  return strip;
+}
+
 // ---------- the account next to the market ----------
 
 const MARKET_TERMS = { SPY: "sp500", QQQ: "nasdaq" };
@@ -559,8 +606,6 @@ function roster() {
   // The broker's latest value when the account is loaded, else the last daily run's.
   const equity = acct?.equity ?? account.at(-1)?.equity;
   const since = account.length && equity !== undefined && (acct || account.length > 1) ? equity / account[0].equity - 1 : null;
-  const sleeveTotal = live.reduce((t, r) => t + (r.sleeve_usd || 0), 0);
-  const total = sleeveTotal + (data.reserve_usd || 0);
 
   const head = h(
     "section",
@@ -583,39 +628,6 @@ function roster() {
     ),
   );
 
-  // The account, split into each strategy's sleeve plus the cash reserve.
-  const strip = h("ol", { class: "strip", "aria-label": "How the account is split" });
-  for (const r of live) {
-    const share = total ? (r.sleeve_usd || 0) / total : 0;
-    strip.append(
-      h(
-        "li",
-        {
-          class: `seg seg-${tone(realGain(r))}${r.status === "probation" ? " seg-probation" : ""}${share < 0.07 ? " seg-narrow" : ""}`,
-          style: `flex-grow:${share}`,
-        },
-        h(
-          "a",
-          {
-            href: `#/s/${encodeURIComponent(r.name)}`,
-            "aria-label": `${words(r.name)}: ${usd(r.sleeve_usd)}, ${pct(realGain(r), 2)}`,
-          },
-          h("span", { class: "seg-name" }, words(r.name)),
-          h("span", { class: "seg-figs" }, `${usd(r.sleeve_usd)}`),
-        ),
-      ),
-    );
-  }
-  if (data.reserve_usd > 0.5) {
-    const share = total ? data.reserve_usd / total : 1;
-    strip.append(
-      h(
-        "li",
-        { class: "seg seg-reserve", style: `flex-grow:${share}` },
-        h("span", {}, h("span", { class: "seg-name" }, "Cash reserve"), h("span", { class: "seg-figs" }, usd(data.reserve_usd))),
-      ),
-    );
-  }
   const accountBlock = h(
     "section",
     { class: "account", "aria-labelledby": "account-h" },
@@ -626,20 +638,19 @@ function roster() {
       h(
         "p",
         { class: "account-total" },
-        equity !== undefined ? usd(equity) : usd(total),
+        usd(equity ?? strategyMoney(live) + (data.reserve_usd || 0)),
         since !== null ? h("span", { class: `t-${tone(since)}` }, ` ${pct(since)} since the first live run`) : null,
       ),
     ),
-    strip,
+    liveBlock(() => moneyStrip(live)),
     h(
       "p",
       { class: "key" },
-      h("span", { class: "sw sw-up" }), "Up ",
-      h("span", { class: "sw sw-down" }), "Down ",
-      h("span", { class: "sw sw-flat" }), "Flat ",
-      h("span", { class: "sw sw-reserve" }), "Cash. ",
-      "Each starts with an equal share. Winners get more, up to 40%.",
+      [["up", "Up"], ["down", "Down"], ["flat", "About even"], ["trial", "On trial, with a small share"], ["reserve", "Cash"]].map(([k, text]) =>
+        h("span", {}, h("span", { class: `sw sw-${k}` }), text),
+      ),
     ),
+    h("p", { class: "note" }, "Each box is what a strategy's money is worth now, and its gain. All start equal, and winners get more, up to 40%."),
   );
 
   // Standings, sortable by any number column; best gain first, Sharpe breaks ties.

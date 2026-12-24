@@ -85,8 +85,8 @@ def wrangler(*args: str, account: str, stdin: str | None = None) -> None:
     subprocess.run([*WRANGLER, *args], cwd=HERE, env=env, input=stdin, text=True, check=True)
 
 
-def check(url: str, tries: int = 12) -> dict:
-    """The Worker's answer. A new address can take a minute to start working."""
+def check(url: str, tries: int = 36) -> dict:
+    """The Worker's answer. A brand new address can take several minutes to get its certificate."""
     error = ""
     for _ in range(tries):
         try:

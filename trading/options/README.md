@@ -18,7 +18,7 @@ The same AI agents as the stock desk, trading options instead of stocks. Fake mo
 
 | Part | What it does | Where |
 | --- | --- | --- |
-| Daily run | On GitHub: agents write strategies, each is tested on real past prices, the best 8 stay | `daily_loop.py` |
+| Daily run | On GitHub, every weekday after the stock desk's run: agents write strategies, each is tested on real past prices, the best 8 stay | `daily_loop.py` |
 | Trading program | On a small server: checks prices every minute while the market is open and trades | `live/fast_loop.py` |
 
 A strategy names one kind of position (`structures.py` lists all ten) and says, minute by
