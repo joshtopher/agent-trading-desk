@@ -1,22 +1,13 @@
-name: options heartbeat
-
-# Every 30 minutes on weekdays, check that the options desk's trading program is still running.
-# If it went quiet while the market is open, this fails and GitHub sends an email.
-# Off until the repo variable OPTIONS_SERVER is "on".
-
+name: options check
 on:
-  schedule:
-    - cron: "*/30 14-20 * * 1-5"
-  workflow_dispatch:
-
+  push:
+    branches: [options-check]
 permissions:
   contents: read
-
 jobs:
   check:
-    if: vars.OPTIONS_SERVER == 'on'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     env:
       ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
       ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
@@ -26,4 +17,4 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --python 3.12
-      - run: uv run python -m trading.options.live.heartbeat
+      - run: uv run python check_accounts.py
