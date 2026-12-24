@@ -25,7 +25,7 @@ from trading.options.engine.market import (
 )
 from trading.options.strategies.interface import LOOKBACK_DAYS
 
-MAX_QUOTE_AGE_S = 10  # an older price might be from a frozen feed, so it isn't traded on
+MAX_QUOTE_AGE_S = 60  # quiet options go many seconds without a new price; an older one is not used
 MAX_BAR_AGE_MIN = 3
 
 
