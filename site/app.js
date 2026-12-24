@@ -5,7 +5,6 @@
 
 import {
   annotate,
-  combine,
   COMPANY,
   day,
   family,
@@ -23,15 +22,16 @@ import {
   shares,
   signedUsd,
   statusLabel,
-  statusTag,
   stepDigits,
   term,
+  title,
   tip,
   tone,
   usd,
   words,
-} from "./shared.js?v=20261224h";
-import { optionsPage, optionsStrategy } from "./options.js?v=20261224h";
+} from "./shared.js?v=20261224j";
+import { accountOverview, ideaField, OUTCOMES, outcome, readHistory, shortDay } from "./overview.js?v=20261224j";
+import { optionsPage, optionsStrategy } from "./options.js?v=20261224j";
 
 const main = document.getElementById("main");
 const LIVE_DATA = "https://raw.githubusercontent.com/joshtopher/agent-trading-desk/main/site/data/stocks/";
@@ -43,7 +43,12 @@ const fresh = () => `?t=${Math.floor(Date.now() / 60000)}`;
 // keys as its secrets (live-prices/worker.js). The "live prices" workflow puts its address in
 // data/live.json. With no address: prices from the last daily run (data/account.json).
 let liveAccountUrl = "";
+let readPast = null;
 const LIVE_EVERY_MS = 30_000;
+const HISTORY_EVERY_MS = 300_000;
+// Strategies tested up to this day could have been shaped by the final test's scores.
+const SCORES_HIDDEN = "2026-12-24";
+let tradingView = "money";
 
 // ---------- the account's real positions ----------
 
@@ -116,6 +121,7 @@ function stockCell(symbol) {
 
 // Re-drawn in place each time live prices arrive.
 let refreshStandings = null;
+let refreshOverview = null;
 const liveRender = new WeakMap();
 function liveBlock(render) {
   const el = render();
@@ -126,6 +132,7 @@ function liveBlock(render) {
 
 function refreshLiveBlocks() {
   if (refreshStandings) refreshStandings();
+  if (refreshOverview) refreshOverview();
   for (const el of main.querySelectorAll("[data-live]")) {
     const render = liveRender.get(el);
     if (render) el.replaceWith(liveBlock(render));
@@ -229,14 +236,14 @@ function positionsBlock(row) {
   const wanted = Array.isArray(row.positions) ? row.positions.map((p) => p.symbol) : [];
   const mine = slices(row);
   if (!mine) {
-    block.append(h("p", { class: "note" }, "Shows after the next daily run."));
+    block.append(h("p", { class: "small" }, "Shows after the next daily run."));
     return block;
   }
   const notYet = wanted.filter((sym) => !mine.some((m) => m.symbol === sym));
   const wantsLine = notYet.length
     ? h(
         "p",
-        { class: "note" },
+        { class: "small" },
         `Wants to buy at the next trade: ${notYet.map((sym) => COMPANY[sym] || sym).join(", ")}.`,
       )
     : null;
@@ -246,7 +253,7 @@ function positionsBlock(row) {
       block.append(h("p", {}, `Stocks it sold ${sold > 0 ? "made" : "lost"} ${usd(Math.abs(sold), 2)}.`));
     }
     block.append(
-      h("p", { class: "note" }, notYet.length ? "Nothing yet." : "Nothing right now. It's waiting for its next buy signal."),
+      h("p", { class: "small" }, notYet.length ? "Nothing yet." : "Nothing right now. It's waiting for its next buy signal."),
       ...(wantsLine ? [wantsLine] : []),
     );
     return block;
@@ -258,7 +265,7 @@ function positionsBlock(row) {
   block.append(
     h(
       "p",
-      { class: "note" },
+      { class: "small" },
       "Its share of the practice account's stocks. When strategies want the same stock, they split it. ",
       priceNote(),
     ),
@@ -273,12 +280,14 @@ function positionsBlock(row) {
           "tbody",
           {},
           mine.map((m) => h("tr", {}, stockCell(m.symbol), moneyCells(m.qty, m.paid, m.value, m.gain, m.gain_pct))),
-          h(
-            "tr",
-            { class: "total" },
-            h("th", { scope: "row" }, h("span", { class: "stock" }, "Total")),
-            moneyCells(null, paid, value, gain, paid ? gain / paid : null),
-          ),
+          mine.length > 1
+            ? h(
+                "tr",
+                { class: "total" },
+                h("th", { scope: "row" }, h("span", { class: "stock" }, "Total")),
+                moneyCells(null, paid, value, gain, paid ? gain / paid : null),
+              )
+            : null,
           Math.abs(sold) > 0.005
             ? h(
                 "tr",
@@ -328,6 +337,7 @@ let data = null;
 // positions: [{symbol, qty, avg_entry_price, current_price, market_value, cost_basis,
 // unrealized_pl, unrealized_plpc}]}.
 let acct = null;
+let past = null; // what the account and the market were worth over time (site/overview.js)
 let savedAcct = null; // the last daily run's copy, to spot what was sold since
 // {plan, owners: {symbol: {strategy: weight}}}: who each stock was bought for.
 let stockOwners = null;
@@ -366,13 +376,15 @@ async function curve(row, kind) {
   return c && c.dates && c.dates.length ? c : null;
 }
 
-function strategyLink(row, cls = "name") {
-  return h("a", { class: cls, href: `#/s/${encodeURIComponent(row.name)}` }, words(row.name));
+// "Failed the test on past prices", then the reason in plain words.
+function whatHappened(row) {
+  const why = row.status === "rejected" || row.status === "retired" ? reasonText(row, true) : "";
+  return [OUTCOMES[outcome(row)], why ? h("span", { class: "sub" }, why) : null];
 }
 
-// Whether the roster graph starts with the held-out backtests. On while there is little live
-// history; set to false to show only live results by default.
-const SHOW_BACKTEST_BY_DEFAULT = true;
+function strategyLink(row, cls = "name") {
+  return h("a", { class: cls, href: `#/s/${encodeURIComponent(row.name)}` }, title(row.name));
+}
 
 // A strategy's backtest curve followed by its live curve, chained so the line continues.
 function chain(back, live) {
@@ -396,102 +408,52 @@ function chain(back, live) {
   return { dates, values, liveFrom: liveFrom || "9999" };
 }
 
-function rosterGraph(live) {
-  const section = h(
-    "section",
-    { class: "roster-graph", "aria-labelledby": "graph-h" },
-    h("div", { class: "graph-head" }, h("h2", { id: "graph-h" }, "Performance")),
-    h("p", { class: "note" }, "Loading the graph."),
-  );
-  if (!live.length) {
-    section.lastChild.textContent = "The graph appears once a strategy is on the roster.";
-    return section;
-  }
+function strategyGraph(live) {
+  const holder = h("div", {}, h("p", { class: "small" }, "Loading the graph."));
   // Colours follow the order strategies joined, so a strategy keeps its colour as ranks change.
   const ordered = [...live].sort((a, b) => (a.start || "").localeCompare(b.start || "") || a.name.localeCompare(b.name));
   Promise.all(ordered.map((r) => Promise.all([curve(r, "live"), curve(r, "backtest")]))).then((pairs) => {
     const usable = (c) => (c && c.dates.length > 1 ? c : null);
-    const build = (withBacktest) =>
-      ordered
+    const draw = (withBacktest) => {
+      const series = ordered
         .map((r, k) => {
           const [liveC, backC] = pairs[k];
           const c = withBacktest ? chain(usable(backC), usable(liveC)) : chain(null, usable(liveC));
           if (!c || c.dates.length < 2) return null;
-          return {
-            ...c,
-            name: words(r.name),
-            href: `#/s/${encodeURIComponent(r.name)}`,
-            color: SERIES[k % SERIES.length],
-            weight: r.weight || 0,
-          };
+          return { ...c, name: title(r.name), href: `#/s/${encodeURIComponent(r.name)}`, color: SERIES[k % SERIES.length] };
         })
         .filter(Boolean);
-
-    let view = "individual";
-    let withBacktest = SHOW_BACKTEST_BY_DEFAULT;
-    const noteEl = h("p", { class: "note" });
-    const holder = h("div");
-    const draw = () => {
-      const series = build(withBacktest);
-      const liveCount = build(false).length;
-      const missing = ordered.length - liveCount;
-      const lead = view === "individual" ? "One line per strategy." : "All strategies together, weighted by their money.";
-      const source = withBacktest
-        ? liveCount
-          ? ["Dashed is the ", term("backtest", "backtest"), ", solid is ", term("live", "live"), "."]
-          : ["No live days yet, so this is the ", term("backtest", "backtest"), "."]
-        : [];
-      const extra = !withBacktest && liveCount && missing ? ` ${missing} joined too recently to show.` : "";
-      noteEl.replaceChildren(`${lead} `, ...source, extra);
-
-      if (!series.length) {
-        noteEl.replaceChildren();
-        holder.replaceChildren(
+      // Without the past test every line is live from its first day.
+      if (!withBacktest) for (const x of series) x.liveFrom = "0000";
+      const missing = ordered.length - series.length;
+      holder.replaceChildren(
+        h(
+          "div",
+          { class: "row-between" },
           h(
-            "div",
-            { class: "graph-empty" },
-            h("p", {}, "No live results yet"),
-            h("p", { class: "note" }, "They start after the first trading day. Pick With backtest to see past results."),
+            "p",
+            { class: "small" },
+            withBacktest
+              ? ["Dashed is the ", term("backtest", "test on past prices"), ", solid is ", term("live", "live"), "."]
+              : `Since each one joined.${missing ? ` ${missing} joined too recently to show.` : ""}`,
           ),
-        );
-      } else if (view === "individual") {
-        holder.replaceChildren(multiChart({ series, label: "Return by strategy" }));
-      } else {
-        const total = series.reduce((t, x) => t + x.weight, 0);
-        const weights = series.map((x) => (total ? x.weight / total : 1 / series.length));
-        const c = combine(series, weights);
-        const liveFrom = series.map((x) => x.liveFrom).sort()[0];
-        holder.replaceChildren(
-          multiChart({ series: [{ ...c, liveFrom, name: "All strategies", color: "#233db8" }], label: "Combined return" }),
-        );
-      }
-      for (const b of buttons) b.setAttribute("aria-pressed", String(b.dataset.view === view));
-      for (const b of backBtns) b.setAttribute("aria-pressed", String(b.dataset.on === String(withBacktest)));
+          switcher("Results shown", [["live", "Live only"], ["test", "With past test"]], withBacktest ? "test" : "live", (v) => draw(v === "test")),
+        ),
+        series.length ? multiChart({ series, label: "Return by strategy" }) : h("p", {}, "No live results yet. They start after the first trading day."),
+      );
     };
-    const buttons = [
-      ["individual", "Individual"],
-      ["combined", "Combined"],
-    ].map(([v, text]) =>
-      h("button", { type: "button", class: "seg-btn", "data-view": v, onclick: () => { view = v; draw(); } }, text),
-    );
-    const backBtns = [
-      [false, "Live only"],
-      [true, "With backtest"],
-    ].map(([on, text]) =>
-      h("button", { type: "button", class: "seg-btn", "data-on": String(on), onclick: () => { withBacktest = on; draw(); } }, text),
-    );
-    section.firstChild.append(
-      h(
-        "div",
-        { class: "graph-controls" },
-        h("div", { class: "seg-group", role: "group", "aria-label": "Results shown" }, backBtns),
-        h("div", { class: "seg-group", role: "group", "aria-label": "Graph view" }, buttons),
-      ),
-    );
-    section.lastChild.replaceWith(noteEl, holder);
-    draw();
+    draw(false);
   });
-  return section;
+  return holder;
+}
+
+// A row of buttons where one is on.
+function switcher(label, options, current, pick) {
+  return h(
+    "div",
+    { class: "switch", role: "group", "aria-label": label },
+    options.map(([v, text]) => h("button", { type: "button", "aria-pressed": String(v === current), onclick: () => pick(v) }, text)),
+  );
 }
 
 // ---------- how the account is split ----------
@@ -523,8 +485,8 @@ function moneyStrip(live) {
         h(
           "a",
           { href: `#/s/${encodeURIComponent(r.name)}` },
-          h("span", { class: "seg-name" }, words(r.name)),
-          h("span", { class: "seg-figs" }, usd(worth(r)), h("span", { class: `seg-gain t-${tone(gain)}` }, pct(gain, 2))),
+          h("span", { class: "seg-name" }, title(r.name)),
+          h("span", { class: "seg-figs" }, r.status === "probation" ? h("span", { class: "seg-trial" }, "On trial ") : null, usd(worth(r)), h("span", { class: `seg-gain t-${tone(gain)}` }, pct(gain, 2))),
         ),
       ),
     );
@@ -539,73 +501,6 @@ function moneyStrip(live) {
     );
   }
   return strip;
-}
-
-// ---------- the account next to the market ----------
-
-const MARKET_TERMS = { SPY: "sp500", QQQ: "nasdaq" };
-
-// The account and each market fund as gains since the account's first day, on the same days. A
-// live point is added when the price service sends both the account and the market.
-function marketSeries() {
-  const account = data.account || [];
-  const market = data.market || [];
-  const dates = account.map((a) => a.date);
-  const lines = [
-    { name: "This practice account", color: "#233db8", raw: account.map((a) => a.equity) },
-    ...market.map((m, i) => ({ name: m.name, fund: m.fund, color: ["#f47230", "#00a884"][i], raw: [...m.closes] })),
-  ];
-  if (acct?.source === "live" && market.every((m) => acct.market?.[m.fund])) {
-    const today = new Date(acct.updated).toLocaleDateString("en-CA", { timeZone: "America/New_York" });
-    if (dates.at(-1) === today) {
-      dates.pop();
-      for (const x of lines) x.raw.pop();
-    }
-    dates.push(today);
-    for (const x of lines) x.raw.push(x.fund ? acct.market[x.fund] : acct.equity);
-  }
-  return lines.map((x) => ({ ...x, dates, liveFrom: dates[0], values: x.raw.map((v) => v / x.raw[0] - 1) }));
-}
-
-function marketBlock() {
-  const start = data.account?.[0];
-  const section = h("section", { class: "market", "aria-labelledby": "market-h" }, h("h2", { id: "market-h" }, "Against the market"));
-  if (!start || marketSeries()[0].dates.length < 2) {
-    section.append(h("p", { class: "note" }, "Starts after two days of data."));
-    return section;
-  }
-  const figures = () => {
-    const series = marketSeries();
-    const cash = acct?.equity ? acct.cash / acct.equity : 0;
-    return h(
-      "div",
-      {},
-      h(
-        "p",
-        { class: "note" },
-        `What ${usd(start.equity)} did in each, ${day(start.date)} to ${day(series[0].dates.at(-1))}.`,
-        cash > 0.2 ? ` ${pct(cash, 0).replace("+", "")} of the account is still cash, so it moves less than the market.` : "",
-      ),
-      h(
-        "ul",
-        { class: "versus" },
-        series.map((x) =>
-          h(
-            "li",
-            { style: `--c:${x.color}` },
-            h("span", { class: "versus-name" }, x.fund ? term(MARKET_TERMS[x.fund], x.name) : x.name),
-            h("span", { class: `versus-n t-${tone(x.values.at(-1))}` }, pct(x.values.at(-1), 2)),
-            h("span", { class: "sub" }, usd(start.equity * (1 + x.values.at(-1)))),
-          ),
-        ),
-      ),
-    );
-  };
-  section.append(
-    liveBlock(figures),
-    multiChart({ series: marketSeries(), label: "Gain", digits: 2, legend: false }),
-  );
-  return section;
 }
 
 // ---------- pages ----------
@@ -623,107 +518,81 @@ function emptyState() {
   );
 }
 
-function roster() {
+const state = () => ({ acct, history: past, saved: data });
+
+function deskPage() {
   const cap = data.roster_cap || 8;
-  const live = data.strategies
-    .filter(isOnRoster)
-    .sort(SORTS.gain);
-  const bench = data.strategies.filter((r) => r.status === "bench");
-  const retired = data.strategies
-    .filter((r) => r.status === "retired")
-    .sort((a, b) => (b.end || "").localeCompare(a.end || ""))
-    .slice(0, 6);
-  const tried = data.strategies.length;
+  const live = data.strategies.filter(isOnRoster).sort(SORTS.gain);
+  const overview = accountOverview("The practice account", state);
+  refreshOverview = () => overview.isConnected && overview.refresh();
 
-  const account = data.account || [];
-  // The broker's latest value when the account is loaded, else the last daily run's.
-  const equity = acct?.equity ?? account.at(-1)?.equity;
-  const since = account.length && equity !== undefined && (acct || account.length > 1) ? equity / account[0].equity - 1 : null;
+  const views = {
+    money: () => [
+      h("p", { class: "small" }, "What each strategy's money is worth now, and its gain on the money it was given. Winners get more, up to 40%. Pick one to see its stocks."),
+      liveBlock(() => moneyStrip([...live].sort(SORTS.gain))),
+    ],
+    table: () => [
+      h("p", { class: "small" }, "Gain is on the money each strategy was given. Cash is the part it hasn't spent yet."),
+      standings(live),
+    ],
+    graph: () => [strategyGraph(live)],
+  };
+  const holder = h("div");
+  const head = h("div", { class: "row-between" });
+  const show = (view) => {
+    tradingView = view;
+    head.replaceChildren(
+      h("h2", { id: "trading-h" }, live.length === cap ? `The ${cap} trading now` : `${live.length} of ${cap} spots filled`),
+      switcher("How to show them", [["money", "Money"], ["table", "Table"], ["graph", "Graph"]], view, (v) => {
+        show(v);
+        head.querySelector('[aria-pressed="true"]').focus();
+      }),
+    );
+    holder.replaceChildren(...views[view]());
+  };
+  if (live.length) show(tradingView);
+  else head.append(h("h2", { id: "trading-h" }, "None trading right now"));
 
-  const head = h(
-    "section",
-    { class: "lede" },
+  return [
     h(
       "div",
-      { class: "lede-text" },
-      h("h1", {}, "The roster"),
-      h(
-        "p",
-        {},
-        "The ", term("strategy", "strategies"), ` trading right now, best first. ${tried} ideas tried so far.`,
-      ),
+      { class: "hero" },
+      h("h1", {}, "AI agents invent stock trading strategies. The best 8 trade this account."),
+      h("div", { class: "hero-cols" }, overview, ideaField(data.strategies, (k) => `#/strategies?what=${k}`)),
     ),
     h(
-      "p",
-      { class: "spots", "aria-label": `${live.length} of ${cap} spots filled` },
-      h("span", { class: "spots-n" }, String(live.length)),
-      h("span", { class: "spots-of" }, `of ${cap} spots filled`),
+      "section",
+      { class: "trading", "aria-labelledby": "trading-h" },
+      head,
+      holder,
+      live.some((r) => (r.tested || "") <= SCORES_HIDDEN)
+        ? h("p", { class: "small" }, `${live.every((r) => (r.tested || "") <= SCORES_HIDDEN) ? "These" : "Some"} were picked before the evening of Dec 24, 2026, when the AI could still see past test scores, so they may look better than they are.`)
+        : null,
     ),
-  );
+  ];
+}
 
-  const accountBlock = h(
-    "section",
-    { class: "account", "aria-labelledby": "account-h" },
-    h(
-      "div",
-      { class: "account-head" },
-      h("h2", { id: "account-h" }, "Where the money sits"),
-      h(
-        "p",
-        { class: "account-total" },
-        usd(equity ?? strategyMoney(live) + (data.reserve_usd || 0)),
-        since !== null ? h("span", { class: `t-${tone(since)}` }, ` ${pct(since)} since the first live run`) : null,
-      ),
-    ),
-    liveBlock(() => moneyStrip(live)),
-    h(
-      "p",
-      { class: "key" },
-      [["up", "Up"], ["down", "Down"], ["flat", "About even"], ["trial", "On trial, with a small share"], ["reserve", "Cash"]].map(([k, text]) =>
-        h("span", {}, h("span", { class: `sw sw-${k}` }), text),
-      ),
-    ),
-    h("p", { class: "note" }, "Each box is what a strategy's money is worth now, and its gain. All start equal, and winners get more, up to 40%."),
-  );
-
-  // Standings, sortable by any number column; best gain first, Sharpe breaks ties.
+// The strategies in a table, sortable by any number column; best gain first, Sharpe breaks ties.
+function standings(live) {
   const body = h("tbody");
   const fillBody = () => {
     const rows = [...live].sort(SORTS[rosterSort.key]);
     if (rosterSort.dir > 0) rows.reverse();
     body.replaceChildren(
-      ...rows.map((r, i) =>
+      ...rows.map((r) =>
         h(
           "tr",
           { class: "row-link", onclick: (e) => { if (!e.target.closest("a, button, .term")) location.hash = `#/s/${encodeURIComponent(r.name)}`; } },
-          h("td", { class: "pos" }, String(i + 1)),
-          h(
-            "th",
-            { scope: "row" },
-            strategyLink(r),
-            h("span", { class: "sub" }, family(r.family), r.status === "probation" ? `, on probation until ${day(r.probation_until)}` : ""),
-            stocksLine(r),
-          ),
-          h("td", { class: `n gain t-${tone(realGain(r))}` }, pct(realGain(r), 2)),
-          h("td", { class: "n" }, num(r.sharpe_today)),
+          h("th", { scope: "row" }, strategyLink(r), stocksLine(r)),
+          h("td", { class: `n strong t-${tone(realGain(r))}` }, pct(realGain(r), 2)),
+          h("td", { class: `n t-${tone(realGain(r))}` }, signedUsd(profit(r), profit(r) !== null && Math.abs(profit(r)) < 100 ? 2 : 0)),
           stocksCell(r),
           h("td", { class: "n wide" }, usd(inStocks(r))),
           h("td", { class: "n wide" }, usd(cashLeft(r))),
-          h("td", { class: `n wide t-${tone(profit(r))}` }, signedUsd(profit(r), profit(r) !== null && Math.abs(profit(r)) < 100 ? 2 : 0)),
-          h("td", { class: "wide" }, day(r.start)),
+          h("td", { class: "n wide" }, num(r.sharpe_today)),
         ),
       ),
     );
-    for (let i = live.length; i < cap; i++) {
-      body.append(
-        h(
-          "tr",
-          { class: "open" },
-          h("td", { class: "pos" }, String(i + 1)),
-          h("td", { colspan: 8 }, i === live.length ? "Open spot. Filled when a new strategy passes its checks." : "Open spot"),
-        ),
-      );
-    }
     for (const th of headCells) {
       const on = th.dataset.key === rosterSort.key;
       th.setAttribute("aria-sort", on ? (rosterSort.dir < 0 ? "descending" : "ascending") : "none");
@@ -756,91 +625,29 @@ function roster() {
     );
   const headCells = [
     sortable("gain", term("gain"), "n"),
-    sortable("sharpe", term("sharpe"), "n"),
+    sortable("profit", "In dollars", "n"),
     sortable("stocks", "Stocks", "n wide"),
     sortable("money", "In stocks", "n wide"),
     sortable("cash", "Cash", "n wide"),
-    sortable("profit", "Profit", "n wide"),
-    sortable("joined", "Joined", "wide"),
+    sortable("sharpe", term("sharpe"), "n wide"),
   ];
   fillBody();
   refreshStandings = () => body.isConnected && fillBody();
-  const standings = h(
-    "section",
-    { class: "standings", "aria-labelledby": "standings-h" },
-    h("h2", { id: "standings-h" }, "Standings"),
-    h(
-      "p",
-      { class: "note" },
-      "Pick a strategy to see the stocks it owns. Gain is on the money each strategy was given. Cash is the part it hasn't spent yet.",
-    ),
-    h(
-      "div",
-      { class: "scroll" },
-      h(
-        "table",
-        { class: "table" },
-        h(
-          "thead",
-          {},
-          h(
-            "tr",
-            {},
-            h("th", { class: "pos", scope: "col" }, h("span", { class: "sr" }, "Position")),
-            h("th", { scope: "col" }, "Strategy"),
-            headCells,
-          ),
-        ),
-        body,
-      ),
-    ),
-  );
-
-  const parts = [head, marketBlock(), standings, rosterGraph(live), accountBlock];
-
-  if (bench.length) {
-    parts.push(
-      h(
-        "section",
-        { class: "aside-list" },
-        h("h2", {}, term("bench", "On the bench")),
-        h("p", {}, "Waiting for a spot to open."),
-        h(
-          "ul",
-          {},
-          bench.map((r) =>
-            h("li", {}, strategyLink(r), h("span", { class: "sub" }, `Sharpe ${num(r.sharpe_today)}, benched ${day(r.end)}`)),
-          ),
-        ),
-      ),
-    );
-  }
-
-  if (retired.length) {
-    parts.push(
-      h(
-        "section",
-        { class: "aside-list" },
-        h("h2", {}, term("retired", "Recently retired")),
-        h(
-          "ul",
-          {},
-          retired.map((r) => h("li", {}, strategyLink(r), h("span", { class: "sub" }, `${day(r.end)}. ${reasonText(r)}`))),
-        ),
-      ),
-    );
-  }
-  return parts;
+  return h("div", { class: "scroll" }, h("table", { class: "table" }, h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Strategy"), headCells)), body));
 }
+
+// Links saved before the page was reworked say ?status=...
+const OLD_STATUS = { live: "trading", probation: "trading", bench: "waiting", retired: "retired" };
 
 function readQuery() {
   const q = new URLSearchParams(location.hash.split("?")[1] || "");
-  return { status: q.get("status") || "all", family: q.get("family") || "all", q: q.get("q") || "", sort: q.get("sort") || "tested" };
+  const what = q.get("what") || OLD_STATUS[q.get("status")] || "all";
+  return { what: OUTCOMES[what] ? what : "all", family: q.get("family") || "all", q: q.get("q") || "", sort: q.get("sort") || "tested" };
 }
 
 function writeQuery(state) {
   const q = new URLSearchParams();
-  if (state.status !== "all") q.set("status", state.status);
+  if (state.what !== "all") q.set("what", state.what);
   if (state.family !== "all") q.set("family", state.family);
   if (state.q) q.set("q", state.q);
   if (state.sort !== "tested") q.set("sort", state.sort);
@@ -851,12 +658,11 @@ function writeQuery(state) {
 function strategies() {
   const state = readQuery();
   const all = data.strategies;
-  const counts = {};
-  for (const r of all) counts[r.status] = (counts[r.status] || 0) + 1;
   const families = [...new Set(all.map((r) => r.family || "other"))].sort((a, b) => family(a).localeCompare(family(b)));
+  const kinds = Object.keys(OUTCOMES).filter((k) => all.some((r) => outcome(r) === k));
 
   const tbody = h("tbody");
-  const count = h("p", { class: "count", "aria-live": "polite" });
+  const count = h("p", { class: "small count", "aria-live": "polite" });
   const sorters = {
     tested: (a, b) => (b.tested || "").localeCompare(a.tested || "") || a.name.localeCompare(b.name),
     gain: (a, b) => (b.gain_pct ?? -9) - (a.gain_pct ?? -9),
@@ -867,23 +673,15 @@ function strategies() {
     writeQuery(state);
     const needle = state.q.trim().toLowerCase();
     const rows = all
-      .filter((r) => state.status === "all" || r.status === state.status)
+      .filter((r) => state.what === "all" || outcome(r) === state.what)
       .filter((r) => state.family === "all" || (r.family || "other") === state.family)
       .filter((r) => !needle || words(r.name).includes(needle) || (r.description || "").toLowerCase().includes(needle))
       .sort(sorters[state.sort] || sorters.tested);
-    count.textContent = `${rows.length} of ${all.length} strategies`;
+    count.textContent = `Showing ${rows.length} of ${all.length}`;
     if (!rows.length) {
+      const clear = () => { Object.assign(state, { what: "all", family: "all", q: "" }); syncControls(); render(); };
       tbody.replaceChildren(
-        h(
-          "tr",
-          {},
-          h(
-            "td",
-            { colspan: 6, class: "none" },
-            "Nothing matches. ",
-            h("button", { class: "link", type: "button", onclick: () => { Object.assign(state, { status: "all", family: "all", q: "" }); syncControls(); render(); } }, "Clear filters"),
-          ),
-        ),
+        h("tr", {}, h("td", { colspan: 4, class: "none" }, "Nothing matches. ", h("button", { class: "link", type: "button", onclick: clear }, "Clear filters"))),
       );
       return;
     }
@@ -892,70 +690,27 @@ function strategies() {
         h(
           "tr",
           {},
-          h(
-            "th",
-            { scope: "row" },
-            strategyLink(r),
-            h("span", { class: "sub" }, family(r.family)),
-            isOnRoster(r) ? null : h("span", { class: "sub why-inline" }, reasonText(r)),
-          ),
-          h("td", {}, statusTag(r)),
+          h("th", { scope: "row" }, strategyLink(r), h("span", { class: "sub" }, family(r.family))),
+          h("td", {}, whatHappened(r)),
           h(
             "td",
             { class: "n" },
-            h("span", { class: `gain t-${tone(r.gain_pct)}` }, pct(r.gain_pct)),
-            r.gain_source ? h("span", { class: "sub" }, r.gain_source === "live" ? "live" : "backtest") : null,
+            h("span", { class: `strong t-${tone(r.gain_pct)}` }, pct(r.gain_pct)),
+            r.gain_source ? h("span", { class: "sub" }, r.gain_source === "live" ? "live" : "past test") : null,
           ),
-          h("td", { class: "n wide" }, num(r.backtest_sharpe)),
-          h("td", { class: "wide" }, day(r.tested)),
-          h("td", { class: "why wide" }, isOnRoster(r) ? "" : reasonText(r)),
+          h("td", { class: "wide" }, shortDay(r.tested)),
         ),
       ),
     );
   };
 
-  const statusButtons = ["all", "live", "probation", "bench", "retired", "rejected"]
-    .filter((st) => st === "all" || counts[st])
-    .map((st) =>
-      h(
-        "button",
-        {
-          type: "button",
-          class: "seg-btn",
-          "data-status": st,
-          "aria-pressed": String(state.status === st),
-          onclick: () => {
-            state.status = st;
-            syncControls();
-            render();
-          },
-        },
-        st === "all" ? "All" : statusLabel(st),
-        h("span", { class: "c" }, String(st === "all" ? all.length : counts[st])),
-      ),
-    );
-  const famSelect = h(
-    "select",
-    { id: "fam", onchange: (e) => { state.family = e.target.value; render(); } },
-    h("option", { value: "all" }, "All kinds"),
-    families.map((f) => h("option", { value: f }, family(f))),
-  );
-  const search = h("input", {
-    id: "q",
-    type: "search",
-    placeholder: "Name or idea",
-    value: state.q,
-    oninput: (e) => { state.q = e.target.value; render(); },
-  });
-  const sortSelect = h(
-    "select",
-    { id: "sort", onchange: (e) => { state.sort = e.target.value; render(); } },
-    h("option", { value: "tested" }, "Newest first"),
-    h("option", { value: "gain" }, "Highest gain first"),
-    h("option", { value: "name" }, "A to Z"),
-  );
+  const select = (id, options, pick) => h("select", { id, onchange: (e) => { pick(e.target.value); render(); } }, options.map(([v, text]) => h("option", { value: v }, text)));
+  const whatSelect = select("what", [["all", "Everything"], ...kinds.map((k) => [k, OUTCOMES[k]])], (v) => (state.what = v));
+  const famSelect = select("fam", [["all", "All kinds"], ...families.map((f) => [f, family(f)])], (v) => (state.family = v));
+  const sortSelect = select("sort", [["tested", "Newest first"], ["gain", "Highest gain first"], ["name", "A to Z"]], (v) => (state.sort = v));
+  const search = h("input", { id: "q", type: "search", placeholder: "Name or idea", oninput: (e) => { state.q = e.target.value; render(); } });
   function syncControls() {
-    for (const b of statusButtons) b.setAttribute("aria-pressed", String(b.dataset.status === state.status));
+    whatSelect.value = state.what;
     famSelect.value = state.family;
     search.value = state.q;
     sortSelect.value = state.sort;
@@ -963,32 +718,13 @@ function strategies() {
   syncControls();
   render();
 
+  const field = (label, control) => h("label", { class: "field" }, h("span", {}, label), control);
   return [
     h(
-      "section",
-      { class: "lede lede-plain" },
-      h(
-        "div",
-        { class: "lede-text" },
-        h("h1", {}, "Every strategy tried"),
-        h(
-          "p",
-          {},
-          "Every idea the agents came up with, and what happened to it.",
-        ),
-      ),
-    ),
-    h(
       "div",
-      { class: "controls" },
-      h("div", { class: "seg-group", role: "group", "aria-label": "Status" }, statusButtons),
-      h(
-        "div",
-        { class: "fields" },
-        h("label", { class: "field" }, h("span", {}, "Kind of idea"), famSelect),
-        h("label", { class: "field" }, h("span", {}, "Search"), search),
-        h("label", { class: "field" }, h("span", {}, "Sort"), sortSelect),
-      ),
+      { class: "hero hero-slim" },
+      h("h1", {}, "Every idea the agents had"),
+      h("div", { class: "fields" }, field("What happened", whatSelect), field("Kind of idea", famSelect), field("Order", sortSelect), field("Search", search)),
     ),
     count,
     h(
@@ -996,21 +732,8 @@ function strategies() {
       { class: "scroll" },
       h(
         "table",
-        { class: "table all" },
-        h(
-          "thead",
-          {},
-          h(
-            "tr",
-            {},
-            h("th", { scope: "col" }, "Strategy"),
-            h("th", { scope: "col" }, "Status"),
-            h("th", { class: "n", scope: "col" }, term("gain")),
-            h("th", { class: "n wide", scope: "col" }, term("sharpe", "Test Sharpe")),
-            h("th", { class: "wide", scope: "col" }, "Tested"),
-            h("th", { class: "wide", scope: "col" }, "Why"),
-          ),
-        ),
+        { class: "table" },
+        h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Strategy"), h("th", { scope: "col" }, "What happened"), h("th", { class: "n", scope: "col" }, term("gain")), h("th", { class: "wide", scope: "col" }, "Tested"))),
         tbody,
       ),
     ),
@@ -1030,7 +753,7 @@ function detail(name) {
     ];
   }
   const facts = [
-    ["Status", statusTag(row)],
+    ["Status", statusLabel(row.status)],
     [term("family", "Kind of idea"), family(row.family)],
     ["Tested", day(row.tested)],
   ];
@@ -1043,7 +766,6 @@ function detail(name) {
   facts.push([term("backtest", "Test gain"), pct(row.backtest_gain_pct)]);
   if (row.sharpe_today !== undefined && row.sharpe_today !== null) facts.push([term("sharpe", "Sharpe today"), num(row.sharpe_today)]);
   if (row.sleeve_usd) {
-    facts.push(["Money", usd(row.sleeve_usd)]);
     facts.push(["Share of account", pct(row.weight, 0).replace("+", "")]);
   }
 
@@ -1053,7 +775,7 @@ function detail(name) {
       "section",
       { class: "chart-block" },
       h("h2", {}, title),
-      h("p", { class: "note" }, note),
+      h("p", { class: "small" }, note),
       lineChart({
         dates: c.dates,
         values: c.equity.map((v) => v - 1),
@@ -1063,14 +785,14 @@ function detail(name) {
       }),
     );
   Promise.all([curve(row, "live"), curve(row, "backtest")]).then(([live, back]) => {
-    if (live) charts.append(chartFor(live, "Live", "Its stocks in the practice account since it joined, as a share of the money it was given."));
+    if (live) charts.append(chartFor(live, "Live", "Since it joined, on the money it was given."));
     else if (isOnRoster(row)) {
       charts.append(
-        h("section", { class: "chart-block" }, h("h2", {}, "Live"), h("p", { class: "note" }, "Starts after its first trading day.")),
+        h("section", { class: "chart-block" }, h("h2", {}, "Live"), h("p", { class: "small" }, "Starts after its first trading day.")),
       );
     }
-    if (back) charts.append(chartFor(back, "Backtest", "How it did on the last 6 months of past prices, which it never saw while being built."));
-    if (!live && !back) charts.append(h("p", { class: "note" }, "No graph for this one."));
+    if (back) charts.append(chartFor(back, "Test on past prices", "The last 6 months of real prices, which it never saw while being built."));
+    if (!live && !back) charts.append(h("p", { class: "small" }, "No graph for this one."));
   });
 
   const thesis = (row.description || "").split("\n").filter(Boolean);
@@ -1080,7 +802,7 @@ function detail(name) {
           "section",
           { class: "verdict" },
           h("h2", {}, row.status === "rejected" ? "Why it was rejected" : "Why it was retired"),
-          h("p", { class: "verdict-main" }, reasonText(row) || "No reason recorded."),
+          h("p", {}, reasonText(row) || "No reason recorded."),
           row.notes && row.stage === "review"
             ? h("blockquote", {}, h("p", {}, annotate(row.notes)), h("footer", {}, "Code review agent"))
             : null,
@@ -1090,7 +812,7 @@ function detail(name) {
         )
       : null;
 
-  const statusHistory = (row.status_history || []).length
+  const statusHistory = (row.status_history || []).length > 1
     ? h(
         "section",
         { class: "timeline" },
@@ -1104,36 +826,19 @@ function detail(name) {
     : null;
 
   return [
-    h("p", { class: "crumb" }, h("a", { href: "#/strategies" }, "Every strategy tried")),
-    h(
-      "section",
-      { class: "detail-head" },
-      h("div", {}, h("h1", {}, words(row.name)), h("p", { class: "code-name" }, h("code", {}, row.name))),
-      h(
-        "p",
-        { class: "big-gain" },
-        bigGain(row),
-      ),
-    ),
     h(
       "div",
-      { class: "detail-body" },
-      h(
-        "div",
-        { class: "detail-main" },
-        isOnRoster(row) ? liveBlock(() => positionsBlock(row)) : null,
-        thesis.length ? h("section", { class: "thesis" }, h("h2", {}, "The idea"), thesis.map((p) => h("p", {}, annotate(p)))) : null,
-        charts,
-        verdict,
-      ),
-      h(
-        "aside",
-        { class: "detail-side" },
-        h("dl", { class: "facts" }, facts.flatMap(([k, v]) => [h("dt", {}, k), h("dd", {}, v)])),
-        statusHistory,
-      ),
+      { class: "hero hero-slim" },
+      h("p", { class: "crumb" }, isOnRoster(row) ? h("a", { href: "#/" }, "Stocks") : h("a", { href: "#/strategies" }, "Every idea")),
+      h("div", { class: "row-between" }, h("h1", {}, title(row.name)), liveBlock(() => h("p", { class: "big-gain" }, bigGain(row)))),
+      h("dl", { class: "facts" }, facts.map(([k, v]) => h("div", {}, h("dt", {}, k), h("dd", {}, v)))),
     ),
-  ];
+    isOnRoster(row) ? liveBlock(() => positionsBlock(row)) : null,
+    verdict,
+    thesis.length ? h("section", { class: "thesis" }, h("h2", {}, "The idea"), thesis.map((p) => h("p", {}, annotate(p)))) : null,
+    charts,
+    statusHistory,
+  ].filter(Boolean);
 }
 
 // ---------- routing ----------
@@ -1152,16 +857,19 @@ function route() {
     content = optionsStrategy(decodeURIComponent(path.slice(11)));
   } else if (!data) content = [emptyState()];
   else if (path.startsWith("/s/")) {
-    page = "strategies";
-    content = detail(decodeURIComponent(path.slice(3)));
+    const name = decodeURIComponent(path.slice(3));
+    page = data.strategies.some((r) => r.name === name && isOnRoster(r)) ? "roster" : "strategies";
+    content = detail(name);
   } else if (path === "/strategies") {
     page = "strategies";
     content = strategies();
-  } else content = roster();
+  } else content = deskPage();
   for (const a of document.querySelectorAll("[data-nav]")) {
     if (a.dataset.nav === page) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   }
+  document.getElementById("updated").hidden = page === "options"; // it's the stock desk's time
+  document.body.dataset.desk = page === "options" ? "options" : "stocks";
   main.replaceChildren(...content);
   const h1 = main.querySelector("h1");
   document.title = h1 && path !== "/" ? `${h1.textContent} | Agent Trading Desk` : "Agent Trading Desk";
@@ -1183,7 +891,7 @@ async function start() {
   document.querySelector(".foot").append(glossary());
   if (data?.updated) {
     const t = new Date(data.updated);
-    document.getElementById("updated").textContent = `Last updated ${t.toLocaleString("en-US", {
+    document.getElementById("updated").textContent = `Strategies last checked ${t.toLocaleString("en-US", {
       dateStyle: "medium",
       timeStyle: "short",
     })}.`;
@@ -1218,6 +926,11 @@ async function loadAccount() {
   stockOwners = owners;
   if (!live?.url?.startsWith("https://")) return;
   liveAccountUrl = `${live.url}/account`;
+  readPast = async () => {
+    past = (await readHistory(live.url, "stocks")) || past;
+    if (refreshOverview) refreshOverview();
+  };
+  readPast(); // the page doesn't wait for it
   try {
     acct = await getJSON(liveAccountUrl);
   } catch {
@@ -1228,28 +941,17 @@ async function loadAccount() {
 // While the page is open and visible, ask for live prices every 30 seconds.
 function pollLive() {
   if (!liveAccountUrl || !data) return;
+  setInterval(() => document.hidden || readPast(), HISTORY_EVERY_MS);
   setInterval(async () => {
     if (document.hidden) return;
     try {
       const next = await getJSON(liveAccountUrl);
       acct = next;
       refreshLiveBlocks();
-      refreshTotal();
     } catch {
       // keep showing the last prices
     }
   }, LIVE_EVERY_MS);
-}
-
-// The account value at the top of the roster page.
-function refreshTotal() {
-  const el = main.querySelector(".account-total");
-  if (!el || !acct) return;
-  const first = data.account?.[0]?.equity;
-  el.replaceChildren(
-    usd(acct.equity),
-    first ? h("span", { class: `t-${tone(acct.equity / first - 1)}` }, ` ${pct(acct.equity / first - 1)} since the first live run`) : null,
-  );
 }
 
 start().then(pollLive);

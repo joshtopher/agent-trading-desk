@@ -33,7 +33,9 @@ TOP_FIELDS = {"updated", "roster_cap", "reserve_usd", "account", "market", "stra
 
 def test_site_files_point_at_the_data():
     html = (ROOT / "site/index.html").read_text(encoding="utf-8")
-    app = "".join((ROOT / f"site/{f}.js").read_text(encoding="utf-8") for f in ("app", "shared"))
+    app = "".join(
+        (ROOT / f"site/{f}.js").read_text(encoding="utf-8") for f in ("app", "overview", "shared")
+    )
     # a ?v= on each file makes browsers fetch the new copy after a change
     assert 'src="app.js' in html and 'href="styles.css' in html
     assert "No real money" in html

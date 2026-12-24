@@ -2,6 +2,7 @@
 // the trading program's status file, which that program saves every 5 minutes to the
 // options-live branch. Each page fills in once its data arrives.
 
+import { accountOverview, ideaField, OUTCOMES, outcome, readHistory, shortDay } from "./overview.js?v=20261224j";
 import {
   annotate,
   COMPANY,
@@ -15,13 +16,14 @@ import {
   pct,
   reasonText,
   signedUsd,
-  statusTag,
+  statusLabel,
   stepDigits,
   term,
+  title,
   tone,
   usd,
   words,
-} from "./shared.js?v=20261224h";
+} from "./shared.js?v=20261224j";
 
 const RAW = "https://raw.githubusercontent.com/joshtopher/agent-trading-desk";
 const LIVE = `${RAW}/main/site/data/options/`;
@@ -53,42 +55,37 @@ function load() {
     loaded = Promise.all([
       both("strategies.json"),
       getJSON(STATUS_URL + minute).catch(() => null),
-      account(both).catch(() => null),
-    ]);
+      account(both).catch(() => [null, null]),
+    ]).then(([data, status, [acct, history]]) => [data, status, acct, history]);
     setTimeout(() => (loaded = null), 60_000); // read again after a minute
   }
   return loaded;
 }
 
-// The desk's own practice account: live from the price service, else the last daily run's copy.
+// The desk's own practice account and its past: live from the price service, else the last daily
+// run's copy.
 async function account(both) {
   const { url } = (await both("../live.json")) || {};
   if (url?.startsWith("https://")) {
     try {
-      return await getJSON(`${url}/account?desk=options`);
+      return await Promise.all([getJSON(`${url}/account?desk=options`), readHistory(url, "options")]);
     } catch {
       // use the daily copy
     }
   }
-  return both("account.json");
-}
-
-function accountLine(acct) {
-  if (!acct?.equity) return null;
-  const n = acct.positions.length;
-  return `The account holds ${usd(acct.equity)}${n ? `, with ${n} open ${n === 1 ? "contract" : "contracts"}` : ", all in cash"}.`;
+  return [await both("account.json"), null];
 }
 
 // A section that shows a short note until `build(data, status, account)` can fill it.
 function later(build) {
-  const box = h("div", {}, h("p", { class: "note" }, "Loading."));
+  const box = h("div", {}, h("p", { class: "small" }, "Loading."));
   load()
-    .then(([data, status, acct]) => box.replaceChildren(...[build(data, status, acct)].flat().filter(Boolean)))
-    .catch(() => box.replaceChildren(h("p", { class: "note" }, "Couldn't load this. Refresh to try again.")));
+    .then((all) => box.replaceChildren(...[build(...all)].flat().filter(Boolean)))
+    .catch(() => box.replaceChildren(h("p", { class: "small" }, "Couldn't load this. Refresh to try again.")));
   return box;
 }
 
-const link = (row) => h("a", { class: "name", href: `#/options/s/${encodeURIComponent(row.name)}` }, words(row.name));
+const link = (row) => h("a", { class: "name", href: `#/options/s/${encodeURIComponent(row.name)}` }, title(row.name));
 
 // What the trading program is doing, in one line.
 function tradingLine(status) {
@@ -108,16 +105,11 @@ function tradingLine(status) {
 
 function standings(data, status) {
   const live = data.strategies.filter(isOnRoster).sort((a, b) => (b.sharpe_today ?? -99) - (a.sharpe_today ?? -99));
-  if (!live.length) {
-    return [
-      h("h2", {}, "Standings"),
-      h("p", { class: "note" }, "No strategy has passed every check yet. The first one that does shows up here."),
-    ];
-  }
+  if (!live.length) return null;
   const profits = Object.fromEntries((status?.strategies || []).map((x) => [x.name, x.closed_profit + x.open_profit]));
   return [
-    h("h2", {}, "Standings"),
-    h("p", { class: "note" }, "Test gain is on the last 6 months of real prices, which the strategy never saw while it was built."),
+    h("h2", {}, "Passed every check"),
+    h("p", { class: "small" }, "Test gain is on the last 6 months of real prices, which the strategy never saw while it was built."),
     h(
       "div",
       { class: "scroll" },
@@ -130,7 +122,6 @@ function standings(data, status) {
           h(
             "tr",
             {},
-            h("th", { class: "pos", scope: "col" }, h("span", { class: "sr" }, "Position")),
             h("th", { scope: "col" }, "Strategy"),
             h("th", { class: "n", scope: "col" }, term("backtest", "Test gain")),
             h("th", { class: "n", scope: "col" }, term("sharpe")),
@@ -141,11 +132,10 @@ function standings(data, status) {
         h(
           "tbody",
           {},
-          live.map((r, i) =>
+          live.map((r) =>
             h(
               "tr",
               {},
-              h("td", { class: "pos" }, String(i + 1)),
               h("th", { scope: "row" }, link(r), h("span", { class: "sub" }, family(r.family))),
               h("td", { class: `n gain t-${tone(r.backtest_gain_pct)}` }, pct(r.backtest_gain_pct)),
               h("td", { class: "n" }, num(r.sharpe_today)),
@@ -199,7 +189,7 @@ function openContracts(status) {
                 h(
                   "tr",
                   {},
-                  h("th", { scope: "row" }, h("span", { class: "stock" }, COMPANY[p.symbol] || p.symbol), h("span", { class: "sub" }, words(p.strategy))),
+                  h("th", { scope: "row" }, h("span", { class: "stock" }, COMPANY[p.symbol] || p.symbol), h("span", { class: "sub" }, title(p.strategy))),
                   h("td", {}, `${p.qty} × ${KIND[p.kind]?.[0] || words(p.kind)}`, h("span", { class: "sub" }, p.contracts.map(contractWords).join(", "))),
                   h("td", {}, daysLeft(p.days_left), h("span", { class: "sub" }, day(p.expiry))),
                   h("td", { class: "wide" }, p.paid >= 0 ? `Paid ${usd(p.paid)}` : `Got ${usd(-p.paid)} up front`),
@@ -209,7 +199,7 @@ function openContracts(status) {
             ),
           ),
         )
-      : h("p", { class: "note" }, "Nothing open right now."),
+      : h("p", { class: "small" }, "Nothing open right now."),
   ];
 }
 
@@ -217,13 +207,13 @@ function ideas(data) {
   const off = data.strategies.filter((r) => !isOnRoster(r)).sort((a, b) => (b.tested || "").localeCompare(a.tested || ""));
   if (!off.length) return null;
   return [
-    h("h2", {}, "Other ideas tried"),
+    h("h2", {}, "Ideas that aren't trading"),
     h(
       "div",
       { class: "scroll" },
       h(
         "table",
-        { class: "table all" },
+        { class: "table" },
         h(
           "thead",
           {},
@@ -231,9 +221,9 @@ function ideas(data) {
             "tr",
             {},
             h("th", { scope: "col" }, "Strategy"),
-            h("th", { scope: "col" }, "Status"),
+            h("th", { scope: "col" }, "What happened"),
             h("th", { class: "n", scope: "col" }, term("backtest", "Test gain")),
-            h("th", { class: "wide", scope: "col" }, "Why"),
+            h("th", { class: "wide", scope: "col" }, "Tested"),
           ),
         ),
         h(
@@ -243,10 +233,10 @@ function ideas(data) {
             h(
               "tr",
               {},
-              h("th", { scope: "row" }, link(r), h("span", { class: "sub" }, family(r.family)), h("span", { class: "why why-inline" }, reasonText(r))),
-              h("td", {}, statusTag(r)),
-              h("td", { class: `n gain t-${tone(r.backtest_gain_pct)}` }, pct(r.backtest_gain_pct)),
-              h("td", { class: "wide why" }, reasonText(r)),
+              h("th", { scope: "row" }, link(r), h("span", { class: "sub" }, KIND[r.structure]?.[0] || family(r.family))),
+              h("td", {}, OUTCOMES[outcome(r)], h("span", { class: "sub" }, reasonText(r, true))),
+              h("td", { class: `n strong t-${tone(r.backtest_gain_pct)}` }, pct(r.backtest_gain_pct)),
+              h("td", { class: "wide" }, shortDay(r.tested)),
             ),
           ),
         ),
@@ -258,28 +248,25 @@ function ideas(data) {
 export function optionsPage() {
   return [
     h(
-      "section",
-      { class: "lede" },
-      h(
-        "div",
-        { class: "lede-text" },
-        h("h1", {}, "The options desk"),
+      "div",
+      { class: "hero" },
+      h("h1", {}, "The same agents, trading ", term("option", "options"), " in an account of their own."),
+      later((data, status, acct, history) =>
         h(
-          "p",
-          {},
-          "The same AI agents, trading ",
-          term("option", "options"),
-          " instead of stocks, all day long and in their own practice account.",
+          "div",
+          { class: "hero-cols" },
+          h("div", {}, accountOverview("The options practice account", () => ({ acct, history, saved: data })), h("p", { class: "small" }, tradingLine(status))),
+          data ? ideaField(data.strategies) : null,
         ),
-        later((_, status, acct) => [h("p", {}, tradingLine(status)), accountLine(acct) && h("p", {}, accountLine(acct))]),
       ),
     ),
-    h("section", {}, later((data, status) => (data ? standings(data, status) : h("p", { class: "note" }, "Results show up after the first daily run.")))),
+    h("section", {}, later((data, status) => (data ? standings(data, status) : h("p", {}, "Results show up after the first daily run.")))),
     h("section", {}, later((_, status) => openContracts(status))),
+    h("section", {}, later((data) => (data ? ideas(data) : null))),
     h(
-      "section",
-      {},
-      h("h2", {}, "Options in plain words"),
+      "details",
+      { class: "plain-words" },
+      h("summary", {}, "What's an option?"),
       h(
         "p",
         {},
@@ -294,45 +281,53 @@ export function optionsPage() {
         " when it falls. Buying one can lose only what it cost. Selling one pays up front, but the seller has to pay out if the stock moves the wrong way.",
       ),
     ),
-    h("section", {}, later((data) => (data ? ideas(data) : null))),
   ];
 }
 
 export function optionsStrategy(name) {
+  const find = (data) => data?.strategies.find((r) => r.name === name);
   return [
-    h("p", { class: "crumb" }, h("a", { href: "#/options" }, "The options desk")),
     h(
-      "section",
-      { class: "detail-head" },
-      h("div", {}, h("h1", {}, words(name)), h("p", { class: "code-name" }, h("code", {}, name))),
-      later((data) => {
-        const row = data?.strategies.find((r) => r.name === name);
-        if (!row) return null;
-        const g = row.backtest_gain_pct;
-        return h(
-          "p",
-          { class: "big-gain" },
-          g === null || g === undefined
-            ? h("span", { class: "big-cap" }, "No result")
-            : [h("span", { class: `big-n t-${tone(g)}` }, pct(g)), h("span", { class: "big-cap" }, "in its backtest")],
-        );
-      }),
+      "div",
+      { class: "hero hero-slim" },
+      h("p", { class: "crumb" }, h("a", { href: "#/options" }, "Options")),
+      h(
+        "div",
+        { class: "row-between" },
+        h("h1", {}, title(name)),
+        later((data) => {
+          const g = find(data)?.backtest_gain_pct;
+          return h(
+            "p",
+            { class: "big-gain" },
+            g === null || g === undefined
+              ? h("span", { class: "big-cap" }, "No result")
+              : [h("span", { class: `big-n t-${tone(g)}` }, pct(g)), h("span", { class: "big-cap" }, "in its test on past prices")],
+          );
+        }),
+      ),
+      later((data) => find(data) && factList(find(data))),
     ),
-    later((data) => body(data?.strategies.find((r) => r.name === name))),
+    later((data) => body(find(data))),
   ];
 }
 
-function body(row) {
-  if (!row) return h("p", { class: "note" }, "No strategy has that name.");
+function factList(row) {
   const kind = KIND[row.structure];
   const facts = [
-    ["Status", statusTag(row)],
-    ["Kind of idea", family(row.family)],
+    ["Status", statusLabel(row.status)],
+    [term("family", "Kind of idea"), family(row.family)],
     ...(kind ? [["Holds", kind[0]]] : []),
     ["Tested", day(row.tested)],
     [term("sharpe", "Test Sharpe"), num(row.backtest_sharpe)],
     ...(row.sleeve_usd ? [["Money", usd(row.sleeve_usd)]] : []),
   ];
+  return h("dl", { class: "facts" }, facts.map(([k, v]) => h("div", {}, h("dt", {}, k), h("dd", {}, v))));
+}
+
+function body(row) {
+  if (!row) return h("p", {}, "No strategy has that name.");
+  const kind = KIND[row.structure];
   const chart = h("section", { class: "chart-block" });
   if ((row.curves || []).includes("backtest")) {
     const file = `curves/${encodeURIComponent(row.name)}.backtest.json`;
@@ -340,8 +335,8 @@ function body(row) {
       .catch(() => getJSON(LOCAL + file))
       .then((c) =>
         chart.append(
-          h("h2", {}, "Backtest"),
-          h("p", { class: "note" }, "The last 6 months of real option prices, which it never saw while being built. Costs included."),
+          h("h2", {}, "Test on past prices"),
+          h("p", { class: "small" }, "The last 6 months of real option prices, which it never saw while being built. Costs included."),
           lineChart({
             dates: c.dates,
             values: c.equity.map((v) => v - 1),
@@ -351,35 +346,28 @@ function body(row) {
           }),
         ),
       )
-      .catch(() => chart.append(h("p", { class: "note" }, "No graph for this one.")));
+      .catch(() => chart.append(h("p", { class: "small" }, "No graph for this one.")));
   }
   const why = row.status === "rejected" || row.status === "retired";
-  return h(
-    "div",
-    { class: "detail-body" },
+  return [
+    why
+      ? h(
+          "section",
+          { class: "verdict" },
+          h("h2", {}, row.status === "rejected" ? "Why it was rejected" : "Why it was retired"),
+          h("p", {}, reasonText(row) || "No reason recorded."),
+          row.notes && row.stage === "review"
+            ? h("blockquote", {}, h("p", {}, annotate(row.notes)), h("footer", {}, "Code review agent"))
+            : null,
+        )
+      : null,
     h(
-      "div",
-      { class: "detail-main" },
-      h(
-        "section",
-        { class: "thesis" },
-        h("h2", {}, "The idea"),
-        (row.description || "").split("\n").filter(Boolean).map((p) => h("p", {}, annotate(p))),
-        kind ? h("p", { class: "note" }, `${kind[0]}: ${kind[1]}`) : null,
-      ),
-      chart,
-      why
-        ? h(
-            "section",
-            { class: "verdict" },
-            h("h2", {}, row.status === "rejected" ? "Why it was rejected" : "Why it was retired"),
-            h("p", { class: "verdict-main" }, reasonText(row) || "No reason recorded."),
-            row.notes && row.stage === "review"
-              ? h("blockquote", {}, h("p", {}, annotate(row.notes)), h("footer", {}, "Code review agent"))
-              : null,
-          )
-        : null,
+      "section",
+      { class: "thesis" },
+      h("h2", {}, "The idea"),
+      (row.description || "").split("\n").filter(Boolean).map((p) => h("p", {}, annotate(p))),
+      kind ? h("p", { class: "small" }, `${kind[0]}: ${kind[1]}`) : null,
     ),
-    h("aside", { class: "detail-side" }, h("dl", { class: "facts" }, facts.flatMap(([k, v]) => [h("dt", {}, k), h("dd", {}, v)]))),
-  );
+    chart,
+  ];
 }

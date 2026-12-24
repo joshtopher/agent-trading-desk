@@ -5,9 +5,9 @@ const main = document.getElementById("main");
 export const tip = document.getElementById("tip");
 
 export const STATUS = {
-  live: { label: "On the roster", order: 0 },
-  probation: { label: "Probation", order: 1 },
-  bench: { label: "Bench", order: 2 },
+  live: { label: "Trading", order: 0 },
+  probation: { label: "Trading, on trial", order: 1 },
+  bench: { label: "Waiting for a spot", order: 2 },
   retired: { label: "Retired", order: 3 },
   rejected: { label: "Rejected", order: 4 },
 };
@@ -381,6 +381,7 @@ export function s(tag, attrs = {}) {
 }
 
 export const words = (name) => name.replace(/_/g, " ");
+export const title = (name) => sentence(words(name)); // a strategy's name as a heading shows it
 export const sentence = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 export const family = (f) => FAMILY[f] || (f ? sentence(words(f)) : "Other");
 export const statusLabel = (st) => STATUS[st]?.label || st;
@@ -422,14 +423,15 @@ export function day(iso) {
   });
 }
 
-export function reasonText(row) {
+// Why an idea was turned down. `brief` leaves out the scores.
+export function reasonText(row, brief = false) {
   const code = (row.reason || "").split(":")[0].trim();
   if (row.status === "rejected" && row.stage === "review" && code === "no_edge") {
-    return "Code reviewer: no real advantage";
+    return "No real advantage";
   }
-  if (row.status === "rejected" && row.stage === "bar" && row.notes?.startsWith("no_edge:")) {
+  if (!brief && row.status === "rejected" && row.stage === "bar" && row.notes?.startsWith("no_edge:")) {
     const m = /Sharpe (-?[\d.]+) is not above buy-and-hold's (-?[\d.]+)/.exec(row.notes);
-    if (m) return `Sharpe ${num(+m[1])}; just holding got ${num(+m[2])}`;
+    if (m) return `Its Sharpe was ${num(+m[1])}. Just holding the stocks got ${num(+m[2])}.`;
   }
   // Reasons written by the re-test read like "Re-test: misses the bar: no_edge"; swap the codes
   // for plain words.
@@ -459,10 +461,6 @@ export async function getJSON(url) {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`${url}: ${res.status}`);
   return res.json();
-}
-
-export function statusTag(row) {
-  return h("span", { class: `status status-${row.status}` }, statusLabel(row.status));
 }
 
 // ---------- chart ----------
@@ -718,32 +716,4 @@ export function multiChart({ series, label, digits = 1, legend: showLegend = tru
     h("div", { class: "scroll" }, h("table", {}, h("thead", {}, head), h("tbody", {}, body))),
   );
   return h("figure", { class: "chart-wrap" }, svg, legend, table);
-}
-
-// The roster as a whole: each day, the strategies' returns weighted by their share of the
-// money (cash left out), using today's shares.
-export function combine(series, weights) {
-  const dates = [...new Set(series.flatMap((x) => x.dates))].sort();
-  const daily = series.map((x) => {
-    const m = new Map();
-    x.dates.forEach((d, i) => {
-      if (i) m.set(d, (1 + x.values[i]) / (1 + x.values[i - 1]) - 1);
-    });
-    return m;
-  });
-  let eq = 1;
-  const values = dates.map((d, i) => {
-    if (!i) return 0;
-    let num = 0;
-    let den = 0;
-    daily.forEach((m, k) => {
-      if (m.has(d)) {
-        num += weights[k] * m.get(d);
-        den += weights[k];
-      }
-    });
-    if (den) eq *= 1 + num / den;
-    return eq - 1;
-  });
-  return { dates, values };
 }
