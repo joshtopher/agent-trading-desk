@@ -2,7 +2,7 @@
 // it started, a growth graph with a period picker next to the market's, and every idea the
 // agents had. Every figure says which days it covers.
 
-import { day, getJSON, h, niceStep, pct, s, signedUsd, stepDigits, term, tip, tone, usd } from "./shared.js?v=20261224m";
+import { day, getJSON, h, niceStep, pct, s, signedUsd, stepDigits, term, tip, tone, usd } from "./shared.js?v=20261224n";
 
 const NY = "America/New_York";
 export const nyDate = (when) => new Date(when).toLocaleDateString("en-CA", { timeZone: NY });

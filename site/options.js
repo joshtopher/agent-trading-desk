@@ -1,8 +1,9 @@
 // The options desk's pages. Reads data/options/strategies.json (written by its daily run) and
-// the trading program's status file, which that program saves every 5 minutes to the
+// the trading program's status file, which that program saves every 10 minutes to the
 // options-live branch. Each page fills in once its data arrives.
 
-import { accountOverview, ideaField, OUTCOMES, outcome, readHistory, shortDay } from "./overview.js?v=20261224m";
+import { bigBets } from "./bigbets.js?v=20261224n";
+import { accountOverview, ideaField, OUTCOMES, outcome, readHistory, shortDay } from "./overview.js?v=20261224n";
 import {
   annotate,
   COMPANY,
@@ -23,13 +24,16 @@ import {
   tone,
   usd,
   words,
-} from "./shared.js?v=20261224m";
+} from "./shared.js?v=20261224n";
 
 const RAW = "https://raw.githubusercontent.com/joshtopher/agent-trading-desk";
 const LIVE = `${RAW}/main/site/data/options/`;
 const LOCAL = "data/options/";
 const STATUS_URL = `${RAW}/options-live/status.json`;
-const STALE_MIN = 20; // the program saves every 5 minutes while the market is open
+const TRIALS_URL = `${RAW}/main/runs/options/trials.json`; // strategies trading without a pass
+const BIG_BETS_URL = `${RAW}/main/runs/bigbets/roster.json`;
+const BIG_IDEAS_URL = `${RAW}/main/site/data/bigbets/ideas.json`;
+const STALE_MIN = 25; // the program saves every 10 minutes while the market is open
 
 // Each kind of position in plain words.
 const KIND = {
@@ -56,7 +60,8 @@ function load() {
       both("strategies.json"),
       getJSON(STATUS_URL + minute).catch(() => null),
       account(both).catch(() => [null, null]),
-    ]).then(([data, status, [acct, history]]) => [data, status, acct, history]);
+      ...[TRIALS_URL, BIG_BETS_URL, BIG_IDEAS_URL].map((url) => getJSON(url + minute).catch(() => null)),
+    ]).then(([data, status, [acct, history], trials, roster, big]) => [data, status, acct, history, { trials, roster, big }]);
     setTimeout(() => (loaded = null), 60_000); // read again after a minute
   }
   return loaded;
@@ -149,6 +154,56 @@ function standings(data, status) {
   ];
 }
 
+// Strategies that failed a check but trade anyway, to see how they do.
+function onTrial(data, status, trials) {
+  if (!trials?.strategies?.length) return null;
+  const live = Object.fromEntries((status?.strategies || []).map((x) => [x.name, x]));
+  const tested = Object.fromEntries((data?.strategies || []).map((r) => [r.name, r]));
+  return [
+    h("h2", {}, "On trial"),
+    h("p", { class: "small" }, "These didn't pass every check. They trade anyway, with a share of the fake money each, to see how they really do."),
+    h(
+      "div",
+      { class: "scroll" },
+      h(
+        "table",
+        { class: "table" },
+        h(
+          "thead",
+          {},
+          h(
+            "tr",
+            {},
+            h("th", { scope: "col" }, "Strategy"),
+            h("th", { class: "n", scope: "col" }, term("backtest", "Test gain")),
+            h("th", { class: "n", scope: "col" }, "Profit so far"),
+            h("th", { class: "n wide", scope: "col" }, "Money"),
+            h("th", { class: "n wide", scope: "col" }, "Stops if it loses"),
+          ),
+        ),
+        h(
+          "tbody",
+          {},
+          trials.strategies.map((t) => {
+            const now = live[t.name];
+            const profit = now ? now.closed_profit + now.open_profit : null;
+            const gain = tested[t.name]?.backtest_gain_pct;
+            return h(
+              "tr",
+              {},
+              h("th", { scope: "row" }, link(t), h("span", { class: "sub" }, `Not passed. ${t.about}`)),
+              h("td", { class: `n gain t-${tone(gain)}` }, pct(gain)),
+              h("td", { class: `n t-${tone(profit)}` }, now ? signedUsd(profit) : `Starts ${shortDay(t.since)}`, now && h("span", { class: "sub" }, now.stopped ? "Stopped" : `${now.trades} ${now.trades === 1 ? "trade" : "trades"}`)),
+              h("td", { class: "n wide" }, usd(t.money)),
+              h("td", { class: "n wide" }, usd(t.money * t.stop)),
+            );
+          }),
+        ),
+      ),
+    ),
+  ];
+}
+
 // "SPY240315C00510000" -> "$510 call"
 function contractWords(symbol) {
   const strike = Number(symbol.slice(-8)) / 1000;
@@ -191,7 +246,7 @@ function openContracts(status) {
                   {},
                   h("th", { scope: "row" }, h("span", { class: "stock" }, COMPANY[p.symbol] || p.symbol), h("span", { class: "sub" }, title(p.strategy))),
                   h("td", {}, `${p.qty} × ${KIND[p.kind]?.[0] || words(p.kind)}`, h("span", { class: "sub" }, p.contracts.map(contractWords).join(", "))),
-                  h("td", {}, daysLeft(p.days_left), h("span", { class: "sub" }, day(p.expiry))),
+                  p.expiry ? h("td", {}, daysLeft(p.days_left), h("span", { class: "sub" }, day(p.expiry))) : h("td", {}, "Shares only"),
                   h("td", { class: "wide" }, p.paid >= 0 ? `Paid ${usd(p.paid)}` : `Got ${usd(-p.paid)} up front`),
                   h("td", { class: `n t-${tone(p.profit)}` }, signedUsd(p.profit)),
                 ),
@@ -262,7 +317,9 @@ export function optionsPage() {
       ),
     ),
     h("section", {}, later((data, status) => (data ? standings(data, status) : h("p", {}, "Results show up after the first daily run.")))),
+    h("section", {}, later((data, status, acct, history, extra) => onTrial(data, status, extra.trials))),
     h("section", {}, later((_, status) => openContracts(status))),
+    h("section", {}, later((data, status, acct, history, extra) => bigBets(extra.roster, extra.big, status))),
     h("section", {}, later((data) => (data ? ideas(data) : null))),
     h(
       "details",
