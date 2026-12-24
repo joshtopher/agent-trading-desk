@@ -1,60 +1,60 @@
 {
- "updated": "2026-12-24T01:44:09+00:00",
- "total": 99924.66,
- "reserve": 9483.27,
+ "updated": "2026-12-24T16:01:36+00:00",
+ "total": 100104.99,
+ "reserve": 9500.38,
  "sleeves": {
   "bollinger_lower_band_uptrend_snapback": {
-   "dollars": 12476.83,
-   "invested": 12488.87,
+   "dollars": 12499.35,
+   "invested": 12511.41,
    "opened": "2026-12-20",
    "applied_through": "2026-12-22",
    "probation": false
   },
   "down_streak_reversal": {
-   "dollars": 12491.59,
-   "invested": 12488.87,
+   "dollars": 12514.13,
+   "invested": 12511.41,
    "opened": "2026-12-20",
    "applied_through": "2026-12-22",
    "probation": false
   },
   "fed_calm_five_day_low_rebound": {
-   "dollars": 12488.87,
-   "invested": 12488.87,
+   "dollars": 12511.41,
+   "invested": 12511.41,
    "opened": "2026-12-20",
    "applied_through": "2026-12-22",
    "probation": false
   },
   "flat_price_volume_shock_premium": {
-   "dollars": 2999.46,
-   "invested": 2997.37,
+   "dollars": 3004.87,
+   "invested": 3002.78,
    "opened": "2026-12-23",
    "applied_through": "2026-12-22",
    "probation": true
   },
   "idiosyncratic_lag_snapback": {
-   "dollars": 12508.97,
-   "invested": 12488.87,
+   "dollars": 12531.54,
+   "invested": 12511.41,
    "opened": "2026-12-20",
    "applied_through": "2026-12-22",
    "probation": false
   },
   "market_ten_day_low_rebound": {
-   "dollars": 12488.87,
-   "invested": 12488.87,
+   "dollars": 12511.41,
+   "invested": 12511.41,
    "opened": "2026-12-20",
    "applied_through": "2026-12-22",
    "probation": false
   },
   "vol_scaled_weekly_drop_reversal": {
-   "dollars": 12491.4,
-   "invested": 12488.87,
+   "dollars": 12513.94,
+   "invested": 12511.41,
    "opened": "2026-12-20",
    "applied_through": "2026-12-22",
    "probation": false
   },
   "volume_capitulation_reversal": {
-   "dollars": 12495.4,
-   "invested": 12488.87,
+   "dollars": 12517.95,
+   "invested": 12511.41,
    "opened": "2026-12-20",
    "applied_through": "2026-12-22",
    "probation": false

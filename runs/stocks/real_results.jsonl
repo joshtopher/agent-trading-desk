@@ -22,3 +22,11 @@
 {"date": "2026-12-23", "strategy": "market_ten_day_low_rebound", "paid": 0.0, "value": 0.0, "profit": 0.0}
 {"date": "2026-12-23", "strategy": "fed_calm_five_day_low_rebound", "paid": 0.0, "value": 0.0, "profit": 0.0}
 {"date": "2026-12-23", "strategy": "flat_price_volume_shock_premium", "paid": 2707.7, "value": 2711.72, "profit": 4.03}
+{"date": "2026-12-24", "strategy": "down_streak_reversal", "paid": 6328.32, "value": 6269.89, "profit": -58.44}
+{"date": "2026-12-24", "strategy": "volume_capitulation_reversal", "paid": 2630.03, "value": 2657.81, "profit": 27.77}
+{"date": "2026-12-24", "strategy": "vol_scaled_weekly_drop_reversal", "paid": 5261.05, "value": 5316.61, "profit": 55.55}
+{"date": "2026-12-24", "strategy": "bollinger_lower_band_uptrend_snapback", "paid": 1752.37, "value": 1770.87, "profit": 18.5}
+{"date": "2026-12-24", "strategy": "idiosyncratic_lag_snapback", "paid": 7128.93, "value": 7190.48, "profit": 61.57}
+{"date": "2026-12-24", "strategy": "market_ten_day_low_rebound", "paid": 0.0, "value": 0.0, "profit": 0.0}
+{"date": "2026-12-24", "strategy": "fed_calm_five_day_low_rebound", "paid": 0.0, "value": 0.0, "profit": 0.0}
+{"date": "2026-12-24", "strategy": "flat_price_volume_shock_premium", "paid": 2290.04, "value": 2323.03, "profit": 33.02}
