@@ -29,15 +29,26 @@ BRIEF = Brief(
         "options strategy at a time as a single Python file that watches minute prices. Your "
         "code runs in a sandbox, is checked for lookahead bias, backtested on real option "
         "prices with trading costs on held-out data you never see, and reviewed before anything "
-        "is approved. Costs are high in options, so prefer few, well-chosen trades and simple, "
-        "robust ideas over clever curve fits."
+        "is approved. After you write an idea you see how it did on the training period and can "
+        "improve it twice. Then it gets one final test. Prefer simple, robust ideas over clever "
+        "curve fits."
     ),
     contract=inspect.getdoc(interface),
     families=FAMILIES,
     bar=(
-        "It manages $12,500: each position uses about a fifth of that, in whole contracts, and "
+        "It manages $12,500: each position puts about a twentieth of that at risk, in whole "
+        "contracts and at least one, and "
         "is skipped when the cash isn't there. To be approved it must beat the Sharpe ratio of "
         "buying and keeping these stocks on the held-out period, keep max drawdown under 20% "
-        "and make at least 20 trades across all symbols."
+        "and make at least 20 trades across all symbols. The training period is about five times "
+        "as long, so an idea needs 100 or more trades there: about one a week across the 21 "
+        "stocks together. Most ideas so far failed because they stacked so many conditions that "
+        "they almost never traded. Use one or two conditions that are met every few weeks on each "
+        "stock, and hold for days: the 2 to 3% cost is small next to a move of several days and "
+        "ruins anything that lasts minutes. After a loss a stock rests for 30 days, so an idea "
+        "that loses often also runs out of stocks to trade. On the training period, buying calls "
+        "for part of a day lost about 5% per trade. Many signals are also skipped because nobody "
+        "trades that contract within 15 minutes, two out of three in some ideas, so signal more "
+        "often than the trades you need."
     ),
 )

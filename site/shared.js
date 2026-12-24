@@ -39,6 +39,8 @@ export const REASON = {
   contract: "It broke one of the format's rules",
   wrong_structure: "The options didn't match the idea",
   unsafe_code: "Its code did something unsafe",
+  loses_in_training: "Lost money on the older months, so it wasn't put to the final test",
+  ignored_kind: "It wasn't the kind asked for",
   duplicate: "Same trades as an earlier strategy",
   overused_family: "Too many recent ideas of this kind",
   rejected: "The code reviewer said no",

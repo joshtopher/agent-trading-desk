@@ -59,6 +59,7 @@ def build_prompt(
     blocked_families: list[str] | None = None,
     signal_columns: list[str] | None = None,
     required_source: str | None = None,
+    required_kind: str | None = None,
 ) -> str:
     tried = "\n".join(history) if history else "none yet"
     counts = family_counts or {}
@@ -92,6 +93,13 @@ def build_prompt(
             f"This round's idea MUST trade on the sig_{required_source}_* columns above; a "
             "strategy that doesn't read them is rejected before testing.\n\n"
             if required_source
+            else ""
+        )
+        + (
+            f"This round's idea MUST be a {required_kind}: each round is given a different kind, "
+            "so that the ideas differ. Start from what makes that kind pay, then find the moments "
+            "when it should.\n\n"
+            if required_kind
             else ""
         )
         + f"Strategy families, with how often each was tried:\n{families}\n"
@@ -149,6 +157,39 @@ def propose(
     )
     d = result.data
     return Proposal(d["name"], d["thesis"], d["code"], result.cost_usd, d.get("family", ""))
+
+
+def improve(
+    brief: Brief,
+    name: str,
+    thesis: str,
+    code: str,
+    results: str,
+    *,
+    cost_log: str | None,
+    daily_cap: int | None = 40,
+    model: str | None = None,
+) -> tuple[str, float | None]:
+    """Ask the strategist to rework its own idea, given how it did on the training period."""
+    prompt = (
+        f"Your strategy {name} ran on the training period. Improve it and return the whole file. "
+        "Work out from the results what hurts it most, and change that: when it enters, how long "
+        "it holds, or when it gives up. Keep the thesis and the kind of position. Prefer removing "
+        "a rule to adding one, and round numbers to tuned ones: next comes one final test on "
+        "months you never see, and rules that only fit the training period fail it.\n\n"
+        f"Thesis: {thesis}\n\nThe contract:\n{brief.contract}\n\n{brief.bar}\n\n"
+        f"Training results:\n{results}\n\nThe code:\n{code}"
+    )
+    result = _call(
+        prompt,
+        schema=FIX_SCHEMA,
+        system_prompt=brief.system,
+        model=model,
+        cost_log=cost_log,
+        daily_cap=daily_cap,
+        label="strategist_improve",
+    )
+    return result.data["code"], result.cost_usd
 
 
 def fix(

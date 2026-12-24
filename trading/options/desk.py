@@ -5,12 +5,32 @@ from __future__ import annotations
 
 from trading.core.desk import Desk
 from trading.options.engine import backtest, evaluate
+from trading.options.strategies.interface import STRUCTURE_NAMES, Signals, read_settings
 from trading.options.structures import STRUCTURES
 
 
 class OptionsDesk(Desk):
     name = "options"
     benchmark_name = "Buying and keeping the 21 stocks"
+    revisions = 2
+    kinds = STRUCTURE_NAMES
+
+    def kind_of(self, source):
+        try:
+            return read_settings(source)[0]
+        except (SyntaxError, ValueError):
+            return None  # the checks report it
+
+    def training_report(self, positions, data):
+        """Runs only the training days, so nothing here can come from the unseen ones."""
+        train, unseen = self.split(data)
+        early = Signals(
+            {s: x.where(x.index < unseen[0], 0.0) for s, x in positions.items()},
+            positions.structure,
+            positions.days_to_expiry,
+        )
+        sim = backtest.simulate(early, data)
+        return backtest.run_backtest(sim, train), backtest.describe(sim, positions.structure)
 
     def symbols(self, data):
         return sorted(data.minutes)

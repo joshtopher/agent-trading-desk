@@ -40,7 +40,9 @@ from trading.options.structures import (
 
 WASH_DAYS = pd.Timedelta(days=30)
 START_MONEY = 12_500.0  # one of 8 equal shares of a $100,000 account
-POSITION_SHARE = 0.20  # each position aims to use a fifth of the strategy's money
+# Each position aims to use a twentieth of the strategy's money. It was a fifth: on the training
+# months alone, smaller positions did better or as well in most ideas, with smaller drops.
+POSITION_SHARE = 0.05
 STRIKES_TO_TRY = 8  # for each leg, the closest strikes to look at
 HALF_SPREAD = 0.01  # 1% of the price each way, at least a cent
 ESTIMATE_SPREAD = 0.05  # when a price had to be estimated
@@ -242,8 +244,41 @@ def simulate(
     return Simulation(pd.Series(daily), done, skipped)
 
 
+def describe(sim: Simulation, structure_name: str) -> str:
+    """What happened trade by trade, in a few lines the strategist can learn from."""
+    structure = STRUCTURES[structure_name]
+    rows = []
+    for t in sim.trades:
+        if t.still_open or not t.fills_out:
+            continue
+        paid = _cash(structure, t, t.fills_in, t.stock_in, opening=True)
+        back = _cash(structure, t, t.fills_out, t.stock_out, opening=False)
+        rows.append(
+            {
+                "gain": (back - paid) / (t.needed * t.qty),
+                "days": (t.closed.normalize() - t.opened.normalize()).days,
+                "quarter": str(t.opened.to_period("Q")),
+                "stock": t.symbol,
+            }
+        )
+    if not rows:
+        return "No trades were closed."
+    df = pd.DataFrame(rows)
+    won, lost = df[df.gain > 0], df[df.gain <= 0]
+    part = lambda by: ", ".join(f"{k} {v:+.0%}" for k, v in df.groupby(by).gain.mean().items())  # noqa: E731
+    skipped = ", ".join(f"{why}: {n}" for why, n in sim.skipped.items()) or "none"
+    return (
+        f"{len(df)} closed trades, {len(won) / len(df):.0%} made money. Gains are a share of the "
+        f"most that trade could lose: average {df.gain.mean():+.1%}, "
+        f"winners {won.gain.mean():+.0%}, losers {lost.gain.mean():+.0%}. "
+        f"Held {df.days.median():.0f} days (middle value).\n"
+        f"Average gain by quarter: {part('quarter')}.\nBy stock: {part('stock')}.\n"
+        f"Signals that opened nothing: {skipped}."
+    )
+
+
 def how_many(needed: float, worth: float, free: float) -> int:
-    """Units to open: a fifth of the strategy's money, or one if that's too little for one but
+    """Units to open: a twentieth of the strategy's money, or one if that's too little for one but
     there's cash for it."""
     qty = max(int(POSITION_SHARE * max(worth, 0.0) // needed), 1)
     return min(qty, int(max(free, 0.0) // needed))

@@ -53,6 +53,24 @@ class Desk(ABC):
     def holdings(self, positions: dict[str, pd.Series], data: Any, dollars: float) -> list[dict]:
         """What the strategy wants to own now with this much money, for the dashboard."""
 
+    # How many times the strategist may improve a new idea on the training period before its one
+    # final test. 0: it's tested as first written.
+    revisions: int = 0
+    # The kinds of strategy to rotate through, so ideas don't all look alike. Empty: any.
+    kinds: tuple[str, ...] = ()
+
+    def kind_of(self, source: str) -> str | None:
+        """Which of `kinds` a strategy file is."""
+        return None
+
+    def training_report(
+        self, positions: dict[str, pd.Series], data: Any
+    ) -> tuple[BacktestResult, str]:
+        """(score, notes) for the training period alone. The notes go to the strategist, so
+        nothing in them may depend on the unseen days."""
+        train, _ = self.split(data)
+        return self.backtest(positions, data, period=train), ""
+
     def signal_columns(self, root) -> list[str]:
         """Extra data columns to tell the strategist about."""
         return []

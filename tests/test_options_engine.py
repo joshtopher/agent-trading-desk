@@ -294,12 +294,13 @@ def test_a_winning_call_adds_up():
     assert t.opened == pd.Timestamp("2024-03-04 10:01")  # the minute after the signal
     assert t.closed == pd.Timestamp("2024-03-05 11:01")
     paid, got = 2.0 * 1.01, 3.0 * 0.99  # 1% worse than the last trade each way
-    assert t.qty == int(12_500 * 0.2 // (paid * 100))
+    assert t.qty == int(12_500 * 0.05 // (paid * 100))
     profit = ((got - paid) * 100 - 2 * backtest.FEE) * t.qty
     assert (1 + sim.daily).prod() * 12_500 == pytest.approx(12_500 + profit)
 
 
-def test_the_unseen_months_start_with_fresh_money():
+def test_the_unseen_months_start_with_fresh_money(monkeypatch):
+    monkeypatch.setattr(backtest, "POSITION_SHARE", 0.2)  # a loss big enough to matter
     m = _tiny({"2024-03-04 09:30": 2.0, "2024-03-05 10:00": 0.0, "2024-03-06 10:00": 2.0}, days=6)
     m.expiries["SPY"]["2024-04-19"] = [100.0]
     m.minutes["AAPL"] = m.minutes["SPY"]
@@ -370,6 +371,6 @@ def test_no_trade_no_position_and_no_cash_no_position():
 
 
 def test_how_many():
-    assert backtest.how_many(200, 12_500, 12_500) == 12  # a fifth of the money
-    assert backtest.how_many(4_000, 12_500, 12_500) == 1  # more than a fifth, but it fits
+    assert backtest.how_many(200, 12_500, 12_500) == 3  # a twentieth of the money
+    assert backtest.how_many(4_000, 12_500, 12_500) == 1  # more than that, but it fits
     assert backtest.how_many(4_000, 12_500, 3_000) == 0

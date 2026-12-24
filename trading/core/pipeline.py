@@ -12,7 +12,7 @@ import pandas as pd
 
 from trading.core import duplicates
 from trading.core.desk import Desk
-from trading.core.gate import check_bar
+from trading.core.gate import MIN_TRADES, check_bar
 from trading.core.metrics import BacktestResult, curve
 from trading.core.paths import Paths, append_jsonl, read_jsonl
 
@@ -31,8 +31,10 @@ class RoundRecord:
     baseline_holdout: dict = field(default_factory=dict)
     cost_usd: float = 0.0
     family: str = ""
+    drafts: int = 1  # versions tried on the training period; only the best took the final test
     fixed: str = ""  # the code error the strategist fixed on its one retry, if any
     source: str = ""  # the signal source this round was asked to use, if any
+    kind: str = ""  # the kind of strategy, on a desk that rotates through several
     details: dict = field(default_factory=dict)  # facts the desk wants on the dashboard
 
 
@@ -51,6 +53,8 @@ EARLY_STAGES = {
     "contract",
     "lookahead",
     "duplicate",
+    "ignored_kind",
+    "training",
 }
 FAILED = "failed the final test"
 TURNED_DOWN = "turned down by the reviewer"
@@ -218,12 +222,14 @@ def run_round(
     paths: Paths | None = None,
     fix: Callable | None = None,
     required_source: str | None = None,
+    improve: Callable | None = None,
 ) -> RoundRecord:
     paths = paths or Paths(desk=desk.name)
     paths.candidates.mkdir(parents=True, exist_ok=True)
     paths.approved.mkdir(parents=True, exist_ok=True)
 
     counts, blocked = family_counts(paths)
+    kind = next_kind(desk, paths)
     proposal = propose(
         leaderboard(paths),
         recent_rejections(paths),
@@ -233,6 +239,7 @@ def run_round(
         blocked_families=blocked,
         signal_columns=desk.signal_columns(paths.root),
         **({"required_source": required_source} if required_source else {}),
+        **({"required_kind": kind} if kind else {}),
     )
     name = _unique_name(proposal.name, paths)
     header = f'"""{name}: {proposal.thesis}"""\n\n'
@@ -251,9 +258,15 @@ def run_round(
     )
 
     record.source = required_source or ""
+    record.kind = desk.kind_of(code) or ""
     if required_source and f"sig_{required_source}_" not in code:
         record.stage = record.reason = "ignored_source"
         record.notes = f"was asked to use sig_{required_source}_* columns but didn't"
+        return _finish(record, paths)
+
+    if kind and desk.kind_of(code) not in (kind, None):
+        record.stage = record.reason = "ignored_kind"
+        record.notes = f"was asked for {kind} but used {desk.kind_of(code)}"
         return _finish(record, paths)
 
     if record.family in blocked:
@@ -277,6 +290,17 @@ def run_round(
         detail = "; ".join(evaluation.violations) or evaluation.error
         record.notes = f"still failing after one fix: {detail}" if record.fixed else detail
         return _finish(record, paths)
+
+    if desk.revisions and improve is not None:
+        code, evaluation = _improve(desk, data, record, code, evaluation, improve)
+        if not code.lstrip().startswith('"""'):
+            code = header + code
+        record.details = desk.details(evaluation.positions)
+        candidate_file.write_text(code, encoding="utf-8")
+        if record.train["sharpe"] <= 0:
+            record.stage, record.reason = "training", "loses_in_training"
+            record.notes = f"lost money on the training period in all {record.drafts} versions"
+            return _finish(record, paths)
 
     record.details = desk.details(evaluation.positions)
     train_idx, holdout_idx = desk.split(data)
@@ -304,6 +328,7 @@ def run_round(
     report = (
         f"Training period: {record.train}\nHeld-out period: {record.holdout}\n"
         f"{desk.benchmark_name} on held-out: {record.baseline_holdout}\n"
+        f"Versions tried on the training period before this one test: {record.drafts}.\n"
         "Sandbox, contract and lookahead checks passed."
     )
     verdict = review(code, report)
@@ -316,6 +341,56 @@ def run_round(
     else:
         record.reason = verdict.reason or "rejected"
     return _finish(record, paths)
+
+
+def next_kind(desk: Desk, paths: Paths) -> str | None:
+    """The kind tried least so far, so every kind gets a turn."""
+    if not desk.kinds:
+        return None
+    tried = [
+        r.get("kind") or desk.kind_of(_code(r["name"], paths)) for r in read_jsonl(paths.rounds)
+    ]
+    return min(desk.kinds, key=lambda k: (tried.count(k), desk.kinds.index(k)))
+
+
+def _code(name: str, paths: Paths) -> str:
+    for folder in (paths.approved, paths.benched, paths.retired, paths.candidates):
+        file = folder / f"{name}.py"
+        if file.exists():
+            return file.read_text(encoding="utf-8")
+    return ""
+
+
+def _improve(desk, data, record, code, evaluation, improve):
+    """Let the strategist rework its idea using training results, and keep the version that did
+    best there. The unseen months aren't touched until one version is chosen."""
+    train_idx, holdout_idx = desk.split(data)
+    # The pace the final test asks for.
+    enough = max(MIN_TRADES * len(train_idx) / len(holdout_idx), 1)
+
+    def score(result):
+        return (min(result.trades / enough, 1.0) if result.sharpe > 0 else 1.0) * result.sharpe
+
+    result, notes = desk.training_report(evaluation.positions, data)
+    best = (score(result), result, code, evaluation)
+    latest = (code, result, notes)
+    for _ in range(desk.revisions):
+        code, result, notes = latest
+        told = f"{result.as_dict()}\n{notes}\nTrades needed at this pace: at least {enough:.0f}."
+        new_code, cost = improve(record.name, record.thesis, code, told)
+        record.cost_usd += cost or 0.0
+        record.drafts += 1
+        if desk.kind_of(new_code) != desk.kind_of(code):
+            continue
+        new_evaluation = desk.evaluate(new_code, data)
+        if not new_evaluation.ok:
+            continue
+        result, notes = desk.training_report(new_evaluation.positions, data)
+        latest = (new_code, result, notes)
+        if score(result) > best[0]:
+            best = (score(result), result, new_code, new_evaluation)
+    record.train = best[1].as_dict()
+    return best[2], best[3]
 
 
 def _finish(record: RoundRecord, paths: Paths) -> RoundRecord:

@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import re
 import shutil
+import time
 from pathlib import Path
 
 from agentcall import AgentCallError, DailyCapExceeded
@@ -56,6 +57,30 @@ def make_agents(
     return propose, review, fix
 
 
+def make_improver(brief: strategist.Brief, *, cost_log: Path, daily_cap: int, model=None):
+    """The strategist, asked to rework its own idea after seeing its training results."""
+
+    def improve(name, thesis, code, results):
+        try:
+            return strategist.improve(
+                brief,
+                name,
+                thesis,
+                code,
+                results,
+                cost_log=str(cost_log),
+                daily_cap=daily_cap,
+                model=model,
+            )
+        except DailyCapExceeded:
+            raise
+        except AgentCallError as exc:  # keep the idea as it was rather than lose the round
+            print(f"{name}: improving failed, keeping the last version. {exc}")
+            return code, 0.0
+
+    return improve
+
+
 def run_rounds(
     desk: Desk,
     data,
@@ -67,11 +92,17 @@ def run_rounds(
     fix=None,
     stop_at_live=None,
     require_sources: list[str] | None = None,
+    improve=None,
+    max_minutes: float | None = None,
 ) -> list:
-    """Run up to `rounds` rounds, stopping early if the daily cap is reached, or once
-    `stop_at_live` strategies are approved and live."""
+    """Run up to `rounds` rounds, stopping early if the daily cap is reached, once
+    `stop_at_live` strategies are approved and live, or after `max_minutes`."""
     records = []
+    began = time.monotonic()
     for i in range(1, rounds + 1):
+        if max_minutes and time.monotonic() - began > max_minutes * 60:
+            print(f"Stopping: {max_minutes:g} minutes are up after {i - 1} rounds.")
+            break
         if stop_at_live and len(list(paths.approved.glob("*.py"))) >= stop_at_live:
             print(f"Stopping: {stop_at_live} strategies are live, the roster is full.")
             break
@@ -85,6 +116,7 @@ def run_rounds(
                 paths=paths,
                 fix=fix,
                 required_source=source,
+                improve=improve,
             )
         except DailyCapExceeded as exc:
             print(f"Stopping: {exc}")

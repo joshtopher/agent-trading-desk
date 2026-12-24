@@ -41,7 +41,7 @@ def dry_run_agents():
     from trading.core.strategist import Proposal
 
     peeker = (
-        'STRUCTURE = "long_call"\nDAYS_TO_EXPIRY = 7\n\n\ndef generate_signals(bars):\n'
+        'STRUCTURE = "long_put"\nDAYS_TO_EXPIRY = 7\n\n\ndef generate_signals(bars):\n'
         "    day = bars.index.normalize()\n"
         "    last = bars['close'].groupby(day).transform('last')\n"
         "    return (last > bars['day_open']).astype(float)\n"
@@ -116,6 +116,9 @@ def main(argv=None) -> int:
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     parser.add_argument("--ai-rounds", type=int, default=3, help="new AI rounds (default 3)")
+    parser.add_argument(
+        "--max-minutes", type=float, default=110, help="start no new round after this long"
+    )
     parser.add_argument("--daily-cap", type=int, default=40, help="max agent calls per day")
     parser.add_argument("--model", default=None)
     parser.add_argument("--synthetic", action="store_true", help="made-up prices, no Alpaca")
@@ -134,8 +137,23 @@ def main(argv=None) -> int:
         ready, why = (True, "") if args.dry_run else rounds.claude_ready()
         if ready:
             propose, review, fix = make_agents(args.dry_run, args.daily_cap, args.model, paths)
+            improve = (
+                (lambda name, thesis, code, results: (code, 0.0))
+                if args.dry_run
+                else rounds.make_improver(
+                    BRIEF, cost_log=paths.agent_costs, daily_cap=args.daily_cap, model=args.model
+                )
+            )
             rounds.run_rounds(
-                DESK, market, args.ai_rounds, propose=propose, review=review, paths=paths, fix=fix
+                DESK,
+                market,
+                args.ai_rounds,
+                propose=propose,
+                review=review,
+                paths=paths,
+                fix=fix,
+                improve=improve,
+                max_minutes=args.max_minutes,
             )
         else:
             rounds.warn(f"Skipping AI rounds: {why}. The recheck still runs.")
