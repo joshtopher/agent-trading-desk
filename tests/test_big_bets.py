@@ -349,6 +349,23 @@ def test_its_offer_to_sell_is_renewed_each_day_and_only_once():
     assert [o.client_order_id[-14:] for o in offers] == ["target20261228", "target20261229"]
 
 
+def test_when_the_broker_refuses_a_far_offer_it_watches_the_price():
+    account = FakeBroker()
+    look(account, "2026-12-28 10:05")
+    send = account.submit_order
+
+    def refuse_far_offers(r):
+        if ".target" in r.client_order_id:
+            raise RuntimeError("limit price too far from the market")
+        send(r)
+
+    account.submit_order = refuse_far_offers
+    look(account, "2026-12-28 10:06")
+    assert len(account.orders) == 1
+    look(account, "2026-12-28 10:07", prices=FakePrices("2026-12-28", bid=5.1, ask=5.3))
+    assert account.orders[-1].side == "sell" and account.orders[-1].limit_price == 5.1
+
+
 def test_it_sells_on_the_last_afternoon():
     account = FakeBroker()
     look(account, "2026-12-28 10:05")

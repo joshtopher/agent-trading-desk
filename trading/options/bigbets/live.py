@@ -43,6 +43,7 @@ from trading.options.structures import CONTRACT, Contract, pick_contracts
 
 GROUP = "bigbet"
 STRATEGIES = Path("trading/options/bigbets/strategies/trading")
+FIRST_ENTRY = ENTRY + pd.Timedelta(minutes=2)  # the prices up to 10:00 take a moment to arrive
 LAST_ENTRY = pd.Timedelta(hours=14)
 QUOTE_AGE_S = 120  # quiet options go a while without a new price
 TRIES = 3  # orders for one bet that can end without buying anything before giving up for the day
@@ -104,8 +105,10 @@ class Prices:
         self._tables = None
 
     def tables(self, now: datetime) -> dict[str, pd.DataFrame]:
-        """Each stock's day table, today's row included. Read once: it's fixed after 10:00."""
-        if self._tables is None:
+        """Each stock's day table, today's row included. Kept once that row is there, since it's
+        fixed after 10:00."""
+        today = _new_york(now).normalize()
+        if self._tables is None or self._tables[MARKET].index[-1] != today:
             got = self.data.bars(
                 STOCK_BARS,
                 list(SYMBOLS),
@@ -224,7 +227,7 @@ class Desk:
         for bet in [b for b in bets if b.left > 0]:
             player = next((p for p in self.players if p.name == bet.strategy), None)
             self._mind(bet, player.settings if player else None, bets, orders, now)
-        if today + ENTRY <= clock < min(today + LAST_ENTRY, self.close_at - CLOSING_GAP):
+        if today + FIRST_ENTRY <= clock < min(today + LAST_ENTRY, self.close_at - CLOSING_GAP):
             for player in self.players:
                 self._bet(player, now)
 
@@ -265,12 +268,20 @@ class Desk:
             if worth >= settings.sell_at * sum(b.paid for b in pair):
                 self._sell_now(bet, mine, now)
             return
-        step = f"target{today:%Y%m%d}"
-        if any(not o.over or o.step == step for o in mine):
-            return
         price = tick(settings.sell_at * bet.paid / bet.bought / CONTRACT)
-        if self._send(bet.strategy, bet.day, step, bet.contract, "sell", bet.left, price):
-            self._say(f"{bet.strategy}: offer to sell {bet.left} {bet.contract} at ${price:.2f}")
+        if any(not o.over for o in mine):
+            return
+        step = f"target{today:%Y%m%d}"
+        if not any(o.step == step for o in mine) and self._send(
+            bet.strategy, bet.day, step, bet.contract, "sell", bet.left, price
+        ):
+            return self._say(
+                f"{bet.strategy}: offer to sell {bet.left} {bet.contract} at ${price:.2f}"
+            )
+        # No offer is waiting, such as when the broker refuses one so far away: watch the price.
+        quote = self.prices.quotes([bet.contract], now).get(bet.contract)
+        if quote and quote[0] >= price:
+            self._sell_now(bet, mine, now)
 
     def _sell_now(self, bet, mine, now) -> None:
         """Sell at the going price. Each look tries again at the new price until it's gone."""

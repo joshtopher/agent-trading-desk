@@ -7,7 +7,8 @@ import pytest
 
 from tests.test_big_bets import DAYS, FakeBroker, at
 from trading.options.engine.market import add_context
-from trading.options.live import orders, trial
+from trading.options.live import free_run, orders, trial
+from trading.options.live.github import NoGitHub
 from trading.options.structures import Contract
 
 PUT = """
@@ -219,3 +220,108 @@ def test_the_status_says_it_is_a_trial():
     assert position["qty"] == 5 and position["profit"] == pytest.approx(
         row["open_profit"], abs=0.02
     )
+
+
+# ---------- a whole run ----------
+
+
+class Clock:
+    """A pretend day: sleeping moves the time."""
+
+    def __init__(self, monkeypatch, start):
+        self.now = pd.Timestamp(at(start))
+        clock = self
+
+        class Now(free_run.datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return clock.now.to_pydatetime()
+
+        monkeypatch.setattr(free_run, "datetime", Now)
+        monkeypatch.setattr(
+            free_run,
+            "time",
+            SimpleNamespace(sleep=self.sleep, time=lambda: clock.now.timestamp()),
+        )
+
+    def sleep(self, seconds):
+        self.now += pd.Timedelta(seconds=seconds)
+
+
+class FakeRun:
+    send = True
+    open_at = pd.Timestamp("2026-12-28 09:30")
+    close_at = pd.Timestamp("2026-12-28 16:00")
+
+    def __init__(self, problems=(), broken=False):
+        self.desks, self.problems, self.broken = {"trials": 1}, list(problems), broken
+        self.looks, self.taken_back = [], 0
+
+    def set_up(self, *paths):
+        if self.broken:
+            raise RuntimeError("no prices")
+
+    def look(self, now):
+        self.looks.append(now)
+        return self.problems
+
+    def take_back(self):
+        self.taken_back += 1
+
+    def status(self, now, mode):
+        return {"mode": mode}
+
+
+class FakeGitHub(NoGitHub):
+    def __init__(self):
+        self.saved = []
+
+    def save_status(self, status):
+        self.saved.append(status["mode"])
+
+
+@pytest.fixture
+def output(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("GITHUB_OUTPUT", str(tmp_path / "out"))
+    return tmp_path / "out"
+
+
+def test_a_run_waits_for_the_open_works_45_minutes_and_hands_over(monkeypatch, output):
+    Clock(monkeypatch, "2026-12-28 05:00")
+    run, github = FakeRun(), FakeGitHub()
+    assert free_run.shift(run, github, None, None) == 0
+    assert pd.Timestamp(run.looks[0]).tz_convert("America/New_York").strftime("%H:%M") == "09:31"
+    assert len(run.looks) == 45 and output.read_text() == "again=true\n"
+    assert set(github.saved) == {"paper"}
+
+
+def test_a_run_far_too_early_or_after_the_close_does_nothing(monkeypatch, output):
+    for start in ("2026-12-28 03:00", "2026-12-28 16:30"):
+        Clock(monkeypatch, start)
+        run = FakeRun()
+        assert free_run.shift(run, FakeGitHub(), None, None) == 0
+        assert not run.looks and not output.exists()
+
+
+def test_the_last_run_of_the_day_ends_at_the_close(monkeypatch, output):
+    Clock(monkeypatch, "2026-12-28 15:40")
+    run = FakeRun()
+    assert free_run.shift(run, FakeGitHub(), None, None) == 0
+    assert len(run.looks) == 20 and not output.exists()
+
+
+def test_the_kill_switch_takes_waiting_orders_back(monkeypatch, output, tmp_path):
+    Clock(monkeypatch, "2026-12-28 11:00")
+    (tmp_path / "runs").mkdir()
+    (tmp_path / "runs/KILL_SWITCH").touch()
+    run, github = FakeRun(), FakeGitHub()
+    free_run.shift(run, github, None, None)
+    assert not run.looks and run.taken_back and set(github.saved) == {"stopped"}
+
+
+def test_a_run_that_keeps_failing_says_so_and_lets_another_try(monkeypatch, output):
+    Clock(monkeypatch, "2026-12-28 11:00")
+    assert free_run.shift(FakeRun(["no prices"]), FakeGitHub(), None, None) == 1
+    assert output.read_text() == "again=true\n"
+    assert free_run.shift(FakeRun(broken=True), FakeGitHub(), None, None) == 1

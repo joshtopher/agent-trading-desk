@@ -39,6 +39,7 @@ LOOK_EVERY_S = 60
 SAVE_EVERY_S = 600
 WAIT_FOR_OPEN = timedelta(hours=5, minutes=20)  # GitHub ends a job after 6 hours
 SHIFT = timedelta(minutes=45)  # then a new run takes over and reads the switches afresh
+RETRY_S = 300
 GIVE_UP_AFTER = 15  # bad minutes in a row, so the run fails and GitHub tells Josh
 
 
@@ -186,7 +187,13 @@ def shift(run: Run, github, paths: Paths, bets_paths: Paths) -> int:
         print(f"Waiting for the open at {run.open_at:%H:%M}.", flush=True)
         time.sleep(wait.total_seconds() + 60)
     run.now = datetime.now(UTC)
-    run.set_up(paths, bets_paths)
+    try:
+        run.set_up(paths, bets_paths)
+    except Exception as exc:  # the broker or its prices are down: try again with a new run
+        print(f"Couldn't start: {type(exc).__name__}: {str(exc)[:300]}", flush=True)
+        time.sleep(RETRY_S)
+        hand_over()
+        return 1
     print(f"Groups: {', '.join(run.desks) or 'none'}. Sending orders: {run.send}", flush=True)
     if not run.desks:
         return 0
