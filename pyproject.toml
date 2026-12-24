@@ -34,6 +34,7 @@ dev = ["pytest>=8", "ruff>=0.6", "import-linter>=2.1"]
 line-length = 100
 target-version = "py311"
 extend-exclude = [
+  "runs/stocks/evolve",
   "trading/stocks/strategies/candidates",
   "trading/stocks/strategies/approved",
   "trading/stocks/strategies/benched",
