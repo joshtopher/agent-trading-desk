@@ -374,3 +374,42 @@ def test_how_many():
     assert backtest.how_many(200, 12_500, 12_500) == 3  # a twentieth of the money
     assert backtest.how_many(4_000, 12_500, 12_500) == 1  # more than that, but it fits
     assert backtest.how_many(4_000, 12_500, 3_000) == 0
+
+
+def test_saved_minutes_come_back_the_same_and_are_topped_up(tmp_path):
+    """Prices are kept as compressed text, and only days that aren't saved yet are asked for."""
+    times = pd.date_range("2024-02-01 09:30", periods=390, freq="min").append(
+        [pd.date_range(f"2024-02-0{d} 09:30", periods=390, freq="min") for d in (2, 5)]
+    )
+    prices = pd.Series(100 + np.arange(len(times)) * 0.0137, index=times)
+    asked = []
+
+    class Client:
+        def bars(self, url, symbols, *, start, end, **_):
+            asked.append((symbols[0], start))
+            part = prices[(prices.index >= start) & (prices.index < end)]
+            stamps = part.index.tz_localize("America/New_York").tz_convert("UTC")
+            rows = [
+                {"t": t.isoformat(), "o": p, "h": p + 1, "l": p - 1, "c": p, "v": 100}
+                for t, p in zip(stamps, part, strict=True)
+            ]
+            return {symbols[0]: rows}
+
+    def load(client, day):
+        now = pd.Timestamp(f"2024-02-{day:02} 21:30", tz="UTC").to_pydatetime()
+        return market.load_minutes(client, tmp_path, ("SPY", "AAA"), now=now)[0]
+
+    first = load(Client(), 2)
+    assert asked == [("SPY", "2024-02-01"), ("AAA", "2024-02-01")]
+    again = load(None, 2)  # from the saved files alone
+    for symbol in first:
+        pd.testing.assert_frame_equal(again[symbol], first[symbol])
+    assert not list(tmp_path.glob("*.pkl"))
+
+    asked.clear()
+    topped_up = load(Client(), 5)
+    assert asked == [("SPY", "2024-02-03"), ("AAA", "2024-02-03")]
+    assert len(topped_up["AAA"]) == 3 * 390
+    assert topped_up["AAA"].loc["2024-02-05 15:59", "close"] == pytest.approx(prices.iloc[-1], 1e-6)
+    before = topped_up["SPY"].loc[:"2024-02-02 23:59"]
+    pd.testing.assert_frame_equal(before, first["SPY"], check_freq=False)
