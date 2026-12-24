@@ -14,14 +14,14 @@ t0=time.time()
 def say(*a): print(f"[{time.time()-t0:6.1f}s]",*a,flush=True)
 data=AlpacaData(os.environ["ALPACA_API_KEY"],os.environ["ALPACA_SECRET_KEY"])
 now=datetime.now(UTC); feed=Feed(data,pd.DataFrame()); feed.start_day(now,210); say("started",data.calls,"calls")
-HEAD='STRUCTURE = "%s"\nDAYS_TO_EXPIRY = %d\n\n\ndef generate_signals(bars):\n    m = bars.index.minute\n    return ((m %% 4) < 2).astype(float)\n'
+HEAD='STRUCTURE = "%s"\nDAYS_TO_EXPIRY = %d\n\n\ndef generate_signals(bars):\n    import pandas as pd\n    m = pd.Series(bars.index.minute, index=bars.index)\n    return ((m %% 4) < 2).astype(float)\n'
 codes={k:(HEAD%(k,d)) for k,d in [("long_call",7),("iron_condor",14),("covered_call",20),("bull_put_spread",7)]}
 tr=Trader(feed,PracticeBroker(),Book.load(Path("/tmp/practice.json")),codes,{k:12500.0 for k in codes})
-for i in range(6):
+for i in range(5):
     now=datetime.now(UTC); ok=feed.refresh(now); log=tr.step(datetime.now(UTC),allowed=ok)
     say("fresh",ok,"took",round((datetime.now(UTC)-now).total_seconds(),1),Counter((e["strategy"],e["what"] if "what" in e else e.get("event"),e.get("detail","")) for e in log))
-    for e in log[:3]: print(json.dumps(e))
-    if i in (1,4):
+    for e in log[:3]: print(json.dumps(e)[:400])
+    if i==9:
         cs=[]
         for s in feed.symbols:
             px=float(feed._bars[s]["close"].iloc[-1]); ex=sorted(feed.expiries(s))
