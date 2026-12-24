@@ -1,0 +1,81 @@
+name: evolve trial
+
+# The race between evolving strategies and writing new ones: one pair a night until all 5 are
+# done, then it does nothing. A pair is about 110 Claude calls and about 35 minutes. It sends no orders,
+# and nothing it writes is used by the nightly runs.
+
+on:
+  schedule:
+    - cron: "0 6 * * *" # 1 AM New York in winter. GitHub often starts it later.
+  workflow_dispatch:
+    inputs:
+      pair:
+        description: "Which pair to run (empty for the next one)"
+        default: ""
+      first:
+        description: "Claude calls for the ideas both sides start from"
+        default: "10"
+      calls:
+        description: "Claude calls for each side"
+        default: "50"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: evolve-trial
+  cancel-in-progress: false
+
+jobs:
+  pair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      FIRST: ${{ inputs.first || '10' }}
+      CALLS: ${{ inputs.calls || '50' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pick the pair
+        env:
+          ASKED: ${{ inputs.pair }}
+        run: |
+          pair="$ASKED"
+          for n in 1 2 3 4 5; do
+            if [ -z "$pair" ] && [ ! -f "runs/stocks/evolve/pair_$n/result.json" ]; then pair=$n; fi
+          done
+          echo "PAIR=$pair" >> "$GITHUB_ENV"
+          echo "Pair: ${pair:-none left}"
+      - uses: astral-sh/setup-uv@v6
+        if: env.PAIR != ''
+      - uses: actions/setup-node@v4
+        if: env.PAIR != ''
+        with:
+          node-version: 22
+      - name: Install Claude Code
+        if: env.PAIR != ''
+        run: npm install -g @anthropic-ai/claude-code
+      - name: Install
+        if: env.PAIR != ''
+        run: uv sync --python 3.12
+      - name: Run the pair
+        if: env.PAIR != ''
+        timeout-minutes: 335
+        run: |
+          uv run python -m trading.stocks.evolve_trial --pair "$PAIR" --first "$FIRST" --calls "$CALLS"
+          uv run python -m trading.stocks.evolve_trial --summary
+      - name: Save results to the repo
+        if: always() && env.PAIR != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -d runs/stocks/evolve ]; then git add -A runs/stocks/evolve; fi
+          if git diff --cached --quiet; then echo "Nothing to save."; exit 0; fi
+          git commit -m "Evolve trial: pair $PAIR"
+          for try in 1 2 3; do
+            git pull --rebase -X theirs && git push && exit 0
+            sleep 10
+          done
+          exit 1
