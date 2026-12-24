@@ -2,7 +2,7 @@
 // the trading program's status file, which that program saves every 5 minutes to the
 // options-live branch. Each page fills in once its data arrives.
 
-import { accountOverview, ideaField, OUTCOMES, outcome, readHistory, shortDay } from "./overview.js?v=20261224k";
+import { accountOverview, ideaField, OUTCOMES, outcome, readHistory, shortDay } from "./overview.js?v=20261224m";
 import {
   annotate,
   COMPANY,
@@ -23,10 +23,10 @@ import {
   tone,
   usd,
   words,
-} from "./shared.js?v=20261224k";
+} from "./shared.js?v=20261224m";
 
 const RAW = "https://raw.githubusercontent.com/joshtopher/agent-trading-desk";
-const LIVE = `${RAW}/main/site/data/options/`;
+const LIVE = `${RAW}/dashboard-preview/site/data/options/`;
 const LOCAL = "data/options/";
 const STATUS_URL = `${RAW}/options-live/status.json`;
 const STALE_MIN = 20; // the program saves every 5 minutes while the market is open
@@ -68,7 +68,7 @@ async function account(both) {
   const { url } = (await both("../live.json")) || {};
   if (url?.startsWith("https://")) {
     try {
-      return await Promise.all([getJSON(`${url}/account?desk=options`), readHistory(url, "options")]);
+      return await Promise.all([getJSON(`${url}/options.account.json`), readHistory(url, "options")]);
     } catch {
       // use the daily copy
     }

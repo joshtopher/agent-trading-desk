@@ -29,12 +29,12 @@ import {
   tone,
   usd,
   words,
-} from "./shared.js?v=20261224k";
-import { accountOverview, ideaField, OUTCOMES, outcome, readHistory, shortDay } from "./overview.js?v=20261224k";
-import { optionsPage, optionsStrategy } from "./options.js?v=20261224k";
+} from "./shared.js?v=20261224m";
+import { accountOverview, ideaField, OUTCOMES, outcome, readHistory, shortDay } from "./overview.js?v=20261224m";
+import { optionsPage, optionsStrategy } from "./options.js?v=20261224m";
 
 const main = document.getElementById("main");
-const LIVE_DATA = "https://raw.githubusercontent.com/joshtopher/agent-trading-desk/main/site/data/stocks/";
+const LIVE_DATA = "https://raw.githubusercontent.com/joshtopher/agent-trading-desk/dashboard-preview/site/data/stocks/";
 const LOCAL_DATA = "data/stocks/";
 let dataBase = LOCAL_DATA;
 // GitHub caches these files for a few minutes; a per-minute query string keeps it short.
@@ -925,7 +925,7 @@ async function loadAccount() {
   savedAcct = saved;
   stockOwners = owners;
   if (!live?.url?.startsWith("https://")) return;
-  liveAccountUrl = `${live.url}/account`;
+  liveAccountUrl = `${live.url}/stocks.account.json`;
   readPast = async () => {
     past = (await readHistory(live.url, "stocks")) || past;
     if (refreshOverview) refreshOverview();
