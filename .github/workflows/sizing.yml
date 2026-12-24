@@ -1,0 +1,23 @@
+name: sizing trial
+on:
+  push:
+    branches: [sizing-trial]
+permissions:
+  contents: read
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ALPACA_OPTIONS_API_KEY: ${{ secrets.ALPACA_OPTIONS_API_KEY }}
+      ALPACA_OPTIONS_SECRET_KEY: ${{ secrets.ALPACA_OPTIONS_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --python 3.12
+      - uses: actions/cache/restore@v4
+        with:
+          path: data/options
+          key: options-prices-none
+          restore-keys: options-prices-
+      - run: PYTHONPATH=. uv run python sizing.py
