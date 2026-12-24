@@ -33,6 +33,7 @@ class RoundRecord:
     family: str = ""
     fixed: str = ""  # the code error the strategist fixed on its one retry, if any
     source: str = ""  # the signal source this round was asked to use, if any
+    details: dict = field(default_factory=dict)  # facts the desk wants on the dashboard
 
 
 def leaderboard(paths: Paths) -> list[dict]:
@@ -245,6 +246,7 @@ def run_round(
         record.notes = f"still failing after one fix: {detail}" if record.fixed else detail
         return _finish(record, paths)
 
+    record.details = desk.details(evaluation.positions)
     train_idx, holdout_idx = desk.split(data)
     fp = duplicates.fingerprint(desk.daily_positions(evaluation.positions, data), train_idx)
     match = duplicates.find_duplicate(fp, known_fingerprints(desk, data, paths, exclude=name))
@@ -286,6 +288,8 @@ def run_round(
 
 def _finish(record: RoundRecord, paths: Paths) -> RoundRecord:
     data = record.__dict__.copy()
+    if not record.details:
+        del data["details"]
     append_jsonl(paths.rounds, data)
     if not record.approved:
         append_jsonl(paths.rejections, data)

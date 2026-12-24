@@ -33,10 +33,13 @@ TOP_FIELDS = {"updated", "roster_cap", "reserve_usd", "account", "strategies"}
 
 def test_site_files_point_at_the_data():
     html = (ROOT / "site/index.html").read_text(encoding="utf-8")
-    app = (ROOT / "site/app.js").read_text(encoding="utf-8")
+    app = "".join((ROOT / f"site/{f}.js").read_text(encoding="utf-8") for f in ("app", "shared"))
     # a ?v= on each file makes browsers fetch the new copy after a change
     assert 'src="app.js' in html and 'href="styles.css' in html
     assert "No real money" in html
+    # Every script is asked for with the same version, so a browser never mixes old and new.
+    scripts = [html] + [f.read_text(encoding="utf-8") for f in (ROOT / "site").glob("*.js")]
+    assert len(set(re.findall(r"\?v=(\w+)", "".join(scripts)))) == 1
     assert "site/data/stocks/" in app and "strategies.json" in app and "curves/" in app
     # Every field the site reads from a row must be one the live loop writes.
     used = set(re.findall(r"\b(?:row|r)\.([a-z_]+)", app))

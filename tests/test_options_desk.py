@@ -1,6 +1,7 @@
 """The options desk's daily loop, its trading program and its orders. Nothing is sent."""
 
 import json
+import re
 import shutil
 from datetime import datetime
 from pathlib import Path
@@ -17,7 +18,7 @@ from trading.options.live.book import Book
 from trading.options.live.broker import NotFilled, PaperBroker, PracticeBroker
 from trading.options.live.fast_loop import Trader
 from trading.options.strategist import BRIEF, FAMILIES
-from trading.options.structures import Contract
+from trading.options.structures import STRUCTURES, Contract
 
 NEW_YORK = ZoneInfo("America/New_York")
 AFTER_TEN = (
@@ -41,6 +42,11 @@ def test_daily_loop_dry_run(tmp_path, monkeypatch):
     site = json.loads((p.site / "strategies.json").read_text())
     condor = next(r for r in site["strategies"] if r["name"] == "calm_condor")
     assert condor["status"] == "live" and condor["sleeve_usd"] == pytest.approx(12_500)
+    morning = next(r for r in site["strategies"] if r["name"] == "dry_morning")
+    assert morning["structure"] == "long_call"
+    page = (Path(daily_loop.__file__).parents[2] / "site/options.js").read_text(encoding="utf-8")
+    assert set(re.findall(r"\b(?:row|r)\.([a-z_]+)", page)) <= set(condor) | set(morning)
+    assert all(f"  {name}: [" in page for name in STRUCTURES)
     assert (p.runs / "iv.csv").exists()
     # The stock desk's files are untouched.
     assert not (tmp_path / "runs/stocks").exists()
