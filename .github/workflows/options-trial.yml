@@ -21,6 +21,7 @@ jobs:
           path: data/options
           key: options-prices-${{ github.run_id }}
           restore-keys: options-prices-
+      - run: rm -f data/options/iv.csv
       - run: PYTHONPATH=. uv run python trial.py
       - uses: actions/cache/save@v4
         if: always()
@@ -29,3 +30,14 @@ jobs:
           key: options-prices-${{ github.run_id }}
       - if: always()
         run: du -sh data/options/*
+  practice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --python 3.12
+      - run: PYTHONPATH=. uv run python live_trial.py
