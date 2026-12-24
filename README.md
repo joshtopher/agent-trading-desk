@@ -222,7 +222,7 @@ desk uses the same agents, checks and roster to trade them, in its own paper acc
 - **Practice first:** it sends no orders until it's switched on.
 
 <!-- options-results:start -->
-3 ideas tried, about $0.17 of Claude usage.
+22 ideas tried, about $3.07 of Claude usage.
 
 None has passed every check yet.
 
@@ -230,13 +230,21 @@ None has passed every check yet.
 
 | Strategy | Stopped at | Why |
 | --- | --- | --- |
-| panic_dip_put_spread | bar | no_edge |
-| gap_hold_drift_spread | bar | no_edge |
-| red_tape_leaders_spread | bar | no_edge |
+| exhausted_run_reversal_put | training | loses_in_training |
+| failed_gap_down_drift_put | bar | no_edge |
+| washout_rejection_put_spread | bar | no_edge |
+| market_laggard_call_ceiling | training | loses_in_training |
+| coiled_range_straddle | training | loses_in_training |
+| iv_deflation_condor | training | loses_in_training |
+| choppy_tape_buywrite | bar | too_few_trades |
+| turn_of_month_cash_put | training | loses_in_training |
+| smooth_climb_cheap_call | bar | no_edge |
+| market_turbulence_onset_put | bar | too_risky |
 <!-- options-results:end -->
 
 <!-- options-live:start -->
-Last run: 2026-12-24 16:51 UTC.
+Last run: 2026-12-24 20:18 UTC.
+Paper account: $100,000.00 (+0.0% since the first run).
 
 0 strategies trading, 0 on the bench. Gain is each sleeve's own return since it opened.
 
