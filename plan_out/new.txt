@@ -1,0 +1,101 @@
+
+== 2. Recheck ==
+bollinger_lower_band_uptrend_snapback (live): passes
+down_streak_reversal (live): passes
+fed_calm_five_day_low_rebound (live): passes
+flat_price_volume_shock_premium (live): miss 1 - no_edge: held-out Sharpe 0.18 is not above buy-and-hold's 0.26
+idiosyncratic_lag_snapback (live): passes
+market_ten_day_low_rebound (live): passes
+vol_scaled_weekly_drop_reversal (live): passes
+volume_capitulation_reversal (live): passes
+fifteen_day_low_uptrend_bounce (bench): passes
+gap_down_uptrend_reversal (bench): passes
+intraday_selloff_uptrend_rebound (bench): passes
+market_bollinger_stretch_rebound (bench): passes
+prior_low_break_uptrend_snapback (bench): passes
+rsi2_pullback_uptrend (bench): passes
+turn_of_month_uptrend (bench): passes
+Live: 8 of at most 8; on the bench: 7
+flat_price_volume_shock_premium: on probation until 2027-01-06
+
+== 3. Sleeves ==
+idiosyncratic_lag_snapback: $12,541 (13%)
+volume_capitulation_reversal: $12,511 (13%)
+down_streak_reversal: $12,507 (12%)
+vol_scaled_weekly_drop_reversal: $12,507 (12%)
+fed_calm_five_day_low_rebound: $12,504 (12%)
+market_ten_day_low_rebound: $12,504 (12%)
+bollinger_lower_band_uptrend_snapback: $12,494 (12%)
+flat_price_volume_shock_premium: $3,008 (3%)
+reserve (cash): $9,495 (9%)
+Paper account: equity $100,070.07, 28 open positions
+99 of 100 stocks can be bought in fractions
+Strategy weights: {'bollinger_lower_band_uptrend_snapback': 0.1249, 'down_streak_reversal': 0.125, 'fed_calm_five_day_low_rebound': 0.125, 'flat_price_volume_shock_premium': 0.0301, 'idiosyncratic_lag_snapback': 0.1253, 'market_ten_day_low_rebound': 0.125, 'vol_scaled_weekly_drop_reversal': 0.125, 'volume_capitulation_reversal': 0.125}
+Approved strategies used: bollinger_lower_band_uptrend_snapback, down_streak_reversal, fed_calm_five_day_low_rebound, flat_price_volume_shock_premium, idiosyncratic_lag_snapback, market_ten_day_low_rebound, vol_scaled_weekly_drop_reversal, volume_capitulation_reversal
+  bollinger_lower_band_uptrend_snapback (12%) wants to hold today: CLX, HAS
+  down_streak_reversal (12%) wants to hold today: nothing
+  fed_calm_five_day_low_rebound (12%) wants to hold today: AEO, TGT, W
+  flat_price_volume_shock_premium (3%) wants to hold today: ABBV, AMAT, ANF, AZO, BA, BAC, CAT, CCL, CRM, CROX, CSCO, DG, DRI, EXPE, GOOGL, GS, HD, HLT, HOG, JNJ, LLY, ORCL, PG, QCOM, RCL, ROKU, SHOP, ULTA, WEN, WHR, WSM, XOM, YELP
+  idiosyncratic_lag_snapback (13%) wants to hold today: CLX, HAS, JNJ, KO, KR, LLY, MCD, MRK, PG, RL, TGT, ULTA
+  market_ten_day_low_rebound (12%) wants to hold today: ROKU
+  vol_scaled_weekly_drop_reversal (12%) wants to hold today: HAS
+  volume_capitulation_reversal (12%) wants to hold today: HAS, ULTA
+Note: AEO: no buy until 2027-01-23; it was sold at a loss (wash sale rule)
+Note: BA: no buy until 2027-01-23; it was sold at a loss (wash sale rule)
+Note: CLX: no buy until 2027-01-22; it was sold at a loss (wash sale rule)
+Note: HLT: no buy until 2027-01-23; it was sold at a loss (wash sale rule)
+Note: LLY: no buy until 2027-01-22; it was sold at a loss (wash sale rule)
+Note: RL: no buy until 2027-01-23; it was sold at a loss (wash sale rule)
+Note: ROKU: no price, skipped
+Note: ULTA: no buy until 2027-01-23; it was sold at a loss (wash sale rule)
+Note: W: no buy until 2027-01-23; it was sold at a loss (wash sale rule)
+SELL       2.1 AAPL   ~$    725.91  down to 0.0% of the account
+SELL     1.666 ABBV   ~$    487.50  down to 0.1% of the account
+SELL     1.295 BAC    ~$     61.45  down to 0.1% of the account
+SELL    16.075 CMG    ~$    597.51  down to 0.0% of the account
+SELL    43.778 CROX   ~$  6,221.73  selling all: a loss sale while recent buys are held (wash sale rule)
+SELL     0.461 CSCO   ~$     61.42  down to 0.1% of the account
+SELL      6.91 DAL    ~$    582.17  down to 0.0% of the account
+SELL     1.234 DIS    ~$    168.16  down to 0.0% of the account
+SELL     0.486 JPM    ~$    151.39  down to 0.0% of the account
+SELL     2.922 LYV    ~$    577.10  down to 0.0% of the account
+SELL     0.326 MSFT   ~$    152.12  down to 0.0% of the account
+SELL     1.698 ORLY   ~$    152.26  down to 0.0% of the account
+SELL     5.702 PFE    ~$    152.30  down to 0.0% of the account
+SELL     0.484 RCL    ~$    149.77  selling all: a loss sale while recent buys are held (wash sale rule)
+SELL     5.491 SBUX   ~$    585.67  down to 0.0% of the account
+SELL     0.343 SHOP   ~$     61.74  down to 0.1% of the account
+SELL     1.223 TPR    ~$    158.83  down to 0.0% of the account
+SELL     2.222 URBN   ~$    149.65  down to 0.0% of the account
+SELL     0.341 V      ~$    152.57  down to 0.0% of the account
+SELL    17.178 WEN    ~$    166.80  selling all: a loss sale while recent buys are held (wash sale rule)
+SELL     0.374 XOM    ~$     59.90  down to 0.1% of the account
+BUY      0.306 AMAT   ~$     91.04  up to 0.1% of the account
+BUY      0.489 ANF    ~$     91.14  up to 0.1% of the account
+BUY      0.029 AZO    ~$     88.60  up to 0.1% of the account
+BUY      0.155 CAT    ~$     91.26  up to 0.1% of the account
+BUY      2.991 CCL    ~$     91.26  up to 0.1% of the account
+BUY      0.582 CRM    ~$     91.18  up to 0.1% of the account
+BUY      0.654 DG     ~$     91.24  up to 0.1% of the account
+BUY      0.372 DRI    ~$     91.09  up to 0.1% of the account
+BUY      0.386 EXPE   ~$     91.05  up to 0.1% of the account
+BUY      0.311 GOOGL  ~$     91.10  up to 0.1% of the account
+BUY      0.111 GS     ~$     90.93  up to 0.1% of the account
+BUY      0.274 HD     ~$     91.08  up to 0.1% of the account
+BUY      3.121 HOG    ~$     91.26  up to 0.1% of the account
+BUY      2.176 JNJ    ~$    560.89  up to 1.1% of the account
+BUY      5.021 KO     ~$    472.33  up to 1.0% of the account
+BUY      6.677 KR     ~$    461.85  up to 1.0% of the account
+BUY      1.624 MCD    ~$    466.14  up to 1.0% of the account
+BUY       3.35 MRK    ~$    465.18  up to 1.0% of the account
+BUY       0.76 ORCL   ~$     91.23  up to 0.1% of the account
+BUY      6.437 PG     ~$  1,136.07  up to 1.1% of the account
+BUY      0.553 QCOM   ~$     91.17  up to 0.1% of the account
+BUY     29.445 TGT    ~$  4,650.84  up to 5.2% of the account
+BUY      4.315 WHR    ~$     91.26  up to 0.1% of the account
+BUY      0.515 WSM    ~$     91.20  up to 0.1% of the account
+BUY      5.004 YELP   ~$     91.27  up to 0.1% of the account
+
+Plan written to runs/stocks/order_plan.json.
+Nothing was sent.
+exit 0

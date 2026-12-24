@@ -1,0 +1,68 @@
+
+== 2. Recheck ==
+bollinger_lower_band_uptrend_snapback (live): passes
+down_streak_reversal (live): passes
+fed_calm_five_day_low_rebound (live): passes
+flat_price_volume_shock_premium (live): passes
+idiosyncratic_lag_snapback (live): passes
+market_ten_day_low_rebound (live): passes
+vol_scaled_weekly_drop_reversal (live): passes
+volume_capitulation_reversal (live): passes
+fifteen_day_low_uptrend_bounce (bench): passes
+gap_down_uptrend_reversal (bench): passes
+intraday_selloff_uptrend_rebound (bench): passes
+market_bollinger_stretch_rebound (bench): passes
+prior_low_break_uptrend_snapback (bench): passes
+rsi2_pullback_uptrend (bench): passes
+turn_of_month_uptrend (bench): passes
+Live: 8 of at most 8; on the bench: 7
+flat_price_volume_shock_premium: on probation until 2027-01-06
+
+== 3. Sleeves ==
+idiosyncratic_lag_snapback: $12,540 (13%)
+volume_capitulation_reversal: $12,511 (13%)
+down_streak_reversal: $12,507 (12%)
+vol_scaled_weekly_drop_reversal: $12,506 (12%)
+fed_calm_five_day_low_rebound: $12,504 (12%)
+market_ten_day_low_rebound: $12,504 (12%)
+bollinger_lower_band_uptrend_snapback: $12,496 (12%)
+flat_price_volume_shock_premium: $3,008 (3%)
+reserve (cash): $9,495 (9%)
+Paper account: equity $100,070.07, 28 open positions
+99 of 100 stocks can be bought in fractions
+Strategy weights: {'bollinger_lower_band_uptrend_snapback': 0.1249, 'down_streak_reversal': 0.125, 'fed_calm_five_day_low_rebound': 0.125, 'flat_price_volume_shock_premium': 0.0301, 'idiosyncratic_lag_snapback': 0.1253, 'market_ten_day_low_rebound': 0.125, 'vol_scaled_weekly_drop_reversal': 0.125, 'volume_capitulation_reversal': 0.125}
+Approved strategies used: bollinger_lower_band_uptrend_snapback, down_streak_reversal, fed_calm_five_day_low_rebound, flat_price_volume_shock_premium, idiosyncratic_lag_snapback, market_ten_day_low_rebound, vol_scaled_weekly_drop_reversal, volume_capitulation_reversal
+  bollinger_lower_band_uptrend_snapback (12%) wants to hold today: CLX, HAS
+  down_streak_reversal (12%) wants to hold today: nothing
+  fed_calm_five_day_low_rebound (12%) wants to hold today: AEO, TGT, W
+  flat_price_volume_shock_premium (3%) wants to hold today: AAPL, BAC, CSCO, DIS, HLT, JPM, MAR, MSFT, ORLY, PFE, RCL, ROKU, SHOP, TPR, URBN, V, WEN, XOM
+  idiosyncratic_lag_snapback (13%) wants to hold today: CLX, HAS, JNJ, KO, KR, LLY, MCD, MRK, RL, TGT, ULTA
+  market_ten_day_low_rebound (12%) wants to hold today: ROKU
+  vol_scaled_weekly_drop_reversal (12%) wants to hold today: HAS
+  volume_capitulation_reversal (12%) wants to hold today: HAS, ULTA
+Note: AEO: no buy until 2027-01-23; it was sold at a loss (wash sale rule)
+Note: CLX: no buy until 2027-01-22; it was sold at a loss (wash sale rule)
+Note: HLT: no buy until 2027-01-23; it was sold at a loss (wash sale rule)
+Note: LLY: no buy until 2027-01-22; it was sold at a loss (wash sale rule)
+Note: MAR: no buy until 2027-01-22; it was sold at a loss (wash sale rule)
+Note: RL: no buy until 2027-01-23; it was sold at a loss (wash sale rule)
+Note: ULTA: no buy until 2027-01-23; it was sold at a loss (wash sale rule)
+Note: W: no buy until 2027-01-23; it was sold at a loss (wash sale rule)
+SELL     1.617 AAPL   ~$    559.21  down to 0.2% of the account
+SELL     1.977 ABBV   ~$    578.67  down to 0.0% of the account
+SELL    16.075 CMG    ~$    598.31  down to 0.0% of the account
+SELL    43.778 CROX   ~$  6,226.11  down to 0.0% of the account
+SELL      6.91 DAL    ~$    582.72  down to 0.0% of the account
+SELL     2.922 LYV    ~$    577.30  down to 0.0% of the account
+SELL     5.491 SBUX   ~$    585.67  down to 0.0% of the account
+BUY      2.193 JNJ    ~$    565.03  up to 1.1% of the account
+BUY      6.021 KO     ~$    566.85  up to 1.1% of the account
+BUY      8.048 KR     ~$    556.76  up to 1.1% of the account
+BUY      1.953 MCD    ~$    560.79  up to 1.1% of the account
+BUY      4.034 MRK    ~$    560.16  up to 1.1% of the account
+BUY         62 ROKU   ~$  9,954.72  up to 10.0% of the account
+BUY     30.037 TGT    ~$  4,745.70  up to 5.3% of the account
+
+Plan written to runs/stocks/order_plan.json.
+Nothing was sent.
+exit 0
