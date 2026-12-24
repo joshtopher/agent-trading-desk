@@ -30,8 +30,8 @@ import {
   tone,
   usd,
   words,
-} from "./shared.js?v=20261224c";
-import { optionsPage, optionsStrategy } from "./options.js?v=20261224c";
+} from "./shared.js?v=20261224d";
+import { optionsPage, optionsStrategy } from "./options.js?v=20261224d";
 
 const main = document.getElementById("main");
 const LIVE_DATA = "https://raw.githubusercontent.com/joshtopher/agent-trading-desk/main/site/data/stocks/";
@@ -461,6 +461,73 @@ function rosterGraph(live) {
   return section;
 }
 
+// ---------- the account next to the market ----------
+
+const MARKET_TERMS = { SPY: "sp500", QQQ: "nasdaq" };
+
+// The account and each market fund as gains since the account's first day, on the same days. A
+// live point is added when the price service sends both the account and the market.
+function marketSeries() {
+  const account = data.account || [];
+  const market = data.market || [];
+  const dates = account.map((a) => a.date);
+  const lines = [
+    { name: "This practice account", color: "#233db8", raw: account.map((a) => a.equity) },
+    ...market.map((m, i) => ({ name: m.name, fund: m.fund, color: ["#f47230", "#00a884"][i], raw: [...m.closes] })),
+  ];
+  if (acct?.source === "live" && market.every((m) => acct.market?.[m.fund])) {
+    const today = new Date(acct.updated).toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+    if (dates.at(-1) === today) {
+      dates.pop();
+      for (const x of lines) x.raw.pop();
+    }
+    dates.push(today);
+    for (const x of lines) x.raw.push(x.fund ? acct.market[x.fund] : acct.equity);
+  }
+  return lines.map((x) => ({ ...x, dates, liveFrom: dates[0], values: x.raw.map((v) => v / x.raw[0] - 1) }));
+}
+
+function marketBlock() {
+  const start = data.account?.[0];
+  const section = h("section", { class: "market", "aria-labelledby": "market-h" }, h("h2", { id: "market-h" }, "Against the market"));
+  if (!start || marketSeries()[0].dates.length < 2) {
+    section.append(h("p", { class: "note" }, "Starts after two days of data."));
+    return section;
+  }
+  const figures = () => {
+    const series = marketSeries();
+    const cash = acct?.equity ? acct.cash / acct.equity : 0;
+    return h(
+      "div",
+      {},
+      h(
+        "p",
+        { class: "note" },
+        `What ${usd(start.equity)} did in each, ${day(start.date)} to ${day(series[0].dates.at(-1))}.`,
+        cash > 0.2 ? ` ${pct(cash, 0).replace("+", "")} of the account is still cash, so it moves less than the market.` : "",
+      ),
+      h(
+        "ul",
+        { class: "versus" },
+        series.map((x) =>
+          h(
+            "li",
+            { style: `--c:${x.color}` },
+            h("span", { class: "versus-name" }, x.fund ? term(MARKET_TERMS[x.fund], x.name) : x.name),
+            h("span", { class: `versus-n t-${tone(x.values.at(-1))}` }, pct(x.values.at(-1), 2)),
+            h("span", { class: "sub" }, usd(start.equity * (1 + x.values.at(-1)))),
+          ),
+        ),
+      ),
+    );
+  };
+  section.append(
+    liveBlock(figures),
+    multiChart({ series: marketSeries(), label: "Gain", digits: 2, legend: false }),
+  );
+  return section;
+}
+
 // ---------- pages ----------
 
 function emptyState() {
@@ -685,7 +752,7 @@ function roster() {
     ),
   );
 
-  const parts = [head, standings, rosterGraph(live), accountBlock];
+  const parts = [head, marketBlock(), standings, rosterGraph(live), accountBlock];
 
   if (bench.length) {
     parts.push(
@@ -704,26 +771,6 @@ function roster() {
       ),
     );
   }
-
-  const chartSection = h(
-    "section",
-    { class: "equity", "aria-labelledby": "equity-h" },
-    h("h2", { id: "equity-h" }, "Account value"),
-  );
-  if (account.length > 1) {
-    chartSection.append(
-      lineChart({
-        dates: account.map((a) => a.date),
-        values: account.map((a) => a.equity),
-        format: (v) => usd(v),
-        label: "Account value",
-        baseline: account[0].equity,
-      }),
-    );
-  } else {
-    chartSection.append(h("p", { class: "note" }, "Starts after two days of data."));
-  }
-  parts.push(chartSection);
 
   if (retired.length) {
     parts.push(
