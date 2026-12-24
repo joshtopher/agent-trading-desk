@@ -127,7 +127,7 @@ Each agent task runs 3 times and is graded with
 | Sandbox | The code can't touch files, the network or other programs | [`jf-sandbox`](https://github.com/joshtopher/agent-toolkit/tree/main/packages/sandbox) |
 | Peeking test | Changes future prices; if any past decision changes, it was peeking | `trading/stocks/engine/evaluate.py` |
 | Copy check | Rejects a strategy that trades just like one already tried | `trading/core/duplicates.py` |
-| Backtest | Past prices, with trading fees and the wash sale rule | `trading/stocks/engine/` |
+| Backtest | Past prices adjusted for stock splits, with trading fees and the wash sale rule | `trading/stocks/engine/` |
 | The bar | Steadier than buy and hold (higher Sharpe), worst drop under 20%, 20+ trades | `trading/core/gate.py` |
 | Reviewer | Claude looks for peeking, luck, unsafe code, no real edge or messy code | [`reviewbot`](https://github.com/joshtopher/reviewbot) |
 
