@@ -41,6 +41,8 @@ name = Backtests, checks and orders never call an AI agent
 type = forbidden
 source_modules =
     trading.core.checks
+    trading.core.evolve
+    trading.core.practice
     trading.core.recheck
     trading.core.roster
     trading.core.sleeves
@@ -59,3 +61,15 @@ forbidden_modules =
     trading.options.reviewer
     trading.stocks.strategist
     trading.stocks.reviewer
+
+[importlinter:contract:evolve-is-general]
+name = Evolving knows nothing about trading, so it can become its own library
+type = forbidden
+source_modules =
+    trading.core.evolve
+forbidden_modules =
+    trading.core.practice
+    trading.core.strategist
+    trading.core.pipeline
+    trading.core.metrics
+    trading.core.desk
