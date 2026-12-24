@@ -334,6 +334,8 @@ def results_markdown(paths: Paths) -> str:
         lines.append(_row("Buy and hold (benchmark)", approved[-1]["baseline_holdout"]))
         for r in approved:
             lines.append(_row(r["name"], r["holdout"]))
+    else:
+        lines[-2:] = ["None has passed every check yet."]
     rejected = [r for r in rounds if not r["approved"]][-10:]
     if rejected:
         lines += [

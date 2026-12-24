@@ -220,8 +220,7 @@ desk uses the same agents, checks and roster to trade them, in its own paper acc
 <!-- options-results:start -->
 3 ideas tried, about $0.17 of Claude usage.
 
-| Strategy | Return | Sharpe | Worst drop | Trades |
-| --- | --- | --- | --- | --- |
+None has passed every check yet.
 
 **Latest rejections**
 
