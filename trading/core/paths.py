@@ -85,6 +85,18 @@ class Paths:
         return self.runs / "real_results.jsonl"
 
     @property
+    def fills(self) -> Path:
+        return self.runs / "fills.jsonl"
+
+    @property
+    def sent_plans(self) -> Path:
+        return self.runs / "sent_plans.jsonl"
+
+    @property
+    def plan_targets(self) -> Path:
+        return self.runs / "plan_targets.jsonl"
+
+    @property
     def orders(self) -> Path:
         return self.runs / "orders.jsonl"
 

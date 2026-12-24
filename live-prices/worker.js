@@ -1,8 +1,8 @@
 // Live prices for the dashboard: a Cloudflare Worker that reads the Alpaca PAPER accounts.
 //
 // The Alpaca keys live here as the Worker's secrets, so they never reach the public page. This
-// code only ever sends GET /v2/account and GET /v2/positions to the paper API, and reads the
-// newest price of two funds that follow the market: it can't place, change or cancel orders.
+// code only ever reads the paper account (its value, positions and recent sales) and the newest
+// price of two funds that follow the market: it can't place, change or cancel orders.
 //
 // GET /account answers for the stock desk, GET /account?desk=options for the options desk (its
 // own paper account and keys). The answer has the same shape as site/data/account.json (no
@@ -13,6 +13,7 @@ const ALPACA = "https://paper-api.alpaca.markets";
 const MARKET = "https://data.alpaca.markets/v2/stocks/trades/latest?symbols=SPY,QQQ&feed=iex";
 const ALLOWED_ORIGINS = ["https://joshtopher.github.io", "http://localhost:8000"];
 const REUSE_MS = 15_000;
+const SALES_DAYS = 4; // covers a long weekend between two daily runs
 
 // Each desk's secrets: [key, secret].
 const DESKS = {
@@ -40,10 +41,13 @@ async function get(keys, url) {
 }
 
 async function snapshot(keys) {
-  const [account, positions, market] = await Promise.all([
+  const since = new Date(Date.now() - SALES_DAYS * 86_400_000).toISOString();
+  const [account, positions, market, trades] = await Promise.all([
     get(keys, `${ALPACA}/v2/account`),
     get(keys, `${ALPACA}/v2/positions`),
-    get(keys, MARKET).catch(() => null), // the page works without it
+    // The page works without these two.
+    get(keys, MARKET).catch(() => null),
+    get(keys, `${ALPACA}/v2/account/activities/FILL?page_size=100&after=${since}`).catch(() => []),
   ]);
   return {
     updated: new Date().toISOString().replace(/\.\d+Z$/, "+00:00"),
@@ -54,6 +58,10 @@ async function snapshot(keys) {
     market: market?.trades
       ? Object.fromEntries(Object.entries(market.trades).map(([fund, t]) => [fund, num(t.p)]))
       : null,
+    // What was sold since the last daily run, whose profit has left the positions below.
+    sales: trades
+      .filter((t) => t.side !== "buy")
+      .map((t) => ({ ts: t.transaction_time, symbol: t.symbol, qty: num(t.qty, 6), price: num(t.price) })),
     positions: positions
       .map((p) => ({
         symbol: p.symbol,

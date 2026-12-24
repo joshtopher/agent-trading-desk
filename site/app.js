@@ -30,8 +30,8 @@ import {
   tone,
   usd,
   words,
-} from "./shared.js?v=20261224f";
-import { optionsPage, optionsStrategy } from "./options.js?v=20261224f";
+} from "./shared.js?v=20261224g";
+import { optionsPage, optionsStrategy } from "./options.js?v=20261224g";
 
 const main = document.getElementById("main");
 const LIVE_DATA = "https://raw.githubusercontent.com/joshtopher/agent-trading-desk/main/site/data/stocks/";
@@ -132,6 +132,20 @@ function refreshLiveBlocks() {
   }
 }
 
+// What a strategy made or lost on stocks it sold: the daily run's figure, plus any sales since
+// then, which only the live account knows about.
+function soldProfit(row) {
+  let total = row.sold_profit_usd || 0;
+  for (const sale of acct?.source === "live" ? acct.sales || [] : []) {
+    const was = savedAcct?.positions.find((p) => p.symbol === sale.symbol);
+    if (!was || new Date(sale.ts) <= new Date(savedAcct.updated)) continue;
+    const own = owners(sale.symbol);
+    const mine = own.find((o) => o.row === row);
+    if (mine) total += ((sale.price - was.avg_entry_price) * sale.qty * mine.w) / own.reduce((t, o) => t + o.w, 0);
+  }
+  return total;
+}
+
 // A roster strategy's real numbers from its share of the account's stocks: what it paid,
 // what that's worth now, the gain, and the cash it hasn't spent yet. Null when the account
 // isn't loaded.
@@ -140,7 +154,8 @@ function realStats(row) {
   if (!mine) return null;
   const paid = mine.reduce((t, m) => t + m.paid, 0);
   const value = mine.reduce((t, m) => t + m.value, 0);
-  const gain = mine.reduce((t, m) => t + m.gain, 0);
+  const sold = soldProfit(row);
+  const gain = mine.reduce((t, m) => t + m.gain, 0) + sold;
   // The money it was given: its sleeve less what the sleeve has made or lost.
   const budget = (row.sleeve_usd || 0) - (row.sleeve_profit_usd || 0);
   return {
@@ -149,11 +164,13 @@ function realStats(row) {
     gain,
     budget,
     gainPct: budget ? gain / budget : null,
-    cash: Math.max(0, (row.sleeve_usd || 0) - paid),
+    sold,
+    cash: Math.max(0, budget + sold - paid),
   };
 }
 
-// Gain on the stocks it really bought when the account is loaded; else its own-signal gain.
+// Gain on the stocks it really bought, sold ones too, when the account is loaded; else its
+// own-signal gain.
 function realGain(row) {
   const st = isOnRoster(row) ? realStats(row) : null;
   return st ? st.gainPct : row.gain_pct;
@@ -224,6 +241,10 @@ function positionsBlock(row) {
       )
     : null;
   if (!mine.length) {
+    const { sold } = realStats(row);
+    if (Math.abs(sold) > 0.005) {
+      block.append(h("p", {}, `Stocks it sold ${sold > 0 ? "made" : "lost"} ${usd(Math.abs(sold), 2)}.`));
+    }
     block.append(
       h("p", { class: "note" }, notYet.length ? "Nothing yet." : "Nothing right now. It's waiting for its next buy signal."),
       ...(wantsLine ? [wantsLine] : []),
@@ -233,7 +254,7 @@ function positionsBlock(row) {
   const paid = mine.reduce((t, m) => t + m.paid, 0);
   const value = mine.reduce((t, m) => t + m.value, 0);
   const gain = mine.reduce((t, m) => t + m.gain, 0);
-  const cash = (row.sleeve_usd || 0) - paid;
+  const { cash, sold } = realStats(row);
   block.append(
     h(
       "p",
@@ -258,6 +279,17 @@ function positionsBlock(row) {
             h("th", { scope: "row" }, h("span", { class: "stock" }, "Total")),
             moneyCells(null, paid, value, gain, paid ? gain / paid : null),
           ),
+          Math.abs(sold) > 0.005
+            ? h(
+                "tr",
+                {},
+                h("th", { scope: "row" }, h("span", { class: "stock" }, "Already sold"), h("span", { class: "sub" }, "Made or lost on past sales")),
+                h("td", {}),
+                h("td", { class: "n wide" }),
+                h("td", { class: "n" }),
+                h("td", { class: `n gain t-${tone(sold / (row.sleeve_usd || 1))}` }, signedUsd(sold, Math.abs(sold) < 100 ? 2 : 0)),
+              )
+            : null,
           cash > 0.5
             ? h(
                 "tr",
@@ -296,6 +328,7 @@ let data = null;
 // positions: [{symbol, qty, avg_entry_price, current_price, market_value, cost_basis,
 // unrealized_pl, unrealized_plpc}]}.
 let acct = null;
+let savedAcct = null; // the last daily run's copy, to spot what was sold since
 // {plan, owners: {symbol: {strategy: weight}}}: who each stock was bought for.
 let stockOwners = null;
 const curveCache = new Map();
@@ -1181,6 +1214,7 @@ async function loadAccount() {
     daily("../live.json"),
   ]);
   acct = saved;
+  savedAcct = saved;
   stockOwners = owners;
   if (!live?.url?.startsWith("https://")) return;
   liveAccountUrl = `${live.url}/account`;
