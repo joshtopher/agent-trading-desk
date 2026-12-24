@@ -1,0 +1,18 @@
+{
+ "strategies": [
+  {
+   "name": "choppy_tape_buywrite",
+   "about": "Buys 100 shares of a stock going sideways and gets paid for agreeing to sell them higher.",
+   "money": 12500,
+   "stop": 0.2,
+   "since": "2026-12-28"
+  },
+  {
+   "name": "market_turbulence_onset_put",
+   "about": "Bets on falling stocks for 5 days when the market suddenly turns wild.",
+   "money": 12500,
+   "stop": 0.5,
+   "since": "2026-12-28"
+  }
+ ]
+}
