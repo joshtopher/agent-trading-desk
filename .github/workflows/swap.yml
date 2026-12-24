@@ -1,0 +1,26 @@
+name: swap check
+# Throwaway: scores the saved strategies with the new stock list, and prints an unsent order plan.
+on:
+  push:
+    branches: [stock-swap-check]
+permissions:
+  contents: write
+concurrency:
+  group: stock-swap-check
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+      TRADING_KILL_SWITCH: ${{ vars.TRADING_KILL_SWITCH }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --python 3.12
+      - run: uv run python swap_check.py > swap.txt 2>&1 || true
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add swap.txt runs/stocks/retest.json runs/stocks/fingerprints && git commit -m "Swap check results" && git push
