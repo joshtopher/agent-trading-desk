@@ -42,7 +42,7 @@ from trading.options.live.orders import Order, busy_stocks, name_of, next_try, t
 from trading.options.structures import CONTRACT, Contract, pick_contracts
 
 GROUP = "bigbet"
-STRATEGIES = Path("trading/options/bigbets/strategies/trading")
+STRATEGIES = Path("trading/options/bigbets/strategies/tried")
 FIRST_ENTRY = ENTRY + pd.Timedelta(minutes=2)  # the prices up to 10:00 take a moment to arrive
 LAST_ENTRY = pd.Timedelta(hours=14)
 QUOTE_AGE_S = 120  # quiet options go a while without a new price

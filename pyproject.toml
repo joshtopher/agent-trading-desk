@@ -36,6 +36,7 @@ target-version = "py311"
 extend-exclude = [
   "runs/stocks/evolve",
   "trading/stocks/strategies/candidates",
+  "trading/options/bigbets/strategies/tried",
   "trading/stocks/strategies/approved",
   "trading/stocks/strategies/benched",
   "trading/stocks/strategies/retired",

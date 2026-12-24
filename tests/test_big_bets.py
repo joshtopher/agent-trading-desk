@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from trading.core.paths import read_jsonl
 from trading.options.bigbets import engine, lab, live
 from trading.options.bigbets.days import evaluate
 from trading.options.bigbets.engine import Bet
@@ -436,3 +437,14 @@ def test_prices_follow_the_exchanges_steps():
 
 def test_the_clock_is_new_yorks():
     assert at("2026-12-28 10:05") == datetime(2026, 12, 28, 15, 5, tzinfo=UTC)
+
+
+def test_what_trades_is_the_code_that_was_tested():
+    tested = {r["name"]: r for r in read_jsonl(Path("runs/bigbets/rounds.jsonl"))}
+    players = live.load_roster(lab.Paths(desk="bigbets"))
+    assert players
+    for player in players:
+        record = tested[player.name]
+        assert player.settings == Settings(**record["settings"])
+        assert player.passed == record["passed"]
+        assert player.money == engine.START_MONEY

@@ -137,7 +137,10 @@ def history_lines(paths: Paths) -> list[str]:
 def save(record: dict, paths: Paths, strategies: Path = STRATEGIES) -> None:
     folder = strategies / "tried"
     folder.mkdir(parents=True, exist_ok=True)
-    (folder / f"{record['name']}.py").write_text(record["code"], encoding="utf-8")
+    code = record["code"]
+    if engine_doc(code) is None:  # say what it bets on at the top of the file
+        code = f'"""{record["thesis"]}"""\n\n{code}'
+    (folder / f"{record['name']}.py").write_text(code, encoding="utf-8")
     append_jsonl(paths.rounds, {k: v for k, v in record.items() if k != "code"})
 
 

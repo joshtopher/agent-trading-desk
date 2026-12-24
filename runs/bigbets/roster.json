@@ -1,0 +1,18 @@
+{
+ "strategies": [
+  {
+   "name": "washed_out_gap_squeeze",
+   "about": "Bets that a beaten-down stock that suddenly jumps keeps shooting up. A fifth of its money per bet.",
+   "money": 12500,
+   "since": "2026-12-28",
+   "passed": false
+  },
+  {
+   "name": "quiet_storm",
+   "about": "Bets on a big move either way when a stock's options are unusually cheap. A quarter of its money per bet.",
+   "money": 12500,
+   "since": "2026-12-28",
+   "passed": false
+  }
+ ]
+}
