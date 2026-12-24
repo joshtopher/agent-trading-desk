@@ -211,8 +211,14 @@ def load_minutes(
     folder.mkdir(parents=True, exist_ok=True)
     raw, first = {}, {}
     for symbol in symbols:
-        path = folder / f"{symbol}.pkl"
-        saved = pd.read_pickle(path) if path.exists() else None
+        path = folder / f"{symbol}.csv.gz"  # not pickle: loading one can run code
+        saved = (
+            pd.read_csv(
+                path, index_col="time", parse_dates=True, dtype=dict.fromkeys(FIELDS, "float32")
+            )
+            if path.exists()
+            else None
+        )
         start = FIRST_DAY if saved is None else saved.index[-1].date() + timedelta(1)
         if client is not None and start <= last_day:
             rows = client.bars(
@@ -227,7 +233,7 @@ def load_minutes(
             new = to_frame(rows).astype("float32")
             new = new[new.index < pd.Timestamp(last_day) + pd.Timedelta(days=1)]
             saved = new if saved is None else pd.concat([saved, new])
-            saved.to_pickle(path)
+            saved.to_csv(path, index_label="time")
         if saved is None:
             raise RuntimeError(f"no saved minutes for {symbol} and no client to download them")
         raw[symbol] = saved

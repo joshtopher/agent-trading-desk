@@ -1,8 +1,14 @@
 {
- "updated": "2026-12-24T16:51:47+00:00",
+ "updated": "2026-12-24T20:18:16+00:00",
  "roster_cap": 8,
  "reserve_usd": 100000.0,
- "account": [],
+ "account": [
+  {
+   "date": "2026-12-24",
+   "equity": 100000.0
+  }
+ ],
+ "market": [],
  "strategies": [
   {
    "name": "panic_dip_put_spread",
@@ -80,6 +86,557 @@
    "end": "2026-12-24",
    "weight": 0.0,
    "gain_pct": -0.1796,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-24",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "underpriced_motion_call",
+   "description": "A call pays when the stock moves more than its premium priced in. Buy when IV is low for the year yet the stock has lately moved more than IV implies and sits above its 10-day average; hold 7 days.",
+   "family": "buy_volatility",
+   "tested": "2026-12-24",
+   "backtest_gain_pct": null,
+   "backtest_sharpe": null,
+   "source": null,
+   "structure": "long_call",
+   "days_to_expiry": 21,
+   "status": "rejected",
+   "stage": "training",
+   "reason": "loses_in_training",
+   "notes": "lost money on the training period in all 3 versions",
+   "start": "2026-12-24",
+   "end": "2026-12-24",
+   "weight": 0.0,
+   "gain_pct": null,
+   "gain_source": null,
+   "status_history": [
+    {
+     "date": "2026-12-24",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "quiet_breakdown_put",
+   "description": "A fresh close below the 10-day low, in a weak market and before options turn expensive, often starts further selling as holders cut risk.\nBuy a 3-week put near the close and hold up to 5 days, leaving early if the stock recovers its 5-day average.",
+   "family": "swing_trend",
+   "tested": "2026-12-24",
+   "backtest_gain_pct": -0.6183,
+   "backtest_sharpe": -2.54,
+   "source": null,
+   "structure": "long_put",
+   "days_to_expiry": 21,
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "no_edge",
+   "notes": "no_edge: held-out Sharpe -2.54 is not above buy-and-hold's 0.27; too_risky: max drawdown 72% is over 20%",
+   "start": "2026-12-24",
+   "end": "2026-12-24",
+   "weight": 0.0,
+   "gain_pct": -0.6183,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-24",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "bear_rally_fade_spread",
+   "description": "In a weak market (SPY below its 10-day average), a sharp 2-day stock bounce tends to be short covering that fades. Buy a put spread near that close and hold 5 days.",
+   "family": "swing_reversal",
+   "tested": "2026-12-24",
+   "backtest_gain_pct": null,
+   "backtest_sharpe": null,
+   "source": null,
+   "structure": "bear_put_spread",
+   "days_to_expiry": 14,
+   "status": "rejected",
+   "stage": "training",
+   "reason": "loses_in_training",
+   "notes": "lost money on the training period in all 3 versions",
+   "start": "2026-12-24",
+   "end": "2026-12-24",
+   "weight": 0.0,
+   "gain_pct": null,
+   "gain_source": null,
+   "status_history": [
+    {
+     "date": "2026-12-24",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "midmonth_laggard_call_spread",
+   "description": "Month-turn money flows fade by mid-month, and a stock already below its recent average has little reason to rally hard then.\nSell a call spread on such laggards between the 6th and 14th, and close it before the next month-turn bid.",
+   "family": "calendar",
+   "tested": "2026-12-24",
+   "backtest_gain_pct": null,
+   "backtest_sharpe": null,
+   "source": null,
+   "structure": "bear_call_spread",
+   "days_to_expiry": 14,
+   "status": "rejected",
+   "stage": "training",
+   "reason": "loses_in_training",
+   "notes": "lost money on the training period in all 3 versions",
+   "start": "2026-12-24",
+   "end": "2026-12-24",
+   "weight": 0.0,
+   "gain_pct": null,
+   "gain_source": null,
+   "status_history": [
+    {
+     "date": "2026-12-24",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "earnings_season_straddle",
+   "description": "In Jan/Apr/Jul/Oct most companies report, so buy a 30-day straddle early, while IV is not yet high, to own the IV ramp and the report jump.\nSell once an outsized overnight gap has delivered the move, or at month end.",
+   "family": "calendar",
+   "tested": "2026-12-24",
+   "backtest_gain_pct": 0.0188,
+   "backtest_sharpe": 0.27,
+   "source": null,
+   "structure": "straddle",
+   "days_to_expiry": 30,
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "no_edge",
+   "notes": "no_edge: held-out Sharpe 0.27 is not above buy-and-hold's 0.27",
+   "start": "2026-12-24",
+   "end": "2026-12-24",
+   "weight": 0.0,
+   "gain_pct": 0.0188,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-24",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "aftershock_calm_condor",
+   "description": "After a stock-specific shock, option prices stay nervous while the stock settles into a range. Sell an iron condor once 3 quiet days follow a 2-sigma day; leave after 7 days or if price drifts toward a short strike.",
+   "family": "volatility_regime",
+   "tested": "2026-12-24",
+   "backtest_gain_pct": null,
+   "backtest_sharpe": null,
+   "source": null,
+   "structure": "iron_condor",
+   "days_to_expiry": 14,
+   "status": "rejected",
+   "stage": "training",
+   "reason": "loses_in_training",
+   "notes": "lost money on the training period in all 3 versions",
+   "start": "2026-12-24",
+   "end": "2026-12-24",
+   "weight": 0.0,
+   "gain_pct": null,
+   "gain_source": null,
+   "status_history": [
+    {
+     "date": "2026-12-24",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "rich_premium_buywrite",
+   "description": "A covered call pays when the premium exceeds the stock's real movement and the shares don't slide. Write one when IV is above 10-day realized vol and price holds its 10-day average; hold about two weeks.",
+   "family": "income",
+   "tested": "2026-12-24",
+   "backtest_gain_pct": -0.0764,
+   "backtest_sharpe": -1.33,
+   "source": null,
+   "structure": "covered_call",
+   "days_to_expiry": 10,
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "no_edge",
+   "notes": "no_edge: held-out Sharpe -1.33 is not above buy-and-hold's 0.27",
+   "start": "2026-12-24",
+   "end": "2026-12-24",
+   "weight": 0.0,
+   "gain_pct": -0.0764,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-24",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "red_day_uptrend_cash_put",
+   "description": "Put buyers overpay after a sharp red day, but a stock still above its 19-day average usually holds up. Sell a cash-secured put near that close and let about a week of time decay work.",
+   "family": "other",
+   "tested": "2026-12-24",
+   "backtest_gain_pct": null,
+   "backtest_sharpe": null,
+   "source": null,
+   "structure": "cash_secured_put",
+   "days_to_expiry": 7,
+   "status": "rejected",
+   "stage": "training",
+   "reason": "loses_in_training",
+   "notes": "lost money on the training period in all 3 versions",
+   "start": "2026-12-24",
+   "end": "2026-12-24",
+   "weight": 0.0,
+   "gain_pct": null,
+   "gain_source": null,
+   "status_history": [
+    {
+     "date": "2026-12-24",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "late_day_accumulation_call",
+   "description": "Repeated late-day buying beyond SPY's over two weeks suggests institutions working large orders that are not yet finished. Buy a 3-week call when this first stands out and options aren't dear, and hold 6 days.",
+   "family": "other",
+   "tested": "2026-12-24",
+   "backtest_gain_pct": -0.2117,
+   "backtest_sharpe": -1.25,
+   "source": null,
+   "structure": "long_call",
+   "days_to_expiry": 21,
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "no_edge",
+   "notes": "no_edge: held-out Sharpe -1.25 is not above buy-and-hold's 0.27; too_risky: max drawdown 30% is over 20%",
+   "start": "2026-12-24",
+   "end": "2026-12-24",
+   "weight": 0.0,
+   "gain_pct": -0.2117,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-24",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "exhausted_run_reversal_put",
+   "description": "After a 10-day rally bigger than IV implied, a sharp down day can mark buyers running out and late longs taking profit.\nBuy a 3-week put near that close and hold 4 days to catch the unwind.",
+   "family": "swing_reversal",
+   "tested": "2026-12-24",
+   "backtest_gain_pct": null,
+   "backtest_sharpe": null,
+   "source": null,
+   "structure": "long_put",
+   "days_to_expiry": 21,
+   "status": "rejected",
+   "stage": "training",
+   "reason": "loses_in_training",
+   "notes": "lost money on the training period in all 3 versions",
+   "start": "2026-12-24",
+   "end": "2026-12-24",
+   "weight": 0.0,
+   "gain_pct": null,
+   "gain_source": null,
+   "status_history": [
+    {
+     "date": "2026-12-24",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "failed_gap_down_drift_put",
+   "description": "A stock-specific gap down that buyers fail to repair by the close signals bad news still being sold by large holders. Buy a put spread near that close, hold up to 7 days, and drop it if the gap is reclaimed.",
+   "family": "gap",
+   "tested": "2026-12-24",
+   "backtest_gain_pct": -0.1691,
+   "backtest_sharpe": -0.72,
+   "source": null,
+   "structure": "bear_put_spread",
+   "days_to_expiry": 14,
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "no_edge",
+   "notes": "no_edge: held-out Sharpe -0.72 is not above buy-and-hold's 0.27; too_risky: max drawdown 34% is over 20%; too_few_trades: 11 trades, needs 20",
+   "start": "2026-12-24",
+   "end": "2026-12-24",
+   "weight": 0.0,
+   "gain_pct": -0.1691,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-24",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "washout_rejection_put_spread",
+   "description": "When a stock falls more than its implied daily move intraday but wins back over half by late day, buyers have absorbed the selling while puts stay bid. Sell a put spread and hold 6 days unless that day's low breaks.",
+   "family": "intraday_reversal",
+   "tested": "2026-12-24",
+   "backtest_gain_pct": -0.4647,
+   "backtest_sharpe": -0.26,
+   "source": null,
+   "structure": "bull_put_spread",
+   "days_to_expiry": 10,
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "no_edge",
+   "notes": "no_edge: held-out Sharpe -0.26 is not above buy-and-hold's 0.27; too_risky: max drawdown 62% is over 20%",
+   "start": "2026-12-24",
+   "end": "2026-12-24",
+   "weight": 0.0,
+   "gain_pct": -0.4647,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-24",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "market_laggard_call_ceiling",
+   "description": "A stock trailing SPY by a large, volatility-scaled margin over 10 days has its own sellers, so strong rallies are unlikely soon. Sell a 2-week call spread while it stays below its 10-day average.",
+   "family": "relative_strength",
+   "tested": "2026-12-24",
+   "backtest_gain_pct": null,
+   "backtest_sharpe": null,
+   "source": null,
+   "structure": "bear_call_spread",
+   "days_to_expiry": 14,
+   "status": "rejected",
+   "stage": "training",
+   "reason": "loses_in_training",
+   "notes": "lost money on the training period in all 3 versions",
+   "start": "2026-12-24",
+   "end": "2026-12-24",
+   "weight": 0.0,
+   "gain_pct": null,
+   "gain_source": null,
+   "status_history": [
+    {
+     "date": "2026-12-24",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "coiled_range_straddle",
+   "description": "A week pinned in a range far tighter than IV implies, while IV is not high for the year, tends to end in a breakout. Buy a 30-day straddle when the coil first forms and hold 7 days.",
+   "family": "buy_volatility",
+   "tested": "2026-12-24",
+   "backtest_gain_pct": null,
+   "backtest_sharpe": null,
+   "source": null,
+   "structure": "straddle",
+   "days_to_expiry": 30,
+   "status": "rejected",
+   "stage": "training",
+   "reason": "loses_in_training",
+   "notes": "lost money on the training period in all 3 versions",
+   "start": "2026-12-24",
+   "end": "2026-12-24",
+   "weight": 0.0,
+   "gain_pct": null,
+   "gain_source": null,
+   "status_history": [
+    {
+     "date": "2026-12-24",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "iv_deflation_condor",
+   "description": "When IV has just dropped sharply from its 10-day high, the feared event is over but options still carry some premium and IV tends to keep easing. Sell a 3-week condor for about 8 days; leave early if the stock breaks out.",
+   "family": "sell_premium",
+   "tested": "2026-12-24",
+   "backtest_gain_pct": null,
+   "backtest_sharpe": null,
+   "source": null,
+   "structure": "iron_condor",
+   "days_to_expiry": 21,
+   "status": "rejected",
+   "stage": "training",
+   "reason": "loses_in_training",
+   "notes": "lost money on the training period in all 3 versions",
+   "start": "2026-12-24",
+   "end": "2026-12-24",
+   "weight": 0.0,
+   "gain_pct": null,
+   "gain_source": null,
+   "status_history": [
+    {
+     "date": "2026-12-24",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "choppy_tape_buywrite",
+   "description": "A covered call earns most when a stock travels a lot but gets nowhere. Write one after two weeks of back-and-forth trading with no net progress, and leave once a one-way trend starts.",
+   "family": "income",
+   "tested": "2026-12-24",
+   "backtest_gain_pct": 0.0335,
+   "backtest_sharpe": 0.83,
+   "source": null,
+   "structure": "covered_call",
+   "days_to_expiry": 14,
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "too_few_trades",
+   "notes": "too_few_trades: 17 trades, needs 20",
+   "start": "2026-12-24",
+   "end": "2026-12-24",
+   "weight": 0.0,
+   "gain_pct": 0.0335,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-24",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "turn_of_month_cash_put",
+   "description": "Month-end and month-start money flows tend to support stocks while a short put loses time value.\nSell a cash-secured put late in the month, unless the stock is in a deep slide, and hold through the first week.",
+   "family": "calendar",
+   "tested": "2026-12-24",
+   "backtest_gain_pct": null,
+   "backtest_sharpe": null,
+   "source": null,
+   "structure": "cash_secured_put",
+   "days_to_expiry": 10,
+   "status": "rejected",
+   "stage": "training",
+   "reason": "loses_in_training",
+   "notes": "lost money on the training period in all 3 versions",
+   "start": "2026-12-24",
+   "end": "2026-12-24",
+   "weight": 0.0,
+   "gain_pct": null,
+   "gain_source": null,
+   "status_history": [
+    {
+     "date": "2026-12-24",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "smooth_climb_cheap_call",
+   "description": "A steady two-week climb with few pullbacks, while IV is not high for the year, tends to persist, and calm trends leave calls cheap.\nBuy a 3-week call near the close and hold until the price drops under its 5-day average, or 7 days.",
+   "family": "swing_trend",
+   "tested": "2026-12-24",
+   "backtest_gain_pct": -0.1903,
+   "backtest_sharpe": -0.08,
+   "source": null,
+   "structure": "long_call",
+   "days_to_expiry": 21,
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "no_edge",
+   "notes": "no_edge: held-out Sharpe -0.08 is not above buy-and-hold's 0.27; too_risky: max drawdown 37% is over 20%",
+   "start": "2026-12-24",
+   "end": "2026-12-24",
+   "weight": 0.0,
+   "gain_pct": -0.1903,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-24",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "market_turbulence_onset_put",
+   "description": "Volatility clusters: when SPY's daily swings suddenly widen while it falls, more large moves tend to follow before option prices fully adjust.\nBuy a 2-week put on stocks already falling harder than SPY, and hold about 5 days.",
+   "family": "volatility_regime",
+   "tested": "2026-12-24",
+   "backtest_gain_pct": 0.0824,
+   "backtest_sharpe": 0.68,
+   "source": null,
+   "structure": "long_put",
+   "days_to_expiry": 14,
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "too_risky",
+   "notes": "too_risky: max drawdown 39% is over 20%; too_few_trades: 14 trades, needs 20",
+   "start": "2026-12-24",
+   "end": "2026-12-24",
+   "weight": 0.0,
+   "gain_pct": 0.0824,
    "gain_source": "backtest",
    "status_history": [
     {
