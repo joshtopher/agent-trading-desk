@@ -1,115 +1,145 @@
 {
- "plan": "2026-12-22T03:04:06+00:00",
+ "plan": "2026-12-23T01:51:36+00:00",
  "owners": {
   "AAPL": {
-   "idiosyncratic_lag_snapback": 0.00568
+   "flat_price_volume_shock_premium": 0.0015,
+   "idiosyncratic_lag_snapback": 0.00569
   },
   "ABBV": {
-   "idiosyncratic_lag_snapback": 0.00568
+   "idiosyncratic_lag_snapback": 0.00569
+  },
+  "AEO": {
+   "down_streak_reversal": 0.0625
+  },
+  "BA": {
+   "flat_price_volume_shock_premium": 0.0015
+  },
+  "BAC": {
+   "flat_price_volume_shock_premium": 0.0015
   },
   "BBY": {
-   "bollinger_lower_band_uptrend_snapback": 0.01249,
-   "idiosyncratic_lag_snapback": 0.00568,
-   "vol_scaled_weekly_drop_reversal": 0.01389
+   "idiosyncratic_lag_snapback": 0.00569
   },
   "CLX": {
-   "bollinger_lower_band_uptrend_snapback": 0.01249,
-   "gap_down_uptrend_reversal": 0.01786,
-   "idiosyncratic_lag_snapback": 0.00568
+   "bollinger_lower_band_uptrend_snapback": 0.01561,
+   "idiosyncratic_lag_snapback": 0.00569
   },
   "CMG": {
-   "idiosyncratic_lag_snapback": 0.00568,
-   "vol_scaled_weekly_drop_reversal": 0.01389
+   "idiosyncratic_lag_snapback": 0.00569,
+   "vol_scaled_weekly_drop_reversal": 0.04167
   },
   "COST": {
-   "idiosyncratic_lag_snapback": 0.00568,
-   "vol_scaled_weekly_drop_reversal": 0.01389
+   "idiosyncratic_lag_snapback": 0.00569
   },
   "CROX": {
-   "bollinger_lower_band_uptrend_snapback": 0.01249,
-   "gap_down_uptrend_reversal": 0.01786
+   "down_streak_reversal": 0.0625
+  },
+  "CSCO": {
+   "flat_price_volume_shock_premium": 0.0015
   },
   "DAL": {
-   "idiosyncratic_lag_snapback": 0.00568
+   "idiosyncratic_lag_snapback": 0.00569
   },
   "DIS": {
-   "idiosyncratic_lag_snapback": 0.00568,
-   "vol_scaled_weekly_drop_reversal": 0.01389
+   "flat_price_volume_shock_premium": 0.0015,
+   "idiosyncratic_lag_snapback": 0.00569
   },
   "HAS": {
-   "bollinger_lower_band_uptrend_snapback": 0.0081,
-   "down_streak_reversal": 0.04055,
-   "gap_down_uptrend_reversal": 0.01159,
-   "idiosyncratic_lag_snapback": 0.00369,
-   "vol_scaled_weekly_drop_reversal": 0.00901,
-   "volume_capitulation_reversal": 0.02706
+   "bollinger_lower_band_uptrend_snapback": 0.01244,
+   "idiosyncratic_lag_snapback": 0.00453,
+   "vol_scaled_weekly_drop_reversal": 0.0332,
+   "volume_capitulation_reversal": 0.04983
   },
   "HD": {
-   "bollinger_lower_band_uptrend_snapback": 0.01249
+   "bollinger_lower_band_uptrend_snapback": 0.01561
   },
   "HLT": {
-   "bollinger_lower_band_uptrend_snapback": 0.01249,
-   "idiosyncratic_lag_snapback": 0.00568,
-   "vol_scaled_weekly_drop_reversal": 0.01389
-  },
-  "HOG": {
-   "gap_down_uptrend_reversal": 0.01786
+   "bollinger_lower_band_uptrend_snapback": 0.01561,
+   "flat_price_volume_shock_premium": 0.0015,
+   "idiosyncratic_lag_snapback": 0.00569,
+   "vol_scaled_weekly_drop_reversal": 0.04167
   },
   "JNJ": {
-   "idiosyncratic_lag_snapback": 0.00568
+   "idiosyncratic_lag_snapback": 0.00569
+  },
+  "JPM": {
+   "flat_price_volume_shock_premium": 0.0015
+  },
+  "KO": {
+   "idiosyncratic_lag_snapback": 0.00569
   },
   "KR": {
-   "idiosyncratic_lag_snapback": 0.00568
+   "idiosyncratic_lag_snapback": 0.00569
   },
   "LLY": {
-   "bollinger_lower_band_uptrend_snapback": 0.01249,
-   "down_streak_reversal": 0.0625,
-   "gap_down_uptrend_reversal": 0.01786,
-   "idiosyncratic_lag_snapback": 0.00568
+   "bollinger_lower_band_uptrend_snapback": 0.01561,
+   "idiosyncratic_lag_snapback": 0.00569
   },
   "LYV": {
-   "gap_down_uptrend_reversal": 0.01786,
-   "idiosyncratic_lag_snapback": 0.00568,
-   "volume_capitulation_reversal": 0.0417
+   "idiosyncratic_lag_snapback": 0.00569
   },
   "MAR": {
-   "bollinger_lower_band_uptrend_snapback": 0.01249,
-   "idiosyncratic_lag_snapback": 0.00568,
-   "vol_scaled_weekly_drop_reversal": 0.01389
+   "bollinger_lower_band_uptrend_snapback": 0.01561,
+   "flat_price_volume_shock_premium": 0.0015,
+   "idiosyncratic_lag_snapback": 0.00569
   },
   "MCD": {
-   "idiosyncratic_lag_snapback": 0.00568
+   "idiosyncratic_lag_snapback": 0.00569
   },
   "MRK": {
-   "idiosyncratic_lag_snapback": 0.00568
+   "idiosyncratic_lag_snapback": 0.00569
   },
-  "MU": {
-   "gap_down_uptrend_reversal": 0.01786
+  "MSFT": {
+   "flat_price_volume_shock_premium": 0.0015
+  },
+  "ORLY": {
+   "flat_price_volume_shock_premium": 0.0015
+  },
+  "PFE": {
+   "flat_price_volume_shock_premium": 0.0015
+  },
+  "RCL": {
+   "flat_price_volume_shock_premium": 0.0015
   },
   "RL": {
-   "idiosyncratic_lag_snapback": 0.00568
+   "flat_price_volume_shock_premium": 0.0015,
+   "idiosyncratic_lag_snapback": 0.00569
   },
   "ROKU": {
-   "market_ten_day_low_rebound": 0.1
+   "flat_price_volume_shock_premium": 0.00119,
+   "market_ten_day_low_rebound": 0.09881
   },
   "SBUX": {
-   "idiosyncratic_lag_snapback": 0.00568
+   "idiosyncratic_lag_snapback": 0.00569
+  },
+  "SHOP": {
+   "flat_price_volume_shock_premium": 0.0015
   },
   "TGT": {
-   "idiosyncratic_lag_snapback": 0.00568
+   "idiosyncratic_lag_snapback": 0.00569
   },
-  "TXRH": {
-   "idiosyncratic_lag_snapback": 0.00568
+  "TPR": {
+   "flat_price_volume_shock_premium": 0.0015
   },
   "ULTA": {
-   "bollinger_lower_band_uptrend_snapback": 0.01249,
-   "idiosyncratic_lag_snapback": 0.00568,
-   "vol_scaled_weekly_drop_reversal": 0.01389,
-   "volume_capitulation_reversal": 0.0417
+   "bollinger_lower_band_uptrend_snapback": 0.01561,
+   "idiosyncratic_lag_snapback": 0.00569,
+   "volume_capitulation_reversal": 0.06255
+  },
+  "URBN": {
+   "flat_price_volume_shock_premium": 0.0015
+  },
+  "V": {
+   "flat_price_volume_shock_premium": 0.0015
+  },
+  "W": {
+   "flat_price_volume_shock_premium": 0.0015
   },
   "WMT": {
-   "bollinger_lower_band_uptrend_snapback": 0.01249,
-   "vol_scaled_weekly_drop_reversal": 0.01389
+   "bollinger_lower_band_uptrend_snapback": 0.01561
+  },
+  "XOM": {
+   "flat_price_volume_shock_premium": 0.0015
   }
  }
 }
