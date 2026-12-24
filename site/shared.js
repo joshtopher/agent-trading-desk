@@ -65,7 +65,7 @@ export const TERMS = {
   },
   backtest: {
     word: "Backtest",
-    def: "Replaying a strategy on past prices to see how it would have done. The final check uses the last 6 months, which the strategy never saw while it was built.",
+    def: "Replaying a strategy on past prices to see how it would have done. The final check uses the last 6 months. The AI never sees those prices or how ideas scored on them. Until Dec 24, 2026 it did see the scores of rejected ideas, so older strategies may look better than they are.",
     match: /\b(held-out )?backtest(s|ed)?\b|\bheld-out\b/i,
   },
   live: { word: "Live", def: "Trading now on today's prices, still with pretend money." },

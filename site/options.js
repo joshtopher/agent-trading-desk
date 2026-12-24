@@ -21,7 +21,7 @@ import {
   tone,
   usd,
   words,
-} from "./shared.js?v=20261224g";
+} from "./shared.js?v=20261224h";
 
 const RAW = "https://raw.githubusercontent.com/joshtopher/agent-trading-desk";
 const LIVE = `${RAW}/main/site/data/options/`;

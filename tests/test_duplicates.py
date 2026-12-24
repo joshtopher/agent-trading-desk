@@ -88,7 +88,7 @@ def test_strategist_sees_every_past_idea(tmp_path):
     for _ in range(2):
         pipeline.run_round(DESK, bars, propose=propose, review=review, paths=paths)
     history = pipeline.idea_history(paths)
-    assert history[0].startswith("trend (rejected at bar)")
+    assert history[0].startswith("trend (failed the final test)")
     assert history[1].startswith("trend_again (rejected at duplicate)")
     prompt = build_prompt(BRIEF, [], [], ["AAA"], history)
     assert "trend_again (rejected at duplicate)" in prompt

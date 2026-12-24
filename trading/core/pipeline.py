@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, fields
 from datetime import UTC, datetime
 from typing import Any
 
@@ -13,7 +13,7 @@ import pandas as pd
 from trading.core import duplicates
 from trading.core.desk import Desk
 from trading.core.gate import check_bar
-from trading.core.metrics import curve
+from trading.core.metrics import BacktestResult, curve
 from trading.core.paths import Paths, append_jsonl, read_jsonl
 
 
@@ -36,12 +36,38 @@ class RoundRecord:
     details: dict = field(default_factory=dict)  # facts the desk wants on the dashboard
 
 
+# ---------- what the strategist is told ----------
+#
+# The final test runs on the unseen months. The strategist learns whether an idea passed it, and
+# nothing else: with the scores it could tune new ideas to those months. So the next three
+# functions build what it reads from named fields, and leave out anything not listed here.
+
+# Checks that run before the final test, so their notes can't mention its scores.
+EARLY_STAGES = {
+    "ignored_source",
+    "overused_family",
+    "static",
+    "sandbox",
+    "contract",
+    "lookahead",
+    "duplicate",
+}
+FAILED = "failed the final test"
+TURNED_DOWN = "turned down by the reviewer"
+
+
 def leaderboard(paths: Paths) -> list[dict]:
-    live = {p.stem for p in paths.approved.glob("*.py")}
-    approved = [r for r in read_jsonl(paths.rounds) if r["approved"] and r["name"] in live]
+    """Every idea that passed, best training period first. Ones on the bench are included: which
+    of them trade now depends on the unseen months."""
+    passed = {p.stem for folder in (paths.approved, paths.benched) for p in folder.glob("*.py")}
+    approved = [r for r in read_jsonl(paths.rounds) if r["approved"] and r["name"] in passed]
     approved.sort(key=lambda r: r["train"].get("sharpe", 0), reverse=True)
-    # Only training-period numbers go back to the strategist.
-    return [{"name": r["name"], "thesis": r["thesis"], "train": r["train"]} for r in approved]
+    return [{"name": r["name"], "thesis": r["thesis"], "train": _training(r)} for r in approved]
+
+
+def _training(record: dict) -> dict:
+    train = record.get("train") or {}
+    return {f.name: train[f.name] for f in fields(BacktestResult) if f.name in train}
 
 
 HISTORY_LIMIT = 200  # newest ideas kept in the strategist's prompt
@@ -50,19 +76,17 @@ THESIS_CHARS = 140
 
 def idea_history(paths: Paths) -> list[str]:
     """One short line per strategy ever tried, newest last: name, outcome, thesis."""
-    live = {p.stem for p in paths.approved.glob("*.py")}
-    retired = {p.stem for p in paths.retired.glob("*.py")}
-    benched = {p.stem for p in paths.benched.glob("*.py")}
+    passed = {p.stem for folder in (paths.approved, paths.benched) for p in folder.glob("*.py")}
     lines = []
     for r in read_jsonl(paths.rounds):
-        if r["name"] in retired:
-            outcome = "retired"
-        elif r["name"] in benched:
-            outcome = "benched"
-        elif r["approved"] and r["name"] in live:
+        if r["name"] in passed:
             outcome = "approved"
-        else:
+        elif r["stage"] in EARLY_STAGES:
             outcome = f"rejected at {r['stage']}"
+        elif r["stage"] == "review" and not r["approved"]:
+            outcome = TURNED_DOWN
+        else:  # including approved ones that failed it later and were retired
+            outcome = FAILED
         thesis = " ".join(r.get("thesis", "").split())[:THESIS_CHARS]
         lines.append(f"{r['name']} ({outcome}): {thesis}")
     return lines[-HISTORY_LIMIT:]
@@ -125,10 +149,18 @@ def family_counts(paths: Paths) -> tuple[dict[str, int], list[str]]:
 
 
 def recent_rejections(paths: Paths) -> list[dict]:
-    return [
-        {"name": r["name"], "stage": r["stage"], "reason": r["reason"], "notes": r["notes"]}
-        for r in read_jsonl(paths.rejections)
-    ]
+    """Rejected ideas, oldest first. Past the early checks there are no notes, since those quote
+    the final test's scores. The idea's training period results are given instead."""
+    out = []
+    for r in read_jsonl(paths.rejections):
+        if r["stage"] in EARLY_STAGES:
+            told = {"stage": r["stage"], "reason": r["reason"], "notes": r["notes"]}
+        elif r["stage"] == "review":
+            told = {"stage": TURNED_DOWN, "reason": r["reason"], "train": _training(r)}
+        else:
+            told = {"stage": FAILED, "reason": "the final test", "train": _training(r)}
+        out.append({"name": r["name"], **told})
+    return out
 
 
 def _unique_name(name: str, paths: Paths) -> str:

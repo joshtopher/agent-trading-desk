@@ -31,7 +31,8 @@ minute, when to hold it. The desk picks the real contracts.
 - A strategy decides on one minute's prices and trades at the next minute's, using only contracts
   that traded the day before.
 - It buys above and sells below the last trade, and pays fees, so results aren't too rosy.
-- The last 6 months are kept unseen, and a strategy has to beat just owning the stocks there.
+- The last 6 months are kept unseen, and a strategy has to beat just owning the stocks there. The
+  agent that writes strategies is told only whether an idea passed, not its score.
 - After a position loses money, that stock is off limits for 30 days (the wash sale rule).
 
 What it leaves out: past prices are trades, not the exact buying and selling prices, so costs are

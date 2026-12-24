@@ -30,8 +30,8 @@ import {
   tone,
   usd,
   words,
-} from "./shared.js?v=20261224g";
-import { optionsPage, optionsStrategy } from "./options.js?v=20261224g";
+} from "./shared.js?v=20261224h";
+import { optionsPage, optionsStrategy } from "./options.js?v=20261224h";
 
 const main = document.getElementById("main");
 const LIVE_DATA = "https://raw.githubusercontent.com/joshtopher/agent-trading-desk/main/site/data/stocks/";
