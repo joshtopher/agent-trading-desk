@@ -1,0 +1,681 @@
+{
+ "random_2": {
+  "bollinger_lower_band_uptrend_snapback": {
+   "score": -0.899,
+   "edge": -0.77,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "down_streak_reversal": {
+   "score": -1.299,
+   "edge": -2.22,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "fed_calm_five_day_low_rebound": {
+   "score": -1.526,
+   "edge": -3.43,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "flat_price_volume_shock_premium": {
+   "score": -0.339,
+   "edge": -0.94,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "idiosyncratic_lag_snapback": {
+   "score": -1.113,
+   "edge": -1.1,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": true
+  },
+  "market_ten_day_low_rebound": {
+   "score": -1.267,
+   "edge": -1.12,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "vol_scaled_weekly_drop_reversal": {
+   "score": -1.074,
+   "edge": -1.33,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "volume_capitulation_reversal": {
+   "score": -0.991,
+   "edge": -1.17,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "fifteen_day_low_uptrend_bounce": {
+   "score": -1.02,
+   "edge": -1.47,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "gap_down_uptrend_reversal": {
+   "score": -1.06,
+   "edge": -1.49,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "intraday_selloff_uptrend_rebound": {
+   "score": -1.798,
+   "edge": -2.59,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "market_bollinger_stretch_rebound": {
+   "score": -1.724,
+   "edge": -1.35,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "prior_low_break_uptrend_snapback": {
+   "score": -0.856,
+   "edge": -1.35,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "rsi2_pullback_uptrend": {
+   "score": -0.831,
+   "edge": -1.44,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "turn_of_month_uptrend": {
+   "score": -1.834,
+   "edge": -2.37,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "shock_day_low_uptrend_bounce": {
+   "score": -1.299,
+   "edge": -1.65,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "ten_day_low_calm_uptrend": {
+   "score": -1.061,
+   "edge": -1.5,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "wide_range_down_bar_rebound": {
+   "score": -1.251,
+   "edge": -1.19,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "atr_pullback_to_mean": {
+   "score": -0.839,
+   "edge": -0.79,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "attention_fade_uptrend_hold": {
+   "score": -1.143,
+   "edge": -0.98,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "attention_stress_trend_hold": {
+   "score": -0.399,
+   "edge": 0.28,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "calm_bull_market_regime_hold": {
+   "score": -0.952,
+   "edge": -0.64,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "congress_buy_cluster_trend_hold": {
+   "score": -1.251,
+   "edge": -1.12,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "congress_buy_filing_dip_entry": {
+   "score": -1.065,
+   "edge": -1.77,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "congress_buy_laggard_rebound": {
+   "score": -1.128,
+   "edge": -1.38,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": true
+  },
+  "congress_calm_seven_day_low_bounce": {
+   "score": -0.954,
+   "edge": -1.52,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "congress_sell_filtered_dip_buy": {
+   "score": -1.074,
+   "edge": -1.65,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "congress_unsold_zscore_dip": {
+   "score": -0.71,
+   "edge": -0.69,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "deep_pullback_rising_trend": {
+   "score": -0.705,
+   "edge": -0.77,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "donchian_breakout_chandelier": {
+   "score": -0.949,
+   "edge": -1.12,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "dry_volume_attention_dip": {
+   "stage": "sandbox"
+  },
+  "failed_breakdown_spring": {
+   "score": -0.724,
+   "edge": -0.67,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "fed_calm_two_day_flush_bounce": {
+   "score": -1.051,
+   "edge": -1.61,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "fed_easing_bias_dip_snapback": {
+   "score": -0.654,
+   "edge": -0.44,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "fed_odds_calm_bollinger_dip": {
+   "score": -0.875,
+   "edge": -0.76,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "fed_odds_dovish_trend_hold": {
+   "score": -0.518,
+   "edge": 0.28,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "fed_odds_shock_regime_hold": {
+   "score": -0.813,
+   "edge": -0.32,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": true
+  },
+  "fed_uncertainty_scaled_trend": {
+   "score": -0.75,
+   "edge": -0.51,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "fresh_base_breakout_failstop": {
+   "score": -0.953,
+   "edge": -1.38,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "gap_up_volume_drift": {
+   "score": -1.473,
+   "edge": -2.0,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "graded_zscore_dip_sizing": {
+   "score": -1.07,
+   "edge": -1.14,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": true
+  },
+  "halloween_season_uptrend": {
+   "score": -0.694,
+   "edge": 0.55,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "ibs_close_low_uptrend_bounce": {
+   "score": -1.111,
+   "edge": -1.29,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "ibs_reversal_uptrend": {
+   "score": -0.892,
+   "edge": -0.75,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "laggard_to_leader_rank_surge": {
+   "score": -0.389,
+   "edge": -0.24,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": true
+  },
+  "leader_eight_day_low_congress_veto": {
+   "score": -0.939,
+   "edge": -1.73,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "leader_laggard_rank_rebound": {
+   "score": -0.53,
+   "edge": 0.21,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "leader_rsi14_oversold_hold": {
+   "score": -0.824,
+   "edge": -0.71,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "lottery_spike_avoidance": {
+   "score": -0.001,
+   "edge": 0.76,
+   "rules": false,
+   "luck": false,
+   "check": true,
+   "exam": false
+  },
+  "lower_highs_lows_exhaustion": {
+   "stage": "sandbox"
+  },
+  "market_bull_congress_selling_exit": {
+   "score": -0.744,
+   "edge": -0.61,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "market_five_day_low_fed_calm_rebound": {
+   "score": -1.173,
+   "edge": -0.51,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": true
+  },
+  "market_selloff_uptrend_rebound": {
+   "score": -0.836,
+   "edge": -0.71,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "market_vol_peak_rolloff": {
+   "score": -1.653,
+   "edge": -1.68,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "momentum_stock_seven_day_low": {
+   "score": -0.992,
+   "edge": -1.04,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "monthly_loser_uptrend_reversal": {
+   "score": -1.04,
+   "edge": -1.07,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "monthly_tsmom_vol_tier": {
+   "score": -0.367,
+   "edge": -0.1,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "near_high_momentum_hold": {
+   "score": -0.73,
+   "edge": -0.67,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "newsless_bollinger_dip_snapback": {
+   "stage": "sandbox"
+  },
+  "nr7_uptrend_squeeze_hold": {
+   "score": -0.628,
+   "edge": -0.02,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "obv_accumulation_uptrend_hold": {
+   "score": -0.527,
+   "edge": -0.16,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "opex_week_uptrend": {
+   "score": -0.969,
+   "edge": -0.64,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": true
+  },
+  "overnight_sold_day_bought_hold": {
+   "score": -0.687,
+   "edge": -1.03,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "panic_spike_first_up_day": {
+   "score": -1.366,
+   "edge": -1.92,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "pre_holiday_drift_uptrend": {
+   "score": -1.618,
+   "edge": -2.23,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": true
+  },
+  "pullback_reclaim_breakout": {
+   "score": -1.194,
+   "edge": -1.43,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": true
+  },
+  "quiet_attention_flush_rebound": {
+   "stage": "sandbox"
+  },
+  "quiet_attention_uptrend_hold": {
+   "stage": "sandbox"
+  },
+  "quiet_drawdown_turn_up_bounce": {
+   "stage": "sandbox"
+  },
+  "quiet_volume_pullback": {
+   "score": -0.908,
+   "edge": -1.26,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "relative_ratio_low_leader_rebound": {
+   "score": -1.121,
+   "edge": -1.27,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "relative_strength_line_uptrend": {
+   "score": -0.829,
+   "edge": -0.88,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "rising_50d_support_retest": {
+   "score": -0.862,
+   "edge": -1.5,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "same_season_relative_return": {
+   "score": -0.732,
+   "edge": -0.69,
+   "rules": true,
+   "luck": false,
+   "check": true,
+   "exam": false
+  },
+  "selloff_day_resilience_hold": {
+   "score": -1.44,
+   "edge": -1.26,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "sharp_drop_fed_hike_calm_bounce": {
+   "score": -1.019,
+   "edge": -0.75,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "shock_exit_trend_hold": {
+   "score": -0.441,
+   "edge": 0.18,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "smooth_path_momentum_hold": {
+   "score": -0.994,
+   "edge": -0.89,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": true
+  },
+  "stochastic_washout_uptrend": {
+   "score": -0.941,
+   "edge": -1.32,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "stress_exit_trend_hold": {
+   "stage": "sandbox"
+  },
+  "trend_hysteresis_vol_tier": {
+   "score": -0.337,
+   "edge": 0.45,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "trend_vol_target": {
+   "score": -0.465,
+   "edge": 0.12,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": true
+  },
+  "turn_of_month_trend": {
+   "score": -1.514,
+   "edge": -1.57,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "twenty_day_high_congress_calm_hold": {
+   "score": -0.532,
+   "edge": -0.12,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "vol_compression_trend_hold": {
+   "score": -0.863,
+   "edge": -0.13,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": true
+  },
+  "weak_monday_midweek_rebound": {
+   "score": -1.88,
+   "edge": -2.1,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": true
+  },
+  "wiki_attention_confirmed_breakout": {
+   "score": -0.666,
+   "edge": -0.19,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "wiki_attention_spike_dip_rebound": {
+   "score": -1.337,
+   "edge": -1.99,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  },
+  "xs_momentum_market_regime": {
+   "score": -0.996,
+   "edge": -1.28,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": false
+  }
+ }
+}
