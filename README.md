@@ -14,6 +14,8 @@ code has checked it.
 - **Checks:** a sandbox, a test that catches peeking at future prices, a copy check, and a
   backtest on months the agents never saw, all following the wash sale rule.
 - **Daily loop:** new ideas, a recheck of every strategy, the best 8 kept, paper orders sent.
+- **Two desks:** one trades stocks once a day. A new one tests options strategies on real past
+  prices and is built to trade all day.
 - **Built with:** Python, Claude Code, Alpaca (a broker with a fake-money account), GitHub
   Actions and Pages, and my own libraries
   [agent-toolkit](https://github.com/joshtopher/agent-toolkit) and
@@ -203,6 +205,25 @@ Paper account: $99,924.66 (-0.1% since the first run).
 - wide_range_down_bar_rebound, 2026-12-20: re-test: reviewer said no: no_edge
 <!-- live:end -->
 
+## The options desk (new)
+
+An option is a contract to buy or sell 100 shares of a stock at a set price until a set date. This
+desk uses the same agents, checks and roster to trade them, in its own paper account. More in
+[`trading/options`](trading/options/README.md).
+
+- **Tested on real prices:** every idea is replayed minute by minute on real option prices since
+  February 2024, with trading costs.
+- **Two loops:** the agents invent and test strategies once a day on GitHub. A small program of
+  plain code runs the approved ones every minute.
+- **Practice first:** it sends no orders until it's switched on.
+
+<!-- options-results:start -->
+No rounds yet.
+<!-- options-results:end -->
+
+<!-- options-live:start -->
+<!-- options-live:end -->
+
 ## Data beyond prices
 
 Strategies can also use outside data. My
@@ -222,10 +243,12 @@ source only runs once it's listed in `sources.toml`.
 ```
 trading/core/      shared by every desk: AI rounds, checks, roster, sleeves, wash sale rule, broker
 trading/stocks/    the stock desk: daily prices, backtest, strategies, orders
-runs/stocks/       its logs and results
-evals/stocks/      its agent tests
+trading/options/   the options desk: minute prices, option contracts, the all-day program
+runs/              logs and results, one folder per desk
+evals/             agent tests, one folder per desk
 site/              the dashboard
 live-prices/       the small service that gives the dashboard live prices
+server/            sets up the server for the options desk
 ```
 
 `trading/core` knows nothing about any one desk, and desks can't import each other. A test

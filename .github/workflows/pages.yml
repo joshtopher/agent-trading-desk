@@ -10,7 +10,7 @@ on:
     branches: [main]
     paths: ["site/**", ".github/workflows/pages.yml"]
   workflow_run:
-    workflows: ["live loop", "retest"]
+    workflows: ["live loop", "retest", "options daily"]
     types: [completed]
   workflow_dispatch:
 
