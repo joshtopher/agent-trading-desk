@@ -127,6 +127,20 @@ main > section + section { margin-top: var(--s7); }
 .spots-n { font: 800 5.5rem/0.8 var(--display); color: var(--accent); }
 .spots-of { font: 600 1.25rem/1.1 var(--display); max-width: 5.5em; color: var(--ink); }
 
+/* ---------- the account next to the market ---------- */
+
+.versus {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: var(--s4) var(--s5);
+  list-style: none;
+  margin: 0 0 var(--s4);
+  padding: 0;
+}
+.versus li { display: flex; flex-direction: column; gap: var(--s1); border-top: 4px solid var(--c); padding-top: var(--s3); }
+.versus-name { font-weight: 600; }
+.versus-n { font: 800 2.5rem/1 var(--display); }
+
 /* ---------- roster graph ---------- */
 
 .roster-graph { margin-top: var(--s6) !important; }
@@ -501,6 +515,9 @@ th[aria-sort="descending"], th[aria-sort="ascending"] { color: var(--ink); }
   .seg-name { -webkit-line-clamp: 1; }
   .seg-figs { margin-left: auto; font-size: 1.125rem; }
   .field input { width: 100%; }
+  .versus { grid-template-columns: 1fr; gap: var(--s3); }
+  .versus li { display: grid; grid-template-columns: 1fr auto; align-items: baseline; }
+  .versus-n { font-size: 1.75rem; }
   .fields { width: 100%; }
   .fields .field { flex: 1 1 10rem; }
   .spots-n { font-size: 4rem; }

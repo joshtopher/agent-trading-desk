@@ -80,6 +80,16 @@ export const TERMS = {
   rejected: { word: "Rejected", def: "Never made the roster." },
   cash: { word: "Cash reserve", def: "Money not given to any strategy." },
   family: { word: "Family", def: "The kind of idea behind a strategy, like buying after a drop." },
+  sp500: {
+    word: "S&P 500",
+    def: "The 500 biggest US companies, counted together. When people say 'the market is up', they usually mean this.",
+    match: /\bS&P 500\b/,
+  },
+  nasdaq: {
+    word: "Nasdaq 100",
+    def: "The 100 biggest companies on the Nasdaq stock exchange, mostly tech like Apple, Microsoft and Nvidia. It moves more than the S&P 500.",
+    match: /\bNasdaq( 100)?\b/i,
+  },
   spy: {
     word: "SPY",
     def: "A fund that holds the 500 biggest US companies. People use it to mean 'the whole market'.",
@@ -561,7 +571,7 @@ export const SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#
 
 // Several return series on one axis, with a legend, a crosshair that lists every value at a date,
 // and a table view.
-export function multiChart({ series, label }) {
+export function multiChart({ series, label, digits = 1, legend: showLegend = true }) {
   const dates = [...new Set(series.flatMap((x) => x.dates))].sort();
   const at = series.map((x) => new Map(x.dates.map((d, i) => [d, x.values[i]])));
   const all = series.flatMap((x) => x.values);
@@ -583,7 +593,7 @@ export function multiChart({ series, label }) {
     class: "chart",
     role: "img",
     "aria-label": `${label}, ${day(dates[0])} to ${day(dates.at(-1))}. ${series
-      .map((x) => `${x.name} ${pct(x.values.at(-1))}`)
+      .map((x) => `${x.name} ${pct(x.values.at(-1), digits)}`)
       .join(", ")}`,
   });
   for (let k = 0; y0 + k * step <= y1 + step / 2; k++) {
@@ -645,7 +655,7 @@ export function multiChart({ series, label }) {
     tip.replaceChildren(
       h("span", { class: "tip-date" }, `${day(dates[i])}${anyBack ? ", backtest" : ""}`),
       ...rows.map(([ser, v]) =>
-        h("span", { class: "tip-row" }, h("i", { class: "key-line", style: `--c:${ser.color}` }), h("span", {}, ser.name), h("strong", {}, pct(v))),
+        h("span", { class: "tip-row" }, h("i", { class: "key-line", style: `--c:${ser.color}` }), h("span", {}, ser.name), h("strong", {}, pct(v, digits))),
       ),
     );
     tip.hidden = false;
@@ -664,7 +674,7 @@ export function multiChart({ series, label }) {
     if (k !== null) svg.append(paths[k]), svg.append(cross, hit);
   };
   const legend =
-    series.length > 1
+    showLegend && series.length > 1
       ? h(
           "ul",
           { class: "legend" },

@@ -25,7 +25,8 @@ from pathlib import Path
 
 from trading.core import alpaca_paper, pipeline, sources
 from trading.core.daily import live_markdown, recheck_and_fund
-from trading.core.history import build_history
+from trading.core.history import account_by_day, build_history
+from trading.core.market import market_lines
 from trading.core.paths import Paths
 from trading.core.roster import ROSTER_CAP
 from trading.core.rounds import claude_ready, run_rounds, update_readme, warn
@@ -130,8 +131,17 @@ def main(argv=None) -> int:
     plan_orders.main(order_args)
 
     # Dashboard data
+    market = [] if args.synthetic else market_lines([a["date"] for a in account_by_day(paths)])
     data = build_history(
-        DESK, bars, checks, roster, ledger, paths, roster_cap=args.roster_cap, now=now
+        DESK,
+        bars,
+        checks,
+        roster,
+        ledger,
+        paths,
+        roster_cap=args.roster_cap,
+        now=now,
+        market=market,
     )
     print(f"\nDashboard data: {len(data['strategies'])} strategies written to {paths.site}")
     report = wash_sale_report(read_orders(paths.orders))

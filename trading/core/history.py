@@ -2,6 +2,7 @@
 
 The live loop calls build_history() each run. It writes:
 - site/data/<desk>/strategies.json: one row per strategy, plus the paper account's value over time
+  and what the market did on the same days (market.py)
 - site/data/<desk>/curves/<name>.json: that strategy's performance curves
 
 Performance is the % return of a strategy's own signals (fees and slippage included), so
@@ -199,11 +200,10 @@ def _note_status(row: dict, now: datetime) -> None:
     history.append({"date": day or now.date().isoformat(), "status": status})
 
 
-def _latest_by_date(rows: list[dict]) -> dict[str, dict]:
-    out = {}
-    for r in rows:
-        out[_iso(r["ts"])] = r
-    return out
+def account_by_day(paths: Paths) -> list[dict]:
+    """The account's value at its last check on each New York day."""
+    days = {_ny_date(r["ts"]): r["equity"] for r in read_jsonl(paths.equity_log)}
+    return [{"date": day, "equity": equity} for day, equity in sorted(days.items())]
 
 
 def build_history(
@@ -217,6 +217,7 @@ def build_history(
     out_dir: Path | None = None,
     roster_cap: int | None = None,
     now: datetime | None = None,
+    market: list[dict] | None = None,
 ) -> dict:
     paths = paths or Paths(desk=desk.name)
     out = out_dir or paths.site
@@ -239,8 +240,6 @@ def build_history(
         first_round.setdefault(c.name, {"name": c.name, "ts": "", "thesis": ""})
 
     shares = ledger.shares()
-    equity_rows = read_jsonl(paths.equity_log)
-    equity_by_day = _latest_by_date(equity_rows)
     checked = {c.name: c for c in checks if not c.retired}
     retired_now = {c.name for c in checks if c.retired}
 
@@ -328,12 +327,12 @@ def build_history(
 
     apply_real_results(out, paths, rows)
 
-    account = [{"date": day, "equity": rec["equity"]} for day, rec in sorted(equity_by_day.items())]
     history = {
         "updated": now.isoformat(timespec="seconds"),
         "roster_cap": roster_cap,
         "reserve_usd": _round(ledger.reserve, 2),
-        "account": account,
+        "account": account_by_day(paths),
+        "market": market or [],
         "strategies": rows,
     }
     old_file.write_text(json.dumps(history, indent=1) + "\n", encoding="utf-8")

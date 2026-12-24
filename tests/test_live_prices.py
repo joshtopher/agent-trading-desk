@@ -17,6 +17,8 @@ globalThis.fetch = async (url, opts) => {
   calls.push({ url, method: opts.method, key: opts.headers["APCA-API-KEY-ID"] });
   const body = url.endsWith("/account")
     ? { equity: "100", last_equity: "99", cash: "10" }
+    : url.includes("/trades/latest")
+    ? { trades: { SPY: { p: 700.5 }, QQQ: { p: 610 } } }
     : [{ symbol: "SPY", qty: "1", avg_entry_price: "5", current_price: "6",
          market_value: "6", cost_basis: "5", unrealized_pl: "1", unrealized_plpc: "0.2" }];
   return { ok: true, json: async () => body };
@@ -53,13 +55,15 @@ def test_worker_only_reads_and_keeps_desks_apart(tmp_path):
     out = json.loads(run.stdout)
     assert out["stocks"]["status"] == 200
     assert json.loads(out["stocks"]["body"])["positions"][0]["current_price"] == 6
+    assert json.loads(out["stocks"]["body"])["market"] == {"SPY": 700.5, "QQQ": 610}
     assert "key" not in out["stocks"]["body"]
     assert out["noKeys"]["status"] == 503
     assert out["options"]["status"] == 200
     assert out["badDesk"]["status"] == 404 and out["post"]["status"] == 405
     assert {c["method"] for c in out["calls"]} == {"GET"}
-    assert [c["key"] for c in out["calls"]] == ["stock-key"] * 2 + ["option-key"] * 2
-    assert all(c["url"].startswith("https://paper-api.alpaca.markets/v2/") for c in out["calls"])
+    assert [c["key"] for c in out["calls"]] == ["stock-key"] * 3 + ["option-key"] * 3
+    read = ("https://paper-api.alpaca.markets/v2/", "https://data.alpaca.markets/v2/stocks/trades/")
+    assert all(c["url"].startswith(read) for c in out["calls"])
 
 
 def test_dashboard_reads_the_address_the_deploy_writes():

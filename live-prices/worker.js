@@ -1,8 +1,8 @@
 // Live prices for the dashboard: a Cloudflare Worker that reads the Alpaca PAPER accounts.
 //
 // The Alpaca keys live here as the Worker's secrets, so they never reach the public page. This
-// code only ever sends GET /v2/account and GET /v2/positions to the paper API: it can't place,
-// change or cancel orders.
+// code only ever sends GET /v2/account and GET /v2/positions to the paper API, and reads the
+// newest price of two funds that follow the market: it can't place, change or cancel orders.
 //
 // GET /account answers for the stock desk, GET /account?desk=options for the options desk (its
 // own paper account and keys). The answer has the same shape as site/data/account.json (no
@@ -10,6 +10,7 @@
 // seconds, so a busy page can't hit Alpaca's rate limit.
 
 const ALPACA = "https://paper-api.alpaca.markets";
+const MARKET = "https://data.alpaca.markets/v2/stocks/trades/latest?symbols=SPY,QQQ&feed=iex";
 const ALLOWED_ORIGINS = ["https://joshtopher.github.io", "http://localhost:8000"];
 const REUSE_MS = 15_000;
 
@@ -26,22 +27,23 @@ const num = (x, n = 4) => {
   return Number.isFinite(v) ? Number(v.toFixed(n)) : null;
 };
 
-async function alpaca(keys, path) {
-  const res = await fetch(`${ALPACA}${path}`, {
+async function get(keys, url) {
+  const res = await fetch(url, {
     method: "GET",
     headers: {
       "APCA-API-KEY-ID": keys.key,
       "APCA-API-SECRET-KEY": keys.secret,
     },
   });
-  if (!res.ok) throw new Error(`Alpaca answered ${res.status} for ${path}`);
+  if (!res.ok) throw new Error(`Alpaca answered ${res.status} for ${new URL(url).pathname}`);
   return res.json();
 }
 
 async function snapshot(keys) {
-  const [account, positions] = await Promise.all([
-    alpaca(keys, "/v2/account"),
-    alpaca(keys, "/v2/positions"),
+  const [account, positions, market] = await Promise.all([
+    get(keys, `${ALPACA}/v2/account`),
+    get(keys, `${ALPACA}/v2/positions`),
+    get(keys, MARKET).catch(() => null), // the page works without it
   ]);
   return {
     updated: new Date().toISOString().replace(/\.\d+Z$/, "+00:00"),
@@ -49,6 +51,9 @@ async function snapshot(keys) {
     equity: num(account.equity, 2),
     last_equity: num(account.last_equity, 2),
     cash: num(account.cash, 2),
+    market: market?.trades
+      ? Object.fromEntries(Object.entries(market.trades).map(([fund, t]) => [fund, num(t.p)]))
+      : null,
     positions: positions
       .map((p) => ({
         symbol: p.symbol,

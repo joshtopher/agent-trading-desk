@@ -28,7 +28,7 @@ ROW_FIELDS = {
     "curves",
 }
 LIVE_FIELDS = {"sleeve_usd", "sleeve_profit_usd", "sharpe_today", "end"}
-TOP_FIELDS = {"updated", "roster_cap", "reserve_usd", "account", "strategies"}
+TOP_FIELDS = {"updated", "roster_cap", "reserve_usd", "account", "market", "strategies"}
 
 
 def test_site_files_point_at_the_data():
@@ -140,3 +140,36 @@ def test_real_results_split_by_who_bought_and_make_a_curve():
     ]
     c = real_curves(log, {"a": 12_500}, {"a": "2026-12-19"})["a"]
     assert c["dates"] == ["2026-12-19", "2026-12-21"] and c["equity"] == [1.0, 1.002]
+
+
+def test_the_market_is_compared_on_the_accounts_days(tmp_path):
+    from datetime import UTC, datetime
+
+    import pandas as pd
+
+    from trading.core import market
+    from trading.core.history import account_by_day
+    from trading.core.paths import append_jsonl
+
+    paths = Paths(tmp_path)
+    for ts, equity in (
+        ("2026-12-20T03:00:00+00:00", 100.0),  # Saturday night in New York
+        ("2026-12-21T23:00:00+00:00", 101.0),
+        ("2026-12-22T03:00:00+00:00", 102.0),  # still Monday evening in New York
+    ):
+        append_jsonl(paths.equity_log, {"ts": ts, "equity": equity})
+    account = account_by_day(paths)
+    assert account == [
+        {"date": "2026-12-19", "equity": 100.0},
+        {"date": "2026-12-21", "equity": 102.0},
+    ]
+
+    days = pd.to_datetime(["2026-12-17", "2026-12-18", "2026-12-21", "2026-12-22"])
+    closes = pd.Series([90.0, 100.0, 110.0, 120.0], index=days)
+    # While the market is open on the 22nd, that day doesn't count yet.
+    done = market.finished_days(closes, datetime(2026, 12, 22, 18, tzinfo=UTC))
+    assert done.index[-1] == days[2]
+    [line] = market.lines([a["date"] for a in account], {"SPY": done})
+    assert line == {"fund": "SPY", "name": "S&P 500", "closes": [100.0, 110.0]}
+    late = pd.Series([1.0], index=days[-1:])  # no price for the first day: leave it out
+    assert market.lines([a["date"] for a in account], {"SPY": late}) == []
