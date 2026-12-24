@@ -38,6 +38,7 @@ from trading.core.desk import Desk
 from trading.core.metrics import curve
 from trading.core.paths import Paths, read_jsonl
 from trading.core.pipeline import family_of
+from trading.core.realized import by_strategy
 from trading.core.recheck import Check, load_state
 from trading.core.roster import FILLING, GRANDFATHERED, Roster
 
@@ -110,14 +111,21 @@ def real_results(account: dict, owners: dict, wants: dict[str, dict[str, float]]
     return out
 
 
-def real_curves(log: list[dict], budgets: dict[str, float], starts: dict[str, str]) -> dict:
+def real_curves(
+    log: list[dict],
+    budgets: dict[str, float],
+    starts: dict[str, str],
+    sold: list[dict] = (),
+) -> dict:
     """{name: curve} from the real results log: 1 + profit / the money the strategy was given.
 
+    The log has the profit on stocks still owned; `sold` adds what earlier sales made or lost.
     One point per day (the day's last record), starting at 1.0 on the day it joined.
     """
     by_name: dict[str, dict[str, float]] = {}
     for rec in log:
-        by_name.setdefault(rec["strategy"], {})[rec["date"]] = rec["profit"]
+        name, day = rec["strategy"], rec["date"]
+        by_name.setdefault(name, {})[day] = rec["profit"] + sold_profit(sold, name, starts, day)
     out = {}
     for name, days in by_name.items():
         budget = budgets.get(name)
@@ -134,6 +142,14 @@ def real_curves(log: list[dict], budgets: dict[str, float], starts: dict[str, st
             "source": "paper account",
         }
     return out
+
+
+def sold_profit(sold: list[dict], name: str, starts: dict, day: str = "9999") -> float:
+    """What a strategy made or lost on stocks it sold, from the day it joined through `day`."""
+    since = starts.get(name) or ""
+    return sum(
+        x["profit"] for x in sold if x["strategy"] == name and since <= _ny_date(x["ts"]) <= day
+    )
 
 
 def record_real_results(out: Path, paths: Paths, rows: list[dict]) -> dict:
@@ -163,7 +179,10 @@ def record_real_results(out: Path, paths: Paths, rows: list[dict]) -> dict:
         r["name"]: (r.get("sleeve_usd") or 0) - (r.get("sleeve_profit_usd") or 0) for r in roster
     }
     starts = {r["name"]: r.get("start") for r in roster}
-    return real_curves(log, budgets, starts)
+    sold = by_strategy(sorted(read_jsonl(paths.fills), key=lambda f: f["ts"]), paths)
+    for r in roster:
+        r["sold_profit_usd"] = round(sold_profit(sold, r["name"], starts), 2)
+    return real_curves(log, budgets, starts, sold)
 
 
 def apply_real_results(out: Path, paths: Paths, rows: list[dict]) -> None:

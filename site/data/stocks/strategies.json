@@ -200,7 +200,7 @@
    "status": "live",
    "start": "2026-12-19",
    "end": null,
-   "gain_pct": -0.013,
+   "gain_pct": -0.0169,
    "gain_source": "live",
    "weight": 0.125,
    "sleeve_usd": 12491.59,
@@ -241,7 +241,8 @@
      "entry_price": 399.0,
      "gain_pct": 0.0
     }
-   ]
+   ],
+   "sold_profit_usd": -48.87
   },
   {
    "name": "ten_day_low_calm_uptrend",
@@ -289,7 +290,7 @@
    "start": "2026-12-19",
    "end": null,
    "weight": 0.125,
-   "gain_pct": -0.0018,
+   "gain_pct": 0.0038,
    "gain_source": "live",
    "family": "dip_buying",
    "notes": "no_edge: held-out Sharpe 0.31 is not above buy-and-hold's 0.56",
@@ -337,7 +338,8 @@
      "entry_price": 611.3,
      "gain_pct": 0.0024
     }
-   ]
+   ],
+   "sold_profit_usd": 69.37
   },
   {
    "name": "gap_down_uptrend_reversal",
@@ -497,7 +499,7 @@
    "start": "2026-12-19",
    "end": null,
    "weight": 0.125,
-   "gain_pct": 0.005,
+   "gain_pct": 0.0041,
    "gain_source": "live",
    "family": "dip_buying",
    "notes": "No lookahead found: every input is a trailing window, and the exits use only same-day data. The training period shows no edge: a -0.8% return and a Sharpe of -0.02 over 1,483 days and 256 trades. The held-out Sharpe of 3.1 comes from only 40 trades in 126 days, which is most likely luck, and the held-out return still trails buy-and-hold (4.3% vs 4.5%). Show a positive result after costs over the full training window before resubmitting, without retuning the 1.5-sigma, 60-day or 10-day settings to get there.",
@@ -531,7 +533,8 @@
      "entry_price": 105.08,
      "gain_pct": 0.0225
     }
-   ]
+   ],
+   "sold_profit_usd": -11.13
   },
   {
    "name": "vol_compression_trend_hold",
@@ -850,7 +853,7 @@
    "status": "live",
    "start": "2026-12-20",
    "end": null,
-   "gain_pct": 0.0004,
+   "gain_pct": -0.0006,
    "gain_source": "live",
    "weight": 0.1249,
    "sleeve_usd": 12476.83,
@@ -901,7 +904,8 @@
      "entry_price": 1326.23,
      "gain_pct": 0.0019
     }
-   ]
+   ],
+   "sold_profit_usd": -12.86
   },
   {
    "name": "failed_breakdown_spring",
@@ -1438,7 +1442,7 @@
    "start": "2026-12-20",
    "end": null,
    "weight": 0.1252,
-   "gain_pct": 0.0027,
+   "gain_pct": 0.0016,
    "gain_source": "live",
    "family": "other",
    "notes": "The code has no lookahead; all windows are trailing. But training shows no edge (0.8% return, Sharpe 0.06 over 353 trades), so costs likely erase any gain. The held-out Sharpe of 2.5 rests on 41 trades in 126 days and its return is below buy-and-hold (3.3% vs 4.5%). Rework the snapback idea until it shows a positive edge in training.",
@@ -1672,7 +1676,8 @@
      "entry_price": 611.3,
      "gain_pct": 0.0024
     }
-   ]
+   ],
+   "sold_profit_usd": -13.45
   },
   {
    "name": "pullback_reclaim_breakout",
@@ -1959,7 +1964,8 @@
      "entry_price": 160.42,
      "gain_pct": 0.0009
     }
-   ]
+   ],
+   "sold_profit_usd": 0
   },
   {
    "name": "fifteen_day_low_uptrend_bounce",
@@ -2266,7 +2272,8 @@
    "sleeve_profit_usd": 0.0,
    "sharpe_today": 1.08,
    "sleeve_opened": "2026-12-20",
-   "positions": []
+   "positions": [],
+   "sold_profit_usd": 0
   },
   {
    "name": "congress_buy_filing_dip_entry",
@@ -3100,7 +3107,8 @@
    "curves": [
     "live",
     "backtest"
-   ]
+   ],
+   "sold_profit_usd": 0
   },
   {
    "name": "same_season_relative_return",

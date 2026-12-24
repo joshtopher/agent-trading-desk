@@ -43,7 +43,11 @@ def test_site_files_point_at_the_data():
     assert "site/data/stocks/" in app and "strategies.json" in app and "curves/" in app
     # Every field the site reads from a row must be one the live loop writes.
     used = set(re.findall(r"\b(?:row|r)\.([a-z_]+)", app))
-    known = ROW_FIELDS | LIVE_FIELDS | {"stage", "reason", "notes", "probation_until", "positions"}
+    known = (
+        ROW_FIELDS
+        | LIVE_FIELDS
+        | {"stage", "reason", "notes", "probation_until", "positions", "sold_profit_usd"}
+    )
     assert used <= known | {"length"}, used - known
 
 
@@ -173,3 +177,38 @@ def test_the_market_is_compared_on_the_accounts_days(tmp_path):
     assert line == {"fund": "SPY", "name": "S&P 500", "closes": [100.0, 110.0]}
     late = pd.Series([1.0], index=days[-1:])  # no price for the first day: leave it out
     assert market.lines([a["date"] for a in account], {"SPY": late}) == []
+
+
+def test_a_sale_is_credited_to_the_strategies_that_let_go(tmp_path):
+    from trading.core import realized
+    from trading.core.history import real_curves, sold_profit
+    from trading.core.paths import append_jsonl
+
+    paths = Paths(tmp_path)
+    plans = [
+        ("p1", "2026-12-21T02:00:00+00:00", {"a": {"HLT": 0.02}, "b": {"HLT": 0.02}}),
+        ("p2", "2026-12-22T02:00:00+00:00", {"a": {}, "b": {"HLT": 0.02}}),  # a lets go
+        ("p3", "2026-12-23T02:00:00+00:00", {"a": {}, "b": {}}),  # then b does
+    ]
+    for plan, ts, targets in plans:
+        append_jsonl(paths.sent_plans, {"plan": plan, "ts": ts})
+        realized.save_targets({"created": plan, "strategy_targets": targets}, paths)
+        realized.save_targets({"created": plan, "strategy_targets": targets}, paths)  # only once
+    assert len(paths.plan_targets.read_text().splitlines()) == 3
+
+    def trade(ts, side, qty, price):
+        return {"ts": ts, "symbol": "HLT", "side": side, "qty": qty, "price": price}
+
+    fills = [
+        trade("2026-12-21T14:30:00Z", "buy", 5, 90),
+        trade("2026-12-21T14:31:00Z", "buy", 5, 110),  # 100 on average
+        trade("2026-12-22T14:30:00Z", "sell", 5, 104),
+        trade("2026-12-23T14:30:00Z", "sell", 5, 98),
+    ]
+    sold = realized.by_strategy(fills, paths)
+    assert [(x["strategy"], round(x["profit"], 6)) for x in sold] == [("a", 20), ("b", -10)]
+
+    # It counts from the day a strategy joined, and stays in its curve after the stock is gone.
+    assert sold_profit(sold, "a", {"a": "2026-12-23"}) == 0
+    log = [{"date": d, "strategy": "a", "profit": 0.0} for d in ("2026-12-21", "2026-12-22")]
+    assert real_curves(log, {"a": 1000}, {"a": "2026-12-21"}, sold)["a"]["equity"] == [1.0, 1.02]

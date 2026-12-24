@@ -17,6 +17,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from trading.core.paths import Paths
+from trading.core.realized import fetch_fills, save_targets
 from trading.core.wash import guard, read_orders
 from trading.stocks.engine.data import DEFAULT_SYMBOLS, load_bars, synthetic_universe
 from trading.stocks.planner import capped_strategy_targets, plan_orders, target_weights
@@ -45,6 +46,7 @@ def save_owners(plan_file: Path = PLAN_FILE, out: Path = OWNERS_FILE) -> bool:
     targets = plan.get("strategy_targets") or {}
     if plan.get("synthetic") or not targets or plan.get("created") not in sent_ids():
         return False
+    save_targets(plan, PATHS)
     owners: dict[str, dict[str, float]] = {}
     for name, slices in targets.items():
         for sym, w in slices.items():
@@ -112,6 +114,7 @@ def main(argv=None) -> int:
                     "positions": len(positions),
                 }
                 f.write(json.dumps(entry) + "\n")
+            fetch_fills(client, PATHS)
             if save_owners():
                 print(f"Stock owners saved to {OWNERS_FILE} from the last sent plan")
             ACCOUNT_FILE.parent.mkdir(parents=True, exist_ok=True)
