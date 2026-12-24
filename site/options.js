@@ -2,7 +2,7 @@
 // the trading program's status file, which that program saves every 5 minutes to the
 // options-live branch. Each page fills in once its data arrives.
 
-import { accountOverview, ideaField, OUTCOMES, outcome, readHistory, shortDay } from "./overview.js?v=20261224j";
+import { accountOverview, ideaField, OUTCOMES, outcome, readHistory, shortDay } from "./overview.js?v=20261224k";
 import {
   annotate,
   COMPANY,
@@ -23,7 +23,7 @@ import {
   tone,
   usd,
   words,
-} from "./shared.js?v=20261224j";
+} from "./shared.js?v=20261224k";
 
 const RAW = "https://raw.githubusercontent.com/joshtopher/agent-trading-desk";
 const LIVE = `${RAW}/main/site/data/options/`;
@@ -76,9 +76,9 @@ async function account(both) {
   return [await both("account.json"), null];
 }
 
-// A section that shows a short note until `build(data, status, account)` can fill it.
-function later(build) {
-  const box = h("div", {}, h("p", { class: "small" }, "Loading."));
+// A section that `build(data, status, account)` fills once the data is here.
+function later(build, note = null) {
+  const box = h("div", {}, note && h("p", {}, note));
   load()
     .then((all) => box.replaceChildren(...[build(...all)].flat().filter(Boolean)))
     .catch(() => box.replaceChildren(h("p", { class: "small" }, "Couldn't load this. Refresh to try again.")));
@@ -258,6 +258,7 @@ export function optionsPage() {
           h("div", {}, accountOverview("The options practice account", () => ({ acct, history, saved: data })), h("p", { class: "small" }, tradingLine(status))),
           data ? ideaField(data.strategies) : null,
         ),
+        "Loading the latest results.",
       ),
     ),
     h("section", {}, later((data, status) => (data ? standings(data, status) : h("p", {}, "Results show up after the first daily run.")))),
