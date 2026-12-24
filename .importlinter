@@ -7,6 +7,7 @@ name = The desks never import each other; both use trading.core
 type = independence
 modules =
     trading.stocks
+    trading.options
 
 [importlinter:contract:core-knows-no-desk]
 name = The shared code knows nothing about any desk
@@ -15,14 +16,20 @@ source_modules =
     trading.core
 forbidden_modules =
     trading.stocks
+    trading.options
 
 [importlinter:contract:pure-strategies]
 name = Strategies stay pure: no engine, agent or broker code
 type = forbidden
 source_modules =
     trading.stocks.strategies
+    trading.options.strategies
 forbidden_modules =
     trading.core
+    trading.options.engine
+    trading.options.live
+    trading.options.strategist
+    trading.options.reviewer
     trading.stocks.engine
     trading.stocks.strategist
     trading.stocks.reviewer
@@ -43,8 +50,12 @@ source_modules =
     trading.stocks.planner
     trading.stocks.orders
     trading.stocks.send_orders
+    trading.options.engine
+    trading.options.live
 forbidden_modules =
     trading.core.strategist
     trading.core.rounds
+    trading.options.strategist
+    trading.options.reviewer
     trading.stocks.strategist
     trading.stocks.reviewer

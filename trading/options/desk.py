@@ -1,0 +1,76 @@
+"""The options desk, as the shared code sees it. `data` is an OptionsMarket, and a strategy's
+positions are its on/off signal per minute for each stock."""
+
+from __future__ import annotations
+
+from trading.core.desk import Desk
+from trading.options.engine import backtest, evaluate
+from trading.options.structures import STRUCTURES
+
+
+class OptionsDesk(Desk):
+    name = "options"
+    benchmark_name = "Buying and keeping the 21 stocks"
+
+    def symbols(self, data):
+        return sorted(data.minutes)
+
+    def days(self, data):
+        return data.days()
+
+    def evaluate(self, source, data):
+        return evaluate.evaluate_candidate(source, data)
+
+    def simulate(self, positions, data) -> backtest.Simulation:
+        """The backtest, run once per strategy and market."""
+        done = getattr(positions, "simulation", None)
+        if done is None or done[0] is not data:
+            done = (data, backtest.simulate(positions, data))
+            positions.simulation = done
+        return done[1]
+
+    def daily_returns(self, positions, data):
+        return self.simulate(positions, data).daily
+
+    def backtest(self, positions, data, *, period=None):
+        return backtest.run_backtest(self.simulate(positions, data), period)
+
+    def benchmark(self, data, period):
+        """Buy every stock once and keep it, no options."""
+        daily = data.closes().pct_change().mean(axis=1).fillna(0.0)
+        return backtest.run_backtest(backtest.Simulation(daily, [], {}), period)
+
+    def daily_positions(self, positions, data):
+        """The share of each day the signal was on. The kind of position is part of the name, so
+        the same signal with another kind isn't a copy."""
+        kind = f"{positions.structure}:{positions.days_to_expiry}"
+        day = data.index.normalize()
+        return {f"{s}:{kind}": signal.groupby(day).mean() for s, signal in positions.items()}
+
+    def holdings(self, positions, data, dollars):
+        """The positions the backtest still has open."""
+        out = []
+        for t in self.simulate(positions, data).trades:
+            if not t.still_open:
+                continue
+            legs = STRUCTURES[positions.structure].legs
+            out.append(
+                {
+                    "symbol": t.symbol,
+                    "kind": positions.structure,
+                    "since": t.opened.strftime("%Y-%m-%d"),
+                    "expiry": t.contracts[0].expiry,
+                    "legs": [
+                        {
+                            "side": "buy" if leg.side > 0 else "sell",
+                            "type": c.kind,
+                            "strike": c.strike,
+                        }
+                        for leg, c in zip(legs, t.contracts, strict=True)
+                    ],
+                }
+            )
+        return out
+
+
+DESK = OptionsDesk()

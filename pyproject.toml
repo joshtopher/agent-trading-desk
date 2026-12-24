@@ -38,6 +38,10 @@ extend-exclude = [
   "trading/stocks/strategies/approved",
   "trading/stocks/strategies/benched",
   "trading/stocks/strategies/retired",
+  "trading/options/strategies/candidates",
+  "trading/options/strategies/approved",
+  "trading/options/strategies/benched",
+  "trading/options/strategies/retired",
 ]
 
 [tool.ruff.lint]
