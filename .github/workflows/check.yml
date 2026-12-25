@@ -1,0 +1,30 @@
+name: waiting orders check
+# Throwaway: plans tonight's orders on the real paper account and prints them. Sends nothing.
+on:
+  push:
+    branches: [waiting-check]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+      TRADING_KILL_SWITCH: ${{ vars.TRADING_KILL_SWITCH }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --python 3.12
+      - run: |
+          set -o pipefail
+          uv run python - <<'PY'
+          from trading.core.alpaca_paper import paper_client, waiting_symbols
+          from alpaca.trading.requests import GetOrdersRequest
+          from alpaca.trading.enums import QueryOrderStatus
+          c = paper_client()
+          o = c.get_orders(GetOrdersRequest(status=QueryOrderStatus.OPEN, limit=500))
+          print("WAITING", len(o), sorted((x.side.value, x.symbol) for x in o), len(waiting_symbols(c)))
+          PY
+          uv run python -m trading.stocks.plan_orders --allocation runs/stocks/allocation.json
