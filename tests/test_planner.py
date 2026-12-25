@@ -181,3 +181,33 @@ def test_selling_out_sells_every_fraction(tmp_path):
     )
     [sell] = plan.orders
     assert sell.side == "sell" and sell.qty == 1.2345 and sell.closed_position
+
+
+def small_plan(tmp_path, positions, weights):
+    return plan_orders(
+        equity=100_000,
+        last_equity=100_000,
+        positions=positions,
+        prices={"X": 200.0, "Y": 200.0},
+        weights=weights,
+        limits=LIMITS,
+        root=tmp_path,
+        fractionable={"X", "Y"},
+    ).orders
+
+
+def test_a_small_strategy_can_open_and_close_small_positions(tmp_path):
+    # 3% of the account over 63 stocks is about $48 each, under the $50 minimum for changes
+    [buy] = small_plan(tmp_path, {}, {"X": 0.03 / 63})
+    assert buy.side == "buy" and buy.qty == pytest.approx(0.238)
+    [sell] = small_plan(tmp_path, {"X": 0.238}, {"X": 0.0})
+    assert sell.side == "sell" and sell.qty == 0.238 and sell.closed_position
+
+
+def test_small_changes_to_a_held_stock_are_still_skipped(tmp_path):
+    held = {"X": 5.0, "Y": 5.0}  # $1,000 of each
+    assert small_plan(tmp_path, held, {"X": 0.01048, "Y": 0.00952}) == []
+
+
+def test_orders_too_small_for_the_broker_are_skipped(tmp_path):
+    assert small_plan(tmp_path, {"X": 0.004}, {"X": 0.0, "Y": 0.000008}) == []

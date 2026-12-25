@@ -188,7 +188,8 @@ Safety limits on every order:
 
 - At most 10% of the account in one stock. Buying only, no betting on drops.
 - If the account is down 3% since yesterday, it only sells.
-- Orders under $50 are skipped.
+- Changes under $50 to a stock it already holds are skipped. First buys and selling out can be
+  as small as $1.
 - No wash sales: after selling a stock at a loss, it isn't bought back for 30 days.
 
 Setup: three repo secrets. `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`, uses a Claude

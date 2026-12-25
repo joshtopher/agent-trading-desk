@@ -193,7 +193,11 @@ def plan_orders(
             target_qty = 0.0
         delta = round(target_qty - held, 3)
         value = abs(delta) * price
-        if delta == 0 or value < limits.min_order_value:
+        # A small strategy spread over many stocks needs small first buys, and a small position
+        # must still be sellable. The higher minimum is for adjusting what's already held.
+        opens_or_closes = held == 0 or target_qty == 0
+        smallest = limits.min_open_close_value if opens_or_closes else limits.min_order_value
+        if delta == 0 or value < smallest:
             continue
         if delta < 0:
             cost = float(avg_cost.get(sym, 0.0))
