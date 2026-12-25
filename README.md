@@ -242,7 +242,9 @@ desk uses the same agents, checks and roster to trade them, in its own paper acc
   February 2024, with trading costs.
 - **Two loops:** the agents invent and test strategies once a day on GitHub. A small program of
   plain code runs the approved ones every minute.
-- **Practice first:** it sends no orders until it's switched on.
+- **Paper orders:** the server program for approved strategies only practices until the repo
+  variable `OPTIONS_ORDERS` is `on`. Scheduled runs on GitHub don't wait for that: they send paper
+  orders for strategies on trial and long-shot "Big bets", unless the kill switch is on.
 
 <!-- options-results:start -->
 25 ideas tried, about $3.54 of Claude usage.
