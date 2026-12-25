@@ -156,6 +156,7 @@ def plan_orders(
     wash_blocked: dict[str, str] | None = None,
     recent_buys: set[str] | None = None,
     fractionable: set[str] | None = None,
+    waiting: set[str] | None = None,
 ) -> OrderPlan:
     """Return the orders that move current positions (in shares) to the target weights.
 
@@ -163,12 +164,14 @@ def plan_orders(
     pricey stock still gets its slice; others in whole shares. Sells come before buys so cash
     frees up first. The wash sale
     guard (see wash.py): no buys of a stock in `wash_blocked`, and a sale at a loss of a stock
-    in `recent_buys` sells the whole position.
+    in `recent_buys` sells the whole position. A stock in `waiting` already has an order at the
+    broker, so it gets no other until that one is done.
     """
     avg_cost = avg_cost or {}
     wash_blocked = wash_blocked or {}
     recent_buys = recent_buys or set()
     fractionable = fractionable or set()
+    waiting = waiting or set()
     plan = OrderPlan(target_weights={s: round(w, 4) for s, w in weights.items()})
     if kill_switch_on(root):
         plan.blocked = "kill switch is on"
@@ -182,6 +185,9 @@ def plan_orders(
 
     sells, buys = [], []
     for sym in sorted(set(weights) | set(positions)):
+        if sym in waiting:
+            plan.notes.append(f"{sym}: skipped, an earlier order is still waiting")
+            continue
         price = prices.get(sym)
         if not price or price <= 0:
             plan.notes.append(f"{sym}: no price, skipped")

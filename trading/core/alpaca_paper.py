@@ -54,6 +54,18 @@ def read_account(client) -> Account:
     return Account(float(account.equity), float(account.last_equity), positions, avg_cost)
 
 
+def waiting_symbols(client) -> set[str]:
+    """Stocks with an order the broker hasn't filled yet, such as one sent before a holiday."""
+    from alpaca.trading.enums import QueryOrderStatus
+    from alpaca.trading.requests import GetOrdersRequest
+
+    most = 500  # the most the broker lists at once
+    waiting = client.get_orders(GetOrdersRequest(status=QueryOrderStatus.OPEN, limit=most))
+    if len(waiting) >= most:
+        raise RuntimeError(f"{most} or more orders are waiting, too many to check")
+    return {o.symbol for o in waiting}
+
+
 def tradable_symbols(client, symbols) -> tuple[set[str], set[str]]:
     """(the symbols the broker trades, the ones of those it sells in fractions of a share)."""
     from alpaca.trading.enums import AssetClass, AssetStatus

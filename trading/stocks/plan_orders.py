@@ -82,6 +82,7 @@ def main(argv=None) -> int:
     client = None
     avg_cost = {}
     tradable = fractionable = None
+    waiting = set()
     if args.synthetic:
         bars = synthetic_universe()
         equity, last_equity, positions = args.equity, args.equity, {}
@@ -92,6 +93,7 @@ def main(argv=None) -> int:
             paper_client,
             read_account,
             tradable_symbols,
+            waiting_symbols,
         )
 
         bars = load_bars(DEFAULT_SYMBOLS, refresh=True)
@@ -99,6 +101,7 @@ def main(argv=None) -> int:
         account = read_account(client)
         equity, last_equity, positions = account.equity, account.last_equity, account.positions
         avg_cost = account.avg_cost
+        waiting = waiting_symbols(client)
         print(f"Paper account: equity ${equity:,.2f}, {len(positions)} open positions")
         try:
             tradable, fractionable = tradable_symbols(client, bars)
@@ -147,6 +150,7 @@ def main(argv=None) -> int:
         wash_blocked=wash_blocked,
         recent_buys=recent_buys,
         fractionable=fractionable,
+        waiting=waiting,
     )
     plan.strategy_targets = {
         name: {sym: round(w, 5) for sym, w in sorted(t.items())} for name, t in per_strategy.items()

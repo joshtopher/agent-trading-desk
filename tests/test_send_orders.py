@@ -85,3 +85,38 @@ def test_owners_come_from_the_last_sent_plan(tmp_path, monkeypatch):
     assert plan_orders.save_owners(plan, out)
     owners = json.loads(out.read_text())["owners"]
     assert owners == {"CMG": {"a": 0.01}, "HLT": {"a": 0.02, "b": 0.01}}
+
+
+def test_sending_leaves_out_stocks_with_an_order_waiting(tmp_path, monkeypatch, capsys):
+    import json
+
+    from trading.core import alpaca_paper
+    from trading.stocks import orders, send_orders
+
+    made = datetime.now(UTC).isoformat(timespec="seconds")
+    plan = _plan(
+        created=made,
+        orders=[Order("AAPL", "sell", 5, 900.0, "r"), Order("JNJ", "buy", 3, 762.0, "r")],
+    )
+    file = tmp_path / "plan.json"
+    file.write_text(json.dumps(plan.as_dict()))
+    monkeypatch.setattr(send_orders, "PLAN_FILE", file)
+    monkeypatch.setattr(send_orders, "SENT_LOG", tmp_path / "sent.jsonl")
+    monkeypatch.setattr(send_orders, "kill_switch_on", lambda root: False)
+    monkeypatch.setattr(send_orders, "sent_ids", lambda: set())
+    account = alpaca_paper.Account(100_000, 100_000, {"AAPL": 5.0})
+    monkeypatch.setattr(alpaca_paper, "paper_client", lambda: None)
+    monkeypatch.setattr(alpaca_paper, "read_account", lambda client: account)
+    sent = []
+
+    def submit(plan, client):
+        sent.extend(o.symbol for o in plan.orders)
+        return [{"ok": True} for _ in plan.orders]
+
+    monkeypatch.setattr(orders, "submit", submit)
+    monkeypatch.setattr(alpaca_paper, "waiting_symbols", lambda client: {"AAPL"})
+    send_orders.main(["--yes"])
+    assert sent == ["JNJ"] and "still waiting: AAPL" in capsys.readouterr().out
+    monkeypatch.setattr(alpaca_paper, "waiting_symbols", lambda client: {"AAPL", "JNJ"})
+    send_orders.main(["--yes"])
+    assert sent == ["JNJ"] and "Nothing was sent" in capsys.readouterr().out

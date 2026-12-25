@@ -211,3 +211,20 @@ def test_small_changes_to_a_held_stock_are_still_skipped(tmp_path):
 
 def test_orders_too_small_for_the_broker_are_skipped(tmp_path):
     assert small_plan(tmp_path, {"X": 0.004}, {"X": 0.0, "Y": 0.000008}) == []
+
+
+def test_a_stock_with_an_order_waiting_gets_no_other(tmp_path):
+    """After a holiday the last orders haven't filled, so the account still looks unchanged."""
+    options = dict(
+        equity=100_000,
+        last_equity=100_000,
+        positions={"SOLD": 10.0, "KEPT": 10.0},
+        prices={"SOLD": 100.0, "KEPT": 100.0, "BOUGHT": 100.0, "NEW": 100.0},
+        weights={"SOLD": 0.0, "KEPT": 0.0, "BOUGHT": 0.01, "NEW": 0.01},
+        limits=LIMITS,
+        root=tmp_path,
+    )
+    plan = plan_orders(**options, waiting={"SOLD", "BOUGHT"})
+    assert [(o.side, o.symbol) for o in plan.orders] == [("sell", "KEPT"), ("buy", "NEW")]
+    assert sum("still waiting" in n for n in plan.notes) == 2
+    assert len(plan_orders(**options).orders) == 4

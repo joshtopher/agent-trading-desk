@@ -9,6 +9,9 @@ step that sends orders, and it refuses when:
 - the kill switch is on now
 - the account's positions changed since the plan was made
 
+It also leaves out any stock that already has an order waiting at the broker, so nothing is
+bought or sold twice.
+
 uv run python -m trading.stocks.send_orders            # checks, then asks before sending
 uv run python -m trading.stocks.send_orders --yes      # no prompt (the trade workflow uses this)
 """
@@ -68,6 +71,13 @@ def refusal(
     return ""
 
 
+def drop_waiting(plan: OrderPlan, waiting: set[str]) -> list[str]:
+    """Take out the orders for stocks that already have one waiting. Returns those stocks."""
+    dropped = [o.symbol for o in plan.orders if o.symbol in waiting]
+    plan.orders = [o for o in plan.orders if o.symbol not in waiting]
+    return dropped
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
@@ -80,7 +90,7 @@ def main(argv=None) -> int:
         return 0
     plan = OrderPlan.from_dict(json.loads(PLAN_FILE.read_text(encoding="utf-8")))
 
-    from trading.core.alpaca_paper import paper_client, read_account
+    from trading.core.alpaca_paper import paper_client, read_account, waiting_symbols
     from trading.stocks.orders import submit
 
     client = paper_client()
@@ -88,6 +98,12 @@ def main(argv=None) -> int:
     why = refusal(plan, account.positions, now=datetime.now(UTC), already_sent=sent_ids())
     if why:
         print(f"Nothing was sent: {why}.")
+        return 0
+    dropped = drop_waiting(plan, waiting_symbols(client))
+    if dropped:
+        print(f"Left out, an earlier order is still waiting: {', '.join(dropped)}")
+    if not plan.orders:
+        print("Nothing was sent: every order in the plan has an earlier one still waiting.")
         return 0
 
     print(f"Plan from {plan.created}:")

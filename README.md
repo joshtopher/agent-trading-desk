@@ -188,6 +188,7 @@ Safety limits on every order:
 
 - At most 10% of the account in one stock. Buying only, no betting on drops.
 - If the account is down 3% since yesterday, it only sells.
+- A stock with an order still waiting, such as over a holiday, gets no other order.
 - Changes under $50 to a stock it already holds are skipped. First buys and selling out can be
   as small as $1.
 - No wash sales: after selling a stock at a loss, it isn't bought back for 30 days.

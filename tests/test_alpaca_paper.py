@@ -1,6 +1,8 @@
 import json
 from types import SimpleNamespace
 
+import pytest
+
 from trading.core.alpaca_paper import read_account
 from trading.stocks.orders import submit
 from trading.stocks.planner import Order, OrderPlan
@@ -86,3 +88,20 @@ def test_account_snapshot_and_fractionable():
     assert snap["cash"] == 97800.5 and snap["positions"][0]["unrealized_pl"] == 4
     assert "id" not in snap and "account_number" not in snap
     assert tradable_symbols(Client(), ["CMG", "XYZ", "GONE"]) == ({"CMG", "XYZ"}, {"CMG"})
+
+
+def test_waiting_symbols():
+    from trading.core.alpaca_paper import waiting_symbols
+
+    class Client(FakeClient):
+        count = 2
+
+        def get_orders(self, request):
+            assert request.status.value == "open"
+            return [SimpleNamespace(symbol=f"S{i % 2}") for i in range(self.count)]
+
+    client = Client()
+    assert waiting_symbols(client) == {"S0", "S1"}
+    client.count = 500  # maybe more than it listed, so don't guess
+    with pytest.raises(RuntimeError):
+        waiting_symbols(client)
