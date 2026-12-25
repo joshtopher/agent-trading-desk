@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T20:18:16+00:00",
+ "updated": "2026-12-25T01:53:27+00:00",
  "roster_cap": 8,
  "reserve_usd": 100000.0,
  "account": [
@@ -641,6 +641,93 @@
    "status_history": [
     {
      "date": "2026-12-24",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "heavy_volume_quiet_up_spread",
+   "description": "Unusually heavy volume on a modestly up day draws new attention and buyers to a stock, which tends to drift up over the next week or two without a price jump. A bull call spread fits that moderate, capped rise.",
+   "family": "other",
+   "tested": "2026-12-25",
+   "backtest_gain_pct": 0.6396,
+   "backtest_sharpe": 1.86,
+   "source": null,
+   "structure": "bull_call_spread",
+   "days_to_expiry": 30,
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "too_risky",
+   "notes": "too_risky: max drawdown 30% is over 20%",
+   "start": "2026-12-25",
+   "end": "2026-12-25",
+   "weight": 0.0,
+   "gain_pct": 0.6396,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-25",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "uncrowded_spike_fade_spread",
+   "description": "A 3-day jump far beyond SPY's, on ordinary volume, is more likely price pressure than real news and tends to partly give back. Buy a put spread late in the day and hold about four days.",
+   "family": "swing_reversal",
+   "tested": "2026-12-25",
+   "backtest_gain_pct": null,
+   "backtest_sharpe": null,
+   "source": null,
+   "structure": "bear_put_spread",
+   "days_to_expiry": 14,
+   "status": "rejected",
+   "stage": "training",
+   "reason": "loses_in_training",
+   "notes": "lost money on the training period in all 3 versions",
+   "start": "2026-12-25",
+   "end": "2026-12-25",
+   "weight": 0.0,
+   "gain_pct": null,
+   "gain_source": null,
+   "status_history": [
+    {
+     "date": "2026-12-25",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "morning_surge_held_put_spread",
+   "description": "A first hour far stronger than SPY that still holds at 3 PM points to real buyers who are not done, so the stock is unlikely to fall soon. Sell a put spread below it and hold 5 days for time decay.",
+   "family": "intraday_momentum",
+   "tested": "2026-12-25",
+   "backtest_gain_pct": -0.23,
+   "backtest_sharpe": -1.22,
+   "source": null,
+   "structure": "bull_put_spread",
+   "days_to_expiry": 10,
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "no_edge",
+   "notes": "no_edge: held-out Sharpe -1.22 is not above buy-and-hold's 0.33; too_risky: max drawdown 34% is over 20%",
+   "start": "2026-12-25",
+   "end": "2026-12-25",
+   "weight": 0.0,
+   "gain_pct": -0.23,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-25",
      "status": "rejected"
     }
    ],

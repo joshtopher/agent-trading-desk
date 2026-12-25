@@ -1,2 +1,3 @@
 {"ts": "2026-12-24T16:51:47+00:00", "baseline_holdout": {"total_return": 0.0184, "sharpe": 0.2732, "max_drawdown": 0.1646, "trades": 0, "days": 126}, "checks": []}
 {"ts": "2026-12-24T20:18:16+00:00", "baseline_holdout": {"total_return": 0.0184, "sharpe": 0.2732, "max_drawdown": 0.1646, "trades": 0, "days": 126}, "checks": []}
+{"ts": "2026-12-25T01:53:27+00:00", "baseline_holdout": {"total_return": 0.0246, "sharpe": 0.3272, "max_drawdown": 0.1646, "trades": 0, "days": 126}, "checks": []}
