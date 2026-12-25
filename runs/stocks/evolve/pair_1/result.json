@@ -1,0 +1,98 @@
+{
+ "pair": 1,
+ "ts": "2026-12-25T13:35:10+00:00",
+ "calls": {
+  "first ideas": 10,
+  "each side": 50,
+  "all": 110
+ },
+ "evolving": {
+  "tries": 59,
+  "keep_the_rules": 43,
+  "best_practice_score": 0.114,
+  "check_average": -0.244,
+  "best": [
+   {
+    "name": "lottery_filter_loose_cut",
+    "practice": 0.114,
+    "check": -0.258,
+    "gain": 0.0895,
+    "rules_ok": true,
+    "beats_luck": false
+   },
+   {
+    "name": "persistent_rank_leaders",
+    "practice": -0.194,
+    "check": -0.332,
+    "gain": 0.0661,
+    "rules_ok": true,
+    "beats_luck": false
+   },
+   {
+    "name": "half_month_turn_full_size",
+    "practice": -0.553,
+    "check": -0.378,
+    "gain": 0.088,
+    "rules_ok": true,
+    "beats_luck": false
+   },
+   {
+    "name": "quiet_dip_month_hold_2",
+    "practice": -0.261,
+    "check": 0.233,
+    "gain": 0.1978,
+    "rules_ok": false,
+    "beats_luck": false
+   },
+   {
+    "name": "quiet_dip_any_trend",
+    "practice": -0.906,
+    "check": -0.486,
+    "gain": 0.0533,
+    "rules_ok": false,
+    "beats_luck": false
+   }
+  ]
+ },
+ "today": {
+  "tries": 55,
+  "keep_the_rules": 51,
+  "best_practice_score": -0.039,
+  "check_average": -0.594,
+  "best": [
+   {
+    "name": "market_driven_turnover_premium",
+    "practice": -0.039,
+    "check": -0.156,
+    "gain": 0.0553,
+    "rules_ok": true,
+    "beats_luck": false
+   },
+   {
+    "name": "persistent_leadership_rank",
+    "practice": -0.461,
+    "check": -0.242,
+    "gain": 0.0581,
+    "rules_ok": true,
+    "beats_luck": false
+   },
+   {
+    "name": "turn_of_month_tilt",
+    "practice": -0.919,
+    "check": -1.352,
+    "gain": 0.0059,
+    "rules_ok": false,
+    "beats_luck": false
+   },
+   {
+    "name": "quiet_dip_low_attention",
+    "practice": -1.105,
+    "check": -0.625,
+    "gain": 0.0135,
+    "rules_ok": false,
+    "beats_luck": false
+   }
+  ]
+ },
+ "winner": "evolving"
+}
