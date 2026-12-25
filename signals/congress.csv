@@ -69,6 +69,8 @@ date,symbol,field,value
 2018-01-01,GM,sells_30d,0.0
 2018-01-01,GOOGL,buys_30d,0.0
 2018-01-01,GOOGL,sells_30d,0.0
+2018-01-01,GRMN,buys_30d,0.0
+2018-01-01,GRMN,sells_30d,0.0
 2018-01-01,GS,buys_30d,0.0
 2018-01-01,GS,sells_30d,0.0
 2018-01-01,HAS,buys_30d,0.0
@@ -5320,6 +5322,7 @@ date,symbol,field,value
 2024-08-16,COST,buys_30d,3.0
 2024-08-16,CRM,buys_30d,5.0
 2024-08-16,GOOGL,sells_30d,5.0
+2024-08-16,GRMN,buys_30d,3.0
 2024-08-16,GS,buys_30d,0.0
 2024-08-16,HD,buys_30d,3.0
 2024-08-16,JNJ,buys_30d,3.0
@@ -5520,6 +5523,7 @@ date,symbol,field,value
 2024-09-15,COST,buys_30d,2.0
 2024-09-15,CRM,buys_30d,0.0
 2024-09-15,GOOGL,sells_30d,1.0
+2024-09-15,GRMN,buys_30d,0.0
 2024-09-15,HD,buys_30d,2.0
 2024-09-15,JNJ,buys_30d,3.0
 2024-09-15,MA,buys_30d,1.0
@@ -9894,6 +9898,6 @@ date,symbol,field,value
 2026-12-23,XOM,sells_30d,19.0
 2026-12-24,DIS,sells_30d,15.0
 2026-12-24,INTC,sells_30d,10.0
-2026-12-24,NVDA,sells_30d,33.0
+2026-12-24,NVDA,sells_30d,34.0
 2026-12-24,PEP,sells_30d,7.0
 2026-12-24,PG,sells_30d,3.0
