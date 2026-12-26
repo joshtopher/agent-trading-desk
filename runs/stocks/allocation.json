@@ -1,5 +1,5 @@
 {
-  "ts": "2026-12-25T01:38:10+00:00",
+  "ts": "2026-12-26T01:31:22+00:00",
   "weights": {
     "bollinger_lower_band_uptrend_snapback": 0.1249,
     "down_streak_reversal": 0.125,
@@ -8,11 +8,11 @@
     "market_ten_day_low_rebound": 0.125,
     "vol_scaled_weekly_drop_reversal": 0.125,
     "volume_capitulation_reversal": 0.125,
-    "low_beta_defensive_hold": 0.03
+    "expected_announcement_window_premium": 0.03
   },
   "cash": 0.0949,
   "events": [
-    "closed flat_price_volume_shock_premium's sleeve into the reserve",
-    "opened low_beta_defensive_hold with $3,002 (probation)"
+    "closed low_beta_defensive_hold's sleeve into the reserve",
+    "opened expected_announcement_window_premium with $3,002 (probation)"
   ]
 }

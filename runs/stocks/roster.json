@@ -14,8 +14,10 @@
     "prior_low_break_uptrend_snapback": 0,
     "rsi2_pullback_uptrend": 0,
     "turn_of_month_uptrend": 0,
-    "flat_price_volume_shock_premium": 1,
-    "low_beta_defensive_hold": 0
+    "flat_price_volume_shock_premium": 2,
+    "low_beta_defensive_hold": 0,
+    "expected_announcement_window_premium": 0,
+    "intermediate_horizon_momentum": 0
   },
   "retired": {
     "shock_day_low_uptrend_bounce": {
@@ -39,7 +41,7 @@
       "reason": "re-test: reviewer said no: no_edge"
     }
   },
-  "updated": "2026-12-25T01:38:10+00:00",
+  "updated": "2026-12-26T01:31:22+00:00",
   "joined": {
     "volume_capitulation_reversal": "filled the roster",
     "bollinger_lower_band_uptrend_snapback": "filled the roster",
@@ -48,7 +50,7 @@
     "vol_scaled_weekly_drop_reversal": "filled the roster",
     "market_ten_day_low_rebound": "filled the roster",
     "idiosyncratic_lag_snapback": "filled the roster",
-    "low_beta_defensive_hold": "2026-12-25"
+    "expected_announcement_window_premium": "2026-12-26"
   },
   "bench": {
     "rsi2_pullback_uptrend": {
@@ -86,6 +88,14 @@
     "flat_price_volume_shock_premium": {
       "date": "2026-12-25",
       "reason": "roster full; weakest held-out Sharpe (0.23)"
+    },
+    "intermediate_horizon_momentum": {
+      "date": "2026-12-26",
+      "reason": "roster full; weakest held-out Sharpe (0.47)"
+    },
+    "low_beta_defensive_hold": {
+      "date": "2026-12-26",
+      "reason": "roster full; weakest held-out Sharpe (0.67)"
     }
   },
   "probation_since": "2026-12-20",

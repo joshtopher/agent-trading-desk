@@ -1,60 +1,60 @@
 {
- "updated": "2026-12-25T01:38:10+00:00",
- "total": 100069.79,
- "reserve": 9500.78,
+ "updated": "2026-12-26T01:31:22+00:00",
+ "total": 100067.42,
+ "reserve": 9500.55,
  "sleeves": {
   "bollinger_lower_band_uptrend_snapback": {
-   "dollars": 12494.16,
-   "invested": 12504.01,
+   "dollars": 12493.87,
+   "invested": 12503.72,
    "opened": "2026-12-20",
    "applied_through": "2026-12-23",
    "probation": false
   },
   "down_streak_reversal": {
-   "dollars": 12506.88,
-   "invested": 12504.01,
+   "dollars": 12506.59,
+   "invested": 12503.72,
    "opened": "2026-12-20",
    "applied_through": "2026-12-23",
    "probation": false
   },
+  "expected_announcement_window_premium": {
+   "dollars": 3002.02,
+   "invested": 3002.02,
+   "opened": "2026-12-26",
+   "applied_through": "2026-12-23",
+   "probation": true
+  },
   "fed_calm_five_day_low_rebound": {
-   "dollars": 12504.01,
-   "invested": 12504.01,
+   "dollars": 12503.72,
+   "invested": 12503.72,
    "opened": "2026-12-20",
    "applied_through": "2026-12-23",
    "probation": false
   },
   "idiosyncratic_lag_snapback": {
-   "dollars": 12540.73,
-   "invested": 12504.01,
+   "dollars": 12540.43,
+   "invested": 12503.72,
    "opened": "2026-12-20",
    "applied_through": "2026-12-23",
    "probation": false
   },
-  "low_beta_defensive_hold": {
-   "dollars": 3002.09,
-   "invested": 3002.09,
-   "opened": "2026-12-25",
-   "applied_through": "2026-12-23",
-   "probation": true
-  },
   "market_ten_day_low_rebound": {
-   "dollars": 12504.01,
-   "invested": 12504.01,
+   "dollars": 12503.72,
+   "invested": 12503.72,
    "opened": "2026-12-20",
    "applied_through": "2026-12-23",
    "probation": false
   },
   "vol_scaled_weekly_drop_reversal": {
-   "dollars": 12506.48,
-   "invested": 12504.01,
+   "dollars": 12506.19,
+   "invested": 12503.72,
    "opened": "2026-12-20",
    "applied_through": "2026-12-23",
    "probation": false
   },
   "volume_capitulation_reversal": {
-   "dollars": 12510.64,
-   "invested": 12504.01,
+   "dollars": 12510.34,
+   "invested": 12503.72,
    "opened": "2026-12-20",
    "applied_through": "2026-12-23",
    "probation": false

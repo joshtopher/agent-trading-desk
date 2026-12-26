@@ -1,127 +1,213 @@
 {
- "plan": "2026-12-24T01:57:32+00:00",
+ "plan": "2026-12-25T01:52:36+00:00",
  "owners": {
   "AAPL": {
-   "flat_price_volume_shock_premium": 0.00167,
-   "idiosyncratic_lag_snapback": 0.00596
+   "low_beta_defensive_hold": 0.00048
   },
   "ABBV": {
-   "idiosyncratic_lag_snapback": 0.00596
+   "low_beta_defensive_hold": 0.00048
+  },
+  "ADBE": {
+   "low_beta_defensive_hold": 0.00048
+  },
+  "AEO": {
+   "low_beta_defensive_hold": 0.00048
+  },
+  "AZO": {
+   "low_beta_defensive_hold": 0.00048
   },
   "BAC": {
-   "flat_price_volume_shock_premium": 0.00167
+   "low_beta_defensive_hold": 0.00048
   },
   "BBY": {
-   "idiosyncratic_lag_snapback": 0.00596
+   "low_beta_defensive_hold": 0.00048
   },
   "CLX": {
-   "bollinger_lower_band_uptrend_snapback": 0.04163,
-   "idiosyncratic_lag_snapback": 0.00596
+   "bollinger_lower_band_uptrend_snapback": 0.06245,
+   "idiosyncratic_lag_snapback": 0.01044,
+   "low_beta_defensive_hold": 0.00048
   },
   "CMG": {
-   "idiosyncratic_lag_snapback": 0.00596
+   "low_beta_defensive_hold": 0.00048
   },
   "COST": {
-   "idiosyncratic_lag_snapback": 0.00596
+   "low_beta_defensive_hold": 0.00048
+  },
+  "CRM": {
+   "low_beta_defensive_hold": 0.00048
   },
   "CROX": {
-   "down_streak_reversal": 0.0625
+   "low_beta_defensive_hold": 0.00048
   },
-  "CSCO": {
-   "flat_price_volume_shock_premium": 0.00167
+  "CVX": {
+   "low_beta_defensive_hold": 0.00048
   },
-  "DAL": {
-   "idiosyncratic_lag_snapback": 0.00596
+  "DG": {
+   "low_beta_defensive_hold": 0.00048
   },
   "DIS": {
-   "flat_price_volume_shock_premium": 0.00167
+   "low_beta_defensive_hold": 0.00048
+  },
+  "DKS": {
+   "low_beta_defensive_hold": 0.00048
+  },
+  "DLTR": {
+   "low_beta_defensive_hold": 0.00048
+  },
+  "DPZ": {
+   "low_beta_defensive_hold": 0.00048
+  },
+  "DRI": {
+   "low_beta_defensive_hold": 0.00048
+  },
+  "EBAY": {
+   "low_beta_defensive_hold": 0.00048
+  },
+  "EXPE": {
+   "low_beta_defensive_hold": 0.00048
+  },
+  "GM": {
+   "low_beta_defensive_hold": 0.00048
+  },
+  "GRMN": {
+   "low_beta_defensive_hold": 0.00048
   },
   "HAS": {
-   "bollinger_lower_band_uptrend_snapback": 0.01771,
-   "idiosyncratic_lag_snapback": 0.00254,
-   "vol_scaled_weekly_drop_reversal": 0.05317,
-   "volume_capitulation_reversal": 0.02658
+   "bollinger_lower_band_uptrend_snapback": 0.02394,
+   "idiosyncratic_lag_snapback": 0.004,
+   "low_beta_defensive_hold": 0.00018,
+   "vol_scaled_weekly_drop_reversal": 0.04792,
+   "volume_capitulation_reversal": 0.02396
+  },
+  "HD": {
+   "low_beta_defensive_hold": 0.00048
   },
   "HLT": {
-   "flat_price_volume_shock_premium": 0.00167,
-   "idiosyncratic_lag_snapback": 0.00596
+   "low_beta_defensive_hold": 0.00048
+  },
+  "HOG": {
+   "low_beta_defensive_hold": 0.00048
   },
   "JNJ": {
-   "idiosyncratic_lag_snapback": 0.00596
+   "idiosyncratic_lag_snapback": 0.01044,
+   "low_beta_defensive_hold": 0.00048
   },
   "JPM": {
-   "flat_price_volume_shock_premium": 0.00167
+   "low_beta_defensive_hold": 0.00048
   },
   "KO": {
-   "idiosyncratic_lag_snapback": 0.00596
+   "idiosyncratic_lag_snapback": 0.01044,
+   "low_beta_defensive_hold": 0.00048
   },
   "KR": {
-   "idiosyncratic_lag_snapback": 0.00596
+   "idiosyncratic_lag_snapback": 0.01044,
+   "low_beta_defensive_hold": 0.00048
   },
   "LLY": {
-   "bollinger_lower_band_uptrend_snapback": 0.04163,
-   "idiosyncratic_lag_snapback": 0.00596
+   "idiosyncratic_lag_snapback": 0.01044,
+   "low_beta_defensive_hold": 0.00048
+  },
+  "LULU": {
+   "low_beta_defensive_hold": 0.00048
   },
   "LYV": {
-   "idiosyncratic_lag_snapback": 0.00596
+   "low_beta_defensive_hold": 0.00048
+  },
+  "M": {
+   "low_beta_defensive_hold": 0.00048
+  },
+  "MA": {
+   "low_beta_defensive_hold": 0.00048
   },
   "MAR": {
-   "down_streak_reversal": 0.0625,
-   "flat_price_volume_shock_premium": 0.00167,
-   "idiosyncratic_lag_snapback": 0.00596
+   "low_beta_defensive_hold": 0.00048
+  },
+  "MAT": {
+   "low_beta_defensive_hold": 0.00048
   },
   "MCD": {
-   "idiosyncratic_lag_snapback": 0.00596
+   "idiosyncratic_lag_snapback": 0.01044,
+   "low_beta_defensive_hold": 0.00048
+  },
+  "MGM": {
+   "low_beta_defensive_hold": 0.00048
   },
   "MRK": {
-   "idiosyncratic_lag_snapback": 0.00596
+   "idiosyncratic_lag_snapback": 0.01044,
+   "low_beta_defensive_hold": 0.00048
   },
-  "MSFT": {
-   "flat_price_volume_shock_premium": 0.00167
+  "NFLX": {
+   "low_beta_defensive_hold": 0.00048
+  },
+  "NKE": {
+   "low_beta_defensive_hold": 0.00048
   },
   "ORLY": {
-   "flat_price_volume_shock_premium": 0.00167
+   "low_beta_defensive_hold": 0.00048
+  },
+  "PEP": {
+   "low_beta_defensive_hold": 0.00048
   },
   "PFE": {
-   "flat_price_volume_shock_premium": 0.00167
+   "low_beta_defensive_hold": 0.00048
   },
-  "RCL": {
-   "flat_price_volume_shock_premium": 0.00167
+  "PG": {
+   "idiosyncratic_lag_snapback": 0.01044,
+   "low_beta_defensive_hold": 0.00048
   },
   "RL": {
-   "idiosyncratic_lag_snapback": 0.00596
-  },
-  "ROKU": {
-   "flat_price_volume_shock_premium": 0.00132,
-   "market_ten_day_low_rebound": 0.09868
+   "idiosyncratic_lag_snapback": 0.01044
   },
   "SBUX": {
-   "idiosyncratic_lag_snapback": 0.00596
-  },
-  "SHOP": {
-   "flat_price_volume_shock_premium": 0.00167
+   "low_beta_defensive_hold": 0.00048
   },
   "TGT": {
-   "idiosyncratic_lag_snapback": 0.00596
+   "idiosyncratic_lag_snapback": 0.01044,
+   "low_beta_defensive_hold": 0.00048
   },
   "TPR": {
-   "flat_price_volume_shock_premium": 0.00167
+   "low_beta_defensive_hold": 0.00048
+  },
+  "TXRH": {
+   "low_beta_defensive_hold": 0.00048
   },
   "ULTA": {
-   "idiosyncratic_lag_snapback": 0.00596,
+   "idiosyncratic_lag_snapback": 0.01044,
+   "low_beta_defensive_hold": 0.00048,
    "volume_capitulation_reversal": 0.0625
   },
+  "UNH": {
+   "low_beta_defensive_hold": 0.00048
+  },
   "URBN": {
-   "flat_price_volume_shock_premium": 0.00167
+   "low_beta_defensive_hold": 0.00048
   },
   "V": {
-   "flat_price_volume_shock_premium": 0.00167
+   "low_beta_defensive_hold": 0.00048
   },
   "WEN": {
-   "flat_price_volume_shock_premium": 0.00167
+   "low_beta_defensive_hold": 0.00048
+  },
+  "WFC": {
+   "low_beta_defensive_hold": 0.00048
+  },
+  "WHR": {
+   "low_beta_defensive_hold": 0.00048
+  },
+  "WMT": {
+   "low_beta_defensive_hold": 0.00048
+  },
+  "WYNN": {
+   "low_beta_defensive_hold": 0.00048
   },
   "XOM": {
-   "flat_price_volume_shock_premium": 0.00167
+   "low_beta_defensive_hold": 0.00048
+  },
+  "YELP": {
+   "low_beta_defensive_hold": 0.00048
+  },
+  "ZION": {
+   "low_beta_defensive_hold": 0.00048
   }
  }
 }

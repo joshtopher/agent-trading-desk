@@ -168,3 +168,9 @@
 {"ts": "2026-12-25T01:49:10+00:00", "label": "strategist", "attempt": 1, "ok": true, "duration_s": 11.08, "cost_usd": 0.0706362, "error": null}
 {"ts": "2026-12-25T01:49:34+00:00", "label": "strategist", "attempt": 1, "ok": true, "duration_s": 14.07, "cost_usd": 0.0746622, "error": null}
 {"ts": "2026-12-25T01:49:51+00:00", "label": "reviewbot", "attempt": 1, "ok": true, "duration_s": 6.51, "cost_usd": 0.032024, "error": null}
+{"ts": "2026-12-26T01:42:52+00:00", "label": "strategist", "attempt": 1, "ok": true, "duration_s": 18.36, "cost_usd": 0.084896, "error": null}
+{"ts": "2026-12-26T01:43:13+00:00", "label": "reviewbot", "attempt": 1, "ok": true, "duration_s": 7.17, "cost_usd": 0.03185, "error": null}
+{"ts": "2026-12-26T01:43:29+00:00", "label": "strategist", "attempt": 1, "ok": true, "duration_s": 15.67, "cost_usd": 0.07613020000000001, "error": null}
+{"ts": "2026-12-26T01:43:50+00:00", "label": "reviewbot", "attempt": 1, "ok": true, "duration_s": 6.7, "cost_usd": 0.0163687, "error": null}
+{"ts": "2026-12-26T01:44:01+00:00", "label": "strategist", "attempt": 1, "ok": true, "duration_s": 10.5, "cost_usd": 0.0694842, "error": null}
+{"ts": "2026-12-26T01:44:24+00:00", "label": "reviewbot", "attempt": 1, "ok": true, "duration_s": 8.96, "cost_usd": 0.020582700000000002, "error": null}
