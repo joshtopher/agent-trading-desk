@@ -1,10 +1,14 @@
 {
- "updated": "2026-12-25T01:53:27+00:00",
+ "updated": "2026-12-26T01:50:13+00:00",
  "roster_cap": 8,
  "reserve_usd": 100000.0,
  "account": [
   {
    "date": "2026-12-24",
+   "equity": 100000.0
+  },
+  {
+   "date": "2026-12-25",
    "equity": 100000.0
   }
  ],
@@ -734,6 +738,89 @@
    "curves": [
     "backtest"
    ]
+  },
+  {
+   "name": "overhead_supply_call_spread",
+   "description": "When a stock bounces back up to just below the average price paid over the past month, underwater holders sell to break even, capping the rally.\nSell a call spread into that overhead supply and hold about a week while time value decays.",
+   "family": "other",
+   "tested": "2026-12-26",
+   "backtest_gain_pct": null,
+   "backtest_sharpe": null,
+   "source": null,
+   "structure": "bear_call_spread",
+   "days_to_expiry": 10,
+   "status": "rejected",
+   "stage": "training",
+   "reason": "loses_in_training",
+   "notes": "lost money on the training period in all 3 versions",
+   "start": "2026-12-26",
+   "end": "2026-12-26",
+   "weight": 0.0,
+   "gain_pct": null,
+   "gain_source": null,
+   "status_history": [
+    {
+     "date": "2026-12-26",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "quiet_iv_ramp_straddle",
+   "description": "IV climbing for two weeks while the stock barely moves suggests the market is bracing for a dated event not yet in the price. Buy a 30-day straddle for the IV ramp and the jump; leave once IV deflates.",
+   "family": "buy_volatility",
+   "tested": "2026-12-26",
+   "backtest_gain_pct": 0.7706,
+   "backtest_sharpe": 1.64,
+   "source": null,
+   "structure": "straddle",
+   "days_to_expiry": 30,
+   "status": "rejected",
+   "stage": "review",
+   "reason": "no_edge",
+   "notes": "Over 601 training days and 100 trades the strategy lost 0.7% with a 39.7% drawdown, so the 77% held-out gain on only 20 trades looks like luck or one favorable regime; I found no lookahead. Show that the entry filter (IV ramp with a quiet stock) beats unconditional or random-date 30-day straddles on training data, with results not driven by a few trades, and cut the tuned thresholds (1.10, 0.6, 0.85, 0.90, and the 10/8/5-day windows).",
+   "start": "2026-12-26",
+   "end": "2026-12-26",
+   "weight": 0.0,
+   "gain_pct": 0.7706,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-26",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "intraday_calm_premium_condor",
+   "description": "A condor pays when implied movement exceeds what the stock then does. Sell when IV is well above realized volatility from 30-minute and overnight moves, but not so far above, or rising, that an event is likely pending.",
+   "family": "sell_premium",
+   "tested": "2026-12-26",
+   "backtest_gain_pct": null,
+   "backtest_sharpe": null,
+   "source": null,
+   "status": "rejected",
+   "stage": "lookahead",
+   "reason": "lookahead",
+   "notes": "line 21: shift with a negative step reads future rows",
+   "start": "2026-12-26",
+   "end": "2026-12-26",
+   "weight": 0.0,
+   "gain_pct": null,
+   "gain_source": null,
+   "status_history": [
+    {
+     "date": "2026-12-26",
+     "status": "rejected"
+    }
+   ],
+   "curves": []
   }
  ]
 }

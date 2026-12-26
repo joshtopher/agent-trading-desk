@@ -249,7 +249,7 @@ desk uses the same agents, checks and roster to trade them, in its own paper acc
 - **Practice first:** it sends no orders until it's switched on.
 
 <!-- options-results:start -->
-25 ideas tried, about $3.54 of Claude usage.
+28 ideas tried, about $3.95 of Claude usage.
 
 None has passed every check yet.
 
@@ -257,9 +257,6 @@ None has passed every check yet.
 
 | Strategy | Stopped at | Why |
 | --- | --- | --- |
-| market_laggard_call_ceiling | training | loses_in_training |
-| coiled_range_straddle | training | loses_in_training |
-| iv_deflation_condor | training | loses_in_training |
 | choppy_tape_buywrite | bar | too_few_trades |
 | turn_of_month_cash_put | training | loses_in_training |
 | smooth_climb_cheap_call | bar | no_edge |
@@ -267,10 +264,13 @@ None has passed every check yet.
 | heavy_volume_quiet_up_spread | bar | too_risky |
 | uncrowded_spike_fade_spread | training | loses_in_training |
 | morning_surge_held_put_spread | bar | no_edge |
+| overhead_supply_call_spread | training | loses_in_training |
+| quiet_iv_ramp_straddle | review | no_edge |
+| intraday_calm_premium_condor | lookahead | lookahead |
 <!-- options-results:end -->
 
 <!-- options-live:start -->
-Last run: 2026-12-25 01:53 UTC.
+Last run: 2026-12-26 01:50 UTC.
 Paper account: $100,000.00 (+0.0% since the first run).
 
 0 strategies trading, 0 on the bench. Gain is each sleeve's own return since it opened.
