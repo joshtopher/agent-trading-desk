@@ -1,0 +1,59 @@
+{
+ "updated": "2026-12-28T19:58:05+00:00",
+ "mode": "paper",
+ "strategies": [
+  {
+   "name": "choppy_tape_buywrite",
+   "trial": true,
+   "stop": 0.2,
+   "since": "2026-12-28",
+   "money": 12500.0,
+   "trades": 0,
+   "closed_profit": 0.0,
+   "open_profit": 0.0,
+   "stopped": false
+  },
+  {
+   "name": "market_turbulence_onset_put",
+   "trial": true,
+   "stop": 0.5,
+   "since": "2026-12-28",
+   "money": 12500.0,
+   "trades": 0,
+   "closed_profit": 0,
+   "open_profit": 0.0,
+   "stopped": false
+  }
+ ],
+ "positions": [],
+ "log": [
+  "choppy_tape_buywrite: buy 100 WMT"
+ ],
+ "bigbets": {
+  "strategies": [
+   {
+    "name": "washed_out_gap_squeeze",
+    "money": 12500.0,
+    "cash": 12500.0,
+    "passed": false,
+    "since": "2026-12-28"
+   },
+   {
+    "name": "coiled_spring_breakout_calls",
+    "money": 12500.0,
+    "cash": 12500.0,
+    "passed": false,
+    "since": "2026-12-28"
+   },
+   {
+    "name": "quiet_storm",
+    "money": 12500.0,
+    "cash": 12500.0,
+    "passed": false,
+    "since": "2026-12-28"
+   }
+  ],
+  "bets": [],
+  "log": []
+ }
+}
