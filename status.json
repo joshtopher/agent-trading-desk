@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T19:58:05+00:00",
+ "updated": "2026-12-28T20:08:27+00:00",
  "mode": "paper",
  "strategies": [
   {
@@ -8,9 +8,9 @@
    "stop": 0.2,
    "since": "2026-12-28",
    "money": 12500.0,
-   "trades": 0,
-   "closed_profit": 0.0,
-   "open_profit": 0.0,
+   "trades": 1,
+   "closed_profit": 0,
+   "open_profit": 8.96,
    "stopped": false
   },
   {
@@ -25,9 +25,25 @@
    "stopped": false
   }
  ],
- "positions": [],
+ "positions": [
+  {
+   "strategy": "choppy_tape_buywrite",
+   "symbol": "WMT",
+   "kind": "covered_call",
+   "contracts": [
+    "WMT270115C00129000"
+   ],
+   "qty": 1,
+   "opened": "2026-12-28 14:58",
+   "expiry": "2027-01-15",
+   "days_left": 18,
+   "paid": 12366.04,
+   "profit": 8.96
+  }
+ ],
  "log": [
-  "choppy_tape_buywrite: buy 100 WMT"
+  "choppy_tape_buywrite: buy 100 WMT",
+  "choppy_tape_buywrite: sell 1 WMT270115C00129000 at $0.87"
  ],
  "bigbets": {
   "strategies": [
