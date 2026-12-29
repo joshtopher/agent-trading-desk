@@ -147,31 +147,38 @@ Agents run as Claude Code calls (`claude -p`) through
 [`jf-agentcall`](https://github.com/joshtopher/agent-toolkit/tree/main/packages/agentcall), with
 a daily limit on calls.
 
-## Being tested: evolving the best ideas
+## Where new ideas come from
 
-Today every new strategy is written from scratch. The trial checks whether it's better to build
-on the best ones: keep them, change or combine them, and drop the worst. The nightly run doesn't
-use any of this unless the trial wins.
+The stock desk's strategist takes turns between two ways:
 
-- **A fair race:** both ways start from the same ideas and get the same number of Claude calls.
-  Each one's best 5 are then scored on a year of prices neither has seen. It runs 5 times, and
-  evolving has to win all 5.
-- **Score:** how much steadier an idea is than buy and hold, averaged over 7 separate years. An
-  idea that did well in only one year scores low.
-- **Luck test:** try enough ideas and one will look good by chance. An idea has to beat what the
-  luckiest of that many useless ideas would score.
-- **Random price check:** the saved strategies are also run on past days put in random order,
-  where there's nothing to find. In 6 tries, today's final test alone
-  let about 1 in 5 through. With the luck test, none got through.
+- **Evolving:** it takes one of the best ideas so far and fixes its biggest weakness, or combines
+  two. Ideas are kept in groups by kind, so one style can't take over.
+- **Brand new and wild:** ideas nobody would think to try. The prompt bans everything from trading
+  books, starts from random things outside trading, such as how a crowd leaves a stadium, and has
+  Claude throw away its obvious drafts first.
 
-`trading/core/evolve.py` holds the evolving part and knows nothing about trading.
+Both kinds pass the same tests as before. Code: `trading/core/evolve.py` (knows nothing about
+trading), `trading/stocks/evolving.py` and `trading/stocks/wild.py`.
+
+Evolving earned its half in a trial of 5 rounds (Dec 25 to 29, 2026). Evolving and writing from
+scratch each got the same starting ideas and the same number of Claude calls. Each one's best 5
+were then scored on a year of prices neither had seen. Evolving won all 5. No single idea did well
+enough to rule out luck, and 19 of evolving's 25 were still less steady than buy and hold.
+
+- **Score:** the best ideas are picked by how much steadier they are than buy and hold, averaged
+  over 7 separate years. An idea that did well in only one year scores low.
+- **Luck test:** try enough ideas and one will look good by chance. In the trial, an idea had to
+  beat what the luckiest of that many useless ideas would score.
+- **Random price check:** saved strategies were also run on past days put in random order, where
+  there's nothing to find. In 6 tries, today's final test alone let about 1 in 5 through. With
+  the luck test, none got through.
 
 ## The daily loop
 
 Every weekday at 4:30 PM New York time, after the stock market closes, GitHub runs
 `trading/stocks/live_loop.py`:
 
-1. **New ideas:** a few AI rounds.
+1. **New ideas:** a few AI rounds, half evolved from the best ideas and half brand new.
 2. **Recheck:** every strategy is tested again on the newest prices. One that fails a safety
    check is retired. One that misses the bar 3 runs in a row is retired.
 3. **Roster:** at most 8 strategies trade at once. A new one gets in only by beating the

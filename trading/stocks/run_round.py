@@ -14,7 +14,7 @@ from pathlib import Path
 from agentcall import AgentCallError
 
 from trading.core import pipeline, rounds
-from trading.core.paths import Paths
+from trading.core.paths import Paths, read_jsonl
 from trading.stocks import wild
 from trading.stocks.desk import DESK
 from trading.stocks.engine.data import DEFAULT_SYMBOLS, load_bars, synthetic_universe
@@ -95,7 +95,7 @@ def half_and_half(plain, bars, paths: Paths, calls: dict):
                 raise
             except Exception as exc:  # orders still have to go out tonight
                 rounds.warn(f"Couldn't evolve an idea, writing a new one instead: {exc!r}")
-        rng = random.Random(len(context.get("history") or []))
+        rng = random.Random(len(read_jsonl(paths.rounds)))  # new starting points each time
         return idea or wild.propose(rejections, symbols, rng=rng, context=context, **calls)
 
     return propose
