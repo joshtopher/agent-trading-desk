@@ -1,0 +1,18 @@
+Round 1: quake_first_crowd_later -> rejected at bar: no_edge
+Evolving dips: change bollinger_lower_band_uptrend_snapback
+Round 2: bollinger_lower_band_snapback -> APPROVED
+Round 3: sunday_readers_share -> rejected at bar: no_edge
+Evolving trends: change leader_rsi14_oversold_hold
+Round 4: leader_rsi_pullback_45 -> APPROVED
+Round 5: stuttering_day_alphabet -> rejected at bar: no_edge
+Evolving market_and_calendar: change same_season_relative_return
+Round 6: skip_weak_season -> rejected at bar: no_edge
+Round 7: homework_before_trading -> rejected at bar: no_edge
+Evolving outside_data: change lottery_filter_loose_cut_trial1
+Round 8: lottery_filter_faster_brake -> APPROVED
+Round 9: loner_days_footprint -> rejected at bar: no_edge
+Evolving wild: change stuttering_day_alphabet
+Round 10: usual_stutter_alphabet -> rejected at bar: no_edge
+Round 11: same_hand_bad_days -> rejected at bar: no_edge
+Evolving dips: combine weak_close_liquidity_tilt_trial5 + ibs_close_low_uptrend_bounce
+Round 12: weak_close_calm_market -> rejected at bar: no_edge

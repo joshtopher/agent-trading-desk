@@ -1,0 +1,866 @@
+[
+ [
+  "quake_first_crowd_later",
+  1,
+  {
+   "score": -0.573,
+   "edge": -2.09,
+   "rules": true,
+   "luck": false,
+   "check": true,
+   "exam": false
+  }
+ ],
+ [
+  "bollinger_lower_band_snapback",
+  1,
+  {
+   "score": -0.578,
+   "edge": -1.46,
+   "rules": false,
+   "luck": false,
+   "check": true,
+   "exam": false
+  }
+ ],
+ [
+  "sunday_readers_share",
+  1,
+  {
+   "score": -0.128,
+   "edge": -0.05,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": false
+  }
+ ],
+ [
+  "leader_rsi_pullback_45",
+  1,
+  {
+   "score": -0.406,
+   "edge": -0.93,
+   "rules": false,
+   "luck": false,
+   "check": true,
+   "exam": false
+  }
+ ],
+ [
+  "stuttering_day_alphabet",
+  1,
+  {
+   "score": -0.514,
+   "edge": -1.02,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  }
+ ],
+ [
+  "skip_weak_season",
+  1,
+  {
+   "score": -0.0,
+   "edge": 0.94,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": false
+  }
+ ],
+ [
+  "homework_before_trading",
+  1,
+  {
+   "score": -0.124,
+   "edge": 0.26,
+   "rules": true,
+   "luck": false,
+   "check": true,
+   "exam": false
+  }
+ ],
+ [
+  "lottery_filter_faster_brake",
+  1,
+  {
+   "score": -0.52,
+   "edge": -0.85,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": false
+  }
+ ],
+ [
+  "loner_days_footprint",
+  1,
+  {
+   "score": -0.326,
+   "edge": -1.55,
+   "rules": false,
+   "luck": false,
+   "check": true,
+   "exam": false
+  }
+ ],
+ [
+  "usual_stutter_alphabet",
+  1,
+  {
+   "score": -0.544,
+   "edge": -1.69,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": false
+  }
+ ],
+ [
+  "same_hand_bad_days",
+  1,
+  {
+   "score": -0.395,
+   "edge": -1.03,
+   "rules": false,
+   "luck": false,
+   "check": true,
+   "exam": false
+  }
+ ],
+ [
+  "weak_close_calm_market",
+  1,
+  {
+   "score": -0.12,
+   "edge": -0.17,
+   "rules": true,
+   "luck": false,
+   "check": true,
+   "exam": true
+  }
+ ],
+ [
+  "quake_first_crowd_later",
+  2,
+  {
+   "score": -0.19,
+   "edge": -0.24,
+   "rules": true,
+   "luck": false,
+   "check": true,
+   "exam": false
+  }
+ ],
+ [
+  "bollinger_lower_band_snapback",
+  2,
+  {
+   "score": -0.912,
+   "edge": -2.3,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  }
+ ],
+ [
+  "sunday_readers_share",
+  2,
+  {
+   "score": -0.066,
+   "edge": 0.56,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  }
+ ],
+ [
+  "leader_rsi_pullback_45",
+  2,
+  {
+   "score": -0.794,
+   "edge": -0.39,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  }
+ ],
+ [
+  "stuttering_day_alphabet",
+  2,
+  {
+   "score": -0.994,
+   "edge": -2.83,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": true
+  }
+ ],
+ [
+  "skip_weak_season",
+  2,
+  {
+   "score": -0.283,
+   "edge": -0.91,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  }
+ ],
+ [
+  "homework_before_trading",
+  2,
+  {
+   "score": -0.023,
+   "edge": -0.37,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": false
+  }
+ ],
+ [
+  "lottery_filter_faster_brake",
+  2,
+  {
+   "score": -0.329,
+   "edge": 0.55,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": true
+  }
+ ],
+ [
+  "loner_days_footprint",
+  2,
+  {
+   "score": -0.409,
+   "edge": -1.39,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": true
+  }
+ ],
+ [
+  "usual_stutter_alphabet",
+  2,
+  {
+   "score": -0.427,
+   "edge": -1.16,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  }
+ ],
+ [
+  "same_hand_bad_days",
+  2,
+  {
+   "score": -0.53,
+   "edge": -0.75,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": true
+  }
+ ],
+ [
+  "weak_close_calm_market",
+  2,
+  {
+   "score": -0.402,
+   "edge": -1.49,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  }
+ ],
+ [
+  "quake_first_crowd_later",
+  3,
+  {
+   "score": -0.272,
+   "edge": 0.43,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": false
+  }
+ ],
+ [
+  "bollinger_lower_band_snapback",
+  3,
+  {
+   "score": -1.397,
+   "edge": -4.14,
+   "rules": false,
+   "luck": false,
+   "check": true,
+   "exam": false
+  }
+ ],
+ [
+  "sunday_readers_share",
+  3,
+  {
+   "score": -0.364,
+   "edge": -2.43,
+   "rules": true,
+   "luck": false,
+   "check": true,
+   "exam": false
+  }
+ ],
+ [
+  "leader_rsi_pullback_45",
+  3,
+  {
+   "score": -0.806,
+   "edge": -2.29,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  }
+ ],
+ [
+  "stuttering_day_alphabet",
+  3,
+  {
+   "score": -0.917,
+   "edge": -3.11,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  }
+ ],
+ [
+  "skip_weak_season",
+  3,
+  {
+   "score": -0.091,
+   "edge": 1.06,
+   "rules": false,
+   "luck": false,
+   "check": true,
+   "exam": false
+  }
+ ],
+ [
+  "homework_before_trading",
+  3,
+  {
+   "score": -0.253,
+   "edge": -0.43,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": false
+  }
+ ],
+ [
+  "lottery_filter_faster_brake",
+  3,
+  {
+   "score": -0.514,
+   "edge": 0.06,
+   "rules": false,
+   "luck": false,
+   "check": true,
+   "exam": false
+  }
+ ],
+ [
+  "loner_days_footprint",
+  3,
+  {
+   "score": -0.179,
+   "edge": 0.73,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": false
+  }
+ ],
+ [
+  "usual_stutter_alphabet",
+  3,
+  {
+   "score": -0.514,
+   "edge": -1.8,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": false
+  }
+ ],
+ [
+  "same_hand_bad_days",
+  3,
+  {
+   "score": -0.24,
+   "edge": 0.22,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": false
+  }
+ ],
+ [
+  "weak_close_calm_market",
+  3,
+  {
+   "score": -0.602,
+   "edge": -2.23,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": false
+  }
+ ],
+ [
+  "quake_first_crowd_later",
+  4,
+  {
+   "score": -0.379,
+   "edge": -1.06,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": true
+  }
+ ],
+ [
+  "bollinger_lower_band_snapback",
+  4,
+  {
+   "score": -0.15,
+   "edge": 1.38,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": false
+  }
+ ],
+ [
+  "sunday_readers_share",
+  4,
+  {
+   "score": -0.156,
+   "edge": -0.84,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  }
+ ],
+ [
+  "leader_rsi_pullback_45",
+  4,
+  {
+   "score": -0.165,
+   "edge": 1.06,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": true
+  }
+ ],
+ [
+  "stuttering_day_alphabet",
+  4,
+  {
+   "score": -0.803,
+   "edge": -1.69,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": true
+  }
+ ],
+ [
+  "skip_weak_season",
+  4,
+  {
+   "score": -0.067,
+   "edge": 1.08,
+   "rules": false,
+   "luck": false,
+   "check": true,
+   "exam": false
+  }
+ ],
+ [
+  "homework_before_trading",
+  4,
+  {
+   "score": -0.063,
+   "edge": 0.82,
+   "rules": true,
+   "luck": false,
+   "check": true,
+   "exam": true
+  }
+ ],
+ [
+  "lottery_filter_faster_brake",
+  4,
+  {
+   "score": -0.594,
+   "edge": -0.57,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": true
+  }
+ ],
+ [
+  "loner_days_footprint",
+  4,
+  {
+   "score": -0.408,
+   "edge": -2.38,
+   "rules": false,
+   "luck": false,
+   "check": true,
+   "exam": true
+  }
+ ],
+ [
+  "usual_stutter_alphabet",
+  4,
+  {
+   "score": -0.341,
+   "edge": -0.78,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": true
+  }
+ ],
+ [
+  "same_hand_bad_days",
+  4,
+  {
+   "score": -0.92,
+   "edge": -3.16,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": true
+  }
+ ],
+ [
+  "weak_close_calm_market",
+  4,
+  {
+   "score": -0.344,
+   "edge": -0.5,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": true
+  }
+ ],
+ [
+  "quake_first_crowd_later",
+  5,
+  {
+   "score": -0.28,
+   "edge": -0.72,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": true
+  }
+ ],
+ [
+  "bollinger_lower_band_snapback",
+  5,
+  {
+   "score": -1.185,
+   "edge": -2.45,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": true
+  }
+ ],
+ [
+  "sunday_readers_share",
+  5,
+  {
+   "score": -0.264,
+   "edge": -0.74,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": false
+  }
+ ],
+ [
+  "leader_rsi_pullback_45",
+  5,
+  {
+   "score": -1.134,
+   "edge": -2.47,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  }
+ ],
+ [
+  "stuttering_day_alphabet",
+  5,
+  {
+   "score": -0.792,
+   "edge": -2.03,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  }
+ ],
+ [
+  "skip_weak_season",
+  5,
+  {
+   "score": -0.196,
+   "edge": -1.79,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": true
+  }
+ ],
+ [
+  "homework_before_trading",
+  5,
+  {
+   "score": 0.012,
+   "edge": 0.75,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": false
+  }
+ ],
+ [
+  "lottery_filter_faster_brake",
+  5,
+  {
+   "score": -0.231,
+   "edge": 0.22,
+   "rules": true,
+   "luck": false,
+   "check": true,
+   "exam": false
+  }
+ ],
+ [
+  "loner_days_footprint",
+  5,
+  {
+   "score": -0.212,
+   "edge": -0.02,
+   "rules": true,
+   "luck": false,
+   "check": true,
+   "exam": false
+  }
+ ],
+ [
+  "usual_stutter_alphabet",
+  5,
+  {
+   "score": -0.341,
+   "edge": -0.62,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": false
+  }
+ ],
+ [
+  "same_hand_bad_days",
+  5,
+  {
+   "score": -0.896,
+   "edge": -2.54,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  }
+ ],
+ [
+  "weak_close_calm_market",
+  5,
+  {
+   "score": -0.383,
+   "edge": -1.76,
+   "rules": true,
+   "luck": false,
+   "check": true,
+   "exam": true
+  }
+ ],
+ [
+  "quake_first_crowd_later",
+  6,
+  {
+   "score": -0.449,
+   "edge": -0.94,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": false
+  }
+ ],
+ [
+  "bollinger_lower_band_snapback",
+  6,
+  {
+   "score": -1.075,
+   "edge": -2.53,
+   "rules": false,
+   "luck": false,
+   "check": true,
+   "exam": true
+  }
+ ],
+ [
+  "sunday_readers_share",
+  6,
+  {
+   "score": 0.064,
+   "edge": 1.51,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": true
+  }
+ ],
+ [
+  "leader_rsi_pullback_45",
+  6,
+  {
+   "score": -0.737,
+   "edge": -1.62,
+   "rules": false,
+   "luck": false,
+   "check": true,
+   "exam": true
+  }
+ ],
+ [
+  "stuttering_day_alphabet",
+  6,
+  {
+   "score": -0.531,
+   "edge": -2.13,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  }
+ ],
+ [
+  "skip_weak_season",
+  6,
+  {
+   "score": -0.3,
+   "edge": -1.13,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": false
+  }
+ ],
+ [
+  "homework_before_trading",
+  6,
+  {
+   "score": 0.04,
+   "edge": 1.2,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": false
+  }
+ ],
+ [
+  "lottery_filter_faster_brake",
+  6,
+  {
+   "score": -0.286,
+   "edge": -0.02,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": false
+  }
+ ],
+ [
+  "loner_days_footprint",
+  6,
+  {
+   "score": -0.648,
+   "edge": -2.81,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": false
+  }
+ ],
+ [
+  "usual_stutter_alphabet",
+  6,
+  {
+   "score": -0.483,
+   "edge": -2.35,
+   "rules": true,
+   "luck": false,
+   "check": false,
+   "exam": false
+  }
+ ],
+ [
+  "same_hand_bad_days",
+  6,
+  {
+   "score": -0.476,
+   "edge": -0.91,
+   "rules": false,
+   "luck": false,
+   "check": false,
+   "exam": true
+  }
+ ],
+ [
+  "weak_close_calm_market",
+  6,
+  {
+   "score": -0.67,
+   "edge": -3.56,
+   "rules": false,
+   "luck": false,
+   "check": true,
+   "exam": false
+  }
+ ]
+]

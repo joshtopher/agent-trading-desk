@@ -1,0 +1,104 @@
+[
+ {
+  "drafts": [
+   "Buy a few days after a big shock, once the aftershock days thin out",
+   "Buy when the gaps between a stock's wild days keep getting longer, whatever their size",
+   "Buy when public reading about a firm peaks before its trading does",
+   "Treat days a stock disagrees with SPY as copying errors; buy when an error gets repeated",
+   "Buy when the order of the last five days has never appeared before in this stock's history",
+   "Trace which old week each new week 'copied' its up-down spelling from; buy if the copy adds a fresh typo",
+   "Buy when a quarter's record days arrive in the order thin volume, wide range, heavy volume",
+   "Buy when the wildest day came first and the busiest day came later, ignoring how wild or busy"
+  ],
+  "why_new": "It ignores direction, price level and size. It only asks which of two record days, widest swing or most shares traded, came first. No listed idea uses the order of two events; volume is never compared with a threshold.",
+  "name": "quake_first_crowd_later",
+  "thesis": "Buy when a stock's wildest day came first and its busiest day later: the jolt hit, then big slow funds traded heavily once the dust settled, showing deep demand.\nBusiest first, wildest after, suggests the buyers were used up: stay out. Judged over a month and a quarter, half each.",
+  "wish": "Time-stamped news stories with their full text, to trace which outlet copied whom (errors included) and see when a story stops spreading.",
+  "code": "import numpy as np\nimport pandas as pd\n\n\ndef generate_signals(bars: pd.DataFrame) -> pd.Series:\n    # Daily swing as a share of price; only its ranking within a window matters.\n    swing = (bars[\"high\"] - bars[\"low\"]) / bars[\"close\"]\n    volume = bars[\"volume\"].astype(float)\n\n    position = pd.Series(0.0, index=bars.index)\n    # One month and one quarter each cast half a vote.\n    for window in (21, 63):\n        wildest = swing.rolling(window).apply(np.argmax, raw=True)\n        busiest = volume.rolling(window).apply(np.argmax, raw=True)\n        # Long only if the wildest day strictly preceded the busiest day.\n        # Same day, or not enough history (NaN), counts as no.\n        position += 0.5 * (wildest < busiest).astype(float)\n\n    return position.clip(0.0, 1.0)\n"
+ },
+ {
+  "drafts": [
+   "Buy a stock when its page views climb for several days in a row, as a queue of curious people is forming.",
+   "Buy when a stock ignores the market on the market's biggest days, then starts moving with it again.",
+   "Buy when down days get shorter one after another, like braking cars easing off as a jam clears.",
+   "Buy when heavy volume arrives a few days after each of the market's wildest days, showing slow funds still queueing.",
+   "Buy when a stock's peer rank shuffles much less than usual, like drivers who have stopped changing lanes.",
+   "Buy when a stock's daily moves look the same played backward as forward, a sign no forced-selling wave is passing through.",
+   "Buy when the company's page views stay high for longer after each market shock than they used to, as if the crowd cannot leave the queue.",
+   "Buy when an unusually large share of a company's readers show up on Sunday, when people read by choice and not because a price moved."
+  ],
+  "why_new": "It ignores price, volume and the size of attention. It looks only at when people read: Sunday readers compared with working-day readers, against the company's own habit. None of the listed ideas uses the make-up of the audience.",
+  "name": "sunday_readers_share",
+  "thesis": "Buy a company when more people than usual look it up on Sunday compared with working days, over several weekends.\nSunday readers are likely shoppers, job seekers and savers with free time, so their curiosity may show demand before Wall Street prices it.",
+  "wish": "Hourly page views split by country and device, to tell leisure readers on phones from office readers at trading desks.",
+  "code": "import numpy as np\nimport pandas as pd\n\n\ndef generate_signals(bars: pd.DataFrame) -> pd.Series:\n    flat = pd.Series(0.0, index=bars.index)\n    if \"sig_wiki_views\" not in bars.columns:\n        return flat\n\n    views = bars[\"sig_wiki_views\"].astype(float)\n    day = bars.index.dayofweek\n\n    # A Monday bar carries Sunday's views; Tuesday to Friday bars carry working-day views.\n    sunday = views[day == 0]\n    working = views[(day >= 1) & (day <= 4)].rolling(4).median()\n    working = working.reindex(bars.index).ffill()\n\n    share = sunday / working.reindex(sunday.index).replace(0.0, np.nan)\n    usual = share.rolling(52, min_periods=26).median()\n    leisurely = (share > usual).astype(float)\n\n    # Position = fraction of the last 4 weekends with more Sunday reading than usual.\n    score = leisurely.rolling(4).mean()\n    position = score.reindex(bars.index).ffill().fillna(0.0)\n    return position.clip(0.0, 1.0)\n"
+ },
+ {
+  "drafts": [
+   "Join a stock only after its Wikipedia readers keep arriving day after day, like a lengthening queue.",
+   "Buy when today's open repeats where yesterday closed within its range, a faithfully passed message.",
+   "Buy when the day-shape letters keep spelling words the stock has used before rallies.",
+   "Hold when House filings arrive in a queue, each purchase within days of the one before.",
+   "Buy when each day's high-low range sits partly inside the previous one, a chain of whispers that drifts far.",
+   "Hold when the last month of day shapes reads as a palindrome, the order flow undoing itself in mirror order.",
+   "Hold when the open's place in the range predicts the next day's open place, as if traders copy the morning.",
+   "Call each day a letter from where it opened and closed; hold while the stock stutters, reusing few letters."
+  ],
+  "why_new": "It reads only how often day shapes repeat, not which way they point or how big they are. It ignores price direction, volatility, volume and the calendar, unlike every listed idea.",
+  "name": "stuttering_day_alphabet",
+  "thesis": "Call each day a letter by where it opened and closed between its low and high; buy when the past month repeats the same few letters unusually often for this stock, and sell when that stops.\nA big fund's computer filling a huge order the same way daily may leave this stutter, and be paid for.",
+  "wish": "Intraday trade prints with sizes, to check whether repeated day shapes really come from one order sliced the same way each day.",
+  "code": "import numpy as np\nimport pandas as pd\n\n\ndef generate_signals(bars: pd.DataFrame) -> pd.Series:\n    span = bars[\"high\"] - bars[\"low\"]\n    span = span.where(span > 0)\n\n    # Each day becomes one of 9 letters: thirds of the range for open and close.\n    open_third = np.floor(3 * (bars[\"open\"] - bars[\"low\"]) / span).clip(0, 2)\n    close_third = np.floor(3 * (bars[\"close\"] - bars[\"low\"]) / span).clip(0, 2)\n    letter = 3 * open_third + close_third\n\n    # Chance that two days from the past month carry the same letter.\n    repetition = pd.Series(0.0, index=bars.index)\n    for code in range(9):\n        share = (letter == code).astype(float).rolling(21).mean()\n        repetition = repetition + share ** 2\n\n    # A stutter is repetition that is high compared with the stock's own past year.\n    usual_high = repetition.rolling(252).quantile(0.8)\n    return (repetition > usual_high).astype(float)\n"
+ },
+ {
+  "drafts": [
+   "Stadium exit: buy after heavy-volume days when the next days empty out quickly, as the sellers have all left.",
+   "High-water mark: buy when price holds above where the last flood of page views washed it.",
+   "Wrack line: after a reading surge recedes, buy if daily trading stays thicker than before the surge.",
+   "Tide table: buy when a stock's daily high-low range swells and ebbs on a steadier rhythm than usual.",
+   "Turnstile price: buy when each thousand readers now sets off fewer shares traded than it used to.",
+   "Sunday homework: buy when weekend reading predicts which way Monday's volume goes.",
+   "Exit order: buy when the quiet days after a crowd shrink in even steps, like stands emptying row by row.",
+   "Homework first: buy when reading surges tend to come the day before trading surges, not the day after."
+  ],
+  "why_new": "It ignores price direction and how high attention or volume is. It asks only which came first, reading or trading, in each company's recent history. The listed ideas use spikes, levels, fades or weekends, never this ordering.",
+  "name": "homework_before_trading",
+  "thesis": "Hold a half position in a company while its readers show up before its traders: busy Wikipedia days are followed by busy trading more than they follow it.\nPeople who read first and buy later are slow new owners; reading after the fact is just gawking.",
+  "wish": "Hourly page views and hourly trading volume, to see within a single day whether people look a company up before or after they trade it.",
+  "code": "import numpy as np\nimport pandas as pd\n\n\ndef generate_signals(bars: pd.DataFrame) -> pd.Series:\n    flat = pd.Series(0.0, index=bars.index)\n    if \"sig_wiki_views\" not in bars.columns:\n        return flat\n\n    week = 5        # compare each day with the same weekday a week earlier\n    memory = 126    # about half a year of habit\n    size = 0.5      # half position to limit drawdown\n\n    views = bars[\"sig_wiki_views\"].where(bars[\"sig_wiki_views\"] > 0)\n    volume = bars[\"volume\"].where(bars[\"volume\"] > 0)\n    reading = np.log(views).diff(week)\n    trading = np.log(volume).diff(week)\n\n    # The views value on row t was read on day t-1.\n    # Against volume on row t: reading came one day before trading.\n    reading_first = reading.rolling(memory, min_periods=memory // 2).corr(trading)\n    # Against volume on row t-2: trading came one day before reading.\n    trading_first = reading.rolling(memory, min_periods=memory // 2).corr(trading.shift(2))\n\n    homework = (reading_first > trading_first) & (reading_first > 0)\n    # Majority vote over the past week, so one odd day does not flip the position.\n    steady = homework.astype(float).rolling(week).median()\n\n    return (steady.fillna(0.0) * size).clip(0.0, 1.0)\n"
+ },
+ {
+  "drafts": [
+   "Hold when readers on Wikipedia keep rising slowly for weeks.",
+   "Buy when the night's move repeats the day's move, only louder.",
+   "Buy stocks that hit their monthly low before the market hit its own.",
+   "Buy when a later crowd of readers outnumbers the crowd on the day of the big move.",
+   "Buy when price-versus-volume ranks loop in the direction where the crowd moves first.",
+   "Buy when the price on a later revisit is met with fewer shares than the order of earlier visits implies.",
+   "Buy when the month's days, ranked by range, run in an order that reads differently backwards.",
+   "Hold when up days are rarely loners and down days often are, after allowing for how many of each there were."
+  ],
+  "why_new": "It ignores move size, price level, trend and volume. It asks only how up and down days are grouped, and subtracts the grouping their counts alone would predict, so merely having more up days doesn't trigger it. No listed idea reads the shape of streaks this way.",
+  "name": "loner_days_footprint",
+  "thesis": "A fund buying slowly leaves up days side by side, while nervous sellers dump once and stop, leaving lone down days.\nOnce a week, hold a half position if the past quarter shows that footprint, betting the patient buyer isn't finished.",
+  "wish": "Time-stamped intraday trades with buyer or seller direction, to see the order in which large orders are sliced and who moves first.",
+  "code": "import numpy as np\nimport pandas as pd\n\nWINDOW = 63   # one quarter of trading days\nEVERY = 5     # decide once a week\nSIZE = 0.5    # half position\n\n\ndef _excess_loners(lengths):\n    # Share of streaks that are a single day, minus the share expected by chance\n    # for streaks with this same average length (1 / average length).\n    return np.mean(lengths == 1) - len(lengths) / lengths.sum()\n\n\ndef generate_signals(bars: pd.DataFrame) -> pd.Series:\n    close = bars[\"close\"].to_numpy(dtype=float)\n    up = np.zeros(len(close), dtype=bool)\n    up[1:] = close[1:] > close[:-1]\n\n    position = np.zeros(len(close))\n    held = 0.0\n    for t in range(len(close)):\n        if t >= WINDOW and t % EVERY == 0:\n            w = up[t - WINDOW + 1 : t + 1]\n            change = np.flatnonzero(w[1:] != w[:-1]) + 1\n            held = 0.0\n            if len(change) > 2:\n                # only complete streaks: the first and the still-running one are dropped\n                lengths = np.diff(change)\n                is_up = w[change[:-1]]\n                ups = lengths[is_up]\n                downs = lengths[~is_up]\n                if len(ups) and len(downs):\n                    if _excess_loners(downs) > 0 > _excess_loners(ups):\n                        held = SIZE\n        position[t] = held\n\n    return pd.Series(position, index=bars.index)\n"
+ },
+ {
+  "drafts": [
+   "Buy a stock after a fall once its trading volume has gone back to normal.",
+   "Buy when a company's second reaction, a week after a big day, is larger than the first and points the same way.",
+   "Buy when a stock that used to swing widely every few weeks has skipped its usual swing.",
+   "Buy when Wikipedia readers lose their usual weekday and weekend rhythm and then get it back without price having moved.",
+   "Buy when quiet days after a loud day keep getting louder one by one, although no new loud day has arrived.",
+   "Buy when a stock's daily bars are so alike from month to month that a forger could copy them, right after a month when they weren't.",
+   "Buy when the market's bad days have started to echo louder in volume than in price, as if someone is soaking up every share offered.",
+   "Handwriting test: hold a company whose daily high-to-low travel is no bigger on the market's bad days than on its good days. Bad days have stopped shaking its hand."
+  ],
+  "why_new": "It ignores price direction, trend and how wild the stock is. It compares one stock's bar size on market-up days with its own bar size on market-down days, so a jumpy stock can qualify and a calm one can fail.",
+  "name": "same_hand_bad_days",
+  "thesis": "Once a week, buy a company whose price travels no further from high to low on days the market falls than on days it rises, like handwriting that stays steady on a bad day.\nWhy: its owners and big buyers seem not to be rushing out when others are, so it may hold up better.",
+  "wish": "Timestamped intraday trades with their sizes, to see each day's actual 'handwriting': whether orders arrive as steady identical slices or as ragged bursts.",
+  "code": "import numpy as np\nimport pandas as pd\n\n\ndef generate_signals(bars: pd.DataFrame) -> pd.Series:\n    # How far the price travelled each day, as a share of its price.\n    travel = (bars[\"high\"] - bars[\"low\"]) / bars[\"close\"]\n    market = bars[\"mkt_close\"].pct_change()\n\n    # The stock's typical \"handwriting\" on the market's good and bad days\n    # over the past quarter.\n    good = travel.where(market > 0).rolling(63, min_periods=20).median()\n    bad = travel.where(market < 0).rolling(63, min_periods=20).median()\n\n    # Steady hand: bad days are written no larger than good days.\n    # Missing history compares as False, so the position stays flat.\n    target = (bad <= good).astype(float) * 0.6\n\n    # Decide once every 5 sessions, counted from the first row, and hold.\n    decide = pd.Series(np.arange(len(bars)) % 5 == 0, index=bars.index)\n    return target.where(decide).ffill().fillna(0.0)\n"
+ }
+]

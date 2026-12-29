@@ -1,0 +1,477 @@
+[
+ {
+  "ts": "2026-12-29T17:59:49+00:00",
+  "name": "quake_first_crowd_later",
+  "thesis": "Buy when a stock's wildest day came first and its busiest day later: the jolt hit, then big slow funds traded heavily once the dust settled, showing deep demand.\nBusiest first, wildest after, suggests the buyers were used up: stay out. Judged over a month and a quarter, half each.",
+  "approved": false,
+  "stage": "bar",
+  "reason": "no_edge",
+  "notes": "no_edge: held-out Sharpe -0.38 is not above buy-and-hold's 0.31",
+  "train": {
+   "total_return": 0.4374,
+   "sharpe": 0.7769,
+   "max_drawdown": 0.1079,
+   "trades": 15934,
+   "days": 2133
+  },
+  "holdout": {
+   "total_return": -0.0077,
+   "sharpe": -0.3819,
+   "max_drawdown": 0.0277,
+   "trades": 889,
+   "days": 126
+  },
+  "baseline_holdout": {
+   "total_return": 0.0203,
+   "sharpe": 0.308,
+   "max_drawdown": 0.0966,
+   "trades": 0,
+   "days": 126
+  },
+  "cost_usd": 0.081058,
+  "family": "wild",
+  "drafts": 1,
+  "fixed": "",
+  "source": "",
+  "kind": "",
+  "how": "new",
+  "wish": "Time-stamped news stories with their full text, to trace which outlet copied whom (errors included) and see when a story stops spreading."
+ },
+ {
+  "ts": "2026-12-29T18:00:30+00:00",
+  "name": "bollinger_lower_band_snapback",
+  "thesis": "A close more than 2 standard deviations below its 20-day mean is a stretched dip that tends to revert, whatever the long trend. Exit at the mean or after 6 days to keep exposure short.",
+  "approved": true,
+  "stage": "review",
+  "reason": "",
+  "notes": "Approved: short-term reversal should persist because buyers of sharp dips are paid for supplying liquidity to forced or overreacting sellers; the rolling windows are causal and 20/2/6 are conventional values. The 126-day held-out Sharpe is noisy, so expect something nearer the training 0.45. A position can be re-entered the day it times out, extending the hold past 6 days; document that or block same-day re-entry and retest.",
+  "train": {
+   "total_return": 0.2154,
+   "sharpe": 0.4513,
+   "max_drawdown": 0.0931,
+   "trades": 7532,
+   "days": 2133
+  },
+  "holdout": {
+   "total_return": 0.0275,
+   "sharpe": 1.7705,
+   "max_drawdown": 0.0177,
+   "trades": 444,
+   "days": 126
+  },
+  "baseline_holdout": {
+   "total_return": 0.0203,
+   "sharpe": 0.308,
+   "max_drawdown": 0.0966,
+   "trades": 0,
+   "days": 126
+  },
+  "cost_usd": 0.06744800000000001,
+  "family": "dip_buying",
+  "drafts": 1,
+  "fixed": "",
+  "source": "",
+  "kind": "",
+  "how": "evolved",
+  "parents": [
+   "bollinger_lower_band_uptrend_snapback"
+  ],
+  "change": "Removed the 200-day uptrend filter to fix low exposure and return, especially in rebounds; untested, and crash drawdowns may be larger."
+ },
+ {
+  "ts": "2026-12-29T18:01:11+00:00",
+  "name": "sunday_readers_share",
+  "thesis": "Buy a company when more people than usual look it up on Sunday compared with working days, over several weekends.\nSunday readers are likely shoppers, job seekers and savers with free time, so their curiosity may show demand before Wall Street prices it.",
+  "approved": false,
+  "stage": "bar",
+  "reason": "no_edge",
+  "notes": "no_edge: held-out Sharpe -0.24 is not above buy-and-hold's 0.31",
+  "train": {
+   "total_return": 0.8051,
+   "sharpe": 0.8158,
+   "max_drawdown": 0.1869,
+   "trades": 15888,
+   "days": 2133
+  },
+  "holdout": {
+   "total_return": -0.0105,
+   "sharpe": -0.2372,
+   "max_drawdown": 0.0436,
+   "trades": 1080,
+   "days": 126
+  },
+  "baseline_holdout": {
+   "total_return": 0.0203,
+   "sharpe": 0.308,
+   "max_drawdown": 0.0966,
+   "trades": 0,
+   "days": 126
+  },
+  "cost_usd": 0.0813636,
+  "family": "wild",
+  "drafts": 1,
+  "fixed": "",
+  "source": "",
+  "kind": "",
+  "how": "new",
+  "wish": "Hourly page views split by country and device, to tell leisure readers on phones from office readers at trading desks."
+ },
+ {
+  "ts": "2026-12-29T18:02:00+00:00",
+  "name": "leader_rsi_pullback_45",
+  "thesis": "Stronger-half stocks in a long-term uptrend tend to recover from ordinary pullbacks.\nA moderate RSI dip happens far more often than a deep one, so more capital gets put to work.",
+  "approved": true,
+  "stage": "review",
+  "reason": "",
+  "notes": "The code is causal and uses few, conventional parameters; short-term dips in long-term uptrending leaders have a plausible reason to revert. Evidence is modest (training Sharpe 0.50, only 126 held-out days), and this assumes xs_rank_126 is ranked using same-day-or-earlier data, which I could not verify because shell access was unavailable.",
+  "train": {
+   "total_return": 0.1701,
+   "sharpe": 0.4997,
+   "max_drawdown": 0.0641,
+   "trades": 3863,
+   "days": 2133
+  },
+  "holdout": {
+   "total_return": 0.0256,
+   "sharpe": 1.5891,
+   "max_drawdown": 0.0125,
+   "trades": 332,
+   "days": 126
+  },
+  "baseline_holdout": {
+   "total_return": 0.0203,
+   "sharpe": 0.308,
+   "max_drawdown": 0.0966,
+   "trades": 0,
+   "days": 126
+  },
+  "cost_usd": 0.060923000000000005,
+  "family": "cross_sectional_momentum",
+  "drafts": 1,
+  "fixed": "",
+  "source": "",
+  "kind": "",
+  "how": "evolved",
+  "parents": [
+   "leader_rsi14_oversold_hold"
+  ],
+  "change": "Raised the entry from RSI < 35 to < 45 to fix low exposure (0.8% a year); untested, and 6 numbers remain if you count the standard RSI 14."
+ },
+ {
+  "ts": "2026-12-29T18:02:41+00:00",
+  "name": "stuttering_day_alphabet",
+  "thesis": "Call each day a letter by where it opened and closed between its low and high; buy when the past month repeats the same few letters unusually often for this stock, and sell when that stops.\nA big fund's computer filling a huge order the same way daily may leave this stutter, and be paid for.",
+  "approved": false,
+  "stage": "bar",
+  "reason": "no_edge",
+  "notes": "no_edge: held-out Sharpe -0.29 is not above buy-and-hold's 0.31",
+  "train": {
+   "total_return": 0.1435,
+   "sharpe": 0.4406,
+   "max_drawdown": 0.102,
+   "trades": 9913,
+   "days": 2133
+  },
+  "holdout": {
+   "total_return": -0.0046,
+   "sharpe": -0.2857,
+   "max_drawdown": 0.0232,
+   "trades": 676,
+   "days": 126
+  },
+  "baseline_holdout": {
+   "total_return": 0.0203,
+   "sharpe": 0.308,
+   "max_drawdown": 0.0966,
+   "trades": 0,
+   "days": 126
+  },
+  "cost_usd": 0.0787296,
+  "family": "wild",
+  "drafts": 1,
+  "fixed": "",
+  "source": "",
+  "kind": "",
+  "how": "new",
+  "wish": "Intraday trade prints with sizes, to check whether repeated day shapes really come from one order sliced the same way each day."
+ },
+ {
+  "ts": "2026-12-29T18:03:25+00:00",
+  "name": "skip_weak_season",
+  "thesis": "Stay invested by default, and step aside only when a stock has on average lagged SPY in the coming season. Untested: more market exposure should narrow the gap to buy and hold, but may deepen drawdowns.",
+  "approved": false,
+  "stage": "bar",
+  "reason": "no_edge",
+  "notes": "no_edge: held-out Sharpe 0.27 is not above buy-and-hold's 0.31",
+  "train": {
+   "total_return": 1.1797,
+   "sharpe": 0.7362,
+   "max_drawdown": 0.2412,
+   "trades": 4303,
+   "days": 2133
+  },
+  "holdout": {
+   "total_return": 0.0125,
+   "sharpe": 0.2734,
+   "max_drawdown": 0.0691,
+   "trades": 298,
+   "days": 126
+  },
+  "baseline_holdout": {
+   "total_return": 0.0203,
+   "sharpe": 0.308,
+   "max_drawdown": 0.0966,
+   "trades": 0,
+   "days": 126
+  },
+  "cost_usd": 0.0354729,
+  "family": "calendar",
+  "drafts": 1,
+  "fixed": "",
+  "source": "",
+  "kind": "",
+  "how": "evolved",
+  "parents": [
+   "same_season_relative_return"
+  ],
+  "change": "Replaced the three-part entry filter with one exit rule: hold unless the average same-season excess return is negative (hold if no history)."
+ },
+ {
+  "ts": "2026-12-29T18:04:02+00:00",
+  "name": "homework_before_trading",
+  "thesis": "Hold a half position in a company while its readers show up before its traders: busy Wikipedia days are followed by busy trading more than they follow it.\nPeople who read first and buy later are slow new owners; reading after the fact is just gawking.",
+  "approved": false,
+  "stage": "bar",
+  "reason": "no_edge",
+  "notes": "no_edge: held-out Sharpe -0.22 is not above buy-and-hold's 0.31",
+  "train": {
+   "total_return": 0.4296,
+   "sharpe": 0.8295,
+   "max_drawdown": 0.1147,
+   "trades": 2706,
+   "days": 2133
+  },
+  "holdout": {
+   "total_return": -0.0037,
+   "sharpe": -0.2213,
+   "max_drawdown": 0.0192,
+   "trades": 168,
+   "days": 126
+  },
+  "baseline_holdout": {
+   "total_return": 0.0203,
+   "sharpe": 0.308,
+   "max_drawdown": 0.0966,
+   "trades": 0,
+   "days": 126
+  },
+  "cost_usd": 0.0828076,
+  "family": "wild",
+  "drafts": 1,
+  "fixed": "",
+  "source": "",
+  "kind": "",
+  "how": "new",
+  "wish": "Hourly page views and hourly trading volume, to see within a single day whether people look a company up before or after they trade it."
+ },
+ {
+  "ts": "2026-12-29T18:04:49+00:00",
+  "name": "lottery_filter_faster_brake",
+  "thesis": "Avoid stocks whose biggest recent days dwarf the market's, and hold half weight while the market is below its 100-day average.\nA shorter average should restore full weight sooner after a bear market. This is untested.",
+  "approved": true,
+  "stage": "review",
+  "reason": "",
+  "notes": "No lookahead found, and it should keep working because avoiding lottery-like stocks and cutting exposure in weak markets are long-standing effects, using few round-number settings. The 126-day held-out result is weak evidence, and if the 100-day brake was chosen after seeing an earlier version's held-out result, that period is no longer clean (I couldn't check). Cleanup: update the \"untested\" docstring, explain what \"faster\" compares with, and drop the redundant clip.",
+  "train": {
+   "total_return": 1.1844,
+   "sharpe": 0.9673,
+   "max_drawdown": 0.209,
+   "trades": 6269,
+   "days": 2133
+  },
+  "holdout": {
+   "total_return": 0.0438,
+   "sharpe": 1.3661,
+   "max_drawdown": 0.0439,
+   "trades": 414,
+   "days": 126
+  },
+  "baseline_holdout": {
+   "total_return": 0.0203,
+   "sharpe": 0.308,
+   "max_drawdown": 0.0966,
+   "trades": 0,
+   "days": 126
+  },
+  "cost_usd": 0.0653868,
+  "family": "alternative_data",
+  "drafts": 1,
+  "fixed": "",
+  "source": "",
+  "kind": "",
+  "how": "evolved",
+  "parents": [
+   "lottery_filter_loose_cut_trial1"
+  ],
+  "change": "Shortened the market brake from 200 to 100 days to target the lag in Jul 2022\u2013Jun 2023; kept the brake to protect the 20% drawdown limit."
+ },
+ {
+  "ts": "2026-12-29T18:06:03+00:00",
+  "name": "loner_days_footprint",
+  "thesis": "A fund buying slowly leaves up days side by side, while nervous sellers dump once and stop, leaving lone down days.\nOnce a week, hold a half position if the past quarter shows that footprint, betting the patient buyer isn't finished.",
+  "approved": false,
+  "stage": "bar",
+  "reason": "no_edge",
+  "notes": "no_edge: held-out Sharpe -0.19 is not above buy-and-hold's 0.31",
+  "train": {
+   "total_return": 0.1223,
+   "sharpe": 0.5706,
+   "max_drawdown": 0.0601,
+   "trades": 4337,
+   "days": 2133
+  },
+  "holdout": {
+   "total_return": -0.0018,
+   "sharpe": -0.1855,
+   "max_drawdown": 0.0075,
+   "trades": 274,
+   "days": 126
+  },
+  "baseline_holdout": {
+   "total_return": 0.0203,
+   "sharpe": 0.308,
+   "max_drawdown": 0.0966,
+   "trades": 0,
+   "days": 126
+  },
+  "cost_usd": 0.11670160000000002,
+  "family": "wild",
+  "drafts": 1,
+  "fixed": "",
+  "source": "",
+  "kind": "",
+  "how": "new",
+  "wish": "Time-stamped intraday trades with buyer or seller direction, to see the order in which large orders are sliced and who moves first."
+ },
+ {
+  "ts": "2026-12-29T18:06:44+00:00",
+  "name": "usual_stutter_alphabet",
+  "thesis": "Days that repeat the same open/close shapes more than is usual for the stock may reveal a large, patient buyer.\nHold while the past month's repetition is above its own past-year average.",
+  "approved": false,
+  "stage": "bar",
+  "reason": "no_edge",
+  "notes": "no_edge: held-out Sharpe -1.01 is not above buy-and-hold's 0.31",
+  "train": {
+   "total_return": 0.3175,
+   "sharpe": 0.4814,
+   "max_drawdown": 0.1945,
+   "trades": 13697,
+   "days": 2133
+  },
+  "holdout": {
+   "total_return": -0.032,
+   "sharpe": -1.0128,
+   "max_drawdown": 0.0511,
+   "trades": 837,
+   "days": 126
+  },
+  "baseline_holdout": {
+   "total_return": 0.0203,
+   "sharpe": 0.308,
+   "max_drawdown": 0.0966,
+   "trades": 0,
+   "days": 126
+  },
+  "cost_usd": 0.028014900000000002,
+  "family": "wild",
+  "drafts": 1,
+  "fixed": "",
+  "source": "",
+  "kind": "",
+  "how": "evolved",
+  "parents": [
+   "stuttering_day_alphabet"
+  ],
+  "change": "Replaced the past-year 80th-percentile hurdle with the past-year average, to raise the low return by staying invested more (not yet backtested)."
+ },
+ {
+  "ts": "2026-12-29T18:07:24+00:00",
+  "name": "same_hand_bad_days",
+  "thesis": "Once a week, buy a company whose price travels no further from high to low on days the market falls than on days it rises, like handwriting that stays steady on a bad day.\nWhy: its owners and big buyers seem not to be rushing out when others are, so it may hold up better.",
+  "approved": false,
+  "stage": "bar",
+  "reason": "no_edge",
+  "notes": "no_edge: held-out Sharpe 0.02 is not above buy-and-hold's 0.31",
+  "train": {
+   "total_return": 0.1926,
+   "sharpe": 0.6212,
+   "max_drawdown": 0.0603,
+   "trades": 4573,
+   "days": 2133
+  },
+  "holdout": {
+   "total_return": -0.0,
+   "sharpe": 0.0157,
+   "max_drawdown": 0.0181,
+   "trades": 292,
+   "days": 126
+  },
+  "baseline_holdout": {
+   "total_return": 0.0203,
+   "sharpe": 0.308,
+   "max_drawdown": 0.0966,
+   "trades": 0,
+   "days": 126
+  },
+  "cost_usd": 0.08592359999999999,
+  "family": "wild",
+  "drafts": 1,
+  "fixed": "",
+  "source": "",
+  "kind": "",
+  "how": "new",
+  "wish": "Timestamped intraday trades with their sizes, to see each day's actual 'handwriting': whether orders arrive as steady identical slices or as ragged bursts."
+ },
+ {
+  "ts": "2026-12-29T18:08:10+00:00",
+  "name": "weak_close_calm_market",
+  "thesis": "Stocks closing low in their daily range over the past week carry short-term selling pressure that tends to reverse.\nHold more after weak closes and less when the market is turbulent, with no trend filter.",
+  "approved": false,
+  "stage": "bar",
+  "reason": "no_edge",
+  "notes": "no_edge: held-out Sharpe 0.07 is not above buy-and-hold's 0.31",
+  "train": {
+   "total_return": 0.6277,
+   "sharpe": 0.9087,
+   "max_drawdown": 0.0931,
+   "trades": 17374,
+   "days": 2133
+  },
+  "holdout": {
+   "total_return": 0.0013,
+   "sharpe": 0.0734,
+   "max_drawdown": 0.0345,
+   "trades": 971,
+   "days": 126
+  },
+  "baseline_holdout": {
+   "total_return": 0.0203,
+   "sharpe": 0.308,
+   "max_drawdown": 0.0966,
+   "trades": 0,
+   "days": 126
+  },
+  "cost_usd": 0.0435489,
+  "family": "dip_buying",
+  "drafts": 1,
+  "fixed": "",
+  "source": "",
+  "kind": "",
+  "how": "evolved",
+  "parents": [
+   "weak_close_liquidity_tilt_trial5",
+   "ibs_close_low_uptrend_bounce"
+  ],
+  "change": "Took the weekly close-location tilt and market-volatility sizing from the first, and buying weak closes from both; untested."
+ }
+]
