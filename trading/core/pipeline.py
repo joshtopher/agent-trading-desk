@@ -36,6 +36,14 @@ class RoundRecord:
     source: str = ""  # the signal source this round was asked to use, if any
     kind: str = ""  # the kind of strategy, on a desk that rotates through several
     details: dict = field(default_factory=dict)  # facts the desk wants on the dashboard
+    how: str = ""  # "new" or "evolved", on a desk that does both
+    parents: list = field(default_factory=list)  # the ideas an evolved one was made from
+    change: str = ""  # what was changed in them
+    wish: str = ""  # data the strategist would like to have
+
+
+# Left out of the log when empty, since not every desk uses them.
+OPTIONAL = ("details", "how", "parents", "change", "wish")
 
 
 # ---------- what the strategist is told ----------
@@ -111,6 +119,7 @@ def idea_history(paths: Paths) -> list[str]:
 
 RECENT_ROUNDS = 20  # the window for "used too much lately"
 OVERUSED = 6  # a family with this many of the last RECENT_ROUNDS ideas is blocked
+NEVER_BLOCKED = {"other", "wild"}  # these hold ideas that have little in common
 
 _FAMILY_WORDS = [
     ("calendar", ("turn of month", "turn-of-month", "monday", "halloween", "season", "weekday")),
@@ -161,8 +170,15 @@ def family_counts(paths: Paths) -> tuple[dict[str, int], list[str]]:
     recent: dict[str, int] = {}
     for r in rounds[-RECENT_ROUNDS:]:
         recent[family_of(r)] = recent.get(family_of(r), 0) + 1
-    blocked = sorted(f for f, n in recent.items() if n >= OVERUSED and f != "other")
+    blocked = sorted(f for f, n in recent.items() if n >= OVERUSED and f not in NEVER_BLOCKED)
     return counts, blocked
+
+
+def evolve_next(paths: Paths) -> bool:
+    """Whether the next idea should come from the best ones so far, to make half of them do. When
+    both kinds are level a brand new one goes first, so an odd one out is new."""
+    how = [r.get("how") for r in read_jsonl(paths.rounds)]
+    return how.count("evolved") < how.count("new")
 
 
 def recent_rejections(paths: Paths) -> list[dict]:
@@ -271,6 +287,8 @@ def run_round(
         family=getattr(proposal, "family", "") or infer_family(proposal.thesis),
     )
 
+    for extra in ("how", "parents", "change", "wish"):
+        setattr(record, extra, getattr(proposal, extra, "") or getattr(record, extra))
     record.source = required_source or ""
     record.kind = desk.kind_of(code) or ""
     if required_source and f"sig_{required_source}_" not in code:
@@ -283,7 +301,7 @@ def run_round(
         record.notes = f"was asked for {kind} but used {desk.kind_of(code)}"
         return _finish(record, paths)
 
-    if record.family in blocked:
+    if record.family in blocked and record.how != "evolved":
         record.stage = record.reason = "overused_family"
         record.notes = f"{record.family} was used too much lately; try another family"
         return _finish(record, paths)
@@ -409,8 +427,9 @@ def _improve(desk, data, record, code, evaluation, improve):
 
 def _finish(record: RoundRecord, paths: Paths) -> RoundRecord:
     data = record.__dict__.copy()
-    if not record.details:
-        del data["details"]
+    for optional in OPTIONAL:
+        if not data[optional]:
+            del data[optional]
     append_jsonl(paths.rounds, data)
     if not record.approved:
         append_jsonl(paths.rejections, data)

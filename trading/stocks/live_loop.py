@@ -95,7 +95,7 @@ def main(argv=None) -> int:
         ready, why = (True, "") if args.dry_run else claude_ready()
         if ready:
             propose, review, fix = run_round.make_agents(
-                args.dry_run, args.daily_cap, args.model, paths
+                args.dry_run, args.daily_cap, args.model, paths, bars
             )
             run_rounds(
                 DESK,

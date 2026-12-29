@@ -55,6 +55,7 @@ class Pool:
     size: int = 8  # ideas a group keeps
     draws: int = 3  # ideas drawn when picking a parent
     stuck_after: int = 20  # tries with nothing new kept before a group is refreshed
+    mix: Sequence[str] = MIX  # what a run of tries is made of
     tries: int = 0
     kept: dict[str, list[Idea]] = field(default_factory=dict)
     failed: dict[str, list[str]] = field(default_factory=dict)  # parent: changes that didn't help
@@ -67,15 +68,18 @@ class Pool:
         for group in self.groups:
             self.kept.setdefault(group, [])
 
-    def next_step(self) -> Step:
-        """What to try next. Groups take turns."""
+    def next_step(self, turn: int | None = None) -> Step:
+        """What to try next. Groups take turns; `turn` says whose it is, for a pool that is built
+        again for each try."""
+        if turn is not None:
+            self._turn = turn
         group = self.groups[self._turn % len(self.groups)]
         self._turn += 1
         if self._fresh.get(group):
             self._fresh[group] -= 1
             return Step("new", group)
         if not self._queue:
-            self._queue = self.rng.sample(MIX, len(MIX))
+            self._queue = self.rng.sample(self.mix, len(self.mix))
         kind, ideas = self._queue.pop(), self.kept[group]
         if kind == "new" or not ideas:
             return Step("new", group)
@@ -109,8 +113,12 @@ class Pool:
 
     def lost(self, step: Step, change: str = "") -> None:
         """Count a try that gave nothing to score, such as code that crashed."""
+        self.failed_try(step.group, [p.name for p in step.parents], change)
+
+    def failed_try(self, group: str, parents: Sequence[str], change: str = "") -> None:
+        """The same, when only the parents' names are known."""
         self.tries += 1
-        self._missed(step.group, [p.name for p in step.parents], change)
+        self._missed(group, parents, change)
 
     def _miss(self, idea: Idea, why: str) -> tuple[bool, str]:
         self._missed(idea.group, idea.parents, idea.change)

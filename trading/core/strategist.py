@@ -4,7 +4,7 @@ kind of strategy to write, the contract its code must follow, and the bar it mus
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from tempfile import TemporaryDirectory
 
 from agentcall import call_agent
@@ -47,6 +47,10 @@ class Proposal:
     code: str
     cost_usd: float | None = None
     family: str = ""
+    how: str = ""  # "new" or "evolved", on a desk that does both
+    parents: list[str] = field(default_factory=list)  # the ideas it was made from
+    change: str = ""  # what was changed in them
+    wish: str = ""  # data the strategist would like to have
 
 
 def build_prompt(
