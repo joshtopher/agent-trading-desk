@@ -1,0 +1,37 @@
+60 ideas copied from the trial
+dips:
+   -0.36 weak_close_liquidity_tilt_trial5
+   -0.63 ibs_close_low_uptrend_bounce (breaks a rule)
+   -0.65 bollinger_lower_band_uptrend_snapback (breaks a rule)
+   -1.05 quiet_volume_pullback (breaks a rule)
+   -1.10 volume_capitulation_reversal (breaks a rule)
+   -1.38 graded_zscore_dip_sizing (breaks a rule)
+   -1.49 rising_50d_support_retest (breaks a rule)
+trends:
+   -0.05 monthly_relative_leaders_trial2
+   -0.54 trend_hysteresis_vol_tier
+   -0.64 leader_laggard_rank_rebound (breaks a rule)
+   -0.65 leader_rsi14_oversold_hold (breaks a rule)
+   -0.76 high_turnover_month_momentum (breaks a rule)
+   -0.76 intermediate_horizon_momentum (breaks a rule)
+   -0.76 leader_eight_day_low_congress_veto (breaks a rule)
+   -0.78 congress_buy_cluster_trend_hold (breaks a rule)
+market_and_calendar:
+   -0.12 market_high_low_latch_trial4
+   -0.45 same_season_relative_return
+   -0.79 halloween_season_uptrend
+   -1.07 market_ten_day_low_rebound
+   -1.12 market_selloff_uptrend_rebound
+   -0.59 expected_announcement_window_premium (breaks a rule)
+   -0.95 pre_holiday_drift_uptrend (breaks a rule)
+   -0.97 market_bollinger_stretch_rebound (breaks a rule)
+outside_data:
+    0.11 lottery_filter_loose_cut_trial1
+   -0.57 low_beta_defensive_hold (breaks a rule)
+   -0.66 flat_price_volume_shock_premium (breaks a rule)
+   -0.88 overnight_sold_day_bought_hold (breaks a rule)
+   -0.89 idiosyncratic_lag_snapback (breaks a rule)
+   -0.93 wiki_attention_spike_dip_rebound (breaks a rule)
+   -1.04 self_learned_move_response (breaks a rule)
+   -1.13 quiet_drawdown_turn_up_bounce (breaks a rule)
+wild:
