@@ -1,62 +1,62 @@
 {
- "updated": "2026-12-26T01:31:22+00:00",
- "total": 100067.42,
- "reserve": 9500.55,
+ "updated": "2026-12-29T03:55:35+00:00",
+ "total": 100084.34,
+ "reserve": 9502.18,
  "sleeves": {
   "bollinger_lower_band_uptrend_snapback": {
-   "dollars": 12493.87,
-   "invested": 12503.72,
+   "dollars": 12493.7,
+   "invested": 12505.87,
    "opened": "2026-12-20",
-   "applied_through": "2026-12-23",
+   "applied_through": "2026-12-24",
    "probation": false
   },
   "down_streak_reversal": {
-   "dollars": 12506.59,
-   "invested": 12503.72,
+   "dollars": 12508.66,
+   "invested": 12505.87,
    "opened": "2026-12-20",
-   "applied_through": "2026-12-23",
+   "applied_through": "2026-12-24",
    "probation": false
   },
   "expected_announcement_window_premium": {
-   "dollars": 3002.02,
-   "invested": 3002.02,
+   "dollars": 3001.94,
+   "invested": 3002.54,
    "opened": "2026-12-26",
-   "applied_through": "2026-12-23",
+   "applied_through": "2026-12-24",
    "probation": true
   },
   "fed_calm_five_day_low_rebound": {
-   "dollars": 12503.72,
-   "invested": 12503.72,
+   "dollars": 12505.87,
+   "invested": 12505.87,
    "opened": "2026-12-20",
-   "applied_through": "2026-12-23",
+   "applied_through": "2026-12-24",
    "probation": false
   },
   "idiosyncratic_lag_snapback": {
-   "dollars": 12540.43,
-   "invested": 12503.72,
+   "dollars": 12543.45,
+   "invested": 12505.87,
    "opened": "2026-12-20",
-   "applied_through": "2026-12-23",
+   "applied_through": "2026-12-24",
    "probation": false
   },
   "market_ten_day_low_rebound": {
-   "dollars": 12503.72,
-   "invested": 12503.72,
+   "dollars": 12505.87,
+   "invested": 12505.87,
    "opened": "2026-12-20",
-   "applied_through": "2026-12-23",
+   "applied_through": "2026-12-24",
    "probation": false
   },
   "vol_scaled_weekly_drop_reversal": {
-   "dollars": 12506.19,
-   "invested": 12503.72,
+   "dollars": 12509.27,
+   "invested": 12505.87,
    "opened": "2026-12-20",
-   "applied_through": "2026-12-23",
+   "applied_through": "2026-12-24",
    "probation": false
   },
   "volume_capitulation_reversal": {
-   "dollars": 12510.34,
-   "invested": 12503.72,
+   "dollars": 12513.42,
+   "invested": 12505.87,
    "opened": "2026-12-20",
-   "applied_through": "2026-12-23",
+   "applied_through": "2026-12-24",
    "probation": false
   }
  }

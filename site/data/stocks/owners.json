@@ -1,213 +1,49 @@
 {
- "plan": "2026-12-25T01:52:36+00:00",
+ "plan": "2026-12-26T01:49:11+00:00",
  "owners": {
-  "AAPL": {
-   "low_beta_defensive_hold": 0.00048
-  },
-  "ABBV": {
-   "low_beta_defensive_hold": 0.00048
-  },
-  "ADBE": {
-   "low_beta_defensive_hold": 0.00048
-  },
-  "AEO": {
-   "low_beta_defensive_hold": 0.00048
-  },
-  "AZO": {
-   "low_beta_defensive_hold": 0.00048
-  },
-  "BAC": {
-   "low_beta_defensive_hold": 0.00048
-  },
-  "BBY": {
-   "low_beta_defensive_hold": 0.00048
+  "CCL": {
+   "expected_announcement_window_premium": 0.03
   },
   "CLX": {
    "bollinger_lower_band_uptrend_snapback": 0.06245,
-   "idiosyncratic_lag_snapback": 0.01044,
-   "low_beta_defensive_hold": 0.00048
-  },
-  "CMG": {
-   "low_beta_defensive_hold": 0.00048
-  },
-  "COST": {
-   "low_beta_defensive_hold": 0.00048
-  },
-  "CRM": {
-   "low_beta_defensive_hold": 0.00048
-  },
-  "CROX": {
-   "low_beta_defensive_hold": 0.00048
-  },
-  "CVX": {
-   "low_beta_defensive_hold": 0.00048
-  },
-  "DG": {
-   "low_beta_defensive_hold": 0.00048
-  },
-  "DIS": {
-   "low_beta_defensive_hold": 0.00048
-  },
-  "DKS": {
-   "low_beta_defensive_hold": 0.00048
-  },
-  "DLTR": {
-   "low_beta_defensive_hold": 0.00048
-  },
-  "DPZ": {
-   "low_beta_defensive_hold": 0.00048
-  },
-  "DRI": {
-   "low_beta_defensive_hold": 0.00048
-  },
-  "EBAY": {
-   "low_beta_defensive_hold": 0.00048
-  },
-  "EXPE": {
-   "low_beta_defensive_hold": 0.00048
-  },
-  "GM": {
-   "low_beta_defensive_hold": 0.00048
-  },
-  "GRMN": {
-   "low_beta_defensive_hold": 0.00048
+   "idiosyncratic_lag_snapback": 0.01044
   },
   "HAS": {
-   "bollinger_lower_band_uptrend_snapback": 0.02394,
-   "idiosyncratic_lag_snapback": 0.004,
-   "low_beta_defensive_hold": 0.00018,
-   "vol_scaled_weekly_drop_reversal": 0.04792,
-   "volume_capitulation_reversal": 0.02396
-  },
-  "HD": {
-   "low_beta_defensive_hold": 0.00048
-  },
-  "HLT": {
-   "low_beta_defensive_hold": 0.00048
-  },
-  "HOG": {
-   "low_beta_defensive_hold": 0.00048
+   "bollinger_lower_band_uptrend_snapback": 0.02398,
+   "idiosyncratic_lag_snapback": 0.00401,
+   "vol_scaled_weekly_drop_reversal": 0.048,
+   "volume_capitulation_reversal": 0.024
   },
   "JNJ": {
-   "idiosyncratic_lag_snapback": 0.01044,
-   "low_beta_defensive_hold": 0.00048
-  },
-  "JPM": {
-   "low_beta_defensive_hold": 0.00048
+   "idiosyncratic_lag_snapback": 0.01044
   },
   "KO": {
-   "idiosyncratic_lag_snapback": 0.01044,
-   "low_beta_defensive_hold": 0.00048
+   "idiosyncratic_lag_snapback": 0.01044
   },
   "KR": {
-   "idiosyncratic_lag_snapback": 0.01044,
-   "low_beta_defensive_hold": 0.00048
+   "idiosyncratic_lag_snapback": 0.01044
   },
   "LLY": {
-   "idiosyncratic_lag_snapback": 0.01044,
-   "low_beta_defensive_hold": 0.00048
-  },
-  "LULU": {
-   "low_beta_defensive_hold": 0.00048
-  },
-  "LYV": {
-   "low_beta_defensive_hold": 0.00048
-  },
-  "M": {
-   "low_beta_defensive_hold": 0.00048
-  },
-  "MA": {
-   "low_beta_defensive_hold": 0.00048
-  },
-  "MAR": {
-   "low_beta_defensive_hold": 0.00048
-  },
-  "MAT": {
-   "low_beta_defensive_hold": 0.00048
+   "idiosyncratic_lag_snapback": 0.01044
   },
   "MCD": {
-   "idiosyncratic_lag_snapback": 0.01044,
-   "low_beta_defensive_hold": 0.00048
-  },
-  "MGM": {
-   "low_beta_defensive_hold": 0.00048
+   "idiosyncratic_lag_snapback": 0.01044
   },
   "MRK": {
-   "idiosyncratic_lag_snapback": 0.01044,
-   "low_beta_defensive_hold": 0.00048
-  },
-  "NFLX": {
-   "low_beta_defensive_hold": 0.00048
-  },
-  "NKE": {
-   "low_beta_defensive_hold": 0.00048
-  },
-  "ORLY": {
-   "low_beta_defensive_hold": 0.00048
-  },
-  "PEP": {
-   "low_beta_defensive_hold": 0.00048
-  },
-  "PFE": {
-   "low_beta_defensive_hold": 0.00048
+   "idiosyncratic_lag_snapback": 0.01044
   },
   "PG": {
-   "idiosyncratic_lag_snapback": 0.01044,
-   "low_beta_defensive_hold": 0.00048
+   "idiosyncratic_lag_snapback": 0.01044
   },
   "RL": {
    "idiosyncratic_lag_snapback": 0.01044
   },
-  "SBUX": {
-   "low_beta_defensive_hold": 0.00048
-  },
   "TGT": {
-   "idiosyncratic_lag_snapback": 0.01044,
-   "low_beta_defensive_hold": 0.00048
-  },
-  "TPR": {
-   "low_beta_defensive_hold": 0.00048
-  },
-  "TXRH": {
-   "low_beta_defensive_hold": 0.00048
+   "idiosyncratic_lag_snapback": 0.01044
   },
   "ULTA": {
    "idiosyncratic_lag_snapback": 0.01044,
-   "low_beta_defensive_hold": 0.00048,
    "volume_capitulation_reversal": 0.0625
-  },
-  "UNH": {
-   "low_beta_defensive_hold": 0.00048
-  },
-  "URBN": {
-   "low_beta_defensive_hold": 0.00048
-  },
-  "V": {
-   "low_beta_defensive_hold": 0.00048
-  },
-  "WEN": {
-   "low_beta_defensive_hold": 0.00048
-  },
-  "WFC": {
-   "low_beta_defensive_hold": 0.00048
-  },
-  "WHR": {
-   "low_beta_defensive_hold": 0.00048
-  },
-  "WMT": {
-   "low_beta_defensive_hold": 0.00048
-  },
-  "WYNN": {
-   "low_beta_defensive_hold": 0.00048
-  },
-  "XOM": {
-   "low_beta_defensive_hold": 0.00048
-  },
-  "YELP": {
-   "low_beta_defensive_hold": 0.00048
-  },
-  "ZION": {
-   "low_beta_defensive_hold": 0.00048
   }
  }
 }
