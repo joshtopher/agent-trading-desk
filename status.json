@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T21:00:39+00:00",
+ "updated": "2026-12-29T17:08:52+00:00",
  "mode": "paper",
  "strategies": [
   {
@@ -10,7 +10,7 @@
    "money": 12500.0,
    "trades": 1,
    "closed_profit": 0,
-   "open_profit": -25.54,
+   "open_profit": -41.04,
    "stopped": false
   },
   {
@@ -36,9 +36,9 @@
    "qty": 1,
    "opened": "2026-12-28 14:58",
    "expiry": "2027-01-15",
-   "days_left": 18,
+   "days_left": 17,
    "paid": 12366.04,
-   "profit": -25.54
+   "profit": -41.04
   }
  ],
  "log": [],
@@ -61,12 +61,38 @@
    {
     "name": "quiet_storm",
     "money": 12500.0,
-    "cash": 12500.0,
+    "cash": 9929.6,
     "passed": false,
     "since": "2026-12-28"
    }
   ],
-  "bets": [],
-  "log": []
+  "bets": [
+   {
+    "strategy": "quiet_storm",
+    "day": "2026-12-29",
+    "contract": "TSLA270113C00415000",
+    "qty": 5,
+    "left": 5,
+    "paid": 1250.2,
+    "received": 0.0,
+    "value": 1110.0
+   },
+   {
+    "strategy": "quiet_storm",
+    "day": "2026-12-29",
+    "contract": "TSLA270113P00355000",
+    "qty": 5,
+    "left": 5,
+    "paid": 1320.2,
+    "received": 0.0,
+    "value": 1030.0
+   }
+  ],
+  "log": [
+   "washed_out_gap_squeeze: no stock fits its rule today",
+   "coiled_spring_breakout_calls: no stock fits its rule today",
+   "quiet_storm: buying 5 TSLA270113C00415000 at up to $2.55. The most this can lose is $1,275",
+   "quiet_storm: buying 5 TSLA270113P00355000 at up to $2.69. The most this can lose is $1,345"
+  ]
  }
 }
