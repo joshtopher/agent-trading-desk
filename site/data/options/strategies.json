@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-26T01:50:13+00:00",
+ "updated": "2026-12-29T04:10:56+00:00",
  "roster_cap": 8,
- "reserve_usd": 100000.0,
+ "reserve_usd": 99929.98,
  "account": [
   {
    "date": "2026-12-24",
@@ -10,6 +10,10 @@
   {
    "date": "2026-12-25",
    "equity": 100000.0
+  },
+  {
+   "date": "2026-12-28",
+   "equity": 99929.98
   }
  ],
  "market": [],
@@ -821,6 +825,93 @@
     }
    ],
    "curves": []
+  },
+  {
+   "name": "higher_floor_buywrite",
+   "description": "A covered call pays when shares hold up, not necessarily rise. Write one while the past week's low stays above the prior two weeks' low (sellers not making progress); exit when that floor breaks, roll fortnightly.",
+   "family": "income",
+   "tested": "2026-12-29",
+   "backtest_gain_pct": -0.1591,
+   "backtest_sharpe": -0.98,
+   "source": null,
+   "structure": "covered_call",
+   "days_to_expiry": 14,
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "no_edge",
+   "notes": "no_edge: held-out Sharpe -0.98 is not above buy-and-hold's 0.16; too_risky: max drawdown 25% is over 20%",
+   "start": "2026-12-29",
+   "end": "2026-12-29",
+   "weight": 0.0,
+   "gain_pct": -0.1591,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-29",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "market_calming_cash_put",
+   "description": "Put premiums stay nervous after turbulence, even once SPY's daily swings have shrunk. Sell a cash-secured put in a fortnightly cycle when SPY's 5-day volatility is below its 18-day level, and leave if turbulence returns.",
+   "family": "volatility_regime",
+   "tested": "2026-12-29",
+   "backtest_gain_pct": -0.0378,
+   "backtest_sharpe": -0.92,
+   "source": null,
+   "structure": "cash_secured_put",
+   "days_to_expiry": 9,
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "no_edge",
+   "notes": "no_edge: held-out Sharpe -0.92 is not above buy-and-hold's 0.16",
+   "start": "2026-12-29",
+   "end": "2026-12-29",
+   "weight": 0.0,
+   "gain_pct": -0.0378,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-29",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "market_turn_leader_call",
+   "description": "When SPY turns back up after a pullback, stocks that held up better than SPY through it have buyers and tend to lead the rebound.\nBuy a 3-week call on those leaders on the day SPY reclaims its 5-day average, and hold about a week.",
+   "family": "relative_strength",
+   "tested": "2026-12-29",
+   "backtest_gain_pct": -0.2614,
+   "backtest_sharpe": -0.1,
+   "source": null,
+   "structure": "long_call",
+   "days_to_expiry": 21,
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "no_edge",
+   "notes": "no_edge: held-out Sharpe -0.10 is not above buy-and-hold's 0.16; too_risky: max drawdown 50% is over 20%",
+   "start": "2026-12-29",
+   "end": "2026-12-29",
+   "weight": 0.0,
+   "gain_pct": -0.2614,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-29",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
   }
  ]
 }
