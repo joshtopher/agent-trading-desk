@@ -1,0 +1,106 @@
+{
+ "pair": 5,
+ "ts": "2026-12-29T14:57:19+00:00",
+ "calls": {
+  "first ideas": 10,
+  "each side": 50,
+  "all": 110
+ },
+ "evolving": {
+  "tries": 60,
+  "keep_the_rules": 43,
+  "best_practice_score": -0.132,
+  "check_average": 0.022,
+  "best": [
+   {
+    "name": "attention_trend_gated_derisk",
+    "practice": -0.132,
+    "check": -0.246,
+    "gain": 0.1739,
+    "rules_ok": true,
+    "beats_luck": false
+   },
+   {
+    "name": "relative_strength_core",
+    "practice": -0.4,
+    "check": -0.145,
+    "gain": 0.0724,
+    "rules_ok": true,
+    "beats_luck": false
+   },
+   {
+    "name": "intermediate_echo_momentum",
+    "practice": -0.539,
+    "check": 0.049,
+    "gain": 0.0884,
+    "rules_ok": true,
+    "beats_luck": false
+   },
+   {
+    "name": "patient_dip_own_trend",
+    "practice": -0.839,
+    "check": 0.351,
+    "gain": 0.0806,
+    "rules_ok": true,
+    "beats_luck": false
+   },
+   {
+    "name": "patient_dip_market_uptrend",
+    "practice": -1.042,
+    "check": 0.101,
+    "gain": 0.1082,
+    "rules_ok": true,
+    "beats_luck": false
+   }
+  ]
+ },
+ "today": {
+  "tries": 57,
+  "keep_the_rules": 44,
+  "best_practice_score": -0.114,
+  "check_average": -0.38,
+  "best": [
+   {
+    "name": "mid_table_regulars",
+    "practice": -0.114,
+    "check": -0.05,
+    "gain": 0.0954,
+    "rules_ok": true,
+    "beats_luck": false
+   },
+   {
+    "name": "trapped_trader_breaks",
+    "practice": -0.236,
+    "check": -0.408,
+    "gain": 0.0442,
+    "rules_ok": true,
+    "beats_luck": false
+   },
+   {
+    "name": "market_semivariance_balance",
+    "practice": -0.399,
+    "check": -0.332,
+    "gain": 0.0901,
+    "rules_ok": true,
+    "beats_luck": false
+   },
+   {
+    "name": "fresh_high_market_clock",
+    "practice": -0.521,
+    "check": -1.234,
+    "gain": 0.0195,
+    "rules_ok": true,
+    "beats_luck": false
+   },
+   {
+    "name": "market_whipsaw_brake",
+    "practice": -0.544,
+    "check": 0.123,
+    "gain": 0.0872,
+    "rules_ok": true,
+    "beats_luck": false
+   }
+  ]
+ },
+ "winner": "evolving"
+}
