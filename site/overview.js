@@ -318,7 +318,7 @@ export function outcome(row) {
   if (row.status === "bench") return "waiting";
   if (row.status === "retired") return "retired";
   if (row.stage === "review") return "reviewer";
-  if (row.stage === "bar" || row.stage === "training") return "failed";
+  if (row.stage === "bar" || row.stage === "extra_year" || row.stage === "training") return "failed";
   return row.stage === "duplicate" ? "copy" : "broken";
 }
 

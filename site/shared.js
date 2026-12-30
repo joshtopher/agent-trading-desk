@@ -32,6 +32,7 @@ export const FAMILY = {
 
 export const REASON = {
   no_edge: "No better than just holding the stocks",
+  no_edge_before: "Passed the last 6 months, but not the year before",
   too_risky: "Dropped too far at its worst",
   too_few_trades: "Too few trades to judge",
   sandbox: "Its code crashed",

@@ -56,6 +56,7 @@ def holdings(positions: dict[str, pd.Series], bars: dict[str, pd.DataFrame], dol
 
 class StockDesk(Desk):
     name = "stocks"
+    extra_days = 252  # one year of trading days
 
     def symbols(self, data):
         return sorted(data)

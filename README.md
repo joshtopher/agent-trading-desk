@@ -138,6 +138,7 @@ Each agent task runs 3 times and is graded with
 | Copy check | Rejects a strategy that trades just like one already tried | `trading/core/duplicates.py` |
 | Backtest | Past prices adjusted for stock splits, with trading fees and the wash sale rule | `trading/stocks/engine/` |
 | The bar | Steadier than buy and hold (higher Sharpe), worst drop under 20%, 20+ trades | `trading/core/gate.py` |
+| The extra year | New ideas must also be steadier than buy and hold on the year before the final test, so fewer get in by luck. The strategist never sees that score either | `trading/core/gate.py` |
 | Reviewer | Claude looks for peeking, luck, unsafe code, no real edge or messy code | [`reviewbot`](https://github.com/joshtopher/reviewbot) |
 
 The strategist sees every past idea and its result, so it doesn't repeat itself. Each idea
@@ -159,7 +160,7 @@ The stock desk's strategist takes turns between two ways:
   books, starts from random things outside trading, such as how a crowd leaves a stadium, and has
   Claude throw away its obvious drafts first.
 
-Both kinds pass the same tests as before. Code: `trading/core/evolve.py` (knows nothing about
+Both kinds face the same tests. Code: `trading/core/evolve.py` (knows nothing about
 trading), `trading/stocks/evolving.py` and `trading/stocks/wild.py`.
 
 Evolving earned its half in a trial of 5 rounds (Dec 25 to 29, 2026). Evolving and writing from
@@ -172,8 +173,8 @@ enough to rule out luck, and 19 of evolving's 25 were still less steady than buy
 - **Luck test:** try enough ideas and one will look good by chance. In the trial, an idea had to
   beat what the luckiest of that many useless ideas would score.
 - **Random price check:** saved strategies were also run on past days put in random order, where
-  there's nothing to find. In 6 tries, today's final test alone let about 1 in 5 through. With
-  the luck test, none got through.
+  there's nothing to find. In 6 tries, the final test alone let about 1 in 5 through. Adding
+  the extra year cut that to about 1 in 17.
 
 ## The daily loop
 

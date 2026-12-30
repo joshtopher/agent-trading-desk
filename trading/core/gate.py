@@ -16,6 +16,20 @@ class GateResult:
     reasons: list[str]
 
 
+def check_extra_year(candidate: BacktestResult, baseline: BacktestResult) -> GateResult:
+    """The second test, on the year before the final one. Beating buy and hold twice, on two
+    periods nobody tuned for, is much harder to do by luck than once."""
+    if candidate.sharpe > baseline.sharpe:
+        return GateResult(True, [])
+    return GateResult(
+        False,
+        [
+            f"no_edge_before: Sharpe {candidate.sharpe:.2f} on the year before the final test is "
+            f"not above buy-and-hold's {baseline.sharpe:.2f}"
+        ],
+    )
+
+
 def check_bar(candidate: BacktestResult, baseline: BacktestResult) -> GateResult:
     reasons = []
     if candidate.sharpe <= baseline.sharpe:

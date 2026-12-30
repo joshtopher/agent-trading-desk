@@ -71,3 +71,53 @@ def test_results_use_the_newest_recheck_and_skip_retired(tmp_path):
     md = pipeline.results_markdown(paths)
     assert "live_one" in md and "bench_one (benched)" in md
     assert "gone" not in md and "| old |" not in md
+
+
+def _one_round(tmp_path, monkeypatch, extra_wins):
+    """A round where the idea passes the final test, and the extra year goes as asked."""
+    from trading.core.gate import GateResult
+    from trading.core.metrics import BacktestResult
+
+    paths = Paths(tmp_path)
+    bars = synthetic_universe(("AAA", "BBB", "SPY"), n=700)
+    monkeypatch.setattr(pipeline, "check_bar", lambda idea, hold: GateResult(True, []))
+    asked, reports = [], []
+
+    def result(sharpe):
+        return BacktestResult(0.1, sharpe, 0.05, 50, 252)
+
+    def backtest(positions, data, *, period=None):
+        asked.append(period)
+        return result(2.0 if extra_wins else 0.5)
+
+    monkeypatch.setattr(DESK, "backtest", backtest)
+    monkeypatch.setattr(DESK, "benchmark", lambda data, period: result(1.0))
+    propose, approve = dry_run_agents()
+
+    def review(code, report):
+        reports.append(report)
+        return approve(code, report)
+
+    record = pipeline.run_round(DESK, bars, propose=propose, review=review, paths=paths)
+    return record, asked, reports, DESK.split(bars), paths
+
+
+def test_a_new_idea_must_also_win_the_year_before(tmp_path, monkeypatch):
+    record, asked, reports, (train, unseen), paths = _one_round(tmp_path, monkeypatch, False)
+    assert (record.stage, record.reason) == ("extra_year", "no_edge_before")
+    assert not record.approved and reports == []
+    year = asked[-1]
+    assert len(year) == 252 and year[-1] == train[-1] < unseen[0]
+    saved = json.loads(paths.rejections.read_text())
+    assert saved["extra_year"]["idea"]["sharpe"] == 0.5
+
+
+def test_an_idea_that_wins_both_goes_to_the_reviewer(tmp_path, monkeypatch):
+    record, _, reports, _, _ = _one_round(tmp_path, monkeypatch, True)
+    assert record.approved and "The year before the held-out period" in reports[0]
+
+
+def test_the_options_desk_has_no_extra_year():
+    from trading.options.desk import OptionsDesk
+
+    assert OptionsDesk.extra_days == 0

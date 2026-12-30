@@ -63,6 +63,14 @@ def test_no_score_from_the_unseen_months_gets_through(tmp_path, desk):
     add_idea(
         paths, "too_weak", "bar", reason="no_edge", notes="held-out Sharpe 7.7772 is not above"
     )
+    add_idea(
+        paths,
+        "lucky_once",
+        "extra_year",
+        reason="no_edge_before",
+        notes="Sharpe 7.7772 on the year before",
+        extra_year={"idea": SECRET, "baseline": SECRET},
+    )
     add_idea(paths, "too_lucky", "review", reason="overfitting", notes="7.7772 on 7774 trades")
     add_idea(paths, "from_the_future", "some_new_check", reason="7.7771", notes="Sharpe 7.7772")
     add_idea(paths, "crashed", "sandbox", reason="sandbox", notes="NameError: name 'pd'")
@@ -75,6 +83,7 @@ def test_no_score_from_the_unseen_months_gets_through(tmp_path, desk):
         "on_bench (approved)",  # not told apart: the best 8 are picked on the unseen months
         "went_bad (failed the final test)",
         "too_weak (failed the final test)",
+        "lucky_once (failed the final test)",
         "too_lucky (turned down by the reviewer)",
         "crashed (rejected at sandbox)",
     ):
@@ -97,7 +106,7 @@ def test_scores_saved_by_earlier_runs_stay_hidden(desk):
     told = pipeline.recent_rejections(paths)
     assert len(told) == len(rejected) > 0
     for record, seen in zip(rejected, told, strict=True):
-        if record["stage"] in ("bar", "review"):
+        if record["stage"] in ("bar", "extra_year", "review"):
             assert set(seen) == {"name", "stage", "reason", "train"}
             train = rescored.get(record["name"], record["train"])
             assert seen["train"] == train != record["holdout"]
