@@ -174,7 +174,7 @@ enough to rule out luck, and 19 of evolving's 25 were still less steady than buy
   beat what the luckiest of that many useless ideas would score.
 - **Random price check:** saved strategies were also run on past days put in random order, where
   there's nothing to find. In 6 tries, the final test alone let about 1 in 5 through. Adding
-  the extra year cut that to about 1 in 17.
+  the extra year cut that to about 1 in 19.
 
 ## The daily loop
 
