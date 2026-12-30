@@ -1,29 +1,49 @@
 {
- "updated": "2026-12-29T04:23:31+00:00",
+ "updated": "2026-12-30T02:37:10+00:00",
  "source": "daily run",
- "equity": 99929.98,
- "last_equity": 100000.0,
- "cash": 87633.98,
+ "equity": 99386.66,
+ "last_equity": 99978.92,
+ "cash": 85063.66,
  "positions": [
+  {
+   "symbol": "TSLA270113C00415000",
+   "qty": 5.0,
+   "avg_entry_price": 2.5,
+   "current_price": 1.65,
+   "market_value": 825.0,
+   "cost_basis": 1250.0,
+   "unrealized_pl": -425.0,
+   "unrealized_plpc": -0.34
+  },
+  {
+   "symbol": "TSLA270113P00355000",
+   "qty": 5.0,
+   "avg_entry_price": 2.64,
+   "current_price": 2.25,
+   "market_value": 1125.0,
+   "cost_basis": 1320.0,
+   "unrealized_pl": -195.0,
+   "unrealized_plpc": -0.14773
+  },
   {
    "symbol": "WMT",
    "qty": 100.0,
    "avg_entry_price": 124.58,
-   "current_price": 123.98,
-   "market_value": 12398.0,
+   "current_price": 124.81,
+   "market_value": 12481.0,
    "cost_basis": 12458.0,
-   "unrealized_pl": -60.0,
-   "unrealized_plpc": -0.00482
+   "unrealized_pl": 23.0,
+   "unrealized_plpc": 0.00185
   },
   {
    "symbol": "WMT270115C00129000",
    "qty": -1.0,
    "avg_entry_price": 0.92,
-   "current_price": 1.02,
-   "market_value": -102.0,
+   "current_price": 1.08,
+   "market_value": -108.0,
    "cost_basis": -92.0,
-   "unrealized_pl": -10.0,
-   "unrealized_plpc": -0.1087
+   "unrealized_pl": -16.0,
+   "unrealized_plpc": -0.17391
   }
  ]
 }

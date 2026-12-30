@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-29T04:10:56+00:00",
+ "updated": "2026-12-30T02:21:43+00:00",
  "roster_cap": 8,
- "reserve_usd": 99929.98,
+ "reserve_usd": 99386.66,
  "account": [
   {
    "date": "2026-12-24",
@@ -14,6 +14,10 @@
   {
    "date": "2026-12-28",
    "equity": 99929.98
+  },
+  {
+   "date": "2026-12-29",
+   "equity": 99386.66
   }
  ],
  "market": [],
@@ -906,6 +910,93 @@
    "status_history": [
     {
      "date": "2026-12-29",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "sold_into_gap_up_put",
+   "description": "A big stock-specific gap up that is mostly sold off by 3:30 shows large holders using good news to get out, and that selling often lasts for days.\nBuy a 2-week put and hold 5 trading days.",
+   "family": "gap",
+   "tested": "2026-12-30",
+   "backtest_gain_pct": null,
+   "backtest_sharpe": null,
+   "source": null,
+   "structure": "long_put",
+   "days_to_expiry": 14,
+   "status": "rejected",
+   "stage": "training",
+   "reason": "loses_in_training",
+   "notes": "lost money on the training period in all 3 versions",
+   "start": "2026-12-30",
+   "end": "2026-12-30",
+   "weight": 0.0,
+   "gain_pct": null,
+   "gain_source": null,
+   "status_history": [
+    {
+     "date": "2026-12-30",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "fresh_breakout_call_spread",
+   "description": "The first close above the 8-day high after a week without one, in a firm market, often brings a moderate follow-through. A call spread suits it: cheaper than a call, and its cap sits where such moves usually end.",
+   "family": "swing_trend",
+   "tested": "2026-12-30",
+   "backtest_gain_pct": -0.445,
+   "backtest_sharpe": -1.94,
+   "source": null,
+   "structure": "bull_call_spread",
+   "days_to_expiry": 14,
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "no_edge",
+   "notes": "no_edge: held-out Sharpe -1.94 is not above buy-and-hold's 0.04; too_risky: max drawdown 53% is over 20%",
+   "start": "2026-12-30",
+   "end": "2026-12-30",
+   "weight": 0.0,
+   "gain_pct": -0.445,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-30",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "day_session_distribution_put",
+   "description": "A stock repeatedly sold between open and close, far more than SPY, for two weeks is likely being worked out of by large holders who are not done.\nBuy a put spread when this first appears with price under its 10-day average, and hold 6 days.",
+   "family": "intraday_momentum",
+   "tested": "2026-12-30",
+   "backtest_gain_pct": null,
+   "backtest_sharpe": null,
+   "source": null,
+   "structure": "bear_put_spread",
+   "days_to_expiry": 14,
+   "status": "rejected",
+   "stage": "training",
+   "reason": "loses_in_training",
+   "notes": "lost money on the training period in all 3 versions",
+   "start": "2026-12-30",
+   "end": "2026-12-30",
+   "weight": 0.0,
+   "gain_pct": null,
+   "gain_source": null,
+   "status_history": [
+    {
+     "date": "2026-12-30",
      "status": "rejected"
     }
    ],

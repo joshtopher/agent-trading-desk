@@ -86,3 +86,12 @@
 {"ts": "2026-12-29T04:21:58+00:00", "label": "strategist", "attempt": 1, "ok": true, "duration_s": 15.46, "cost_usd": 0.0536324, "error": null}
 {"ts": "2026-12-29T04:22:56+00:00", "label": "strategist_improve", "attempt": 1, "ok": true, "duration_s": 16.45, "cost_usd": 0.0465495, "error": null}
 {"ts": "2026-12-29T04:23:20+00:00", "label": "strategist_improve", "attempt": 1, "ok": true, "duration_s": 13.66, "cost_usd": 0.043157499999999994, "error": null}
+{"ts": "2026-12-30T02:23:37+00:00", "label": "strategist", "attempt": 1, "ok": true, "duration_s": 20.91, "cost_usd": 0.06304, "error": null}
+{"ts": "2026-12-30T02:25:09+00:00", "label": "strategist_improve", "attempt": 1, "ok": true, "duration_s": 17.14, "cost_usd": 0.05371, "error": null}
+{"ts": "2026-12-30T02:27:02+00:00", "label": "strategist_improve", "attempt": 1, "ok": true, "duration_s": 14.41, "cost_usd": 0.0445415, "error": null}
+{"ts": "2026-12-30T02:27:36+00:00", "label": "strategist", "attempt": 1, "ok": true, "duration_s": 24.22, "cost_usd": 0.0623264, "error": null}
+{"ts": "2026-12-30T02:31:05+00:00", "label": "strategist_improve", "attempt": 1, "ok": true, "duration_s": 20.2, "cost_usd": 0.052865499999999996, "error": null}
+{"ts": "2026-12-30T02:31:33+00:00", "label": "strategist_improve", "attempt": 1, "ok": true, "duration_s": 17.79, "cost_usd": 0.049431499999999996, "error": null}
+{"ts": "2026-12-30T02:32:17+00:00", "label": "strategist", "attempt": 1, "ok": true, "duration_s": 25.34, "cost_usd": 0.0637784, "error": null}
+{"ts": "2026-12-30T02:35:40+00:00", "label": "strategist_improve", "attempt": 1, "ok": true, "duration_s": 14.39, "cost_usd": 0.0427175, "error": null}
+{"ts": "2026-12-30T02:37:01+00:00", "label": "strategist_improve", "attempt": 1, "ok": true, "duration_s": 10.59, "cost_usd": 0.038601500000000004, "error": null}
