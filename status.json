@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T16:57:32+00:00",
+ "updated": "2026-12-30T17:08:01+00:00",
  "mode": "paper",
  "strategies": [
   {
@@ -10,7 +10,7 @@
    "money": 12500.0,
    "trades": 1,
    "closed_profit": 0,
-   "open_profit": -58.04,
+   "open_profit": -60.04,
    "stopped": false
   },
   {
@@ -38,7 +38,7 @@
    "expiry": "2027-01-15",
    "days_left": 16,
    "paid": 12366.04,
-   "profit": -58.04
+   "profit": -60.04
   }
  ],
  "log": [],
@@ -75,7 +75,7 @@
     "left": 5,
     "paid": 1250.2,
     "received": 0.0,
-    "value": 1130.0
+    "value": 1125.0
    },
    {
     "strategy": "quiet_storm",
@@ -105,14 +105,30 @@
     "left": 8,
     "paid": 1520.32,
     "received": 0.0,
-    "value": 624.0
+    "value": 640.0
    }
   ],
   "log": [
    "washed_out_gap_squeeze: no stock fits its rule today",
    "coiled_spring_breakout_calls: no stock fits its rule today",
-   "quiet_storm: buying 8 AAPL270113C00352500 at up to $1.66. The most this can lose is $1,328",
-   "quiet_storm: buying 8 AAPL270113P00327500 at up to $1.92. The most this can lose is $1,536"
+   "washed_out_gap_squeeze: no stock fits its rule today",
+   "coiled_spring_breakout_calls: no stock fits its rule today",
+   "washed_out_gap_squeeze: no stock fits its rule today",
+   "coiled_spring_breakout_calls: no stock fits its rule today",
+   "washed_out_gap_squeeze: no stock fits its rule today",
+   "coiled_spring_breakout_calls: no stock fits its rule today",
+   "washed_out_gap_squeeze: no stock fits its rule today",
+   "coiled_spring_breakout_calls: no stock fits its rule today",
+   "washed_out_gap_squeeze: no stock fits its rule today",
+   "coiled_spring_breakout_calls: no stock fits its rule today",
+   "washed_out_gap_squeeze: no stock fits its rule today",
+   "coiled_spring_breakout_calls: no stock fits its rule today",
+   "washed_out_gap_squeeze: no stock fits its rule today",
+   "coiled_spring_breakout_calls: no stock fits its rule today",
+   "washed_out_gap_squeeze: no stock fits its rule today",
+   "coiled_spring_breakout_calls: no stock fits its rule today",
+   "washed_out_gap_squeeze: no stock fits its rule today",
+   "coiled_spring_breakout_calls: no stock fits its rule today"
   ]
  }
 }
