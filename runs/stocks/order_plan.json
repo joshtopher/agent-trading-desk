@@ -1,38 +1,21 @@
 {
-  "created": "2026-12-29T04:10:06+00:00",
+  "created": "2026-12-30T02:20:43+00:00",
   "synthetic": false,
   "account": {
-    "equity": 100084.32,
+    "equity": 99745.5,
     "positions": {
-      "AAPL": 0.137,
-      "ABBV": 0.162,
-      "BAC": 1.004,
-      "CCL": 98.394,
-      "CMG": 1.282,
-      "DIS": 0.349,
+      "ETSY": 135.836,
       "HAS": 92.848,
-      "JNJ": 4.238,
-      "JPM": 0.152,
-      "KO": 11.614,
-      "KR": 15.795,
-      "LYV": 0.241,
-      "MCD": 3.806,
-      "MRK": 7.867,
-      "ORLY": 0.531,
-      "PFE": 1.784,
-      "PG": 6.19,
-      "SBUX": 0.446,
-      "TGT": 6.917,
-      "TPR": 0.366,
-      "V": 0.106,
-      "XOM": 0.297
+      "KR": 22.554,
+      "NCLH": 87.573,
+      "PG": 8.939,
+      "TGT": 9.666
     }
   },
   "blocked": "",
   "notes": [
     "CLX: no buy until 2027-01-22; it was sold at a loss (wash sale rule)",
-    "RL: no buy until 2027-01-23; it was sold at a loss (wash sale rule)",
-    "ULTA: no buy until 2027-01-23; it was sold at a loss (wash sale rule)"
+    "W: no buy until 2027-01-23; it was sold at a loss (wash sale rule)"
   ],
   "target_weights": {
     "AAL": 0.0,
@@ -50,7 +33,7 @@
     "BBY": 0.0,
     "CAT": 0.0,
     "CCL": 0.0,
-    "CLX": 0.0781,
+    "CLX": 0.0774,
     "CMG": 0.0,
     "COST": 0.0,
     "CRM": 0.0,
@@ -65,14 +48,14 @@
     "DPZ": 0.0,
     "DRI": 0.0,
     "EBAY": 0.0,
-    "ETSY": 0.1,
+    "ETSY": 0.0,
     "EXPE": 0.0,
     "F": 0.0,
     "GM": 0.0,
     "GOOGL": 0.0,
     "GRMN": 0.0,
     "GS": 0.0,
-    "HAS": 0.1,
+    "HAS": 0.0774,
     "HD": 0.0,
     "HLT": 0.0,
     "HOG": 0.0,
@@ -81,7 +64,7 @@
     "JNJ": 0.0,
     "JPM": 0.0,
     "KO": 0.0,
-    "KR": 0.0157,
+    "KR": 0.0,
     "KSS": 0.0,
     "LLY": 0.0,
     "LULU": 0.0,
@@ -97,7 +80,7 @@
     "MRK": 0.0,
     "MSFT": 0.0,
     "MU": 0.0,
-    "NCLH": 0.0157,
+    "NCLH": 0.0,
     "NFLX": 0.0,
     "NKE": 0.0,
     "NVDA": 0.0,
@@ -105,15 +88,15 @@
     "ORLY": 0.0,
     "PEP": 0.0,
     "PFE": 0.0,
-    "PG": 0.0157,
+    "PG": 0.0,
     "PYPL": 0.0,
     "QCOM": 0.0,
     "RCL": 0.0,
-    "RL": 0.0157,
+    "RL": 0.0,
     "SBUX": 0.0,
     "SHOP": 0.0,
     "SPY": 0.0,
-    "TGT": 0.0157,
+    "TGT": 0.0,
     "TPR": 0.0,
     "TRIP": 0.0,
     "TSLA": 0.0,
@@ -121,11 +104,11 @@
     "TXN": 0.0,
     "TXRH": 0.0,
     "UAL": 0.0,
-    "ULTA": 0.1,
+    "ULTA": 0.0,
     "UNH": 0.0,
     "URBN": 0.0,
     "V": 0.0,
-    "W": 0.0,
+    "W": 0.1,
     "WEN": 0.0,
     "WFC": 0.0,
     "WHR": 0.0,
@@ -139,284 +122,89 @@
   "strategy_targets": {
     "bollinger_lower_band_uptrend_snapback": {
       "CLX": 0.0624,
-      "HAS": 0.03073
+      "HAS": 0.0624
+    },
+    "bollinger_snapback_no_trend_gate": {
+      "CLX": 0.015,
+      "HAS": 0.015
     },
     "down_streak_reversal": {
-      "ETSY": 0.1
+      "W": 0.04994
     },
     "expected_announcement_window_premium": {},
     "fed_calm_five_day_low_rebound": {},
     "idiosyncratic_lag_snapback": {
-      "CLX": 0.01566,
-      "HAS": 0.00771,
-      "KR": 0.01566,
-      "NCLH": 0.01566,
-      "PG": 0.01566,
-      "RL": 0.01566,
-      "TGT": 0.01566,
-      "ULTA": 0.01113
+      "W": 0.05006
     },
     "market_ten_day_low_rebound": {},
-    "vol_scaled_weekly_drop_reversal": {
-      "HAS": 0.06156
-    },
-    "volume_capitulation_reversal": {
-      "ULTA": 0.08887
-    }
+    "vol_scaled_weekly_drop_reversal": {}
   },
   "orders": [
     {
-      "symbol": "AAPL",
-      "side": "sell",
-      "qty": 0.137,
-      "est_value": 47.1,
-      "reason": "down to 0.0% of the account",
-      "price": 343.76,
-      "avg_cost": 344.6425,
-      "loss": true,
-      "closed_position": true
-    },
-    {
-      "symbol": "ABBV",
-      "side": "sell",
-      "qty": 0.162,
-      "est_value": 47.5,
-      "reason": "down to 0.0% of the account",
-      "price": 293.21,
-      "avg_cost": 292.2,
-      "loss": false,
-      "closed_position": true
-    },
-    {
-      "symbol": "BAC",
-      "side": "sell",
-      "qty": 1.004,
-      "est_value": 47.42,
-      "reason": "down to 0.0% of the account",
-      "price": 47.23,
-      "avg_cost": 46.5938,
-      "loss": false,
-      "closed_position": true
-    },
-    {
-      "symbol": "CCL",
-      "side": "sell",
-      "qty": 98.394,
-      "est_value": 2943.95,
-      "reason": "down to 0.0% of the account",
-      "price": 29.92,
-      "avg_cost": 29.98,
-      "loss": true,
-      "closed_position": true
-    },
-    {
-      "symbol": "CMG",
-      "side": "sell",
-      "qty": 1.282,
-      "est_value": 47.23,
-      "reason": "down to 0.0% of the account",
-      "price": 36.84,
-      "avg_cost": 36.8135,
-      "loss": false,
-      "closed_position": true
-    },
-    {
-      "symbol": "DIS",
-      "side": "sell",
-      "qty": 0.349,
-      "est_value": 47.22,
-      "reason": "down to 0.0% of the account",
-      "price": 135.3,
-      "avg_cost": 131.97,
-      "loss": false,
-      "closed_position": true
-    },
-    {
-      "symbol": "JNJ",
-      "side": "sell",
-      "qty": 4.238,
-      "est_value": 1098.19,
-      "reason": "down to 0.0% of the account",
-      "price": 259.13,
-      "avg_cost": 258.2552,
-      "loss": false,
-      "closed_position": true
-    },
-    {
-      "symbol": "JPM",
-      "side": "sell",
-      "qty": 0.152,
-      "est_value": 47.34,
-      "reason": "down to 0.0% of the account",
-      "price": 311.42,
-      "avg_cost": 308.71,
-      "loss": false,
-      "closed_position": true
-    },
-    {
-      "symbol": "KO",
-      "side": "sell",
-      "qty": 11.614,
-      "est_value": 1101.7,
-      "reason": "down to 0.0% of the account",
-      "price": 94.86,
-      "avg_cost": 94.0879,
-      "loss": false,
-      "closed_position": true
-    },
-    {
-      "symbol": "LYV",
-      "side": "sell",
-      "qty": 0.241,
-      "est_value": 47.07,
-      "reason": "down to 0.0% of the account",
-      "price": 195.33,
-      "avg_cost": 191.695,
-      "loss": false,
-      "closed_position": true
-    },
-    {
-      "symbol": "MCD",
-      "side": "sell",
-      "qty": 3.806,
-      "est_value": 1095.4,
-      "reason": "down to 0.0% of the account",
-      "price": 287.81,
-      "avg_cost": 286.5413,
-      "loss": false,
-      "closed_position": true
-    },
-    {
-      "symbol": "MRK",
-      "side": "sell",
-      "qty": 7.867,
-      "est_value": 1087.38,
-      "reason": "down to 0.0% of the account",
-      "price": 138.22,
-      "avg_cost": 138.4089,
-      "loss": true,
-      "closed_position": true
-    },
-    {
-      "symbol": "ORLY",
-      "side": "sell",
-      "qty": 0.531,
-      "est_value": 48.12,
-      "reason": "down to 0.0% of the account",
-      "price": 90.63,
-      "avg_cost": 88.42,
-      "loss": false,
-      "closed_position": true
-    },
-    {
-      "symbol": "PFE",
-      "side": "sell",
-      "qty": 1.784,
-      "est_value": 47.67,
-      "reason": "down to 0.0% of the account",
-      "price": 26.72,
-      "avg_cost": 26.4002,
-      "loss": false,
-      "closed_position": true
-    },
-    {
-      "symbol": "SBUX",
-      "side": "sell",
-      "qty": 0.446,
-      "est_value": 48.12,
-      "reason": "down to 0.0% of the account",
-      "price": 107.89,
-      "avg_cost": 104.4575,
-      "loss": false,
-      "closed_position": true
-    },
-    {
-      "symbol": "TPR",
-      "side": "sell",
-      "qty": 0.366,
-      "est_value": 47.89,
-      "reason": "down to 0.0% of the account",
-      "price": 130.84,
-      "avg_cost": 123.35,
-      "loss": false,
-      "closed_position": true
-    },
-    {
-      "symbol": "V",
-      "side": "sell",
-      "qty": 0.106,
-      "est_value": 47.39,
-      "reason": "down to 0.0% of the account",
-      "price": 447.08,
-      "avg_cost": 440.65,
-      "loss": false,
-      "closed_position": true
-    },
-    {
-      "symbol": "XOM",
-      "side": "sell",
-      "qty": 0.297,
-      "est_value": 47.94,
-      "reason": "down to 0.0% of the account",
-      "price": 161.4,
-      "avg_cost": 157.48,
-      "loss": false,
-      "closed_position": true
-    },
-    {
       "symbol": "ETSY",
-      "side": "buy",
+      "side": "sell",
       "qty": 135.836,
-      "est_value": 10008.4,
-      "reason": "up to 10.0% of the account",
-      "price": 73.68,
-      "avg_cost": 0.0,
-      "loss": false,
-      "closed_position": false
+      "est_value": 10160.53,
+      "reason": "down to 0.0% of the account",
+      "price": 74.8,
+      "avg_cost": 75.5462,
+      "loss": true,
+      "closed_position": true
+    },
+    {
+      "symbol": "HAS",
+      "side": "sell",
+      "qty": 92.848,
+      "est_value": 9876.24,
+      "reason": "selling all: a loss sale while recent buys are held (wash sale rule)",
+      "price": 106.37,
+      "avg_cost": 106.5697,
+      "loss": true,
+      "closed_position": true
     },
     {
       "symbol": "KR",
-      "side": "buy",
-      "qty": 6.759,
-      "est_value": 469.75,
-      "reason": "up to 1.6% of the account",
-      "price": 69.5,
-      "avg_cost": 0.0,
-      "loss": false,
-      "closed_position": false
+      "side": "sell",
+      "qty": 22.554,
+      "est_value": 1544.05,
+      "reason": "down to 0.0% of the account",
+      "price": 68.46,
+      "avg_cost": 69.2596,
+      "loss": true,
+      "closed_position": true
     },
     {
       "symbol": "NCLH",
-      "side": "buy",
+      "side": "sell",
       "qty": 87.573,
-      "est_value": 1567.56,
-      "reason": "up to 1.6% of the account",
-      "price": 17.9,
-      "avg_cost": 0.0,
-      "loss": false,
-      "closed_position": false
+      "est_value": 1542.16,
+      "reason": "down to 0.0% of the account",
+      "price": 17.61,
+      "avg_cost": 17.7477,
+      "loss": true,
+      "closed_position": true
     },
     {
       "symbol": "PG",
-      "side": "buy",
-      "qty": 2.749,
-      "est_value": 482.04,
-      "reason": "up to 1.6% of the account",
-      "price": 175.35,
-      "avg_cost": 0.0,
-      "loss": false,
-      "closed_position": false
+      "side": "sell",
+      "qty": 8.939,
+      "est_value": 1567.1,
+      "reason": "down to 0.0% of the account",
+      "price": 175.31,
+      "avg_cost": 175.7239,
+      "loss": true,
+      "closed_position": true
     },
     {
       "symbol": "TGT",
-      "side": "buy",
-      "qty": 2.749,
-      "est_value": 445.81,
-      "reason": "up to 1.6% of the account",
-      "price": 162.17,
-      "avg_cost": 0.0,
+      "side": "sell",
+      "qty": 9.666,
+      "est_value": 1565.51,
+      "reason": "down to 0.0% of the account",
+      "price": 161.96,
+      "avg_cost": 161.7913,
       "loss": false,
-      "closed_position": false
+      "closed_position": true
     }
   ]
 }

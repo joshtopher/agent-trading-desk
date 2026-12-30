@@ -1,49 +1,36 @@
 {
- "plan": "2026-12-26T01:49:11+00:00",
+ "plan": "2026-12-29T04:10:06+00:00",
  "owners": {
-  "CCL": {
-   "expected_announcement_window_premium": 0.03
-  },
   "CLX": {
-   "bollinger_lower_band_uptrend_snapback": 0.06245,
-   "idiosyncratic_lag_snapback": 0.01044
+   "bollinger_lower_band_uptrend_snapback": 0.0624,
+   "idiosyncratic_lag_snapback": 0.01566
+  },
+  "ETSY": {
+   "down_streak_reversal": 0.1
   },
   "HAS": {
-   "bollinger_lower_band_uptrend_snapback": 0.02398,
-   "idiosyncratic_lag_snapback": 0.00401,
-   "vol_scaled_weekly_drop_reversal": 0.048,
-   "volume_capitulation_reversal": 0.024
-  },
-  "JNJ": {
-   "idiosyncratic_lag_snapback": 0.01044
-  },
-  "KO": {
-   "idiosyncratic_lag_snapback": 0.01044
+   "bollinger_lower_band_uptrend_snapback": 0.03073,
+   "idiosyncratic_lag_snapback": 0.00771,
+   "vol_scaled_weekly_drop_reversal": 0.06156
   },
   "KR": {
-   "idiosyncratic_lag_snapback": 0.01044
+   "idiosyncratic_lag_snapback": 0.01566
   },
-  "LLY": {
-   "idiosyncratic_lag_snapback": 0.01044
-  },
-  "MCD": {
-   "idiosyncratic_lag_snapback": 0.01044
-  },
-  "MRK": {
-   "idiosyncratic_lag_snapback": 0.01044
+  "NCLH": {
+   "idiosyncratic_lag_snapback": 0.01566
   },
   "PG": {
-   "idiosyncratic_lag_snapback": 0.01044
+   "idiosyncratic_lag_snapback": 0.01566
   },
   "RL": {
-   "idiosyncratic_lag_snapback": 0.01044
+   "idiosyncratic_lag_snapback": 0.01566
   },
   "TGT": {
-   "idiosyncratic_lag_snapback": 0.01044
+   "idiosyncratic_lag_snapback": 0.01566
   },
   "ULTA": {
-   "idiosyncratic_lag_snapback": 0.01044,
-   "volume_capitulation_reversal": 0.0625
+   "idiosyncratic_lag_snapback": 0.01113,
+   "volume_capitulation_reversal": 0.08887
   }
  }
 }
