@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T21:00:51+00:00",
+ "updated": "2026-12-30T16:57:32+00:00",
  "mode": "paper",
  "strategies": [
   {
@@ -10,7 +10,7 @@
    "money": 12500.0,
    "trades": 1,
    "closed_profit": 0,
-   "open_profit": -8.04,
+   "open_profit": -58.04,
    "stopped": false
   },
   {
@@ -36,9 +36,9 @@
    "qty": 1,
    "opened": "2026-12-28 14:58",
    "expiry": "2027-01-15",
-   "days_left": 17,
+   "days_left": 16,
    "paid": 12366.04,
-   "profit": -8.04
+   "profit": -58.04
   }
  ],
  "log": [],
@@ -61,7 +61,7 @@
    {
     "name": "quiet_storm",
     "money": 12500.0,
-    "cash": 9929.6,
+    "cash": 7128.96,
     "passed": false,
     "since": "2026-12-28"
    }
@@ -75,7 +75,7 @@
     "left": 5,
     "paid": 1250.2,
     "received": 0.0,
-    "value": 855.0
+    "value": 1130.0
    },
    {
     "strategy": "quiet_storm",
@@ -85,9 +85,34 @@
     "left": 5,
     "paid": 1320.2,
     "received": 0.0,
-    "value": 1145.0
+    "value": 1065.0
+   },
+   {
+    "strategy": "quiet_storm",
+    "day": "2026-12-30",
+    "contract": "AAPL270113C00352500",
+    "qty": 8,
+    "left": 8,
+    "paid": 1280.32,
+    "received": 0.0,
+    "value": 816.0
+   },
+   {
+    "strategy": "quiet_storm",
+    "day": "2026-12-30",
+    "contract": "AAPL270113P00327500",
+    "qty": 8,
+    "left": 8,
+    "paid": 1520.32,
+    "received": 0.0,
+    "value": 624.0
    }
   ],
-  "log": []
+  "log": [
+   "washed_out_gap_squeeze: no stock fits its rule today",
+   "coiled_spring_breakout_calls: no stock fits its rule today",
+   "quiet_storm: buying 8 AAPL270113C00352500 at up to $1.66. The most this can lose is $1,328",
+   "quiet_storm: buying 8 AAPL270113P00327500 at up to $1.92. The most this can lose is $1,536"
+  ]
  }
 }
