@@ -19,7 +19,7 @@ import numpy as np
 import pandas as pd
 
 from trading.core import metrics
-from trading.core.gate import check_bar
+from trading.core.gate import check_bar, check_extra_year
 from trading.core.paths import Paths
 from trading.core.practice import CHECK_END, PRACTICE_END, beats_luck, judge
 from trading.stocks.desk import DESK
@@ -68,6 +68,11 @@ def gates(source: str, bars: dict[str, pd.DataFrame], hold: pd.Series, tries: in
         DESK.backtest(evaluation.positions, bars, period=exam),
         backtest.run_backtest(held, bars, period=exam),
     )
+    year_before = DESK.extra_year(bars)
+    twice = check_extra_year(
+        DESK.backtest(evaluation.positions, bars, period=year_before),
+        backtest.run_backtest(held, bars, period=year_before),
+    )
     return {
         "score": round(result.score, 3),
         "edge": round(result.edge, 2),
@@ -75,6 +80,7 @@ def gates(source: str, bars: dict[str, pd.DataFrame], hold: pd.Series, tries: in
         "luck": beats_luck(result, tries),
         "check": metrics.sharpe(net[year]) > metrics.sharpe(hold[year]),
         "exam": final.passed,
+        "extra_year": twice.passed,
     }
 
 
@@ -103,7 +109,8 @@ def report(rows: list[dict]) -> str:
         "and beat luck": lambda r: r["rules"] and r["luck"],
         "and pass the check year": lambda r: r["rules"] and r["luck"] and r["check"],
         "and pass the exam": lambda r: r["rules"] and r["luck"] and r["check"] and r["exam"],
-        "pass the exam alone (today's way)": lambda r: r["exam"],
+        "pass the final test alone": lambda r: r["exam"],
+        "pass it and the extra year (today's way)": lambda r: r["exam"] and r["extra_year"],
     }
     lines = [f"{len(ran)} strategies ran"]
     lines += [f"  {sum(map(test, ran)):3} {words}" for words, test in after.items()]

@@ -12,7 +12,7 @@ import pandas as pd
 
 from trading.core import duplicates
 from trading.core.desk import Desk
-from trading.core.gate import MIN_TRADES, check_bar
+from trading.core.gate import MIN_TRADES, check_bar, check_extra_year
 from trading.core.metrics import BacktestResult, curve
 from trading.core.paths import Paths, append_jsonl, read_jsonl
 
@@ -40,10 +40,11 @@ class RoundRecord:
     parents: list = field(default_factory=list)  # the ideas an evolved one was made from
     change: str = ""  # what was changed in them
     wish: str = ""  # data the strategist would like to have
+    extra_year: dict = field(default_factory=dict)  # results on the year before the final test
 
 
 # Left out of the log when empty, since not every desk uses them.
-OPTIONAL = ("details", "how", "parents", "change", "wish")
+OPTIONAL = ("details", "how", "parents", "change", "wish", "extra_year")
 
 
 # ---------- what the strategist is told ----------
@@ -357,9 +358,26 @@ def run_round(
         record.notes = "; ".join(gate.reasons)
         return _finish(record, paths)
 
+    extra_report = ""
+    year = desk.extra_year(data)
+    if len(year):
+        result = desk.backtest(evaluation.positions, data, period=year)
+        held = desk.benchmark(data, year)
+        record.extra_year = {"idea": result.as_dict(), "baseline": held.as_dict()}
+        gate = check_extra_year(result, held)
+        if not gate.passed:
+            record.stage, record.reason = "extra_year", gate.reasons[0].split(":")[0]
+            record.notes = "; ".join(gate.reasons)
+            return _finish(record, paths)
+        extra_report = (
+            f"The year before the held-out period: {record.extra_year['idea']}\n"
+            f"{desk.benchmark_name} on that year: {record.extra_year['baseline']}\n"
+        )
+
     report = (
         f"Training period: {record.train}\nHeld-out period: {record.holdout}\n"
         f"{desk.benchmark_name} on held-out: {record.baseline_holdout}\n"
+        f"{extra_report}"
         f"Versions tried on the training period before this one test: {record.drafts}.\n"
         "Sandbox, contract and lookahead checks passed."
     )

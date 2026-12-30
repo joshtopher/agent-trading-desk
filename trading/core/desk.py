@@ -59,6 +59,14 @@ class Desk(ABC):
     # The kinds of strategy to rotate through, so ideas don't all look alike. Empty: any.
     kinds: tuple[str, ...] = ()
 
+    # Days before the final test that a new idea must also beat the benchmark on. 0: no such test.
+    extra_days: int = 0
+
+    def extra_year(self, data: Any) -> pd.DatetimeIndex:
+        """Those days. The strategist is never told how an idea did on them."""
+        train, _ = self.split(data)
+        return train[-self.extra_days :] if self.extra_days else train[:0]
+
     def kind_of(self, source: str) -> str | None:
         """Which of `kinds` a strategy file is."""
         return None
