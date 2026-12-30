@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T20:49:03+00:00",
+ "updated": "2026-12-30T20:59:37+00:00",
  "mode": "paper",
  "strategies": [
   {
@@ -10,7 +10,7 @@
    "money": 12500.0,
    "trades": 1,
    "closed_profit": 0,
-   "open_profit": -81.04,
+   "open_profit": -126.04,
    "stopped": false
   },
   {
@@ -38,19 +38,10 @@
    "expiry": "2027-01-15",
    "days_left": 16,
    "paid": 12366.04,
-   "profit": -81.04
+   "profit": -126.04
   }
  ],
  "log": [
-  "choppy_tape_buywrite: not enough money for one PFE position",
-  "choppy_tape_buywrite: not enough money for one PFE position",
-  "choppy_tape_buywrite: not enough money for one PFE position",
-  "choppy_tape_buywrite: not enough money for one PFE position",
-  "choppy_tape_buywrite: not enough money for one PFE position",
-  "choppy_tape_buywrite: no fresh price for PFE's option",
-  "choppy_tape_buywrite: not enough money for one PFE position",
-  "choppy_tape_buywrite: not enough money for one PFE position",
-  "choppy_tape_buywrite: no fresh price for PFE's option",
   "choppy_tape_buywrite: no fresh price for PFE's option",
   "choppy_tape_buywrite: not enough money for one PFE position",
   "choppy_tape_buywrite: not enough money for one PFE position",
@@ -60,7 +51,17 @@
   "choppy_tape_buywrite: not enough money for one PFE position",
   "choppy_tape_buywrite: not enough money for one PFE position",
   "choppy_tape_buywrite: not enough money for one PFE position",
-  "choppy_tape_buywrite: no fresh price for PFE's option"
+  "choppy_tape_buywrite: no fresh price for PFE's option",
+  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one PFE position"
  ],
  "bigbets": {
   "strategies": [
@@ -95,7 +96,7 @@
     "left": 5,
     "paid": 1250.2,
     "received": 0.0,
-    "value": 1070.0
+    "value": 1050.0
    },
    {
     "strategy": "quiet_storm",
@@ -105,7 +106,7 @@
     "left": 5,
     "paid": 1320.2,
     "received": 0.0,
-    "value": 1130.0
+    "value": 745.0
    },
    {
     "strategy": "quiet_storm",
@@ -115,7 +116,7 @@
     "left": 8,
     "paid": 1280.32,
     "received": 0.0,
-    "value": 712.0
+    "value": 104.0
    },
    {
     "strategy": "quiet_storm",
@@ -125,7 +126,7 @@
     "left": 8,
     "paid": 1520.32,
     "received": 0.0,
-    "value": 1176.0
+    "value": 824.0
    }
   ],
   "log": []
