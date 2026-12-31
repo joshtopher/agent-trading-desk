@@ -1,69 +1,8 @@
 {
- "updated": "2026-12-30T02:19:58+00:00",
+ "updated": "2026-12-31T02:09:28+00:00",
  "source": "daily run",
- "equity": 99745.5,
- "last_equity": 100087.06,
- "cash": 73488.01,
- "positions": [
-  {
-   "symbol": "ETSY",
-   "qty": 135.836,
-   "avg_entry_price": 75.5462,
-   "current_price": 74.8,
-   "market_value": 10160.53,
-   "cost_basis": 10261.9,
-   "unrealized_pl": -101.37,
-   "unrealized_plpc": -0.00988
-  },
-  {
-   "symbol": "HAS",
-   "qty": 92.848,
-   "avg_entry_price": 106.5697,
-   "current_price": 106.37,
-   "market_value": 9876.24,
-   "cost_basis": 9894.78,
-   "unrealized_pl": -18.54,
-   "unrealized_plpc": -0.00187
-  },
-  {
-   "symbol": "KR",
-   "qty": 22.554,
-   "avg_entry_price": 69.2596,
-   "current_price": 68.46,
-   "market_value": 1544.05,
-   "cost_basis": 1562.08,
-   "unrealized_pl": -18.04,
-   "unrealized_plpc": -0.01155
-  },
-  {
-   "symbol": "NCLH",
-   "qty": 87.573,
-   "avg_entry_price": 17.7477,
-   "current_price": 17.6497,
-   "market_value": 1545.64,
-   "cost_basis": 1554.22,
-   "unrealized_pl": -8.58,
-   "unrealized_plpc": -0.00552
-  },
-  {
-   "symbol": "PG",
-   "qty": 8.939,
-   "avg_entry_price": 175.7239,
-   "current_price": 175.0907,
-   "market_value": 1565.14,
-   "cost_basis": 1570.8,
-   "unrealized_pl": -5.66,
-   "unrealized_plpc": -0.0036
-  },
-  {
-   "symbol": "TGT",
-   "qty": 9.666,
-   "avg_entry_price": 161.7913,
-   "current_price": 162.0,
-   "market_value": 1565.89,
-   "cost_basis": 1563.87,
-   "unrealized_pl": 2.02,
-   "unrealized_plpc": 0.00129
-  }
- ]
+ "equity": 99583.18,
+ "last_equity": 99743.41,
+ "cash": 99583.18,
+ "positions": []
 }

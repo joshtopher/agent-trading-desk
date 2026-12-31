@@ -1,36 +1,17 @@
 {
- "plan": "2026-12-29T04:10:06+00:00",
+ "plan": "2026-12-30T02:20:43+00:00",
  "owners": {
   "CLX": {
    "bollinger_lower_band_uptrend_snapback": 0.0624,
-   "idiosyncratic_lag_snapback": 0.01566
-  },
-  "ETSY": {
-   "down_streak_reversal": 0.1
+   "bollinger_snapback_no_trend_gate": 0.015
   },
   "HAS": {
-   "bollinger_lower_band_uptrend_snapback": 0.03073,
-   "idiosyncratic_lag_snapback": 0.00771,
-   "vol_scaled_weekly_drop_reversal": 0.06156
+   "bollinger_lower_band_uptrend_snapback": 0.0624,
+   "bollinger_snapback_no_trend_gate": 0.015
   },
-  "KR": {
-   "idiosyncratic_lag_snapback": 0.01566
-  },
-  "NCLH": {
-   "idiosyncratic_lag_snapback": 0.01566
-  },
-  "PG": {
-   "idiosyncratic_lag_snapback": 0.01566
-  },
-  "RL": {
-   "idiosyncratic_lag_snapback": 0.01566
-  },
-  "TGT": {
-   "idiosyncratic_lag_snapback": 0.01566
-  },
-  "ULTA": {
-   "idiosyncratic_lag_snapback": 0.01113,
-   "volume_capitulation_reversal": 0.08887
+  "W": {
+   "down_streak_reversal": 0.04994,
+   "idiosyncratic_lag_snapback": 0.05006
   }
  }
 }

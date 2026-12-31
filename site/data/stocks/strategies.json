@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-30T02:05:33+00:00",
+ "updated": "2026-12-31T01:52:10+00:00",
  "roster_cap": 8,
- "reserve_usd": 18950.38,
+ "reserve_usd": 28378.14,
  "account": [
   {
    "date": "2026-12-19",
@@ -38,6 +38,10 @@
   {
    "date": "2026-12-29",
    "equity": 99745.5
+  },
+  {
+   "date": "2026-12-30",
+   "equity": 99583.18
   }
  ],
  "market": [
@@ -53,7 +57,8 @@
     740.23,
     740.23,
     738.58,
-    736.27
+    736.27,
+    729.61
    ]
   },
   {
@@ -68,7 +73,8 @@
     680.84,
     680.84,
     678.67,
-    674.72
+    674.72,
+    669.63
    ]
   }
  ],
@@ -109,12 +115,12 @@
    "status": "bench",
    "start": "2026-12-19",
    "end": "2026-12-20",
-   "gain_pct": 0.0002,
+   "gain_pct": 0.0003,
    "gain_source": "live",
    "weight": 0.0,
    "sleeve_usd": null,
    "sleeve_profit_usd": null,
-   "sharpe_today": 0.44,
+   "sharpe_today": 0.42,
    "reason": "",
    "sleeve_opened": "2026-12-20",
    "family": "dip_buying",
@@ -224,12 +230,12 @@
    "status": "live",
    "start": "2026-12-19",
    "end": null,
-   "gain_pct": -0.0133,
+   "gain_pct": -0.0216,
    "gain_source": "live",
    "weight": 0.125,
-   "sleeve_usd": 12469.13,
-   "sleeve_profit_usd": 4.6,
-   "sharpe_today": 1.4,
+   "sleeve_usd": 12448.04,
+   "sleeve_profit_usd": 3.06,
+   "sharpe_today": 1.44,
    "reason": "",
    "sleeve_opened": "2026-12-20",
    "family": "trend_following",
@@ -246,17 +252,77 @@
    "source": null,
    "positions": [
     {
+     "symbol": "AAPL",
+     "size": 1.0,
+     "value_usd": 1778.29,
+     "shares": 5.23,
+     "price": 339.98,
+     "since": "2026-12-30",
+     "entry_price": 339.98,
+     "gain_pct": 0.0
+    },
+    {
+     "symbol": "CROX",
+     "size": 1.0,
+     "value_usd": 1778.29,
+     "shares": 13.0,
+     "price": 136.77,
+     "since": "2026-12-30",
+     "entry_price": 136.77,
+     "gain_pct": 0.0
+    },
+    {
+     "symbol": "HD",
+     "size": 1.0,
+     "value_usd": 1778.29,
+     "shares": 5.48,
+     "price": 324.49,
+     "since": "2026-12-30",
+     "entry_price": 324.49,
+     "gain_pct": 0.0
+    },
+    {
+     "symbol": "MRK",
+     "size": 1.0,
+     "value_usd": 1778.29,
+     "shares": 12.96,
+     "price": 137.2,
+     "since": "2026-12-30",
+     "entry_price": 137.2,
+     "gain_pct": 0.0
+    },
+    {
+     "symbol": "PG",
+     "size": 1.0,
+     "value_usd": 1778.29,
+     "shares": 10.23,
+     "price": 173.85,
+     "since": "2026-12-30",
+     "entry_price": 173.85,
+     "gain_pct": 0.0
+    },
+    {
+     "symbol": "PYPL",
+     "size": 1.0,
+     "value_usd": 1778.29,
+     "shares": 31.85,
+     "price": 55.84,
+     "since": "2026-12-30",
+     "entry_price": 55.84,
+     "gain_pct": 0.0
+    },
+    {
      "symbol": "W",
      "size": 1.0,
-     "value_usd": 12469.13,
-     "shares": 131.35,
-     "price": 94.93,
+     "value_usd": 1778.29,
+     "shares": 18.94,
+     "price": 93.87,
      "since": "2026-12-29",
      "entry_price": 94.93,
-     "gain_pct": 0.0
+     "gain_pct": -0.0112
     }
    ],
-   "sold_profit_usd": -64.45
+   "sold_profit_usd": -268.94
   },
   {
    "name": "ten_day_low_calm_uptrend",
@@ -333,7 +399,7 @@
    "source": null,
    "sleeve_usd": null,
    "sleeve_profit_usd": null,
-   "sharpe_today": 0.82,
+   "sharpe_today": 0.93,
    "sleeve_opened": "2026-12-20",
    "positions": [
     {
@@ -390,7 +456,7 @@
    "source": null,
    "sleeve_usd": null,
    "sleeve_profit_usd": null,
-   "sharpe_today": 0.57,
+   "sharpe_today": 0.62,
    "sleeve_opened": "2026-12-20",
    "positions": [
     {
@@ -507,7 +573,7 @@
    "start": "2026-12-19",
    "end": null,
    "weight": 0.125,
-   "gain_pct": 0.0028,
+   "gain_pct": -0.0014,
    "gain_source": "live",
    "family": "dip_buying",
    "notes": "No lookahead found: every input is a trailing window, and the exits use only same-day data. The training period shows no edge: a -0.8% return and a Sharpe of -0.02 over 1,483 days and 256 trades. The held-out Sharpe of 3.1 comes from only 40 trades in 126 days, which is most likely luck, and the held-out return still trails buy-and-hold (4.3% vs 4.5%). Show a positive result after costs over the full training window before resubmitting, without retuning the 1.5-sigma, 60-day or 10-day settings to get there.",
@@ -526,12 +592,12 @@
     "backtest"
    ],
    "source": null,
-   "sleeve_usd": 12465.66,
-   "sleeve_profit_usd": 1.13,
-   "sharpe_today": 1.09,
+   "sleeve_usd": 12446.04,
+   "sleeve_profit_usd": 1.06,
+   "sharpe_today": 1.11,
    "sleeve_opened": "2026-12-20",
    "positions": [],
-   "sold_profit_usd": 46.44
+   "sold_profit_usd": -17.84
   },
   {
    "name": "vol_compression_trend_hold",
@@ -623,12 +689,12 @@
    "status": "bench",
    "start": "2026-12-20",
    "end": "2026-12-20",
-   "gain_pct": -0.0001,
+   "gain_pct": -0.0027,
    "gain_source": "live",
    "weight": 0.0,
    "sleeve_usd": null,
    "sleeve_profit_usd": null,
-   "sharpe_today": 1.11,
+   "sharpe_today": 0.98,
    "reason": "",
    "sleeve_opened": "2026-12-20",
    "family": "calendar",
@@ -850,12 +916,12 @@
    "status": "live",
    "start": "2026-12-20",
    "end": null,
-   "gain_pct": -0.0051,
+   "gain_pct": -0.0047,
    "gain_source": "live",
    "weight": 0.1248,
-   "sleeve_usd": 12452.83,
-   "sleeve_profit_usd": -11.7,
-   "sharpe_today": 1.08,
+   "sleeve_usd": 12431.51,
+   "sleeve_profit_usd": -13.46,
+   "sharpe_today": 1.05,
    "reason": "",
    "sleeve_opened": "2026-12-20",
    "family": "dip_buying",
@@ -870,28 +936,7 @@
     "backtest"
    ],
    "source": null,
-   "positions": [
-    {
-     "symbol": "CLX",
-     "size": 1.0,
-     "value_usd": 6226.41,
-     "shares": 59.73,
-     "price": 104.24,
-     "since": "2026-12-21",
-     "entry_price": 104.45,
-     "gain_pct": -0.002
-    },
-    {
-     "symbol": "HAS",
-     "size": 1.0,
-     "value_usd": 6226.41,
-     "shares": 58.54,
-     "price": 106.37,
-     "since": "2026-12-21",
-     "entry_price": 105.07,
-     "gain_pct": 0.0124
-    }
-   ],
+   "positions": [],
    "sold_profit_usd": -57.89
   },
   {
@@ -1428,8 +1473,8 @@
    "reason": "",
    "start": "2026-12-20",
    "end": null,
-   "weight": 0.1253,
-   "gain_pct": -0.0021,
+   "weight": 0.1252,
+   "gain_pct": -0.0035,
    "gain_source": "live",
    "family": "other",
    "notes": "The code has no lookahead; all windows are trailing. But training shows no edge (0.8% return, Sharpe 0.06 over 353 trades), so costs likely erase any gain. The held-out Sharpe of 2.5 rests on 41 trades in 126 days and its return is below buy-and-hold (3.3% vs 4.5%). Rework the snapback idea until it shows a positive edge in training.",
@@ -1448,23 +1493,23 @@
     "backtest"
    ],
    "source": null,
-   "sleeve_usd": 12494.1,
-   "sleeve_profit_usd": 29.58,
-   "sharpe_today": 1.55,
+   "sleeve_usd": 12472.44,
+   "sleeve_profit_usd": 27.47,
+   "sharpe_today": 1.39,
    "sleeve_opened": "2026-12-20",
    "positions": [
     {
      "symbol": "W",
      "size": 1.0,
-     "value_usd": 12494.1,
-     "shares": 131.61,
-     "price": 94.93,
+     "value_usd": 12472.44,
+     "shares": 132.87,
+     "price": 93.87,
      "since": "2026-12-29",
      "entry_price": 94.93,
-     "gain_pct": 0.0
+     "gain_pct": -0.0112
     }
    ],
-   "sold_profit_usd": 5.76
+   "sold_profit_usd": -43.28
   },
   {
    "name": "pullback_reclaim_breakout",
@@ -1564,7 +1609,7 @@
    "source": null,
    "sleeve_usd": null,
    "sleeve_profit_usd": null,
-   "sharpe_today": 0.93,
+   "sharpe_today": 0.9,
    "sleeve_opened": "2026-12-20",
    "positions": []
   },
@@ -1688,7 +1733,7 @@
    "start": "2026-12-20",
    "end": "2026-12-20",
    "weight": 0.0,
-   "gain_pct": 0.0009,
+   "gain_pct": 0.0007,
    "gain_source": "live",
    "family": "other",
    "notes": "no_edge: held-out Sharpe -0.37 is not above buy-and-hold's 0.56",
@@ -1709,7 +1754,7 @@
    "source": null,
    "sleeve_usd": null,
    "sleeve_profit_usd": null,
-   "sharpe_today": 0.56
+   "sharpe_today": 0.57
   },
   {
    "name": "market_ten_day_low_rebound",
@@ -1723,7 +1768,7 @@
    "gain_pct": 0.0,
    "gain_source": "live",
    "weight": 0.125,
-   "sleeve_usd": 12464.52,
+   "sleeve_usd": 12444.97,
    "sleeve_profit_usd": 0.0,
    "sharpe_today": 1.74,
    "reason": "",
@@ -1755,7 +1800,7 @@
    "start": "2026-12-20",
    "end": "2026-12-20",
    "weight": 0.0,
-   "gain_pct": 0.0001,
+   "gain_pct": 0.0002,
    "gain_source": "live",
    "family": "dip_buying",
    "notes": "There's no lookahead: every window is backward-looking. But the training return is only 2.1% over about 1,483 days (Sharpe 0.10), and the held-out return of 2.0% is below buy-and-hold's 4.5%. The better held-out Sharpe comes from low exposure over just 126 days, which isn't evidence of an edge. The rule also stacks six hand-picked constants (200, 20, 5, 15, 8, 0.97) and looks like one of many near-identical N-day-low variants, so it needs a real rationale and a much stronger training result.",
@@ -1776,7 +1821,7 @@
    "source": null,
    "sleeve_usd": null,
    "sleeve_profit_usd": null,
-   "sharpe_today": 0.99
+   "sharpe_today": 0.98
   },
   {
    "name": "market_bollinger_stretch_rebound",
@@ -2021,13 +2066,13 @@
    "backtest_gain_pct": -0.008,
    "backtest_sharpe": -0.6,
    "source": "poly",
-   "status": "live",
+   "status": "bench",
    "stage": "bar",
    "reason": "",
    "notes": "no_edge: held-out Sharpe -0.60 is not above buy-and-hold's 0.56; too_few_trades: 18 trades, needs 20",
    "start": "2026-12-20",
-   "end": null,
-   "weight": 0.125,
+   "end": "2026-12-31",
+   "weight": 0.0,
    "gain_pct": 0.0,
    "gain_source": "live",
    "status_history": [
@@ -2038,14 +2083,18 @@
     {
      "date": "2026-12-20",
      "status": "live"
+    },
+    {
+     "date": "2026-12-31",
+     "status": "bench"
     }
    ],
    "curves": [
     "live",
     "backtest"
    ],
-   "sleeve_usd": 12464.52,
-   "sleeve_profit_usd": 0.0,
+   "sleeve_usd": null,
+   "sleeve_profit_usd": null,
    "sharpe_today": 0.89,
    "sleeve_opened": "2026-12-20",
    "positions": [],
@@ -2683,13 +2732,13 @@
    "status": "bench",
    "start": "2026-12-23",
    "end": "2026-12-25",
-   "gain_pct": 0.0001,
+   "gain_pct": -0.0022,
    "gain_source": "live",
    "weight": 0.0,
    "sleeve_usd": null,
    "sleeve_profit_usd": null,
-   "sharpe_today": 0.08,
-   "reason": "no_edge: held-out Sharpe 0.08 is not above buy-and-hold's 0.23",
+   "sharpe_today": -0.27,
+   "reason": "no_edge: held-out Sharpe -0.27 is not above buy-and-hold's 0.09",
    "sleeve_opened": "2026-12-23",
    "positions": [
     {
@@ -3063,12 +3112,12 @@
    "status": "bench",
    "start": "2026-12-25",
    "end": "2026-12-26",
-   "gain_pct": -0.0014,
+   "gain_pct": -0.0089,
    "gain_source": "live",
    "weight": 0.0,
    "sleeve_usd": null,
    "sleeve_profit_usd": null,
-   "sharpe_today": 0.69,
+   "sharpe_today": 0.38,
    "reason": "",
    "sleeve_opened": "2026-12-25",
    "positions": [
@@ -3761,9 +3810,9 @@
    "gain_pct": -0.0066,
    "gain_source": "live",
    "weight": 0.03,
-   "sleeve_usd": 2992.0,
-   "sleeve_profit_usd": -0.62,
-   "sharpe_today": 1.11,
+   "sleeve_usd": 2987.31,
+   "sleeve_profit_usd": -0.61,
+   "sharpe_today": 1.17,
    "reason": "",
    "sleeve_opened": "2026-12-26",
    "positions": [],
@@ -3791,12 +3840,12 @@
    "status": "bench",
    "start": "2026-12-26",
    "end": "2026-12-26",
-   "gain_pct": -0.0,
+   "gain_pct": -0.0017,
    "gain_source": "live",
    "weight": 0.0,
    "sleeve_usd": null,
    "sleeve_profit_usd": null,
-   "sharpe_today": 0.62,
+   "sharpe_today": 0.55,
    "reason": "",
    "status_history": [
     {
@@ -3931,31 +3980,21 @@
    "gain_pct": 0.0,
    "gain_source": "live",
    "weight": 0.03,
-   "sleeve_usd": 2992.37,
-   "sleeve_profit_usd": 0.0,
-   "sharpe_today": 1.71,
+   "sleeve_usd": 2987.23,
+   "sleeve_profit_usd": -0.45,
+   "sharpe_today": 1.63,
    "reason": "",
    "sleeve_opened": "2026-12-30",
    "positions": [
     {
-     "symbol": "CLX",
+     "symbol": "MGM",
      "size": 1.0,
-     "value_usd": 1496.18,
-     "shares": 14.35,
-     "price": 104.24,
-     "since": "2026-12-21",
-     "entry_price": 104.45,
-     "gain_pct": -0.002
-    },
-    {
-     "symbol": "HAS",
-     "size": 1.0,
-     "value_usd": 1496.18,
-     "shares": 14.07,
-     "price": 106.37,
-     "since": "2026-12-21",
-     "entry_price": 105.07,
-     "gain_pct": 0.0124
+     "value_usd": 2987.23,
+     "shares": 92.92,
+     "price": 32.15,
+     "since": "2026-12-30",
+     "entry_price": 32.15,
+     "gain_pct": 0.0
     }
    ],
    "probation_until": "2027-01-13",
@@ -3991,6 +4030,224 @@
    "status_history": [
     {
      "date": "2026-12-30",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "leader_rsi14_pullback_hold",
+   "description": "Stronger stocks in long-term uptrends tend to recover from ordinary pullbacks.\nRSI14 < 35 is too rare to put enough money to work; buying milder dips should raise exposure.",
+   "family": "cross_sectional_momentum",
+   "tested": "2026-12-31",
+   "backtest_gain_pct": 0.0242,
+   "backtest_sharpe": 1.49,
+   "source": null,
+   "status": "probation",
+   "start": "2026-12-31",
+   "end": null,
+   "gain_pct": 0.0,
+   "gain_source": "live",
+   "weight": 0.03,
+   "sleeve_usd": 2987.5,
+   "sleeve_profit_usd": 0.0,
+   "sharpe_today": 1.49,
+   "reason": "",
+   "sleeve_opened": "2026-12-31",
+   "positions": [
+    {
+     "symbol": "AEO",
+     "size": 1.0,
+     "value_usd": 229.81,
+     "shares": 12.15,
+     "price": 18.91,
+     "since": "2026-12-07",
+     "entry_price": 20.07,
+     "gain_pct": -0.0578
+    },
+    {
+     "symbol": "CLX",
+     "size": 1.0,
+     "value_usd": 229.81,
+     "shares": 2.24,
+     "price": 102.74,
+     "since": "2026-12-21",
+     "entry_price": 104.45,
+     "gain_pct": -0.0164
+    },
+    {
+     "symbol": "CMG",
+     "size": 1.0,
+     "value_usd": 229.81,
+     "shares": 6.17,
+     "price": 37.25,
+     "since": "2026-12-16",
+     "entry_price": 35.46,
+     "gain_pct": 0.0505
+    },
+    {
+     "symbol": "CROX",
+     "size": 1.0,
+     "value_usd": 229.81,
+     "shares": 1.68,
+     "price": 136.77,
+     "since": "2026-12-14",
+     "entry_price": 145.92,
+     "gain_pct": -0.0627
+    },
+    {
+     "symbol": "HAS",
+     "size": 1.0,
+     "value_usd": 229.81,
+     "shares": 2.21,
+     "price": 103.9,
+     "since": "2026-12-21",
+     "entry_price": 105.07,
+     "gain_pct": -0.0111
+    },
+    {
+     "symbol": "HOG",
+     "size": 1.0,
+     "value_usd": 229.81,
+     "shares": 7.76,
+     "price": 29.62,
+     "since": "2026-12-08",
+     "entry_price": 31.35,
+     "gain_pct": -0.0552
+    },
+    {
+     "symbol": "JNJ",
+     "size": 1.0,
+     "value_usd": 229.81,
+     "shares": 0.89,
+     "price": 257.93,
+     "since": "2026-12-01",
+     "entry_price": 265.81,
+     "gain_pct": -0.0296
+    },
+    {
+     "symbol": "KSS",
+     "size": 1.0,
+     "value_usd": 229.81,
+     "shares": 10.37,
+     "price": 22.17,
+     "since": "2026-12-10",
+     "entry_price": 23.3,
+     "gain_pct": -0.0485
+    },
+    {
+     "symbol": "MSFT",
+     "size": 1.0,
+     "value_usd": 229.81,
+     "shares": 0.5,
+     "price": 462.17,
+     "since": "2026-12-18",
+     "entry_price": 452.15,
+     "gain_pct": 0.0222
+    },
+    {
+     "symbol": "PFE",
+     "size": 1.0,
+     "value_usd": 229.81,
+     "shares": 8.66,
+     "price": 26.55,
+     "since": "2026-12-10",
+     "entry_price": 28.05,
+     "gain_pct": -0.0535
+    },
+    {
+     "symbol": "TGT",
+     "size": 1.0,
+     "value_usd": 229.81,
+     "shares": 1.45,
+     "price": 158.41,
+     "since": "2026-12-30",
+     "entry_price": 158.41,
+     "gain_pct": 0.0
+    },
+    {
+     "symbol": "ULTA",
+     "size": 1.0,
+     "value_usd": 229.81,
+     "shares": 0.39,
+     "price": 590.36,
+     "since": "2026-12-15",
+     "entry_price": 599.2,
+     "gain_pct": -0.0147
+    },
+    {
+     "symbol": "W",
+     "size": 1.0,
+     "value_usd": 229.81,
+     "shares": 2.45,
+     "price": 93.87,
+     "since": "2026-11-17",
+     "entry_price": 107.0,
+     "gain_pct": -0.1227
+    }
+   ],
+   "probation_until": "2027-01-14",
+   "status_history": [
+    {
+     "date": "2026-12-31",
+     "status": "probation"
+    }
+   ],
+   "curves": [
+    "live",
+    "backtest"
+   ],
+   "sold_profit_usd": 0
+  },
+  {
+   "name": "never_said_word_premium",
+   "description": "Each day is a letter: where it opened and closed between its low and high. When the last two letters spell a word unseen all year, buy and hold 10 days: trading programs with no precedent hold back, and whoever holds the stock meanwhile should be paid for it.",
+   "family": "wild",
+   "tested": "2026-12-31",
+   "backtest_gain_pct": -0.0065,
+   "backtest_sharpe": -0.15,
+   "source": null,
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "no_edge",
+   "notes": "no_edge: held-out Sharpe -0.15 is not above buy-and-hold's 0.09",
+   "start": "2026-12-31",
+   "end": "2026-12-31",
+   "weight": 0.0,
+   "gain_pct": -0.0065,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-31",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "skip_weak_season",
+   "description": "Hold each stock by default, and step aside only when it has lagged SPY on average over the coming month in earlier years. Seasonality is a weak signal, so it should trim market exposure rather than gate it.",
+   "family": "calendar",
+   "tested": "2026-12-31",
+   "backtest_gain_pct": 0.0048,
+   "backtest_sharpe": 0.14,
+   "source": null,
+   "status": "rejected",
+   "stage": "review",
+   "reason": "no_edge",
+   "notes": "No lookahead found, but lagging SPY in a month doesn't mean a stock will lose to cash, so stepping aside can give up market return. At most 5 observations (often fewer) per stock with a zero cutoff is mostly noise, and the small held-out gain over 126 days doesn't show an edge. Return seasonality is documented mainly as a cross-sectional effect: try ranking stocks against each other, if the contract allows, or show it beats buy-and-hold after costs over a longer period.",
+   "start": "2026-12-31",
+   "end": "2026-12-31",
+   "weight": 0.0,
+   "gain_pct": 0.0048,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-31",
      "status": "rejected"
     }
    ],

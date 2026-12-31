@@ -1,18 +1,18 @@
 {
-  "ts": "2026-12-30T02:05:33+00:00",
+  "ts": "2026-12-31T01:52:10+00:00",
   "weights": {
     "bollinger_lower_band_uptrend_snapback": 0.1248,
+    "bollinger_snapback_no_trend_gate": 0.03,
     "down_streak_reversal": 0.125,
     "expected_announcement_window_premium": 0.03,
-    "fed_calm_five_day_low_rebound": 0.125,
-    "idiosyncratic_lag_snapback": 0.1253,
+    "idiosyncratic_lag_snapback": 0.1252,
     "market_ten_day_low_rebound": 0.125,
     "vol_scaled_weekly_drop_reversal": 0.125,
-    "bollinger_snapback_no_trend_gate": 0.03
+    "leader_rsi14_pullback_hold": 0.03
   },
-  "cash": 0.19,
+  "cash": 0.285,
   "events": [
-    "closed volume_capitulation_reversal's sleeve into the reserve",
-    "opened bollinger_snapback_no_trend_gate with $2,992 (probation)"
+    "closed fed_calm_five_day_low_rebound's sleeve into the reserve",
+    "opened leader_rsi14_pullback_hold with $2,987 (probation)"
   ]
 }
