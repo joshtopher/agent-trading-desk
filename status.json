@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T17:19:06+00:00",
+ "updated": "2026-12-31T17:29:48+00:00",
  "mode": "paper",
  "strategies": [
   {
@@ -10,7 +10,7 @@
    "money": 12500.0,
    "trades": 1,
    "closed_profit": 0,
-   "open_profit": -143.04,
+   "open_profit": -146.04,
    "stopped": false
   },
   {
@@ -38,10 +38,19 @@
    "expiry": "2027-01-15",
    "days_left": 15,
    "paid": 12366.04,
-   "profit": -143.04
+   "profit": -146.04
   }
  ],
  "log": [
+  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one PFE position",
   "choppy_tape_buywrite: not enough money for one PFE position",
   "choppy_tape_buywrite: not enough money for one PFE position",
   "choppy_tape_buywrite: not enough money for one PFE position",
@@ -87,7 +96,7 @@
     "left": 5,
     "paid": 1250.2,
     "received": 0.0,
-    "value": 1450.0
+    "value": 1465.0
    },
    {
     "strategy": "quiet_storm",
@@ -97,7 +106,7 @@
     "left": 5,
     "paid": 1320.2,
     "received": 0.0,
-    "value": 1060.0
+    "value": 1145.0
    },
    {
     "strategy": "quiet_storm",
@@ -121,14 +130,14 @@
    }
   ],
   "log": [
-   "quiet_storm: buying 23 DIS270115C00138000 at up to $0.60. The most this can lose is $1,381",
-   "quiet_storm: buying 23 DIS270115P00127000 at up to $0.71. The most this can lose is $1,634",
    "washed_out_gap_squeeze: no stock fits its rule today",
    "coiled_spring_breakout_calls: no stock fits its rule today",
    "washed_out_gap_squeeze: no stock fits its rule today",
    "coiled_spring_breakout_calls: no stock fits its rule today",
-   "quiet_storm: buying 23 DIS270115C00138000 at up to $0.60. The most this can lose is $1,381",
-   "quiet_storm: buying 23 DIS270115P00127000 at up to $0.71. The most this can lose is $1,634",
+   "washed_out_gap_squeeze: no stock fits its rule today",
+   "coiled_spring_breakout_calls: no stock fits its rule today",
+   "washed_out_gap_squeeze: no stock fits its rule today",
+   "coiled_spring_breakout_calls: no stock fits its rule today",
    "washed_out_gap_squeeze: no stock fits its rule today",
    "coiled_spring_breakout_calls: no stock fits its rule today",
    "washed_out_gap_squeeze: no stock fits its rule today",
