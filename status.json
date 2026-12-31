@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T20:21:20+00:00",
+ "updated": "2026-12-31T20:31:44+00:00",
  "mode": "paper",
  "strategies": [
   {
@@ -52,6 +52,15 @@
   "choppy_tape_buywrite: not enough money for one PFE position",
   "choppy_tape_buywrite: not enough money for one PFE position",
   "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one AMD position",
+  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one AMD position",
   "choppy_tape_buywrite: not enough money for one PFE position"
  ],
  "bigbets": {
@@ -87,7 +96,7 @@
     "left": 5,
     "paid": 1250.2,
     "received": 0.0,
-    "value": 1650.0
+    "value": 1700.0
    },
    {
     "strategy": "quiet_storm",
@@ -97,7 +106,7 @@
     "left": 5,
     "paid": 1320.2,
     "received": 0.0,
-    "value": 1085.0
+    "value": 1010.0
    },
    {
     "strategy": "quiet_storm",
@@ -107,7 +116,7 @@
     "left": 8,
     "paid": 1280.32,
     "received": 0.0,
-    "value": 640.0
+    "value": 560.0
    },
    {
     "strategy": "quiet_storm",
@@ -117,7 +126,7 @@
     "left": 8,
     "paid": 1520.32,
     "received": 0.0,
-    "value": 1712.0
+    "value": 1656.0
    }
   ],
   "log": []
