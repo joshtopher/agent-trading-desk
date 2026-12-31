@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T18:50:11+00:00",
+ "updated": "2026-12-31T19:00:43+00:00",
  "mode": "paper",
  "strategies": [
   {
@@ -10,7 +10,7 @@
    "money": 12500.0,
    "trades": 1,
    "closed_profit": 0,
-   "open_profit": -130.04,
+   "open_profit": -136.54,
    "stopped": false
   },
   {
@@ -38,10 +38,19 @@
    "expiry": "2027-01-15",
    "days_left": 15,
    "paid": 12366.04,
-   "profit": -130.04
+   "profit": -136.54
   }
  ],
  "log": [
+  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one PFE position",
   "choppy_tape_buywrite: not enough money for one PFE position",
   "choppy_tape_buywrite: not enough money for one PFE position",
   "choppy_tape_buywrite: not enough money for one PFE position",
@@ -87,7 +96,7 @@
     "left": 5,
     "paid": 1250.2,
     "received": 0.0,
-    "value": 1255.0
+    "value": 1475.0
    },
    {
     "strategy": "quiet_storm",
