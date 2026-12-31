@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T20:57:19+00:00",
+ "updated": "2026-12-31T21:00:26+00:00",
  "mode": "paper",
  "strategies": [
   {
@@ -10,7 +10,7 @@
    "money": 12500.0,
    "trades": 1,
    "closed_profit": 0,
-   "open_profit": -123.04,
+   "open_profit": -110.04,
    "stopped": false
   },
   {
@@ -38,10 +38,14 @@
    "expiry": "2027-01-15",
    "days_left": 15,
    "paid": 12366.04,
-   "profit": -123.04
+   "profit": -110.04
   }
  ],
  "log": [
+  "choppy_tape_buywrite: not enough money for one AMD position",
+  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one AMD position",
+  "choppy_tape_buywrite: not enough money for one PFE position",
   "choppy_tape_buywrite: not enough money for one AMD position",
   "choppy_tape_buywrite: not enough money for one PFE position"
  ],
@@ -78,7 +82,7 @@
     "left": 5,
     "paid": 1250.2,
     "received": 0.0,
-    "value": 1500.0
+    "value": 1525.0
    },
    {
     "strategy": "quiet_storm",
