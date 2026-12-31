@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T18:39:38+00:00",
+ "updated": "2026-12-31T18:50:11+00:00",
  "mode": "paper",
  "strategies": [
   {
@@ -10,7 +10,7 @@
    "money": 12500.0,
    "trades": 1,
    "closed_profit": 0,
-   "open_profit": -138.04,
+   "open_profit": -130.04,
    "stopped": false
   },
   {
@@ -38,10 +38,20 @@
    "expiry": "2027-01-15",
    "days_left": 15,
    "paid": 12366.04,
-   "profit": -138.04
+   "profit": -130.04
   }
  ],
  "log": [
+  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one PFE position",
   "choppy_tape_buywrite: not enough money for one PFE position"
  ],
  "bigbets": {
@@ -111,6 +121,24 @@
    }
   ],
   "log": [
+   "washed_out_gap_squeeze: no stock fits its rule today",
+   "coiled_spring_breakout_calls: no stock fits its rule today",
+   "washed_out_gap_squeeze: no stock fits its rule today",
+   "coiled_spring_breakout_calls: no stock fits its rule today",
+   "washed_out_gap_squeeze: no stock fits its rule today",
+   "coiled_spring_breakout_calls: no stock fits its rule today",
+   "washed_out_gap_squeeze: no stock fits its rule today",
+   "coiled_spring_breakout_calls: no stock fits its rule today",
+   "washed_out_gap_squeeze: no stock fits its rule today",
+   "coiled_spring_breakout_calls: no stock fits its rule today",
+   "washed_out_gap_squeeze: no stock fits its rule today",
+   "coiled_spring_breakout_calls: no stock fits its rule today",
+   "washed_out_gap_squeeze: no stock fits its rule today",
+   "coiled_spring_breakout_calls: no stock fits its rule today",
+   "washed_out_gap_squeeze: no stock fits its rule today",
+   "coiled_spring_breakout_calls: no stock fits its rule today",
+   "washed_out_gap_squeeze: no stock fits its rule today",
+   "coiled_spring_breakout_calls: no stock fits its rule today",
    "washed_out_gap_squeeze: no stock fits its rule today",
    "coiled_spring_breakout_calls: no stock fits its rule today"
   ]
