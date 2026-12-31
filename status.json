@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T20:31:44+00:00",
+ "updated": "2026-12-31T20:42:11+00:00",
  "mode": "paper",
  "strategies": [
   {
@@ -10,7 +10,7 @@
    "money": 12500.0,
    "trades": 1,
    "closed_profit": 0,
-   "open_profit": -116.04,
+   "open_profit": -95.04,
    "stopped": false
   },
   {
@@ -38,25 +38,25 @@
    "expiry": "2027-01-15",
    "days_left": 15,
    "paid": 12366.04,
-   "profit": -116.04
+   "profit": -95.04
   }
  ],
  "log": [
+  "choppy_tape_buywrite: not enough money for one AMD position",
   "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one AMD position",
   "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one AMD position",
   "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one AMD position",
   "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one AMD position",
   "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one AMD position",
   "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one AMD position",
   "choppy_tape_buywrite: not enough money for one PFE position",
-  "choppy_tape_buywrite: not enough money for one PFE position",
-  "choppy_tape_buywrite: not enough money for one PFE position",
-  "choppy_tape_buywrite: not enough money for one PFE position",
-  "choppy_tape_buywrite: not enough money for one PFE position",
-  "choppy_tape_buywrite: not enough money for one PFE position",
-  "choppy_tape_buywrite: not enough money for one PFE position",
-  "choppy_tape_buywrite: not enough money for one PFE position",
-  "choppy_tape_buywrite: not enough money for one PFE position",
+  "choppy_tape_buywrite: not enough money for one AMD position",
   "choppy_tape_buywrite: not enough money for one PFE position",
   "choppy_tape_buywrite: not enough money for one AMD position",
   "choppy_tape_buywrite: not enough money for one PFE position",
@@ -106,7 +106,7 @@
     "left": 5,
     "paid": 1320.2,
     "received": 0.0,
-    "value": 1010.0
+    "value": 930.0
    },
    {
     "strategy": "quiet_storm",
@@ -116,7 +116,7 @@
     "left": 8,
     "paid": 1280.32,
     "received": 0.0,
-    "value": 560.0
+    "value": 584.0
    },
    {
     "strategy": "quiet_storm",
@@ -126,7 +126,7 @@
     "left": 8,
     "paid": 1520.32,
     "received": 0.0,
-    "value": 1656.0
+    "value": 1607.2
    }
   ],
   "log": []
