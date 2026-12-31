@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-30T02:21:43+00:00",
+ "updated": "2026-12-31T02:11:34+00:00",
  "roster_cap": 8,
- "reserve_usd": 99386.66,
+ "reserve_usd": 97194.1,
  "account": [
   {
    "date": "2026-12-24",
@@ -18,6 +18,10 @@
   {
    "date": "2026-12-29",
    "equity": 99386.66
+  },
+  {
+   "date": "2026-12-30",
+   "equity": 97194.1
   }
  ],
  "market": [],
@@ -997,6 +1001,93 @@
    "status_history": [
     {
      "date": "2026-12-30",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "cost_basis_shelf_put_spread",
+   "description": "Recent buyers tend to defend their average cost: when a stock that ran well above its rising 10-day VWAP first eases back to it, further falls are often limited. Sell a put spread there for about a week.",
+   "family": "other",
+   "tested": "2026-12-31",
+   "backtest_gain_pct": -0.0119,
+   "backtest_sharpe": -0.19,
+   "source": null,
+   "structure": "bull_put_spread",
+   "days_to_expiry": 14,
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "no_edge",
+   "notes": "no_edge: held-out Sharpe -0.19 is not above buy-and-hold's -0.04; too_few_trades: 12 trades, needs 20",
+   "start": "2026-12-31",
+   "end": "2026-12-31",
+   "weight": 0.0,
+   "gain_pct": -0.0119,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2026-12-31",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "spot_up_vol_up_call_spread",
+   "description": "When a stock rallies over a week and its IV rises too (unusual), call buyers are chasing and calls are overpriced. Sell a call spread near the close; skip big IV ramps that point to a dated event.",
+   "family": "sell_premium",
+   "tested": "2026-12-31",
+   "backtest_gain_pct": null,
+   "backtest_sharpe": null,
+   "source": null,
+   "structure": "bear_call_spread",
+   "days_to_expiry": 14,
+   "status": "rejected",
+   "stage": "training",
+   "reason": "loses_in_training",
+   "notes": "lost money on the training period in all 3 versions",
+   "start": "2026-12-31",
+   "end": "2026-12-31",
+   "weight": 0.0,
+   "gain_pct": null,
+   "gain_source": null,
+   "status_history": [
+    {
+     "date": "2026-12-31",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "volume_churn_straddle",
+   "description": "Two days of unusually heavy volume with little net price change shows buyers and sellers fighting over new information; when one side gives up, the stock moves. Buy a 30-day straddle, if IV is not high, and hold 6 days.",
+   "family": "buy_volatility",
+   "tested": "2026-12-31",
+   "backtest_gain_pct": null,
+   "backtest_sharpe": null,
+   "source": null,
+   "structure": "straddle",
+   "days_to_expiry": 30,
+   "status": "rejected",
+   "stage": "training",
+   "reason": "loses_in_training",
+   "notes": "lost money on the training period in all 3 versions",
+   "start": "2026-12-31",
+   "end": "2026-12-31",
+   "weight": 0.0,
+   "gain_pct": null,
+   "gain_source": null,
+   "status_history": [
+    {
+     "date": "2026-12-31",
      "status": "rejected"
     }
    ],
