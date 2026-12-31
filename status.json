@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T19:56:04+00:00",
+ "updated": "2026-12-31T20:06:18+00:00",
  "mode": "paper",
  "strategies": [
   {
@@ -10,7 +10,7 @@
    "money": 12500.0,
    "trades": 1,
    "closed_profit": 0,
-   "open_profit": -119.04,
+   "open_profit": -113.54,
    "stopped": false
   },
   {
@@ -38,7 +38,7 @@
    "expiry": "2027-01-15",
    "days_left": 15,
    "paid": 12366.04,
-   "profit": -119.04
+   "profit": -113.54
   }
  ],
  "log": [
@@ -96,7 +96,7 @@
     "left": 5,
     "paid": 1250.2,
     "received": 0.0,
-    "value": 1425.0
+    "value": 1725.0
    },
    {
     "strategy": "quiet_storm",
