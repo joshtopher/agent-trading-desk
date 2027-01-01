@@ -1,17 +1,65 @@
 {
- "plan": "2026-12-30T02:20:43+00:00",
+ "plan": "2026-12-31T02:10:23+00:00",
  "owners": {
+  "AAPL": {
+   "down_streak_reversal": 0.01786
+  },
+  "AEO": {
+   "leader_rsi14_pullback_hold": 0.00231
+  },
   "CLX": {
-   "bollinger_lower_band_uptrend_snapback": 0.0624,
-   "bollinger_snapback_no_trend_gate": 0.015
+   "leader_rsi14_pullback_hold": 0.00231
+  },
+  "CMG": {
+   "leader_rsi14_pullback_hold": 0.00231
+  },
+  "CROX": {
+   "down_streak_reversal": 0.01786,
+   "leader_rsi14_pullback_hold": 0.00231
   },
   "HAS": {
-   "bollinger_lower_band_uptrend_snapback": 0.0624,
-   "bollinger_snapback_no_trend_gate": 0.015
+   "leader_rsi14_pullback_hold": 0.00231
+  },
+  "HD": {
+   "down_streak_reversal": 0.01786
+  },
+  "HOG": {
+   "leader_rsi14_pullback_hold": 0.00231
+  },
+  "JNJ": {
+   "leader_rsi14_pullback_hold": 0.00231
+  },
+  "KSS": {
+   "leader_rsi14_pullback_hold": 0.00231
+  },
+  "MGM": {
+   "bollinger_snapback_no_trend_gate": 0.03
+  },
+  "MRK": {
+   "down_streak_reversal": 0.01786
+  },
+  "MSFT": {
+   "leader_rsi14_pullback_hold": 0.00231
+  },
+  "PFE": {
+   "leader_rsi14_pullback_hold": 0.00231
+  },
+  "PG": {
+   "down_streak_reversal": 0.01786
+  },
+  "PYPL": {
+   "down_streak_reversal": 0.01786
+  },
+  "TGT": {
+   "leader_rsi14_pullback_hold": 0.00231
+  },
+  "ULTA": {
+   "leader_rsi14_pullback_hold": 0.00231
   },
   "W": {
-   "down_streak_reversal": 0.04994,
-   "idiosyncratic_lag_snapback": 0.05006
+   "down_streak_reversal": 0.01228,
+   "idiosyncratic_lag_snapback": 0.08613,
+   "leader_rsi14_pullback_hold": 0.00159
   }
  }
 }

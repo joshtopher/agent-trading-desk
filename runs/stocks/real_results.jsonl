@@ -62,3 +62,11 @@
 {"date": "2026-12-30", "strategy": "expected_announcement_window_premium", "paid": 0.0, "value": 0.0, "profit": 0.0}
 {"date": "2026-12-30", "strategy": "bollinger_snapback_no_trend_gate", "paid": 0.0, "value": 0.0, "profit": 0.0}
 {"date": "2026-12-30", "strategy": "leader_rsi14_pullback_hold", "paid": 0.0, "value": 0.0, "profit": 0.0}
+{"date": "2026-12-31", "strategy": "down_streak_reversal", "paid": 3536.46, "value": 3475.77, "profit": -60.69}
+{"date": "2026-12-31", "strategy": "vol_scaled_weekly_drop_reversal", "paid": 0.0, "value": 0.0, "profit": 0.0}
+{"date": "2026-12-31", "strategy": "bollinger_lower_band_uptrend_snapback", "paid": 0.0, "value": 0.0, "profit": 0.0}
+{"date": "2026-12-31", "strategy": "idiosyncratic_lag_snapback", "paid": 0.0, "value": 0.0, "profit": 0.0}
+{"date": "2026-12-31", "strategy": "market_ten_day_low_rebound", "paid": 0.0, "value": 0.0, "profit": 0.0}
+{"date": "2026-12-31", "strategy": "expected_announcement_window_premium", "paid": 0.0, "value": 0.0, "profit": 0.0}
+{"date": "2026-12-31", "strategy": "bollinger_snapback_no_trend_gate", "paid": 2981.67, "value": 2954.02, "profit": -27.65}
+{"date": "2026-12-31", "strategy": "leader_rsi14_pullback_hold", "paid": 1601.46, "value": 1591.98, "profit": -9.49}

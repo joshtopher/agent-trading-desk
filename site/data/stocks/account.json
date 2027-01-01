@@ -1,8 +1,109 @@
 {
- "updated": "2026-12-31T02:09:28+00:00",
+ "updated": "2027-01-01T02:15:28+00:00",
  "source": "daily run",
- "equity": 99583.18,
- "last_equity": 99743.41,
- "cash": 99583.18,
- "positions": []
+ "equity": 99484.8,
+ "last_equity": 99582.63,
+ "cash": 91463.04,
+ "positions": [
+  {
+   "symbol": "CMG",
+   "qty": 6.169,
+   "avg_entry_price": 36.85,
+   "current_price": 36.56,
+   "market_value": 225.54,
+   "cost_basis": 227.33,
+   "unrealized_pl": -1.79,
+   "unrealized_plpc": -0.00787
+  },
+  {
+   "symbol": "HD",
+   "qty": 5.48,
+   "avg_entry_price": 321.4855,
+   "current_price": 319.65,
+   "market_value": 1751.68,
+   "cost_basis": 1761.74,
+   "unrealized_pl": -10.06,
+   "unrealized_plpc": -0.00571
+  },
+  {
+   "symbol": "HOG",
+   "qty": 7.758,
+   "avg_entry_price": 29.41,
+   "current_price": 29.14,
+   "market_value": 226.07,
+   "cost_basis": 228.16,
+   "unrealized_pl": -2.09,
+   "unrealized_plpc": -0.00918
+  },
+  {
+   "symbol": "JNJ",
+   "qty": 0.89,
+   "avg_entry_price": 257.55,
+   "current_price": 256.89,
+   "market_value": 228.63,
+   "cost_basis": 229.22,
+   "unrealized_pl": -0.59,
+   "unrealized_plpc": -0.00256
+  },
+  {
+   "symbol": "KSS",
+   "qty": 10.365,
+   "avg_entry_price": 22.15,
+   "current_price": 22.16,
+   "market_value": 229.69,
+   "cost_basis": 229.58,
+   "unrealized_pl": 0.1,
+   "unrealized_plpc": 0.00045
+  },
+  {
+   "symbol": "MGM",
+   "qty": 92.923,
+   "avg_entry_price": 32.0875,
+   "current_price": 31.79,
+   "market_value": 2954.02,
+   "cost_basis": 2981.67,
+   "unrealized_pl": -27.65,
+   "unrealized_plpc": -0.00927
+  },
+  {
+   "symbol": "MSFT",
+   "qty": 0.497,
+   "avg_entry_price": 461.73,
+   "current_price": 456.51,
+   "market_value": 226.89,
+   "cost_basis": 229.48,
+   "unrealized_pl": -2.59,
+   "unrealized_plpc": -0.01131
+  },
+  {
+   "symbol": "PFE",
+   "qty": 8.655,
+   "avg_entry_price": 26.49,
+   "current_price": 26.37,
+   "market_value": 228.23,
+   "cost_basis": 229.27,
+   "unrealized_pl": -1.04,
+   "unrealized_plpc": -0.00453
+  },
+  {
+   "symbol": "PYPL",
+   "qty": 31.845,
+   "avg_entry_price": 55.73,
+   "current_price": 54.14,
+   "market_value": 1724.09,
+   "cost_basis": 1774.72,
+   "unrealized_pl": -50.63,
+   "unrealized_plpc": -0.02853
+  },
+  {
+   "symbol": "TGT",
+   "qty": 1.45,
+   "avg_entry_price": 157.53,
+   "current_price": 156.5,
+   "market_value": 226.93,
+   "cost_basis": 228.42,
+   "unrealized_pl": -1.49,
+   "unrealized_plpc": -0.00654
+  }
+ ]
 }

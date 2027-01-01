@@ -66,41 +66,37 @@ bought Roku on Nov 6, 2026.
 Strategies still in play (trading or on the bench), against buy and hold.
 
 <!-- results:start -->
-104 ideas tried, about $8.10 of Claude usage.
+107 ideas tried, about $8.35 of Claude usage.
 
 Numbers from the newest recheck, on the unseen months, with the wash sale rule.
 
 | Strategy | Return | Sharpe | Worst drop | Trades |
 | --- | --- | --- | --- | --- |
-| Buy and hold (benchmark) | -0.0% | 0.09 | 9.7% | 0 |
+| Buy and hold (benchmark) | -0.6% | 0.03 | 9.7% | 0 |
 | market_ten_day_low_rebound | 2.8% | 1.74 | 1.0% | 868 |
-| bollinger_snapback_no_trend_gate | 2.5% | 1.63 | 1.8% | 440 |
-| leader_rsi14_pullback_hold | 2.4% | 1.49 | 1.2% | 339 |
-| down_streak_reversal | 1.2% | 1.44 | 0.6% | 547 |
-| idiosyncratic_lag_snapback | 0.7% | 1.39 | 0.6% | 242 |
-| expected_announcement_window_premium | 1.3% | 1.17 | 0.6% | 227 |
-| vol_scaled_weekly_drop_reversal | 0.9% | 1.11 | 0.7% | 210 |
-| bollinger_lower_band_uptrend_snapback | 0.9% | 1.05 | 0.7% | 207 |
-| turn_of_month_uptrend (benched) | 2.1% | 0.98 | 1.3% | 608 |
-| fifteen_day_low_uptrend_bounce (benched) | 1.1% | 0.98 | 1.3% | 541 |
-| volume_capitulation_reversal (benched) | 0.7% | 0.93 | 0.5% | 295 |
-| intraday_selloff_uptrend_rebound (benched) | 0.9% | 0.90 | 0.6% | 603 |
-| fed_calm_five_day_low_rebound | 0.7% | 0.89 | 0.4% | 184 |
-| gap_down_uptrend_reversal (benched) | 0.8% | 0.62 | 0.9% | 876 |
+| bollinger_snapback_no_trend_gate | 2.5% | 1.64 | 1.8% | 439 |
+| leader_rsi14_pullback_hold | 2.1% | 1.32 | 1.2% | 344 |
+| down_streak_reversal | 1.1% | 1.30 | 0.6% | 548 |
+| idiosyncratic_lag_snapback | 0.7% | 1.22 | 0.6% | 236 |
+| expected_announcement_window_premium | 1.2% | 1.16 | 0.6% | 224 |
+| vol_scaled_weekly_drop_reversal | 0.8% | 1.04 | 0.7% | 208 |
+| bollinger_lower_band_uptrend_snapback | 0.9% | 1.03 | 0.7% | 208 |
+| intraday_selloff_uptrend_rebound (benched) | 0.9% | 0.92 | 0.6% | 598 |
+| fed_calm_five_day_low_rebound (benched) | 0.7% | 0.89 | 0.4% | 173 |
+| volume_capitulation_reversal (benched) | 0.6% | 0.88 | 0.5% | 294 |
+| fifteen_day_low_uptrend_bounce (benched) | 1.0% | 0.85 | 1.3% | 538 |
+| turn_of_month_uptrend (benched) | 1.8% | 0.84 | 1.3% | 566 |
 | market_bollinger_stretch_rebound (benched) | 1.8% | 0.59 | 3.2% | 394 |
-| prior_low_break_uptrend_snapback (benched) | 0.9% | 0.57 | 1.2% | 1023 |
-| intermediate_horizon_momentum (benched) | 0.9% | 0.55 | 1.9% | 178 |
-| rsi2_pullback_uptrend (benched) | 0.5% | 0.42 | 1.6% | 594 |
-| low_beta_defensive_hold (benched) | 1.6% | 0.38 | 5.1% | 24 |
-| flat_price_volume_shock_premium (benched) | -0.5% | -0.27 | 2.1% | 402 |
+| gap_down_uptrend_reversal (benched) | 0.7% | 0.52 | 0.9% | 885 |
+| intermediate_horizon_momentum (benched) | 0.8% | 0.47 | 1.9% | 178 |
+| prior_low_break_uptrend_snapback (benched) | 0.7% | 0.45 | 1.2% | 1024 |
+| low_beta_defensive_hold (benched) | 1.8% | 0.42 | 5.1% | 24 |
+| rsi2_pullback_uptrend (benched) | 0.4% | 0.30 | 1.6% | 597 |
 
 **Latest rejections**
 
 | Strategy | Stopped at | Why |
 | --- | --- | --- |
-| self_learned_move_response | bar | no_edge |
-| high_turnover_month_momentum | bar | no_edge |
-| quiet_idiosyncratic_risk_hold | review | no_edge |
 | capital_gains_overhang_hold | bar | no_edge |
 | beta_stripped_residual_momentum | bar | no_edge |
 | persistent_overnight_momentum | bar | no_edge |
@@ -108,6 +104,9 @@ Numbers from the newest recheck, on the unseen months, with the wash sale rule.
 | ghost_day_eviction | bar | no_edge |
 | never_said_word_premium | bar | no_edge |
 | skip_weak_season | review | no_edge |
+| readers_arrive_after_traders | extra_year | no_edge_before |
+| lottery_filter_weekly_brake | extra_year | no_edge_before |
+| swelling_weekly_echo | extra_year | no_edge_before |
 <!-- results:end -->
 
 ## Agent tests
@@ -209,40 +208,40 @@ Setup: three repo secrets. `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`,
 subscription), and `ALPACA_API_KEY` and `ALPACA_SECRET_KEY` (paper account keys).
 
 <!-- live:start -->
-Last run: 2026-12-31 01:52 UTC.
-Paper account: $99,583.18 (-0.4% since the first run).
+Last run: 2027-01-01 02:00 UTC.
+Paper account: $99,484.80 (-0.5% since the first run).
 
-8 strategies trading, 12 on the bench. Gain is each sleeve's own return since it opened.
+8 strategies trading, 11 on the bench. Gain is each sleeve's own return since it opened.
 
 | Strategy | Status | Sleeve | Share | Gain | Sharpe today |
 | --- | --- | --- | --- | --- | --- |
-| idiosyncratic_lag_snapback | live | $12,472 | 13% | +0.2% | 1.39 |
-| down_streak_reversal | live | $12,448 | 13% | +0.0% | 1.44 |
-| vol_scaled_weekly_drop_reversal | live | $12,446 | 12% | +0.0% | 1.11 |
-| market_ten_day_low_rebound | live | $12,445 | 12% | +0.0% | 1.74 |
-| bollinger_lower_band_uptrend_snapback | live | $12,432 | 12% | -0.1% | 1.05 |
-| leader_rsi14_pullback_hold | probation until 2027-01-14 | $2,987 | 3% | +0.0% | 1.49 |
-| expected_announcement_window_premium | probation until 2027-01-09 | $2,987 | 3% | -0.0% | 1.17 |
-| bollinger_snapback_no_trend_gate | probation until 2027-01-13 | $2,987 | 3% | -0.0% | 1.63 |
-| Unused cash | | $28,378 | 28% | | |
+| idiosyncratic_lag_snapback | live | $12,459 | 13% | +0.2% | 1.22 |
+| vol_scaled_weekly_drop_reversal | live | $12,436 | 12% | +0.0% | 1.04 |
+| market_ten_day_low_rebound | live | $12,434 | 12% | +0.0% | 1.74 |
+| down_streak_reversal | live | $12,429 | 12% | -0.0% | 1.30 |
+| bollinger_lower_band_uptrend_snapback | live | $12,421 | 12% | -0.1% | 1.03 |
+| expected_announcement_window_premium | probation until 2027-01-09 | $2,985 | 3% | -0.0% | 1.16 |
+| bollinger_snapback_no_trend_gate | probation until 2027-01-13 | $2,984 | 3% | -0.0% | 1.64 |
+| leader_rsi14_pullback_hold | probation until 2027-01-14 | $2,983 | 3% | -0.1% | 1.32 |
+| Unused cash | | $28,354 | 29% | | |
 
 **On the bench** (rechecked daily, back when a spot opens)
 
-- turn_of_month_uptrend, since 2026-12-20: passes today
-- fifteen_day_low_uptrend_bounce, since 2026-12-20: passes today
-- volume_capitulation_reversal, since 2026-12-30: passes today
 - intraday_selloff_uptrend_rebound, since 2026-12-20: passes today
 - fed_calm_five_day_low_rebound, since 2026-12-31: passes today
-- gap_down_uptrend_reversal, since 2026-12-23: passes today
+- volume_capitulation_reversal, since 2026-12-30: passes today
+- fifteen_day_low_uptrend_bounce, since 2026-12-20: passes today
+- turn_of_month_uptrend, since 2026-12-20: passes today
 - market_bollinger_stretch_rebound, since 2026-12-20: passes today
-- prior_low_break_uptrend_snapback, since 2026-12-20: passes today
+- gap_down_uptrend_reversal, since 2026-12-23: passes today
 - intermediate_horizon_momentum, since 2026-12-26: passes today
-- rsi2_pullback_uptrend, since 2026-12-20: passes today
+- prior_low_break_uptrend_snapback, since 2026-12-20: passes today
 - low_beta_defensive_hold, since 2026-12-26: passes today
-- flat_price_volume_shock_premium, since 2026-12-25: misses today
+- rsi2_pullback_uptrend, since 2026-12-20: passes today
 
 **Retired**
 
+- flat_price_volume_shock_premium, 2027-01-01: no_edge: held-out Sharpe -0.33 is not above buy-and-hold's 0.03
 - shock_day_low_uptrend_bounce, 2026-12-20: re-test: misses the bar: no_edge
 - ten_day_low_calm_uptrend, 2026-12-20: re-test: misses the bar: no_edge
 - wide_range_down_bar_rebound, 2026-12-20: re-test: reviewer said no: no_edge

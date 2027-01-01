@@ -14,7 +14,6 @@
     "prior_low_break_uptrend_snapback": 0,
     "rsi2_pullback_uptrend": 0,
     "turn_of_month_uptrend": 0,
-    "flat_price_volume_shock_premium": 2,
     "low_beta_defensive_hold": 0,
     "expected_announcement_window_premium": 0,
     "intermediate_horizon_momentum": 0,
@@ -41,9 +40,14 @@
       "date": "2026-12-20",
       "stage": "retest",
       "reason": "re-test: reviewer said no: no_edge"
+    },
+    "flat_price_volume_shock_premium": {
+      "date": "2027-01-01",
+      "stage": "bar",
+      "reason": "no_edge: held-out Sharpe -0.33 is not above buy-and-hold's 0.03"
     }
   },
-  "updated": "2026-12-31T01:52:10+00:00",
+  "updated": "2027-01-01T02:00:28+00:00",
   "joined": {
     "bollinger_lower_band_uptrend_snapback": "filled the roster",
     "down_streak_reversal": "filled the roster",
@@ -86,10 +90,6 @@
     "prior_low_break_uptrend_snapback": {
       "date": "2026-12-20",
       "reason": "re-test: approved, outside the best 8"
-    },
-    "flat_price_volume_shock_premium": {
-      "date": "2026-12-25",
-      "reason": "roster full; weakest held-out Sharpe (0.23)"
     },
     "intermediate_horizon_momentum": {
       "date": "2026-12-26",
