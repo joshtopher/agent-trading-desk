@@ -1,69 +1,69 @@
 {
- "updated": "2026-12-31T02:37:44+00:00",
+ "updated": "2027-01-01T02:33:51+00:00",
  "source": "daily run",
- "equity": 97194.1,
- "last_equity": 99731.5,
- "cash": 82263.1,
+ "equity": 98561.85,
+ "last_equity": 99718.85,
+ "cash": 82262.85,
  "positions": [
   {
    "symbol": "AAPL270113C00352500",
    "qty": 8.0,
    "avg_entry_price": 1.6,
-   "current_price": 0.08,
-   "market_value": 64.0,
+   "current_price": 0.45,
+   "market_value": 360.0,
    "cost_basis": 1280.0,
-   "unrealized_pl": -1216.0,
-   "unrealized_plpc": -0.95
+   "unrealized_pl": -920.0,
+   "unrealized_plpc": -0.71875
   },
   {
    "symbol": "AAPL270113P00327500",
    "qty": 8.0,
    "avg_entry_price": 1.9,
-   "current_price": 1.08,
-   "market_value": 864.0,
+   "current_price": 1.46,
+   "market_value": 1168.0,
    "cost_basis": 1520.0,
-   "unrealized_pl": -656.0,
-   "unrealized_plpc": -0.43158
+   "unrealized_pl": -352.0,
+   "unrealized_plpc": -0.23158
   },
   {
    "symbol": "TSLA270113C00415000",
    "qty": 5.0,
    "avg_entry_price": 2.5,
-   "current_price": 2.12,
-   "market_value": 1060.0,
+   "current_price": 3.15,
+   "market_value": 1575.0,
    "cost_basis": 1250.0,
-   "unrealized_pl": -190.0,
-   "unrealized_plpc": -0.152
+   "unrealized_pl": 325.0,
+   "unrealized_plpc": 0.26
   },
   {
    "symbol": "TSLA270113P00355000",
    "qty": 5.0,
    "avg_entry_price": 2.64,
-   "current_price": 1.44,
-   "market_value": 720.0,
+   "current_price": 1.9,
+   "market_value": 950.0,
    "cost_basis": 1320.0,
-   "unrealized_pl": -600.0,
-   "unrealized_plpc": -0.45455
+   "unrealized_pl": -370.0,
+   "unrealized_plpc": -0.2803
   },
   {
    "symbol": "WMT",
    "qty": 100.0,
    "avg_entry_price": 124.58,
-   "current_price": 123.05,
-   "market_value": 12305.0,
+   "current_price": 123.16,
+   "market_value": 12316.0,
    "cost_basis": 12458.0,
-   "unrealized_pl": -153.0,
-   "unrealized_plpc": -0.01228
+   "unrealized_pl": -142.0,
+   "unrealized_plpc": -0.0114
   },
   {
    "symbol": "WMT270115C00129000",
    "qty": -1.0,
    "avg_entry_price": 0.92,
-   "current_price": 0.82,
-   "market_value": -82.0,
+   "current_price": 0.7,
+   "market_value": -70.0,
    "cost_basis": -92.0,
-   "unrealized_pl": 10.0,
-   "unrealized_plpc": 0.1087
+   "unrealized_pl": 22.0,
+   "unrealized_plpc": 0.23913
   }
  ]
 }

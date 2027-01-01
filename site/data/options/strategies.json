@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-31T02:11:34+00:00",
+ "updated": "2027-01-01T02:17:09+00:00",
  "roster_cap": 8,
- "reserve_usd": 97194.1,
+ "reserve_usd": 98561.85,
  "account": [
   {
    "date": "2026-12-24",
@@ -22,6 +22,10 @@
   {
    "date": "2026-12-30",
    "equity": 97194.1
+  },
+  {
+   "date": "2026-12-31",
+   "equity": 98561.85
   }
  ],
  "market": [],
@@ -1088,6 +1092,93 @@
    "status_history": [
     {
      "date": "2026-12-31",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "between_reports_condor",
+   "description": "Between quarterly report seasons most stocks have no scheduled shock, yet options still carry premium. Sell an iron condor in those quiet weeks when IV is not low and the stock is not already trending.",
+   "family": "calendar",
+   "tested": "2027-01-01",
+   "backtest_gain_pct": null,
+   "backtest_sharpe": null,
+   "source": null,
+   "structure": "iron_condor",
+   "days_to_expiry": 21,
+   "status": "rejected",
+   "stage": "training",
+   "reason": "loses_in_training",
+   "notes": "lost money on the training period in all 3 versions",
+   "start": "2027-01-01",
+   "end": "2027-01-01",
+   "weight": 0.0,
+   "gain_pct": null,
+   "gain_source": null,
+   "status_history": [
+    {
+     "date": "2027-01-01",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "fortnight_clock_buywrite",
+   "description": "Income comes from time decay, not from reading price patterns: write 2-week covered calls on a fixed fortnightly clock, with no direction forecast.\nOnly write when IV is high enough that the premium is worth well more than the trading cost.",
+   "family": "income",
+   "tested": "2027-01-01",
+   "backtest_gain_pct": null,
+   "backtest_sharpe": null,
+   "source": null,
+   "structure": "covered_call",
+   "days_to_expiry": 11,
+   "status": "rejected",
+   "stage": "training",
+   "reason": "loses_in_training",
+   "notes": "lost money on the training period in all 3 versions",
+   "start": "2027-01-01",
+   "end": "2027-01-01",
+   "weight": 0.0,
+   "gain_pct": null,
+   "gain_source": null,
+   "status_history": [
+    {
+     "date": "2027-01-01",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "new_high_floor_cash_put",
+   "description": "A fresh 5-day closing high shows buyers in control, so a sharp fall is less likely while a short put decays. Sell one only after that strength appears, and buy it back if the stock closes under its 5-day low.",
+   "family": "swing_trend",
+   "tested": "2027-01-01",
+   "backtest_gain_pct": -0.1942,
+   "backtest_sharpe": -1.55,
+   "source": null,
+   "structure": "cash_secured_put",
+   "days_to_expiry": 10,
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "no_edge",
+   "notes": "no_edge: held-out Sharpe -1.55 is not above buy-and-hold's -0.06; too_risky: max drawdown 22% is over 20%; too_few_trades: 17 trades, needs 20",
+   "start": "2027-01-01",
+   "end": "2027-01-01",
+   "weight": 0.0,
+   "gain_pct": -0.1942,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2027-01-01",
      "status": "rejected"
     }
    ],
