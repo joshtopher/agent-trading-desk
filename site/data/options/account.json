@@ -1,8 +1,8 @@
 {
- "updated": "2027-01-01T02:33:51+00:00",
+ "updated": "2027-01-02T02:43:41+00:00",
  "source": "daily run",
- "equity": 98561.85,
- "last_equity": 99718.85,
+ "equity": 98566.85,
+ "last_equity": 100133.85,
  "cash": 82262.85,
  "positions": [
   {
@@ -49,11 +49,11 @@
    "symbol": "WMT",
    "qty": 100.0,
    "avg_entry_price": 124.58,
-   "current_price": 123.16,
-   "market_value": 12316.0,
+   "current_price": 123.21,
+   "market_value": 12321.0,
    "cost_basis": 12458.0,
-   "unrealized_pl": -142.0,
-   "unrealized_plpc": -0.0114
+   "unrealized_pl": -137.0,
+   "unrealized_plpc": -0.011
   },
   {
    "symbol": "WMT270115C00129000",

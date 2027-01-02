@@ -6,3 +6,4 @@
 {"ts": "2026-12-30T02:21:43+00:00", "baseline_holdout": {"total_return": -0.0075, "sharpe": 0.0447, "max_drawdown": 0.1646, "trades": 0, "days": 126}, "checks": []}
 {"ts": "2026-12-31T02:11:34+00:00", "baseline_holdout": {"total_return": -0.0165, "sharpe": -0.0355, "max_drawdown": 0.1646, "trades": 0, "days": 126}, "checks": []}
 {"ts": "2027-01-01T02:17:09+00:00", "baseline_holdout": {"total_return": -0.0193, "sharpe": -0.0611, "max_drawdown": 0.1646, "trades": 0, "days": 126}, "checks": []}
+{"ts": "2027-01-02T02:28:06+00:00", "baseline_holdout": {"total_return": -0.0193, "sharpe": -0.0611, "max_drawdown": 0.1646, "trades": 0, "days": 126}, "checks": []}

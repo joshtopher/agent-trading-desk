@@ -1,7 +1,7 @@
 {
- "updated": "2027-01-01T02:17:09+00:00",
+ "updated": "2027-01-02T02:28:06+00:00",
  "roster_cap": 8,
- "reserve_usd": 98561.85,
+ "reserve_usd": 98566.85,
  "account": [
   {
    "date": "2026-12-24",
@@ -26,6 +26,10 @@
   {
    "date": "2026-12-31",
    "equity": 98561.85
+  },
+  {
+   "date": "2027-01-01",
+   "equity": 98566.85
   }
  ],
  "market": [],
@@ -1179,6 +1183,93 @@
    "status_history": [
     {
      "date": "2027-01-01",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "overnight_demand_call",
+   "description": "A stock that repeatedly opens stronger than SPY has persistent off-hours demand, which tends to continue. When 7 of the last 10 nights first beat SPY and IV isn't high, buy a 3-week call and hold 5 sessions.",
+   "family": "gap",
+   "tested": "2027-01-02",
+   "backtest_gain_pct": -0.1244,
+   "backtest_sharpe": 0.02,
+   "source": null,
+   "structure": "long_call",
+   "days_to_expiry": 21,
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "too_risky",
+   "notes": "too_risky: max drawdown 39% is over 20%; too_few_trades: 13 trades, needs 20",
+   "start": "2027-01-02",
+   "end": "2027-01-02",
+   "weight": 0.0,
+   "gain_pct": -0.1244,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2027-01-02",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "left_behind_rally_day_put",
+   "description": "A stock that falls on a day the market rallies hard has its own sellers, who are unlikely to finish in one session; once the market's lift fades it tends to slide further.\nBuy a put late that day and hold it about a week.",
+   "family": "relative_strength",
+   "tested": "2027-01-02",
+   "backtest_gain_pct": 0.1439,
+   "backtest_sharpe": 0.77,
+   "source": null,
+   "structure": "long_put",
+   "days_to_expiry": 16,
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "too_risky",
+   "notes": "too_risky: max drawdown 57% is over 20%; too_few_trades: 16 trades, needs 20",
+   "start": "2027-01-02",
+   "end": "2027-01-02",
+   "weight": 0.0,
+   "gain_pct": 0.1439,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2027-01-02",
+     "status": "rejected"
+    }
+   ],
+   "curves": [
+    "backtest"
+   ]
+  },
+  {
+   "name": "event_premium_call_spread",
+   "description": "Shares earn a premium for carrying scheduled event risk such as reports. IV rising while the stock has not fallen flags an upcoming event rather than fear. Hold a call spread into it: capped cost, and the short call offsets much of the IV drop.",
+   "family": "other",
+   "tested": "2027-01-02",
+   "backtest_gain_pct": -0.1395,
+   "backtest_sharpe": -0.12,
+   "source": null,
+   "structure": "bull_call_spread",
+   "days_to_expiry": 45,
+   "status": "rejected",
+   "stage": "bar",
+   "reason": "no_edge",
+   "notes": "no_edge: held-out Sharpe -0.12 is not above buy-and-hold's -0.06; too_risky: max drawdown 34% is over 20%; too_few_trades: 11 trades, needs 20",
+   "start": "2027-01-02",
+   "end": "2027-01-02",
+   "weight": 0.0,
+   "gain_pct": -0.1395,
+   "gain_source": "backtest",
+   "status_history": [
+    {
+     "date": "2027-01-02",
      "status": "rejected"
     }
    ],

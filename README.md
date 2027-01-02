@@ -262,7 +262,7 @@ desk uses the same agents, checks and roster to trade them, in its own paper acc
 - **Practice first:** it sends no orders until it's switched on.
 
 <!-- options-results:start -->
-40 ideas tried, about $5.86 of Claude usage.
+43 ideas tried, about $6.36 of Claude usage.
 
 None has passed every check yet.
 
@@ -270,9 +270,6 @@ None has passed every check yet.
 
 | Strategy | Stopped at | Why |
 | --- | --- | --- |
-| market_turn_leader_call | bar | no_edge |
-| sold_into_gap_up_put | training | loses_in_training |
-| fresh_breakout_call_spread | bar | no_edge |
 | day_session_distribution_put | training | loses_in_training |
 | cost_basis_shelf_put_spread | bar | no_edge |
 | spot_up_vol_up_call_spread | training | loses_in_training |
@@ -280,17 +277,20 @@ None has passed every check yet.
 | between_reports_condor | training | loses_in_training |
 | fortnight_clock_buywrite | training | loses_in_training |
 | new_high_floor_cash_put | bar | no_edge |
+| overnight_demand_call | bar | too_risky |
+| left_behind_rally_day_put | bar | too_risky |
+| event_premium_call_spread | bar | no_edge |
 <!-- options-results:end -->
 
 <!-- options-live:start -->
-Last run: 2027-01-01 02:17 UTC.
-Paper account: $98,561.85 (-1.4% since the first run).
+Last run: 2027-01-02 02:28 UTC.
+Paper account: $98,566.85 (-1.4% since the first run).
 
 0 strategies trading, 0 on the bench. Gain is each sleeve's own return since it opened.
 
 | Strategy | Status | Sleeve | Share | Gain | Sharpe today |
 | --- | --- | --- | --- | --- | --- |
-| Unused cash | | $98,562 | 100% | | |
+| Unused cash | | $98,567 | 100% | | |
 
 No live strategies right now, so the account stays in cash.
 <!-- options-live:end -->
