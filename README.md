@@ -66,7 +66,7 @@ bought Roku on Nov 6, 2026.
 Strategies still in play (trading or on the bench), against buy and hold.
 
 <!-- results:start -->
-107 ideas tried, about $8.35 of Claude usage.
+110 ideas tried, about $8.55 of Claude usage.
 
 Numbers from the newest recheck, on the unseen months, with the wash sale rule.
 
@@ -92,13 +92,12 @@ Numbers from the newest recheck, on the unseen months, with the wash sale rule.
 | prior_low_break_uptrend_snapback (benched) | 0.7% | 0.45 | 1.2% | 1024 |
 | low_beta_defensive_hold (benched) | 1.8% | 0.42 | 5.1% | 24 |
 | rsi2_pullback_uptrend (benched) | 0.4% | 0.30 | 1.6% | 597 |
+| weak_close_calm_market | 0.2% | 0.11 | 2.7% | 1794 |
 
 **Latest rejections**
 
 | Strategy | Stopped at | Why |
 | --- | --- | --- |
-| capital_gains_overhang_hold | bar | no_edge |
-| beta_stripped_residual_momentum | bar | no_edge |
 | persistent_overnight_momentum | bar | no_edge |
 | busiest_day_after_wildest | bar | no_edge |
 | ghost_day_eviction | bar | no_edge |
@@ -107,6 +106,8 @@ Numbers from the newest recheck, on the unseen months, with the wash sale rule.
 | readers_arrive_after_traders | extra_year | no_edge_before |
 | lottery_filter_weekly_brake | extra_year | no_edge_before |
 | swelling_weekly_echo | extra_year | no_edge_before |
+| quarter_old_wound | extra_year | no_edge_before |
+| shaky_hand_on_down_days | bar | no_edge |
 <!-- results:end -->
 
 ## Agent tests
@@ -208,22 +209,22 @@ Setup: three repo secrets. `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`,
 subscription), and `ALPACA_API_KEY` and `ALPACA_SECRET_KEY` (paper account keys).
 
 <!-- live:start -->
-Last run: 2027-01-01 02:00 UTC.
-Paper account: $99,484.80 (-0.5% since the first run).
+Last run: 2027-01-02 02:09 UTC.
+Paper account: $99,499.21 (-0.5% since the first run).
 
-8 strategies trading, 11 on the bench. Gain is each sleeve's own return since it opened.
+8 strategies trading, 12 on the bench. Gain is each sleeve's own return since it opened.
 
 | Strategy | Status | Sleeve | Share | Gain | Sharpe today |
 | --- | --- | --- | --- | --- | --- |
-| idiosyncratic_lag_snapback | live | $12,459 | 13% | +0.2% | 1.22 |
-| vol_scaled_weekly_drop_reversal | live | $12,436 | 12% | +0.0% | 1.04 |
-| market_ten_day_low_rebound | live | $12,434 | 12% | +0.0% | 1.74 |
-| down_streak_reversal | live | $12,429 | 12% | -0.0% | 1.30 |
-| bollinger_lower_band_uptrend_snapback | live | $12,421 | 12% | -0.1% | 1.03 |
+| idiosyncratic_lag_snapback | live | $12,461 | 13% | +0.2% | 1.22 |
+| vol_scaled_weekly_drop_reversal | live | $12,437 | 12% | +0.0% | 1.04 |
+| market_ten_day_low_rebound | live | $12,436 | 12% | +0.0% | 1.74 |
+| down_streak_reversal | live | $12,431 | 12% | -0.0% | 1.30 |
+| bollinger_lower_band_uptrend_snapback | live | $12,423 | 12% | -0.1% | 1.03 |
 | expected_announcement_window_premium | probation until 2027-01-09 | $2,985 | 3% | -0.0% | 1.16 |
-| bollinger_snapback_no_trend_gate | probation until 2027-01-13 | $2,984 | 3% | -0.0% | 1.64 |
+| bollinger_snapback_no_trend_gate | probation until 2027-01-13 | $2,985 | 3% | -0.0% | 1.64 |
 | leader_rsi14_pullback_hold | probation until 2027-01-14 | $2,983 | 3% | -0.1% | 1.32 |
-| Unused cash | | $28,354 | 29% | | |
+| Unused cash | | $28,358 | 29% | | |
 
 **On the bench** (rechecked daily, back when a spot opens)
 
@@ -238,6 +239,7 @@ Paper account: $99,484.80 (-0.5% since the first run).
 - prior_low_break_uptrend_snapback, since 2026-12-20: passes today
 - low_beta_defensive_hold, since 2026-12-26: passes today
 - rsi2_pullback_uptrend, since 2026-12-20: passes today
+- weak_close_calm_market, since 2027-01-02: passes today
 
 **Retired**
 
